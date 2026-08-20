@@ -9,11 +9,13 @@ import com.refinedmods.refinedstorage.common.support.widget.ExpandCollapseState;
 import com.refinedmods.refinedstorage.common.support.widget.TextMarquee;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -32,20 +34,24 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
 class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiEventListener, NarratableEntry {
+    static final int DEVICE_HEIGHT = 18;
+
     private static final int WIDTH = 64;
     private static final int EXPAND_COLLAPSE_WIDTH = 16;
+
+    private static final int GROUP_HEIGHT = 18;
     private static final int GROUP_WIDTH = WIDTH - EXPAND_COLLAPSE_WIDTH;
+
     private static final int DEVICE_X_OFFSET = 6;
     private static final int DEVICE_WIDTH = WIDTH - DEVICE_X_OFFSET;
-    private static final int GROUP_HEIGHT = 18;
-    private static final int DEVICE_HEIGHT = 18;
 
     private final NetworkMonitorDeviceGroup deviceGroup;
     private final DeviceGroupButton deviceGroupButton;
-    private final List<DeviceButton> deviceButtons;
+    private final List<NetworkMonitorDeviceWidget> deviceButtons;
     private final CustomButton expandCollapseButton;
     private final ExpandCollapseState expandCollapseState = new ExpandCollapseState();
     private final Consumer<NetworkMonitorDevice> deviceSelected;
@@ -65,7 +71,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         this.deviceGroup = deviceGroup;
         this.x = x;
         this.y = y;
-        this.deviceGroupButton = createDeviceGroupButton(x, y, deviceGroup, selected);
+        this.deviceGroupButton = new DeviceGroupButton(x, y, deviceGroup, selected);
         this.deviceVisible = deviceVisible;
         this.expandCollapseButton = createExpandCollapseButton(x + deviceGroupButton.getWidth(), y,
             expandCollapseState);
@@ -79,18 +85,6 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         }
     }
 
-    private static DeviceGroupButton createDeviceGroupButton(final int x, final int y,
-                                                             final NetworkMonitorDeviceGroup deviceGroup,
-                                                             final Runnable groupSelected) {
-        return new DeviceGroupButton(x, y, deviceGroup, new TextMarquee(
-            deviceGroup.type().name(),
-            GROUP_WIDTH - 16 - 4 - 4,
-            0xFFFFFFFF,
-            true,
-            TextMarquee.Style.SMALL
-        ), groupSelected);
-    }
-
     private static CustomButton createExpandCollapseButton(final int x, final int y,
                                                            final ExpandCollapseState expandCollapseState) {
         return new CustomButton(x, y, EXPAND_COLLAPSE_WIDTH, GROUP_HEIGHT, Sprites.EXPAND, btn -> {
@@ -99,19 +93,24 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         }, Component.empty());
     }
 
+    boolean is(final NetworkMonitorDeviceGroup otherDeviceGroup) {
+        return deviceGroup.id().equals(otherDeviceGroup.id());
+    }
+
     NetworkMonitorDeviceGroup getDeviceGroup() {
         return deviceGroup;
     }
 
     void addDevice(final NetworkMonitorDevice device) {
         final int buttonY = y + (GROUP_HEIGHT * (visibleDeviceButtons + 1));
-        deviceButtons.add(new DeviceButton(x + DEVICE_X_OFFSET, buttonY, new TextMarquee(
-            device.name(),
-            DEVICE_WIDTH - 16 - 4 - 4,
-            0xFFFFFFFF,
-            true,
-            TextMarquee.Style.SMALL
-        ), device, () -> deviceSelected.accept(device), deviceVisible.test(device)));
+        deviceButtons.add(new NetworkMonitorDeviceWidget(
+            x + DEVICE_X_OFFSET,
+            buttonY,
+            DEVICE_WIDTH,
+            device,
+            () -> deviceSelected.accept(device),
+            deviceVisible.test(device)
+        ));
     }
 
     boolean update() {
@@ -167,7 +166,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         final int expandedHeight = getExpandedHeight();
         graphics.enableScissor(x, y + GROUP_HEIGHT, x + WIDTH, y + GROUP_HEIGHT + expandedHeight);
         graphics.verticalLine(x + 2, y + GROUP_HEIGHT - 1, y + getHeight(), 0xFF333333);
-        for (final DeviceButton deviceButton : deviceButtons) {
+        for (final NetworkMonitorDeviceWidget deviceButton : deviceButtons) {
             graphics.horizontalLine(x + 2, x + 5, deviceButton.getY() + (GROUP_HEIGHT / 2) - 1, 0xFF333333);
             deviceButton.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
@@ -253,7 +252,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         consumer.accept(deviceGroupButton);
         consumer.accept(expandCollapseButton);
         if (expandCollapseState.isExpanded()) {
-            for (final DeviceButton deviceButton : deviceButtons) {
+            for (final NetworkMonitorDeviceWidget deviceButton : deviceButtons) {
                 consumer.accept(deviceButton);
             }
         }
@@ -282,15 +281,13 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
     }
 
     void onCurrentDeviceGroupChanged(@Nullable final NetworkMonitorDeviceGroup currentDeviceGroup) {
-        final boolean isMyDeviceGroup = currentDeviceGroup != null && deviceGroup.id().equals(currentDeviceGroup.id());
-        deviceGroupButton.active = !isMyDeviceGroup;
+        deviceGroupButton.active = currentDeviceGroup == null || !is(currentDeviceGroup);
         deviceButtons.forEach(deviceButton -> deviceButton.active = true);
     }
 
     void onCurrentDeviceChanged(@Nullable final NetworkMonitorDevice currentDevice) {
         deviceGroupButton.active = true;
-        deviceButtons.forEach(deviceButton ->
-            deviceButton.active = currentDevice == null || !deviceButton.device.id().equals(currentDevice.id()));
+        deviceButtons.forEach(deviceButton -> deviceButton.onCurrentDeviceChanged(currentDevice));
     }
 
     private void expand() {
@@ -302,47 +299,39 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         return expandCollapseState.isExpanded();
     }
 
-    boolean onDeviceAdded(final NetworkMonitorDeviceGroup deviceGroupOfAddedDevice,
-                          final NetworkMonitorDevice addedDevice) {
-        if (!deviceGroupOfAddedDevice.id().equals(deviceGroup.id())) {
-            return false;
+    void onDeviceAdded(final NetworkMonitorDeviceGroup deviceGroupOfAddedDevice,
+                       final NetworkMonitorDevice addedDevice) {
+        if (!is(deviceGroupOfAddedDevice)) {
+            return;
         }
         detectIfIconHasToBeAddedToGroupIcons(addedDevice.item().value());
         addDevice(addedDevice);
-        return expandCollapseState.isExpanded();
     }
 
     private void detectIfIconHasToBeAddedToGroupIcons(final Item addedIcon) {
         final boolean anyOtherDeviceWithThisIcon = deviceButtons.stream()
-            .anyMatch(deviceButton -> deviceButton.device.item().value().equals(addedIcon));
+            .anyMatch(deviceButton -> deviceButton.hasIcon(addedIcon));
         if (!anyOtherDeviceWithThisIcon) {
             deviceGroupButton.stacks.clear();
             deviceGroupButton.stacks.addAll(DeviceGroupButton.createStacks(deviceGroup));
         }
     }
 
-    boolean onDeviceGroupRemoved(final NetworkMonitorDeviceGroup removedDeviceGroup) {
-        return deviceGroup.id().equals(removedDeviceGroup.id());
-    }
-
-    boolean onDeviceRemoved(final NetworkMonitorDeviceGroup deviceGroupOfRemovedDevice,
-                            final NetworkMonitorDevice removedDevice) {
-        final boolean isMyDeviceGroup = deviceGroupOfRemovedDevice.id().equals(deviceGroup.id());
-        if (!isMyDeviceGroup) {
-            return false;
+    void onDeviceRemoved(final NetworkMonitorDeviceGroup deviceGroupOfRemovedDevice,
+                         final NetworkMonitorDevice removedDevice) {
+        if (!is(deviceGroupOfRemovedDevice)) {
+            return;
         }
-        final boolean removed = deviceButtons.removeIf(deviceButton ->
-            deviceButton.device.id().equals(removedDevice.id()));
+        final boolean removed = deviceButtons.removeIf(deviceButton -> deviceButton.is(removedDevice));
         if (removed) {
             detectIfIconHasToBeRemovedFromGroupIcons(removedDevice.item().value());
             relayoutDevices();
         }
-        return removed;
     }
 
     private void detectIfIconHasToBeRemovedFromGroupIcons(final Item removedIcon) {
         final boolean anyOtherDeviceWithThisIcon = deviceButtons.stream()
-            .anyMatch(deviceButton -> deviceButton.device.item().value().equals(removedIcon));
+            .anyMatch(deviceButton -> deviceButton.hasIcon(removedIcon));
         if (!anyOtherDeviceWithThisIcon) {
             deviceGroupButton.stacks.clear();
             deviceGroupButton.stacks.addAll(DeviceGroupButton.createStacks(deviceGroup));
@@ -352,8 +341,8 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
     private void relayoutDevices() {
         int deviceButtonY = y + GROUP_HEIGHT;
         visibleDeviceButtons = 0;
-        for (final DeviceButton deviceButton : deviceButtons) {
-            deviceButton.setVisible(deviceVisible.test(deviceButton.device));
+        for (final NetworkMonitorDeviceWidget deviceButton : deviceButtons) {
+            deviceButton.setAllowedByFiltering(deviceVisible);
             if (!deviceButton.visible) {
                 continue;
             }
@@ -361,6 +350,11 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
             deviceButton.setY(deviceButtonY);
             deviceButtonY += GROUP_HEIGHT;
         }
+    }
+
+    void sortDevices(final Comparator<NetworkMonitorDevice> deviceSort) {
+        deviceButtons.sort((a, b) -> deviceSort.compare(a.getDevice(), b.getDevice()));
+        relayoutDevices();
     }
 
     private static class DeviceGroupButton extends AbstractButton {
@@ -375,10 +369,16 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         private int currentCycle = 0;
 
         private DeviceGroupButton(final int x, final int y, final NetworkMonitorDeviceGroup deviceGroup,
-                                  final TextMarquee text, final Runnable selected) {
+                                  final Runnable selected) {
             super(x, y, GROUP_WIDTH, GROUP_HEIGHT, Component.empty());
             this.deviceGroup = deviceGroup;
-            this.text = text;
+            this.text = new TextMarquee(
+                deviceGroup.type().name(),
+                GROUP_WIDTH - 16 - 4 - 4,
+                0xFFFFFFFF,
+                true,
+                TextMarquee.Style.SMALL
+            );
             this.selected = selected;
             this.stacks = createStacks(deviceGroup);
         }
@@ -414,6 +414,13 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
             final int textX = getX() + 4 + 16;
             final int textY = getY() + yOffset;
             text.updateStateAndRender(graphics, textX, textY, Minecraft.getInstance().font, isHovered, partialTicks);
+            if (isHovered) {
+                graphics.setTooltipForNextFrame(createTranslation(
+                    "gui",
+                    "network_monitor.devices.energy_usage_per_tick",
+                    Component.literal(format(deviceGroup.totalEnergyUsage())).withColor(0xFFFFFFFF)
+                ).withStyle(ChatFormatting.GRAY), mouseX, mouseY);
+            }
         }
 
         private void renderIcon(final GuiGraphicsExtractor graphics) {
@@ -430,57 +437,6 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
         @Override
         protected void updateWidgetNarration(final NarrationElementOutput narrationElementOutput) {
             // no op
-        }
-    }
-
-    private static class DeviceButton extends AbstractButton {
-        private final NetworkMonitorDevice device;
-        private final TextMarquee text;
-        private final Runnable selected;
-        private final ItemStack stack;
-
-        private DeviceButton(final int x, final int y, final TextMarquee text, final NetworkMonitorDevice device,
-                             final Runnable selected, final boolean visible) {
-            super(x, y, DEVICE_WIDTH, DEVICE_HEIGHT, Component.empty());
-            this.text = text;
-            this.device = device;
-            this.selected = selected;
-            this.stack = device.item().value().getDefaultInstance();
-            setVisible(visible);
-        }
-
-        @Override
-        public void onPress(final InputWithModifiers inputWithModifiers) {
-            selected.run();
-        }
-
-        @Override
-        protected void extractContents(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-                                       final float partialTicks) {
-            if (!visible) {
-                return;
-            }
-            extractDefaultSprite(graphics);
-            renderIcon(graphics);
-            final int yOffset = SmallText.isSmall() ? 6 : 3;
-            final int textX = getX() + 4 + 16;
-            final int textY = getY() + yOffset;
-            text.updateStateAndRender(graphics, textX, textY, Minecraft.getInstance().font, isHovered, partialTicks);
-        }
-
-        private void renderIcon(final GuiGraphicsExtractor graphics) {
-            final int resourceX = getX() + 1;
-            final int resourceY = getY() + 1;
-            graphics.fakeItem(stack, resourceX, resourceY);
-        }
-
-        @Override
-        protected void updateWidgetNarration(final NarrationElementOutput narrationElementOutput) {
-            // no op
-        }
-
-        private void setVisible(final boolean visible) {
-            this.visible = visible;
         }
     }
 }
