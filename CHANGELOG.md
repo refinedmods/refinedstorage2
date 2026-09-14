@@ -26,6 +26,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   "Craft" text in Grid going out of bounds in certain languages.
 -   Slow Grid searching on networks with many different resources.
 -   Autocrafting preview being slow or timing out after reloading the world in some cases.
+-   Slow Grid opening on networks with many different resources.
 
 ## [3.2.1] - 2026-06-07
 
