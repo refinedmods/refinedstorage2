@@ -2,9 +2,13 @@ package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.controller.ControllerEnergyChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorActivatedChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceExportedResourcesChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceFiltersChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
+import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferStoragesChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
@@ -40,15 +44,10 @@ class NetworkMonitorServerSelection {
         if (deviceId != null) {
             selection = new DeviceSelection(deviceId);
         } else if (deviceGroupId != null) {
-            selection = new MergedSelection(
-                () -> networkMonitor.getDeviceIds(deviceGroupId),
-                deviceGroupId::equals
-            );
+            selection = new MergedSelection(() -> networkMonitor.getDeviceIds(deviceGroupId), deviceGroupId::equals);
         } else if (deviceCategory != null) {
-            selection = new MergedSelection(
-                () -> networkMonitor.getDeviceIds(deviceCategory),
-                typeId -> networkMonitor.getDeviceCategory(typeId) == deviceCategory
-            );
+            selection = new MergedSelection(() -> networkMonitor.getDeviceIds(deviceCategory),
+                typeId -> networkMonitor.getDeviceCategory(typeId) == deviceCategory);
         } else {
             return;
         }
@@ -104,10 +103,20 @@ class NetworkMonitorServerSelection {
     private class DeviceSelection implements Selection {
         private final MonitorNodeId deviceId;
         private final NetworkNodeListener listener;
+        private boolean dirty;
 
         private DeviceSelection(final MonitorNodeId deviceId) {
             this.deviceId = deviceId;
-            this.listener = event -> nodeEventListener.accept(deviceId, event);
+            this.listener = this::onEvent;
+        }
+
+        private void onEvent(final Object event) {
+            switch (event) {
+                case InterfaceFiltersChangedEvent _, InterfaceExportedResourcesChangedEvent _,
+                     DetectorActivatedChangedEvent _, ControllerEnergyChangedEvent _,
+                     StorageTransferStoragesChangedEvent _ -> dirty = true;
+                default -> nodeEventListener.accept(deviceId, event);
+            }
         }
 
         @Override
@@ -122,9 +131,17 @@ class NetworkMonitorServerSelection {
 
         @Override
         public void sendDetails() {
+            dirty = false;
             final NetworkNodeDetails details = networkMonitor.createDetails(deviceId);
             if (details != null) {
                 detailsListener.accept(deviceId, details);
+            }
+        }
+
+        @Override
+        public void tick() {
+            if (dirty) {
+                sendDetails();
             }
         }
     }
@@ -156,7 +173,7 @@ class NetworkMonitorServerSelection {
 
         private void onEvent(final MonitorNodeId id, final Object event) {
             switch (event) {
-                case StorageContentsChangedEvent(var resource, long change, long nodeStored, long nodeCapacity) -> {
+                case StorageContentsChangedEvent(var resource, long change, _, _) -> {
                     stored += change;
                     nodeEventListener.accept(id, new StorageContentsChangedEvent(resource, change, stored, capacity));
                 }
@@ -164,6 +181,7 @@ class NetworkMonitorServerSelection {
                     nodeEventListener.accept(id, detailsChangedEvent);
                     dirty = true;
                 }
+                case ControllerEnergyChangedEvent _ -> dirty = true;
                 default -> nodeEventListener.accept(id, event);
             }
         }
@@ -177,9 +195,11 @@ class NetworkMonitorServerSelection {
         @Override
         public void sendDetails() {
             final NetworkNodeDetails details = networkMonitor.createDetails(listeners.keySet());
-            if (details instanceof StorageContentsNetworkNodeDetails storageDetails) {
-                stored = storageDetails.getStored();
-                capacity = storageDetails.getCapacity();
+            if (details instanceof PlatformNetworkNodeDetails platformDetails) {
+                platformDetails.getProgress().ifPresent(progress -> {
+                    stored = progress.stored();
+                    capacity = progress.capacity();
+                });
             }
             dirty = false;
             detailsListener.accept(null, details);

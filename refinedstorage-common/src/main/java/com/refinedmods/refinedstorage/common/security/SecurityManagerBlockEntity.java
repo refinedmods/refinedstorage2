@@ -2,18 +2,30 @@ package com.refinedmods.refinedstorage.common.security;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.security.SecurityDecisionProviderProxyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.security.SecurityDecisionProviderImpl;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformMergedNetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.security.SecurityHelper;
 import com.refinedmods.refinedstorage.common.api.security.SecurityPolicyContainerItem;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.api.support.network.NetworkNodeContainerProvider;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.content.DataComponents;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.FilteredContainer;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.network.NetworkNodeContainerProviderImpl;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+
+import java.util.Collection;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,10 +44,27 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+
 public class SecurityManagerBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<SecurityDecisionProviderProxyNetworkNode>
-    implements NetworkNodeMenuProvider {
+    implements NetworkNodeMenuProvider, PlatformNetworkNodeDetailsProvider {
     static final int CARD_AMOUNT = 18;
+
+    private static final PlatformMergedNetworkNodeDetailsElement<SortedSet<String>> MERGED_PLAYER_NAMES =
+        new PlatformMergedNetworkNodeDetailsElement<>() {
+            @Override
+            public SortedSet<String> create() {
+                return new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+            }
+
+            @Override
+            public void build(final SortedSet<String> playerNames,
+                              final MergedNetworkNodeDetails merged,
+                              final NetworkNodeDetailsBuilder builder) {
+                addPlayerNames(playerNames, builder);
+            }
+        };
 
     private static final String TAG_SECURITY_CARDS = "sc";
     private static final String TAG_FALLBACK_SECURITY_CARD = "fsc";
@@ -71,6 +100,7 @@ public class SecurityManagerBlockEntity
             pos,
             state,
             new SecurityDecisionProviderProxyNetworkNode(
+                PlatformNetworkNodeTypes.SECURITY_MANAGER,
                 Platform.INSTANCE.getConfig().getSecurityManager().getEnergyUsage()
             )
         );
@@ -164,6 +194,39 @@ public class SecurityManagerBlockEntity
             drops.add(fallbackSecurityCard.getItem(0));
             Containers.dropContents(level, pos, drops);
         }
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl();
+        addPlayerNames(getPlayerNames(), builder);
+        return builder.build(details);
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        details.getOrCreate(MERGED_PLAYER_NAMES).addAll(getPlayerNames());
+    }
+
+    private SortedSet<String> getPlayerNames() {
+        final SortedSet<String> playerNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for (int i = 0; i < securityCards.getContainerSize(); ++i) {
+            final SecurityCardBoundPlayer boundPlayer = securityCards.getItem(i)
+                .get(DataComponents.INSTANCE.getSecurityCardBoundPlayer());
+            if (boundPlayer != null) {
+                playerNames.add(boundPlayer.playerName());
+            }
+        }
+        return playerNames;
+    }
+
+    private static void addPlayerNames(final Collection<String> playerNames, final NetworkNodeDetailsBuilder builder) {
+        if (playerNames.isEmpty()) {
+            builder.text(createDetailsTranslation("security_manager.no_players"));
+            return;
+        }
+        builder.text(createDetailsTranslation("security_manager.players", playerNames.size()));
+        playerNames.forEach(playerName -> builder.text(Component.literal(playerName)));
     }
 
     FilteredContainer getSecurityCards() {

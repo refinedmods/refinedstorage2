@@ -1,7 +1,5 @@
 package com.refinedmods.refinedstorage.common;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
@@ -31,15 +29,12 @@ import com.refinedmods.refinedstorage.common.importer.ImporterScreen;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorScreen;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterScreen;
 import com.refinedmods.refinedstorage.common.networking.RelayScreen;
-import com.refinedmods.refinedstorage.common.networking.SimpleNetworkNodeDetailsRenderer;
-import com.refinedmods.refinedstorage.common.networking.StorageContentsNetworkNodeDetailsRenderer;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterScreen;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardScreen;
 import com.refinedmods.refinedstorage.common.security.SecurityCardScreen;
 import com.refinedmods.refinedstorage.common.security.SecurityManagerScreen;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
-import com.refinedmods.refinedstorage.common.storage.PlatformStorageContentsNetworkDetails;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.DiskDriveScreen;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.DiskInterfaceScreen;
 import com.refinedmods.refinedstorage.common.storage.externalstorage.ExternalStorageScreen;
@@ -212,23 +207,6 @@ public abstract class AbstractClientModInitializer {
         }
         components.add(HelpClientTooltipComponent.create(help));
         return new CompositeClientTooltipComponent(components);
-    }
-
-    protected static void registerNetworkMonitorDetailsRenderers() {
-        RefinedStorageClientApi.INSTANCE.registerNetworkNodeDetailsRenderer(
-            SimpleNetworkNodeDetails.class,
-            new SimpleNetworkNodeDetailsRenderer()
-        );
-        final StorageContentsNetworkNodeDetailsRenderer storageContentsRenderer =
-            new StorageContentsNetworkNodeDetailsRenderer();
-        RefinedStorageClientApi.INSTANCE.registerNetworkNodeDetailsRenderer(
-            StorageContentsNetworkNodeDetails.class,
-            storageContentsRenderer
-        );
-        RefinedStorageClientApi.INSTANCE.registerNetworkNodeDetailsRenderer(
-            PlatformStorageContentsNetworkDetails.class,
-            storageContentsRenderer
-        );
     }
 
     @FunctionalInterface

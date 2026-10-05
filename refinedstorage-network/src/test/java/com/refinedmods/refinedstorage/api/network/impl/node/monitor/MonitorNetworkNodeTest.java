@@ -7,7 +7,6 @@ import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContent
 import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeEventManager;
 import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
@@ -25,6 +24,7 @@ import com.refinedmods.refinedstorage.network.test.InjectNetworkGraphComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.RecordingNetworkNodeListener;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
+import com.refinedmods.refinedstorage.network.test.nodefactory.MonitorNetworkNodeFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +58,7 @@ class MonitorNetworkNodeTest {
 
     @BeforeEach
     void setUp() {
-        sut = new MonitorNetworkNode(0);
+        sut = new MonitorNetworkNode(MonitorNetworkNodeFactory.TYPE, 0);
         sut.setEnergyUsage(5);
         sut.setNetwork(network);
     }
@@ -100,6 +100,54 @@ class MonitorNetworkNodeTest {
         assertThat(sut.getNode(unknownId)).isNull();
         assertThat(sut.getContainer(unknownId)).isNull();
         assertThat(sut.getDetailsProvider(unknownId)).isNull();
+        assertThat(sut.createDetails(unknownId)).isNull();
+    }
+
+    @Test
+    void shouldCreateDetailsOfTrackedNode(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
+        node.setEnergyUsage(3);
+        node.setActive(true);
+        graph.onContainerAdded(() -> node);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails(requireId(node));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(3, true));
+    }
+
+    @Test
+    void shouldCreateAndMergeDetailsThroughContainer(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
+        node.setEnergyUsage(3);
+        graph.onContainerAdded(new NetworkNodeContainer() {
+            @Override
+            public NetworkNode getNode() {
+                return node;
+            }
+
+            @Override
+            public NetworkNodeDetails createDetails() {
+                return new SimpleNetworkNodeDetails(10, true);
+            }
+
+            @Override
+            public void mergeDetails(final MergedNetworkNodeDetails details) {
+                details.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT).merge(10, true);
+            }
+        });
+        final MonitorNodeId id = requireId(node);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails(id);
+        final NetworkNodeDetails mergedDetails = SimpleNetworkNodeDetails.of(sut.mergeDetails(Set.of(id)));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(10, true));
+        assertThat(mergedDetails).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(10, true));
     }
 
     @Test
@@ -1006,7 +1054,7 @@ class MonitorNetworkNodeTest {
     @Test
     void shouldCreateEmptyMergedDetailsWithoutNodes() {
         // Act
-        final NetworkNodeDetails details = sut.createDetails(Set.of());
+        final NetworkNodeDetails details = SimpleNetworkNodeDetails.of(sut.mergeDetails(Set.of()));
 
         // Assert
         assertThat(details).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(0, false));
@@ -1028,11 +1076,11 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> notIncludedNode);
 
         // Act
-        final NetworkNodeDetails details = sut.createDetails(Set.of(
+        final NetworkNodeDetails details = SimpleNetworkNodeDetails.of(sut.mergeDetails(Set.of(
             requireId(node1),
             requireId(node2),
             MonitorNodeId.create()
-        ));
+        )));
 
         // Assert
         assertThat(details).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(7, true));
@@ -1051,14 +1099,17 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node2);
 
         // Act
-        final NetworkNodeDetails details = sut.createDetails(Set.of(requireId(node1), requireId(node2)));
+        final NetworkNodeDetails details = SimpleNetworkNodeDetails.of(sut.mergeDetails(Set.of(
+            requireId(node1),
+            requireId(node2)
+        )));
 
         // Assert
         assertThat(details).usingRecursiveComparison().isEqualTo(new SimpleNetworkNodeDetails(0, false));
     }
 
     @Test
-    void shouldCreateMergedStorageContentsDetailsWhenAnyNodeHasStorage(
+    void shouldMergeStorageContentsWhenAnyNodeHasStorage(
         @InjectNetworkGraphComponent final GraphNetworkComponent graph
     ) {
         // Arrange
@@ -1078,29 +1129,33 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> nonStorageNode);
 
         // Act
-        final NetworkNodeDetails details = sut.createDetails(Set.of(
+        final MergedNetworkNodeDetails merged = sut.mergeDetails(Set.of(
             requireId(storageNode1),
             requireId(storageNode2),
             requireId(nonStorageNode)
         ));
 
         // Assert
-        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
-        final StorageContentsNetworkNodeDetails storageDetails = (StorageContentsNetworkNodeDetails) details;
-        assertThat(storageDetails.getEnergyUsage()).isEqualTo(2);
-        assertThat(storageDetails.isActive()).isTrue();
-        assertThat(storageDetails.getStored()).isEqualTo(15);
-        assertThat(storageDetails.getCapacity()).isEqualTo(150);
-        assertThat(storageDetails.hasCapacity()).isTrue();
-        assertThat(storageDetails.getConfiguration()).isNull();
-        assertThat(storageDetails.getContents()).containsExactlyInAnyOrder(
-            new ResourceAmount(A, 12),
-            new ResourceAmount(B, 3)
+        assertThat(SimpleNetworkNodeDetails.of(merged))
+            .usingRecursiveComparison()
+            .isEqualTo(new SimpleNetworkNodeDetails(2, true));
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
         );
+        assertThat(contents).isNotNull();
+        assertThat(contents.getStored()).isEqualTo(15);
+        assertThat(contents.getCapacity()).isEqualTo(150);
+        assertThat(contents.hasCapacity()).isTrue();
+        assertThat(contents.getContents().copyState())
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 12),
+                new ResourceAmount(B, 3)
+            );
     }
 
     @Test
-    void shouldNotHaveCapacityInMergedDetailsWhenAnyStorageHasNoCapacity(
+    void shouldNotHaveCapacityInMergedStorageContentsWhenAnyStorageHasNoCapacity(
         @InjectNetworkGraphComponent final GraphNetworkComponent graph
     ) {
         // Arrange
@@ -1112,11 +1167,17 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> storageNode2);
 
         // Act
-        final NetworkNodeDetails details = sut.createDetails(Set.of(requireId(storageNode1), requireId(storageNode2)));
+        final MergedNetworkNodeDetails merged = sut.mergeDetails(Set.of(
+            requireId(storageNode1),
+            requireId(storageNode2)
+        ));
 
         // Assert
-        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
-        assertThat(((StorageContentsNetworkNodeDetails) details).hasCapacity()).isFalse();
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.hasCapacity()).isFalse();
     }
 
     private MonitorNodeId requireId(final NetworkNode node) {

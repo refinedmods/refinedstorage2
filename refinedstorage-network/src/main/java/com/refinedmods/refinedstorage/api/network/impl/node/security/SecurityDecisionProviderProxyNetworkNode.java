@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.security;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.Permission;
 import com.refinedmods.refinedstorage.api.network.security.SecurityActor;
 import com.refinedmods.refinedstorage.api.network.security.SecurityDecision;
@@ -8,31 +9,26 @@ import com.refinedmods.refinedstorage.api.network.security.SecurityDecisionProvi
 
 import org.jspecify.annotations.Nullable;
 
-public class SecurityDecisionProviderProxyNetworkNode extends AbstractNetworkNode implements SecurityDecisionProvider {
-    private long energyUsage;
+public class SecurityDecisionProviderProxyNetworkNode extends SimpleNetworkNode implements SecurityDecisionProvider {
+    private static final NetworkNodeType ACTIVE_SECURITY_DECISION_PROVIDER_TYPE = new NetworkNodeType() {
+    };
+
     @Nullable
     private SecurityDecisionProvider delegate;
 
-    public SecurityDecisionProviderProxyNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
+    public SecurityDecisionProviderProxyNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
-    public SecurityDecisionProviderProxyNetworkNode(final long energyUsage, final SecurityDecisionProvider delegate) {
-        this(energyUsage);
+    public SecurityDecisionProviderProxyNetworkNode(final NetworkNodeType type,
+                                                    final long energyUsage,
+                                                    final SecurityDecisionProvider delegate) {
+        this(type, energyUsage);
         this.delegate = delegate;
     }
 
     public void setDelegate(@Nullable final SecurityDecisionProvider delegate) {
         this.delegate = delegate;
-    }
-
-    public void setEnergyUsage(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
     }
 
     @Override
@@ -59,7 +55,11 @@ public class SecurityDecisionProviderProxyNetworkNode extends AbstractNetworkNod
     public static SecurityDecisionProviderProxyNetworkNode activeSecurityDecisionProvider(
         final SecurityDecisionProvider provider
     ) {
-        final SecurityDecisionProviderProxyNetworkNode node = new SecurityDecisionProviderProxyNetworkNode(0, provider);
+        final SecurityDecisionProviderProxyNetworkNode node = new SecurityDecisionProviderProxyNetworkNode(
+            ACTIVE_SECURITY_DECISION_PROVIDER_TYPE,
+            0,
+            provider
+        );
         node.setActive(true);
         return node;
     }

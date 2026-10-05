@@ -156,6 +156,12 @@ public abstract class AbstractStorageContainerNetworkNode extends AbstractNetwor
         return eventManager.hasListeners();
     }
 
+    protected void notifyListeners(final Object event) {
+        if (eventManager.hasListeners()) {
+            eventManager.notifyListeners(event);
+        }
+    }
+
     protected void notifyStorageContentsChanged(final ResourceKey resource,
                                                 final long change,
                                                 final long stored,

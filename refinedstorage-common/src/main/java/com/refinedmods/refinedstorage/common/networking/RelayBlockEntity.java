@@ -19,6 +19,7 @@ import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
@@ -70,6 +71,7 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
 
     public RelayBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getRelay(), pos, state, new RelayInputNetworkNode(
+            PlatformNetworkNodeTypes.RELAY,
             Platform.INSTANCE.getConfig().getRelay().getInputNetworkEnergyUsage()
         ));
         this.outputNode = new RelayOutputNetworkNode(

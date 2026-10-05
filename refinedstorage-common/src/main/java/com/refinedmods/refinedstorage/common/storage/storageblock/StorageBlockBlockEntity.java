@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.storage.storageblock;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractStorageContainerNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
@@ -16,7 +17,8 @@ import com.refinedmods.refinedstorage.common.api.storage.StorageBlockEntity;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
 import com.refinedmods.refinedstorage.common.api.storage.StorageRepository;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
-import com.refinedmods.refinedstorage.common.storage.PlatformStorageContentsNetworkDetails;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
+import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
@@ -25,8 +27,6 @@ import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNode
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -47,6 +47,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 
 public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<StorageNetworkNode>
     implements NetworkNodeExtendedMenuProvider<StorageBlockData>, StorageBlockEntity,
@@ -165,20 +166,14 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
         if (!(details instanceof StorageContentsNetworkNodeDetails storageDetails)) {
             return details;
         }
-        return new PlatformStorageContentsNetworkDetails(
-            storageDetails,
-            getFilterSlots(),
-            filter.isFuzzyMode()
-        );
+        return new NetworkNodeDetailsBuilderImpl()
+            .storage(storageDetails, filter)
+            .build(details);
     }
 
-    private List<Optional<ResourceKey>> getFilterSlots() {
-        final ResourceContainer filterContainer = filter.getFilterContainer();
-        final List<Optional<ResourceKey>> filters = new ArrayList<>(filterContainer.size());
-        for (int i = 0; i < filterContainer.size(); ++i) {
-            filters.add(Optional.ofNullable(filterContainer.getResource(i)));
-        }
-        return filters;
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        MergedStorageContentsElement.register(details);
     }
 
     void setFilters(final Set<ResourceKey> filters) {

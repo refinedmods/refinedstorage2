@@ -1,27 +1,31 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.StorageNetworkNodeDetailsProvider;
-import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
 import com.refinedmods.refinedstorage.api.storage.composite.PriorityProvider;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformMergedNetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
 import java.util.Collection;
 import java.util.List;
@@ -51,7 +55,10 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
             BlockEntities.INSTANCE.getNetworkMonitor(),
             pos,
             state,
-            new MonitorNetworkNode(Platform.INSTANCE.getConfig().getNetworkMonitor().getEnergyUsage())
+            new MonitorNetworkNode(
+                PlatformNetworkNodeTypes.NETWORK_MONITOR,
+                Platform.INSTANCE.getConfig().getNetworkMonitor().getEnergyUsage()
+            )
         );
     }
 
@@ -185,19 +192,28 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     @Nullable
     NetworkNodeDetails createDetails(final MonitorNodeId nodeId) {
-        final NetworkNodeContainer container = mainNetworkNode.getContainer(nodeId);
-        if (container instanceof InWorldNetworkNodeContainer inWorldContainer) {
-            return inWorldContainer.createDetails();
-        }
-        final NetworkNodeDetailsProvider detailsProvider = mainNetworkNode.getDetailsProvider(nodeId);
-        if (detailsProvider == null) {
-            return null;
-        }
-        return detailsProvider.createDetails();
+        return mainNetworkNode.createDetails(nodeId);
     }
 
     NetworkNodeDetails createDetails(final Collection<MonitorNodeId> nodeIds) {
-        return mainNetworkNode.createDetails(nodeIds);
+        final MergedNetworkNodeDetails merged = mainNetworkNode.mergeDetails(nodeIds);
+        final NetworkNodeDetails details = SimpleNetworkNodeDetails.of(merged);
+        final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl();
+        for (final MergedNetworkNodeDetailsElement<?> element : merged.getElements()) {
+            if (element instanceof PlatformMergedNetworkNodeDetailsElement<?> platformElement) {
+                build(platformElement, merged, builder);
+            }
+        }
+        return builder.getElements().isEmpty() ? details : builder.build(details);
+    }
+
+    private static <T> void build(final PlatformMergedNetworkNodeDetailsElement<T> element,
+                                  final MergedNetworkNodeDetails merged,
+                                  final NetworkNodeDetailsBuilderImpl builder) {
+        final T state = merged.get(element);
+        if (state != null) {
+            element.build(state, merged, builder);
+        }
     }
 
     void removeListener(final MonitorListener monitorListener) {

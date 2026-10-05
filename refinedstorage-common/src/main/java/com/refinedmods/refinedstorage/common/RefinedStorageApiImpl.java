@@ -31,6 +31,7 @@ import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -62,6 +63,7 @@ import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridInsertio
 import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridScrollingStrategy;
 import com.refinedmods.refinedstorage.common.grid.view.GridResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.networking.CompositeWirelessTransmitterRangeModifier;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.storage.ClientStorageRepository;
 import com.refinedmods.refinedstorage.common.storage.StorageContainerItemHelperImpl;
 import com.refinedmods.refinedstorage.common.storage.StorageRepositoryImpl;
@@ -558,6 +560,11 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     @Override
     public NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(final NetworkMonitorDeviceType type) {
         return requireNonNull(networkMonitorDeviceCategories.get(type));
+    }
+
+    @Override
+    public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
+        return new NetworkNodeDetailsBuilderImpl();
     }
 
     @Override

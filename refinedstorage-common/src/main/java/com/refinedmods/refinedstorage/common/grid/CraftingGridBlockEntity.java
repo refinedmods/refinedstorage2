@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.support.RecipeMatrix;
 import com.refinedmods.refinedstorage.common.support.RecipeMatrixContainer;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import java.util.List;
@@ -48,6 +49,7 @@ public class CraftingGridBlockEntity extends AbstractGridBlockEntity
             BlockEntities.INSTANCE.getCraftingGrid(),
             pos,
             state,
+            PlatformNetworkNodeTypes.CRAFTING_GRID,
             Platform.INSTANCE.getConfig().getCraftingGrid().getEnergyUsage()
         );
     }

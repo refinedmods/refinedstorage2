@@ -32,8 +32,6 @@ interface NetworkMonitorListener {
 
     void onDetailsChanged(boolean nothingSelected, @Nullable NetworkNodeDetails details);
 
-    void onDetailsRefreshed(NetworkNodeDetails details);
-
     void onActiveChanged(boolean newActive);
 
     void onGroupTypeChanged(NetworkMonitorGroupType groupType);

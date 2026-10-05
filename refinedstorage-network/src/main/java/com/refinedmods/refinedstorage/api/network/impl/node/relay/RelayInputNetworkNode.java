@@ -2,7 +2,8 @@ package com.refinedmods.refinedstorage.api.network.impl.node.relay;
 
 import com.refinedmods.refinedstorage.api.autocrafting.task.ExternalPatternSinkId;
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
@@ -13,15 +14,14 @@ import java.util.function.UnaryOperator;
 
 import org.jspecify.annotations.Nullable;
 
-public class RelayInputNetworkNode extends AbstractNetworkNode {
-    private final long energyUsage;
+public class RelayInputNetworkNode extends SimpleNetworkNode {
     private final Set<RelayComponentType<?>> componentTypes = new HashSet<>();
 
     @Nullable
     private RelayOutputNetworkNode outputNode;
 
-    public RelayInputNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
+    public RelayInputNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
     @Override
@@ -115,8 +115,4 @@ public class RelayInputNetworkNode extends AbstractNetworkNode {
         return componentTypes.contains(componentType);
     }
 
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
-    }
 }

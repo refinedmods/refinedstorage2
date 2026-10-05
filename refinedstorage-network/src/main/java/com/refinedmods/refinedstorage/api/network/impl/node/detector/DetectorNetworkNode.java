@@ -1,13 +1,12 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.detector;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 
 import org.jspecify.annotations.Nullable;
 
-public class DetectorNetworkNode extends AbstractNetworkNode {
-    private final long energyUsage;
-
+public class DetectorNetworkNode extends SimpleNetworkNode {
     private long amount;
     private DetectorMode mode = DetectorMode.EQUAL;
     @Nullable
@@ -15,13 +14,8 @@ public class DetectorNetworkNode extends AbstractNetworkNode {
     @Nullable
     private DetectorAmountStrategy amountStrategy;
 
-    public DetectorNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
+    public DetectorNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
     public void setConfiguredResource(@Nullable final ResourceKey configuredResource) {
@@ -46,6 +40,10 @@ public class DetectorNetworkNode extends AbstractNetworkNode {
 
     public void setAmountStrategy(@Nullable final DetectorAmountStrategy amountStrategy) {
         this.amountStrategy = amountStrategy;
+    }
+
+    public void onActivatedChanged(final boolean activated) {
+        notifyListeners(new DetectorActivatedChangedEvent(activated));
     }
 
     public boolean isActivated() {

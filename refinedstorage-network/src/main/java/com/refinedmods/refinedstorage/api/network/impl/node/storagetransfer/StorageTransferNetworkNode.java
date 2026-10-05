@@ -38,6 +38,12 @@ public class StorageTransferNetworkNode extends AbstractStorageContainerNetworkN
         super(type, baseEnergyUsage, energyUsagePerStorage, size);
     }
 
+    @Override
+    protected void onStorageChange(final StorageChange change) {
+        super.onStorageChange(change);
+        notifyListeners(new StorageTransferStoragesChangedEvent());
+    }
+
     public void setMode(final StorageTransferMode mode) {
         this.mode = mode;
     }

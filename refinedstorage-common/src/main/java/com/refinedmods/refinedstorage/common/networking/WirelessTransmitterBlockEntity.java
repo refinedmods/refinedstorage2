@@ -1,8 +1,10 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
@@ -31,7 +33,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class WirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<WirelessTransmitterData> {
+    implements NetworkNodeExtendedMenuProvider<WirelessTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_UPGRADES = "upgr";
 
     private final UpgradeContainer upgradeContainer;
@@ -93,6 +95,14 @@ public class WirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeConta
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
         return new WirelessTransmitterContainerMenu(syncId, inventory, this, upgradeContainer);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .property("wireless_transmitter.range", getRange())
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

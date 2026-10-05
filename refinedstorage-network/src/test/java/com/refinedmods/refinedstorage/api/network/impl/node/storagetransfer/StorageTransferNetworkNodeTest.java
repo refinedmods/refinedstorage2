@@ -731,4 +731,43 @@ class StorageTransferNetworkNodeTest {
             new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
         );
     }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenStoragesChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        // Moves the storage from an "in use" slot to a "waiting" slot.
+        provider.remove(0);
+        provider.set(3, new StorageImpl());
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new StorageTransferStoragesChangedEvent(),
+            new StorageTransferStoragesChangedEvent(),
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerAboutStoragesWhenStoragesDidNotChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
 }

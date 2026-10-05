@@ -4,13 +4,10 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 
 import java.util.List;
 
-import org.jspecify.annotations.Nullable;
-
 public class StorageContentsNetworkNodeDetails extends AbstractNetworkNodeDetails {
-    private long stored;
-    private long capacity;
+    private final long stored;
+    private final long capacity;
     private final boolean hasCapacity;
-    @Nullable
     private final StorageConfigurationDetails configuration;
     private final List<ResourceAmount> contents;
 
@@ -19,7 +16,7 @@ public class StorageContentsNetworkNodeDetails extends AbstractNetworkNodeDetail
                                              final long stored,
                                              final long capacity,
                                              final boolean hasCapacity,
-                                             @Nullable final StorageConfigurationDetails configuration,
+                                             final StorageConfigurationDetails configuration,
                                              final List<ResourceAmount> contents) {
         super(energyUsage, active);
         this.stored = stored;
@@ -29,14 +26,17 @@ public class StorageContentsNetworkNodeDetails extends AbstractNetworkNodeDetail
         this.contents = List.copyOf(contents);
     }
 
-    @Nullable
-    public StorageConfigurationDetails getConfiguration() {
-        return configuration;
+
+    public StorageContentsNetworkNodeDetails(final long energyUsage,
+                                             final boolean active,
+                                             final long stored,
+                                             final StorageConfigurationDetails configuration,
+                                             final List<ResourceAmount> contents) {
+        this(energyUsage, active, stored, 0, false, configuration, contents);
     }
 
-    public void updateStored(final long newStored, final long newCapacity) {
-        this.stored = newStored;
-        this.capacity = newCapacity;
+    public StorageConfigurationDetails getConfiguration() {
+        return configuration;
     }
 
     public long getStored() {

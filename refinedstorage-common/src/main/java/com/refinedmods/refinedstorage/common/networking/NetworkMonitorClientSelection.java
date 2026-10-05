@@ -1,7 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
@@ -14,7 +13,6 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.grid.GridSortingTypes;
-import com.refinedmods.refinedstorage.common.storage.PlatformStorageContentsNetworkDetails;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.C2SPackets;
 
 import org.jspecify.annotations.Nullable;
@@ -101,14 +99,13 @@ class NetworkMonitorClientSelection {
             deviceGroup == null ? null : deviceGroup.id(), deviceCategory);
     }
 
-    DetailsUpdateResult updateDetails(@Nullable final MonitorNodeId deviceId, final NetworkNodeDetails newDetails) {
+    boolean updateDetails(@Nullable final MonitorNodeId deviceId, final NetworkNodeDetails newDetails) {
         if (!isDetailsForCurrentSelection(deviceId)) {
-            return DetailsUpdateResult.IGNORED;
+            return false;
         }
-        final boolean areForCurrentSelection = details != null;
         this.details = newDetails;
         this.detailsRepository = createDetailsRepository(newDetails);
-        return areForCurrentSelection ? DetailsUpdateResult.REFRESHED : DetailsUpdateResult.CHANGED;
+        return true;
     }
 
     void updateDetails(final MonitorNodeId deviceId, final long energyUsage, final boolean active) {
@@ -130,47 +127,32 @@ class NetworkMonitorClientSelection {
         if (detailsRepository != null && change != 0) {
             detailsRepository.update(resource, change);
         }
-        if (details == null) {
-            return;
-        }
-        final StorageContentsNetworkNodeDetails storageDetails = PlatformStorageContentsNetworkDetails.unwrap(details);
-        if (storageDetails != null) {
-            storageDetails.updateStored(stored, capacity);
+        if (details instanceof PlatformNetworkNodeDetails platformDetails) {
+            platformDetails.updateProgress(stored, capacity);
         }
     }
 
     @Nullable
     private static ResourceRepository<GridResource> createDetailsRepository(final NetworkNodeDetails details) {
-        final StorageContentsNetworkNodeDetails storageDetails = PlatformStorageContentsNetworkDetails.unwrap(details);
-        if (storageDetails == null) {
+        if (!(details instanceof PlatformNetworkNodeDetails platformDetails)) {
+            return null;
+        }
+        final NetworkNodeDetailsElement.StorageContents storageContents = platformDetails.getStorageContents()
+            .orElse(null);
+        if (storageContents == null) {
             return null;
         }
         final ResourceRepositoryBuilder<GridResource> builder = new ResourceRepositoryBuilderImpl<>(
             RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper(),
-            GridSortingTypes.NAME.apply(resource -> null),
-            GridSortingTypes.QUANTITY.apply(resource -> null)
+            GridSortingTypes.NAME.apply(_ -> null),
+            GridSortingTypes.QUANTITY.apply(_ -> null)
         );
-        storageDetails.getContents().forEach(content -> builder.addResource(content.resource(), content.amount()));
+        storageContents.contents().forEach(content -> builder.addResource(content.resource(), content.amount()));
         final ResourceRepository<GridResource> repository = builder.build();
         repository.setSort(
-            GridSortingTypes.QUANTITY.apply(resource -> null).apply(repository),
+            GridSortingTypes.QUANTITY.apply(_ -> null).apply(repository),
             SortingDirection.DESCENDING
         );
         return repository;
-    }
-
-    enum DetailsUpdateResult {
-        /**
-         * The details were for a selection that isn't current anymore.
-         */
-        IGNORED,
-        /**
-         * The details are the first details for the current selection.
-         */
-        CHANGED,
-        /**
-         * The details replace older details for the current selection.
-         */
-        REFRESHED
     }
 }

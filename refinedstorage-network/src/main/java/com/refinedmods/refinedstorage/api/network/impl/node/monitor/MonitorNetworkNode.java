@@ -2,11 +2,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.monitor;
 
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
-import com.refinedmods.refinedstorage.api.network.impl.node.MergedBaseNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphListener;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
@@ -24,7 +20,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -32,7 +27,7 @@ import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
 
-public class MonitorNetworkNode extends AbstractNetworkNode implements GraphListener {
+public class MonitorNetworkNode extends SimpleNetworkNode implements GraphListener {
     private final Map<MonitorNodeId, TrackedNode> trackedById = new HashMap<>();
     private final Map<NetworkNode, TrackedNode> trackedByNode = new HashMap<>();
     private final Map<NetworkNodeType, TrackedType> trackedByType = new HashMap<>();
@@ -41,19 +36,8 @@ public class MonitorNetworkNode extends AbstractNetworkNode implements GraphList
     private final Set<MonitorListener> listeners = new HashSet<>();
     private final Set<StorageNetworkNodeDetailsProvider> storageProviders = new HashSet<>();
 
-    private long energyUsage;
-
-    public MonitorNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    public void setEnergyUsage(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
+    public MonitorNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
     @Override
@@ -209,31 +193,21 @@ public class MonitorNetworkNode extends AbstractNetworkNode implements GraphList
         return tracked == null ? null : tracked.provider();
     }
 
-    // TODO: very hardcoded. :(
-    public NetworkNodeDetails createDetails(final Collection<MonitorNodeId> ids) {
+    @Nullable
+    public NetworkNodeDetails createDetails(final MonitorNodeId id) {
+        final TrackedNode tracked = trackedById.get(id);
+        return tracked == null ? null : tracked.container().createDetails();
+    }
+
+    public MergedNetworkNodeDetails mergeDetails(final Collection<MonitorNodeId> ids) {
         final MergedNetworkNodeDetails merged = new MergedNetworkNodeDetails();
         for (final MonitorNodeId id : ids) {
             final TrackedNode tracked = trackedById.get(id);
             if (tracked != null) {
-                tracked.provider().mergeDetails(merged);
+                tracked.container().mergeDetails(merged);
             }
         }
-        final MergedBaseNetworkNodeDetails base = merged.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT);
-        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
-            MergedStorageContentsNetworkNodeDetails.ELEMENT
-        );
-        if (contents == null) {
-            return new SimpleNetworkNodeDetails(base.getEnergyUsage(), base.isActive());
-        }
-        return new StorageContentsNetworkNodeDetails(
-            base.getEnergyUsage(),
-            base.isActive(),
-            contents.getStored(),
-            contents.getCapacity(),
-            contents.hasCapacity(),
-            null,
-            List.copyOf(contents.getContents().copyState())
-        );
+        return merged;
     }
 
     @Nullable

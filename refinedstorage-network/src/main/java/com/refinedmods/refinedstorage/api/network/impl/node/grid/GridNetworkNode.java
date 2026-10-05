@@ -3,24 +3,19 @@ package com.refinedmods.refinedstorage.api.network.impl.node.grid;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusProvider;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.grid.GridWatcher;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 
 import org.jspecify.annotations.Nullable;
 
-public class GridNetworkNode extends AbstractNetworkNode {
-    private final long energyUsage;
+public class GridNetworkNode extends SimpleNetworkNode {
     private final GridWatcherManager watchers = new GridWatcherManagerImpl();
 
-    public GridNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
+    public GridNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
     public void addWatcher(final GridWatcher watcher, final Class<? extends Actor> actorType) {

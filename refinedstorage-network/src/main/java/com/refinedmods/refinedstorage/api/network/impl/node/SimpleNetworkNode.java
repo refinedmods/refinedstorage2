@@ -27,6 +27,16 @@ public class SimpleNetworkNode extends AbstractNetworkNode implements NetworkNod
         eventManager.notifyDetailsChanged(getEnergyUsage(), newActive);
     }
 
+    protected void notifyListeners(final Object event) {
+        if (eventManager.hasListeners()) {
+            eventManager.notifyListeners(event);
+        }
+    }
+
+    protected boolean hasListeners() {
+        return eventManager.hasListeners();
+    }
+
     @Override
     public NetworkNodeType getType() {
         return type;

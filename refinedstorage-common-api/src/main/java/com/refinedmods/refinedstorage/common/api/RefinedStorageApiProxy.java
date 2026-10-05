@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -386,6 +387,11 @@ public class RefinedStorageApiProxy implements RefinedStorageApi {
     @Override
     public NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(final NetworkMonitorDeviceType type) {
         return ensureLoaded().getNetworkMonitorDeviceCategory(type);
+    }
+
+    @Override
+    public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
+        return ensureLoaded().createNetworkNodeDetailsBuilder();
     }
 
     @Override

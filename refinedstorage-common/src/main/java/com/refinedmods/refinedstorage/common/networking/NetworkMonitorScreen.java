@@ -1,10 +1,10 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
-import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
+import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
-import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsRenderer;
 import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.stretching.AbstractStretchingScreen;
@@ -35,6 +35,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -44,14 +45,14 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
 
 public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonitorContainerMenu>
-    implements NetworkMonitorListener {
-    public static final int DETAILS_WIDTH = 162;
-
+    implements NetworkMonitorListener, PatternOutputRenderingScreen {
     private static final Identifier TEXTURE = createIdentifier("textures/gui/network_monitor.png");
     private static final Identifier DEVICES = createIdentifier("network_monitor/devices");
     private static final Component SEARCH_HELP = createTranslation("gui", "network_monitor.search_help");
     private static final Component ENERGY = createTranslation("gui",
         "network_monitor.network.energy");
+    private static final Component ACTIVE = createTranslation("gui", "network_monitor.details.active");
+    private static final Component INACTIVE = createTranslation("gui", "network_monitor.details.inactive");
     private static final Component STORAGE_DISKS_AND_BLOCKS = createTranslation("gui",
         "network_monitor.network.storage_disks_and_blocks");
 
@@ -61,14 +62,14 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private static final int DEVICES_SPRITE_HEIGHT = 46;
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
     private static final int NETWORK_STATISTICS_PADDING = 4;
+    private static final int DETAILS_WIDTH = 162;
+    private static final int DETAILS_TOP_PADDING = 5;
 
     @Nullable
     private ScrollbarWidget devicesScrollbar;
     @Nullable
     private SearchFieldWidget searchField;
     private List<ClientTooltipComponent> detailsTooltip = Collections.emptyList();
-    @Nullable
-    private NetworkNodeDetailsRenderer detailsRenderer;
     @Nullable
     private NetworkMonitorNetworkWidget networkWidget;
     @Nullable
@@ -78,6 +79,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private int detailsHeight;
 
     private final List<AbstractWidget> detailsWidgets = new ArrayList<>();
+    private final NetworkNodeDetailsElementRenderers elementRenderers = new NetworkNodeDetailsElementRenderers();
+    private final StorageContentsElementRenderer storageContentsRenderer = new StorageContentsElementRenderer();
     private final List<NetworkMonitorDeviceGroupWidget> deviceGroupWidgets = new ArrayList<>();
     private final List<NetworkMonitorDeviceCategoryWidget> deviceCategoryWidgets = new ArrayList<>();
     private final List<NetworkMonitorDeviceWidget> deviceWidgets = new ArrayList<>();
@@ -85,6 +88,14 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     public NetworkMonitorScreen(final NetworkMonitorContainerMenu menu, final Inventory playerInventory,
                                 final Component title) {
         super(menu, playerInventory, title, 193, 80);
+        elementRenderers.register(NetworkNodeDetailsElement.Text.class, new TextElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.Resources.class, new ResourcesElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.ResourceAmounts.class,
+            new ResourceAmountsElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.Progress.class, new ProgressElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.Items.class, new ItemsElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.Patterns.class, new PatternsElementRenderer());
+        elementRenderers.register(NetworkNodeDetailsElement.StorageContents.class, storageContentsRenderer);
     }
 
     @Override
@@ -100,15 +111,6 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             DEVICES_SPRITE_WIDTH,
             DEVICES_TOP_HEIGHT + (getVisibleRows() * ROW_SIZE) + DEVICES_BOTTOM_HEIGHT
         ));
-    }
-
-    @Override
-    public void removed() {
-        super.removed();
-        // The renderer is shared between screens, don't let it keep the contents of this screen alive.
-        if (detailsRenderer != null) {
-            detailsRenderer.setRepository(null);
-        }
     }
 
     @Override
@@ -249,6 +251,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     }
 
     private void loadCurrentDetails() {
+        detailsWidgets.clear();
         onDetailsChanged(menu.getCurrentDeviceGroup() == null
             && menu.getCurrentDeviceCategory() == null && menu.getCurrentDevice() == null, menu.getCurrentDetails());
     }
@@ -592,53 +595,101 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void onDetailsChanged(final boolean nothingSelected, @Nullable final NetworkNodeDetails details) {
+        storageContentsRenderer.setRepository(menu.getDetailsRepository());
+        updateDetailsWidgets(details);
         if (details != null) {
             showNetworkStatistics = false;
-            detailsRenderer = RefinedStorageClientApi.INSTANCE.getNetworkNodeDetailsRenderer(details.getClass());
-            detailsRenderer.setRepository(menu.getDetailsRepository());
-            updateDetailsWidgets();
-            updateDetailsScrollbar(detailsRenderer.getHeight(details));
-        } else if (nothingSelected && menu.isActive()) {
-            showNetworkStatistics = true;
-            detailsRenderer = null;
-            detailsHeight = 0;
-            updateDetailsWidgets();
-            updateScrollbarContentHeight(getNetworkStatisticsHeight());
-        } else {
-            showNetworkStatistics = false;
-            detailsRenderer = null;
-            detailsHeight = 0;
-            updateDetailsWidgets();
-            updateScrollbarContentHeight(0);
+            updateDetailsScrollbar(getDetailsHeight(details));
+            return;
         }
+        detailsHeight = 0;
+        showNetworkStatistics = nothingSelected && menu.isActive();
+        updateScrollbarContentHeight(showNetworkStatistics ? getNetworkStatisticsHeight() : 0);
         resetScrollbarOffset();
     }
 
-    @Override
-    public void onDetailsRefreshed(final NetworkNodeDetails details) {
-        final NetworkNodeDetailsRenderer newDetailsRenderer = RefinedStorageClientApi.INSTANCE
-            .getNetworkNodeDetailsRenderer(details.getClass());
-        if (newDetailsRenderer != detailsRenderer) {
-            onDetailsChanged(false, details);
+    private void updateDetailsWidgets(@Nullable final NetworkNodeDetails details) {
+        final List<AbstractWidget> newDetailsWidgets = getDetailsWidgets(details);
+        if (newDetailsWidgets.equals(detailsWidgets)) {
             return;
         }
-        newDetailsRenderer.setRepository(menu.getDetailsRepository());
-        updateDetailsScrollbar(newDetailsRenderer.getHeight(details));
-    }
-
-    private void updateDetailsWidgets() {
         detailsWidgets.forEach(this::removeWidget);
         detailsWidgets.clear();
-        if (detailsRenderer == null) {
-            return;
-        }
-        detailsWidgets.addAll(detailsRenderer.createWidgets(DETAILS_WIDTH));
+        detailsWidgets.addAll(newDetailsWidgets);
         detailsWidgets.forEach(this::addWidget);
     }
 
-    private void updateDetailsScrollbar(final int newDetailsHeight) {
-        this.detailsHeight = newDetailsHeight;
-        updateScrollbarContentHeight(newDetailsHeight);
+    private List<AbstractWidget> getDetailsWidgets(@Nullable final NetworkNodeDetails details) {
+        if (details == null) {
+            return Collections.emptyList();
+        }
+        return getElements(details).stream()
+            .flatMap(element -> elementRenderers.get(element).getWidgets(DETAILS_WIDTH).stream())
+            .toList();
+    }
+
+    private static List<NetworkNodeDetailsElement> getElements(final NetworkNodeDetails details) {
+        return details instanceof PlatformNetworkNodeDetails platformDetails
+            ? platformDetails.getElements()
+            : Collections.emptyList();
+    }
+
+    private int getDetailsHeight(final NetworkNodeDetails details) {
+        int height = getDetailsHeaderHeight();
+        for (final NetworkNodeDetailsElement element : getElements(details)) {
+            height += elementRenderers.get(element).getHeight(element, DETAILS_WIDTH);
+        }
+        return height;
+    }
+
+    private static int getDetailsHeaderHeight() {
+        return DETAILS_TOP_PADDING + NetworkNodeDetailsRendering.getLineHeight();
+    }
+
+    private List<ClientTooltipComponent> renderDetails(final NetworkNodeDetails details,
+                                                       final GuiGraphicsExtractor graphics,
+                                                       final NetworkNodeDetailsViewport viewport,
+                                                       final int scrollY,
+                                                       final int mouseX,
+                                                       final int mouseY) {
+        if (details instanceof AbstractNetworkNodeDetails baseDetails) {
+            renderDetailsHeader(graphics, viewport, scrollY + DETAILS_TOP_PADDING, baseDetails);
+        }
+        final boolean mouseInViewport = mouseY >= viewport.top() && mouseY < viewport.bottom();
+        final int elementMouseX = mouseInViewport ? mouseX : Integer.MIN_VALUE;
+        final int elementMouseY = mouseInViewport ? mouseY : Integer.MIN_VALUE;
+        List<ClientTooltipComponent> tooltip = Collections.emptyList();
+        int y = scrollY + getDetailsHeaderHeight();
+        for (final NetworkNodeDetailsElement element : getElements(details)) {
+            final NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement> renderer = elementRenderers.get(element);
+            final int elementHeight = renderer.getHeight(element, viewport.width());
+            renderer.positionWidgets(viewport, y);
+            if (viewport.isVisible(y, elementHeight)) {
+                final List<ClientTooltipComponent> elementTooltip = renderer.render(element, graphics, viewport, y,
+                    elementMouseX, elementMouseY);
+                if (!elementTooltip.isEmpty()) {
+                    tooltip = elementTooltip;
+                }
+            }
+            y += elementHeight;
+        }
+        return tooltip;
+    }
+
+    private static void renderDetailsHeader(final GuiGraphicsExtractor graphics,
+                                            final NetworkNodeDetailsViewport viewport,
+                                            final int y,
+                                            final AbstractNetworkNodeDetails details) {
+        final Component energyUsage = createTranslation("gui", "network_monitor.details.energy_usage_per_tick",
+            format(details.getEnergyUsage()));
+        NetworkNodeDetailsRendering.renderLine(graphics, viewport.x(), y, energyUsage);
+        NetworkNodeDetailsRendering.renderRightAlignedLine(graphics, viewport.x(), y, viewport.width(),
+            details.isActive() ? ACTIVE : INACTIVE);
+    }
+
+    private void updateDetailsScrollbar(final int height) {
+        this.detailsHeight = height;
+        updateScrollbarContentHeight(height);
     }
 
     @Override
@@ -883,15 +934,16 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             return;
         }
         final NetworkNodeDetails details = menu.getCurrentDetails();
-        if (details == null || detailsRenderer == null) {
+        if (details == null) {
             return;
         }
-        final int newDetailsHeight = detailsRenderer.getHeight(details);
+        final int newDetailsHeight = getDetailsHeight(details);
         if (newDetailsHeight != detailsHeight) {
             updateDetailsScrollbar(newDetailsHeight);
         }
-        this.detailsTooltip = detailsRenderer.render(details, graphics, xx, scrollY, baseY,
-            DETAILS_WIDTH, rows * ROW_SIZE, mouseX, mouseY);
+        final NetworkNodeDetailsViewport viewport = new NetworkNodeDetailsViewport(xx, DETAILS_WIDTH, baseY,
+            rows * ROW_SIZE);
+        this.detailsTooltip = renderDetails(details, graphics, viewport, scrollY, mouseX, mouseY);
         for (final AbstractWidget detailsWidget : detailsWidgets) {
             detailsWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
@@ -1117,5 +1169,11 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     @Override
     protected Identifier getTexture() {
         return TEXTURE;
+    }
+
+    @Override
+    public boolean canDisplayOutput(final ItemStack stack) {
+        final NetworkNodeDetails details = menu.getCurrentDetails();
+        return details instanceof PlatformNetworkNodeDetails platformDetails && platformDetails.containsPattern(stack);
     }
 }

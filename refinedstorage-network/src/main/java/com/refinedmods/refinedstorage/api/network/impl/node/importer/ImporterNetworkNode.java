@@ -1,7 +1,8 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.importer;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.importer.ImporterTransferStrategy;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.Filter;
@@ -13,15 +14,14 @@ import java.util.function.UnaryOperator;
 
 import org.jspecify.annotations.Nullable;
 
-public class ImporterNetworkNode extends AbstractNetworkNode {
+public class ImporterNetworkNode extends SimpleNetworkNode {
     private final Filter filter = new Filter();
     private final Actor actor = new NetworkNodeActor(this);
-    private long energyUsage;
     @Nullable
     private ImporterTransferStrategy transferStrategy;
 
-    public ImporterNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
+    public ImporterNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
     }
 
     public void setTransferStrategy(final ImporterTransferStrategy transferStrategy) {
@@ -51,14 +51,5 @@ public class ImporterNetworkNode extends AbstractNetworkNode {
 
     public void setFilters(final Set<ResourceKey> filters) {
         filter.setFilters(filters);
-    }
-
-    public void setEnergyUsage(final long energyUsage) {
-        this.energyUsage = energyUsage;
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
     }
 }

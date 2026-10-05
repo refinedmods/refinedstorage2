@@ -1,20 +1,27 @@
 package com.refinedmods.refinedstorage.common.storage.externalstorage;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExternalStorageNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.iface.InterfaceBlock;
 import com.refinedmods.refinedstorage.common.iface.InterfaceProxyExternalStorageProvider;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
+import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractCableLikeBlockEntity;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
@@ -41,7 +48,7 @@ import static com.refinedmods.refinedstorage.common.support.AbstractDirectionalB
 
 public abstract class AbstractExternalStorageBlockEntity
     extends AbstractCableLikeBlockEntity<ExternalStorageNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData> {
+    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractExternalStorageBlockEntity.class);
     private static final String TAG_TRACKED_RESOURCES = "tr";
 
@@ -54,6 +61,7 @@ public abstract class AbstractExternalStorageBlockEntity
 
     protected AbstractExternalStorageBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getExternalStorage(), pos, state, new ExternalStorageNetworkNode(
+            PlatformNetworkNodeTypes.EXTERNAL_STORAGE,
             Platform.INSTANCE.getConfig().getExternalStorage().getEnergyUsage(),
             System::currentTimeMillis
         ));
@@ -71,6 +79,21 @@ public abstract class AbstractExternalStorageBlockEntity
             this::getRedstoneMode,
             this::setRedstoneMode
         );
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        if (!(details instanceof StorageContentsNetworkNodeDetails storageDetails)) {
+            return details;
+        }
+        return new NetworkNodeDetailsBuilderImpl()
+            .storage(storageDetails, filter)
+            .build(details);
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        MergedStorageContentsElement.register(details);
     }
 
     @Override

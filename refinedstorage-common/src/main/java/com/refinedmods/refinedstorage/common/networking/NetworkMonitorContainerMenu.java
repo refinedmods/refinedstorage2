@@ -90,8 +90,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         ));
         networkMonitor.addListener(this);
         updateSorters();
-        this.serverSelection = new NetworkMonitorServerSelection(networkMonitor, this::sendDetails,
-            this::handleEvent);
+        this.serverSelection = new NetworkMonitorServerSelection(networkMonitor, this::sendDetails, this::handleEvent);
     }
 
     @Override
@@ -290,11 +289,13 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     }
 
     private void notifyDetailsChanged() {
-        if (listener != null) {
-            listener.onDetailsChanged(clientSelection.getDeviceGroup() == null
-                    && clientSelection.getDeviceCategory() == null && clientSelection.getDevice() == null,
-                clientSelection.getDetails());
+        if (listener == null) {
+            return;
         }
+        final boolean nothingSelected = clientSelection.getDeviceGroup() == null
+            && clientSelection.getDeviceCategory() == null
+            && clientSelection.getDevice() == null;
+        listener.onDetailsChanged(nothingSelected, clientSelection.getDetails());
     }
 
     private void sendDetails(@Nullable final MonitorNodeId id, final NetworkNodeDetails details) {
@@ -328,19 +329,12 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     }
 
     public void updateDetails(@Nullable final MonitorNodeId deviceId, final NetworkNodeDetails details) {
-        final var result = clientSelection.updateDetails(deviceId, details);
-        if (result == NetworkMonitorClientSelection.DetailsUpdateResult.IGNORED) {
+        if (!clientSelection.updateDetails(deviceId, details)) {
             return;
         }
-        // A device is only listened to while it is open, so it can be outdated by the time that it gets opened.
+        // A device is only listened to while it is open, so it can be outdated by the time that it gets re-opened.
         if (deviceId != null && details instanceof AbstractNetworkNodeDetails baseDetails) {
             updateDeviceEnergyUsage(deviceId, baseDetails.getEnergyUsage());
-        }
-        if (result == NetworkMonitorClientSelection.DetailsUpdateResult.REFRESHED) {
-            if (listener != null) {
-                listener.onDetailsRefreshed(details);
-            }
-            return;
         }
         notifyDetailsChanged();
     }
@@ -352,8 +346,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         }
     }
 
-    public void updateResource(final ResourceKey resource, final long change,
-                               final long stored, final long capacity) {
+    public void updateResource(final ResourceKey resource, final long change, final long stored, final long capacity) {
         clientSelection.updateResource(resource, change, stored, capacity);
     }
 

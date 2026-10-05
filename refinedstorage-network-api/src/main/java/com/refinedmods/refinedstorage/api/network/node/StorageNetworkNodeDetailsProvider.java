@@ -12,7 +12,11 @@ import org.jspecify.annotations.Nullable;
 public interface StorageNetworkNodeDetailsProvider extends NetworkNodeDetailsProvider {
     @Nullable PriorityProvider getPriority();
 
-    long getCapacity(Predicate<Storage> storageFilter);
+    default long getCapacity(final Predicate<Storage> storageFilter) {
+        return 0;
+    }
 
-    long getStored(Predicate<Storage> storageFilter);
+    default long getStored(final Predicate<Storage> storageFilter) {
+        return 0;
+    }
 }
