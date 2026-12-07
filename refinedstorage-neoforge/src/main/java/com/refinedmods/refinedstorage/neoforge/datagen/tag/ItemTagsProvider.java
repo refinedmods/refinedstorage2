@@ -50,6 +50,10 @@ public class ItemTagsProvider extends BlockTagCopyingItemTagProvider {
         Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/wrench"));
     private static final TagKey<Item> INGOTS = TagKey.create(
         Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots"));
+    private static final TagKey<Item> QUARTZ_ENRICHED_IRON_INGOTS = TagKey.create(
+        Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/quartz_enriched_iron"));
+    private static final TagKey<Item> QUARTZ_ENRICHED_COPPER_INGOTS = TagKey.create(
+        Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/quartz_enriched_copper"));
     private static final TagKey<Item> SILICON = TagKey.create(
         Registries.ITEM, Identifier.fromNamespaceAndPath("c", "silicon"));
 
@@ -153,9 +157,11 @@ public class ItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 .toList());
         tag(WRENCH).add(Items.INSTANCE.getWrench()).replace(false);
         tag(SILICON).add(Items.INSTANCE.getSilicon()).replace(false);
+        tag(QUARTZ_ENRICHED_IRON_INGOTS).add(Items.INSTANCE.getQuartzEnrichedIron()).replace(false);
+        tag(QUARTZ_ENRICHED_COPPER_INGOTS).add(Items.INSTANCE.getQuartzEnrichedCopper()).replace(false);
         tag(INGOTS)
-            .add(Items.INSTANCE.getQuartzEnrichedIron())
-            .add(Items.INSTANCE.getQuartzEnrichedCopper())
+            .addTag(QUARTZ_ENRICHED_IRON_INGOTS)
+            .addTag(QUARTZ_ENRICHED_COPPER_INGOTS)
             .replace(false);
     }
 
