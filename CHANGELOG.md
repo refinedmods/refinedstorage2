@@ -15,6 +15,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Action buttons in amount screens going out of bounds in certain languages.
 -   "Craft" text in Grid going out of bounds in certain languages.
 -   Slow Grid searching on networks with many different resources.
+-   Fixed the Grid search box not losing focus when clicking outside it while "Search box auto-selected" is enabled, which prevented recipe/usage keybinds from working.
 
 ## [3.2.1] - 2026-06-07
 

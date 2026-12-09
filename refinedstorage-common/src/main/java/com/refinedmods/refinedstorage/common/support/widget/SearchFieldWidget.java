@@ -35,7 +35,16 @@ public class SearchFieldWidget extends EditBox {
             && mouseX < getX() + width
             && mouseY >= getY()
             && mouseY < getY() + height;
-        setFocused(clickedWidget);
+        if (clickedWidget) {
+            setFocused(true);
+        } else {
+            // EditBox.setFocused(false) is ignored while canLoseFocus is false (auto-selected mode),
+            // so temporarily allow losing focus to unfocus when clicking outside the widget.
+            final boolean canLoseFocus = Platform.INSTANCE.canEditBoxLoseFocus(this);
+            setCanLoseFocus(true);
+            setFocused(false);
+            setCanLoseFocus(canLoseFocus);
+        }
         if (clickedWidget && event.button() == 1) {
             setValue("");
         } else if (wasFocused != isFocused()) {
