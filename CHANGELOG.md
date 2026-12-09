@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+-   Quartz Enriched Iron and Copper are now part of the `c:ingots/quartz_enriched_iron` and
+    `c:ingots/quartz_enriched_copper` item tags.
+
 ### Fixed
 
 -   Showing pins even if the Grid is inactive.
