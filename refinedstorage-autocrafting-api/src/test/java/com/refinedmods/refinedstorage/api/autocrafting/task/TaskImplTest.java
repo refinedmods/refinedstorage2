@@ -1305,7 +1305,7 @@ class TaskImplTest {
                 .crafting(STICKS, 4)
                 .stored(OAK_PLANKS, 4)
                 .stored(IRON_ORE, 2)
-                .build(0.2));
+                .build(0.16666666666666666));
         assertThat(copyInternalStorage(task))
             .usingRecursiveFieldByFieldElementComparator()
             .containsExactlyInAnyOrder(
@@ -1326,7 +1326,7 @@ class TaskImplTest {
                 .stored(OAK_PLANKS, 2)
                 .stored(IRON_ORE, 1)
                 .stored(STICKS, 4)
-                .build(0.5));
+                .build(0.3333333333333333));
         assertThat(copyInternalStorage(task))
             .usingRecursiveFieldByFieldElementComparator()
             .containsExactlyInAnyOrder(
@@ -1346,7 +1346,7 @@ class TaskImplTest {
                 .processing(IRON_ORE, 3, details(IRON_INGOT_PATTERN))
                 .stored(OAK_PLANKS, 2)
                 .stored(STICKS, 4)
-                .build(0.6666666666666666));
+                .build(0.3333333333333333));
         assertThat(copyInternalStorage(task))
             .usingRecursiveFieldByFieldElementComparator()
             .containsExactlyInAnyOrder(
@@ -1386,7 +1386,7 @@ class TaskImplTest {
                 .stored(OAK_PLANKS, 2)
                 .stored(STICKS, 4)
                 .stored(IRON_INGOT, 3)
-                .build(0.6666666666666666));
+                .build(0.8333333333333334));
         assertThat(copyInternalStorage(task))
             .usingRecursiveFieldByFieldElementComparator()
             .containsExactlyInAnyOrder(
@@ -1527,6 +1527,29 @@ class TaskImplTest {
                 .processing(IRON_ORE, 1, details(IRON_INGOT_PATTERN))
                 .locked(IRON_INGOT)
                 .build(0));
+    }
+
+    @Test
+    void shouldReportProgressForExternalPatternWhileProcessing() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 10));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, IRON_INGOT, 4);
+
+        // Act & assert
+        for (int i = 0; i < 4; ++i) {
+            task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+        assertThat(task.getStatus().percentageCompleted()).isEqualTo(0.0);
+
+        for (int i = 1; i <= 4; ++i) {
+            storage.insert(IRON_INGOT, 1, Action.EXECUTE, Actor.EMPTY);
+            task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+            assertThat(task.getStatus().percentageCompleted()).isEqualTo(i / 4.0);
+        }
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
     }
 
     private static Task getTask(final RootStorage storage,
