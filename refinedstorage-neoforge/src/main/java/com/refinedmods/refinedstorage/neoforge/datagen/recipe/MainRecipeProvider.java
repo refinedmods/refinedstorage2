@@ -938,7 +938,7 @@ public class MainRecipeProvider extends RecipeProvider {
             new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
                 new ItemStackTemplate(Items.INSTANCE.getFortune3Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.SILK_TOUCH_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
+            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 1,
                 new ItemStackTemplate(Items.INSTANCE.getSilkTouchUpgrade())), null);
     }
 
