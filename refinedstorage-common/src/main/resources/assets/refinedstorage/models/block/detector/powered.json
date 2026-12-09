@@ -132,18 +132,18 @@
     {
       "name": "Torch",
       "from": [
-        7,
+        6,
         5,
         6
       ],
       "to": [
-        9,
+        10,
         11,
         10
       ],
       "shade": false,
       "faces": {
-        "east": {
+        "north": {
           "uv": [
             6,
             4,
@@ -152,33 +152,7 @@
           ],
           "texture": "#torch"
         },
-        "west": {
-          "uv": [
-            6,
-            4,
-            10,
-            10
-          ],
-          "texture": "#torch"
-        }
-      },
-      "light_emission": 15
-    },
-    {
-      "name": "Torch",
-      "from": [
-        6,
-        5,
-        7
-      ],
-      "to": [
-        10,
-        11,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "north": {
+        "east": {
           "uv": [
             6,
             4,
@@ -199,23 +173,16 @@
             "block_light": 15,
             "sky_light": 15
           }
-        }
-      }
-    },
-    {
-      "name": "Torch",
-      "from": [
-        7,
-        10,
-        7
-      ],
-      "to": [
-        9,
-        10,
-        9
-      ],
-      "shade": false,
-      "faces": {
+        },
+        "west": {
+          "uv": [
+            6,
+            4,
+            10,
+            10
+          ],
+          "texture": "#torch"
+        },
         "up": {
           "uv": [
             7,

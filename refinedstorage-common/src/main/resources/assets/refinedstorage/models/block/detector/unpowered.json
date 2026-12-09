@@ -144,7 +144,7 @@
       ],
       "shade": false,
       "faces": {
-        "east": {
+        "north": {
           "uv": [
             7,
             5,
@@ -153,32 +153,7 @@
           ],
           "texture": "#torch"
         },
-        "west": {
-          "uv": [
-            7,
-            5,
-            9,
-            7
-          ],
-          "texture": "#torch"
-        }
-      }
-    },
-    {
-      "name": "Torch",
-      "from": [
-        7,
-        8,
-        7
-      ],
-      "to": [
-        9,
-        10,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "north": {
+        "east": {
           "uv": [
             7,
             5,
@@ -195,23 +170,16 @@
             7
           ],
           "texture": "#torch"
-        }
-      }
-    },
-    {
-      "name": "Torch",
-      "from": [
-        7,
-        10,
-        7
-      ],
-      "to": [
-        9,
-        10,
-        9
-      ],
-      "shade": false,
-      "faces": {
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#torch"
+        },
         "up": {
           "uv": [
             7,
