@@ -104,6 +104,11 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     private GridResource draggedPin;
     private int draggedPinInsertionIndex = -1;
 
+    // Mirrors the private skipNextRelease flag that AbstractContainerScreen sets in its constructor:
+    // a screen opened by a mouse press (e.g. right-clicking a Grid) must ignore the release of that
+    // press. Cleared when a click happens in this screen, mirroring vanilla's mouseClicked handling.
+    private boolean skipNextRelease = true;
+
     private final TextMarquee scrollingCraftText = createCraftTextMarquee();
     private final TextMarquee craftText = createCraftTextMarquee();
 
@@ -795,6 +800,10 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Override
     public boolean mouseReleased(final MouseButtonEvent e) {
+        if (skipNextRelease) {
+            skipNextRelease = false;
+            return super.mouseReleased(e);
+        }
         if (draggedPin != null) {
             if (draggedPinInsertionIndex >= 0) {
                 getMenu().addPin(draggedPinInsertionIndex, draggedPin);
@@ -805,12 +814,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         }
         final ItemStack carriedStack = getMenu().getCarried();
         final GridResource resource = getCurrentGridResource();
-        if (mouseReleased(e, resource, carriedStack)) {
-            return true;
-        }
         final Pin currentPin = getCurrentPinnedResource();
         final GridResource currentPinResource = currentPin != null ? currentPin.gridResource() : null;
-        if (mouseReleased(e, currentPinResource, carriedStack)) {
+        if (mouseReleased(e, resource, carriedStack) || mouseReleased(e, currentPinResource, carriedStack)) {
             return true;
         }
         return super.mouseReleased(e);
@@ -846,6 +852,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         if (searchField != null && searchField.mouseClicked(e, doubleClick)) {
             return true;
         }
+        skipNextRelease = false;
         return super.mouseClicked(e, doubleClick);
     }
 
