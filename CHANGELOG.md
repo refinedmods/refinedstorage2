@@ -15,6 +15,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Action buttons in amount screens going out of bounds in certain languages.
 -   "Craft" text in Grid going out of bounds in certain languages.
 -   Slow Grid searching on networks with many different resources.
+-   Grid showing a warning about an inaccurate extraction when a resource was extracted with a simultaneous left- and right-click while holding Shift, and another resource with the same ID was in the network.
 
 ## [3.2.1] - 2026-06-07
 
