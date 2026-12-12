@@ -12,6 +12,8 @@ import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import java.net.URI;
+import java.util.HashSet;
+import java.util.Set;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentType;
@@ -42,6 +44,7 @@ public class FuzzyGridOperations implements GridOperations {
     private final ServerPlayer player;
     private final FuzzyRootStorage fuzzyRootStorage;
     private final GridOperations delegate;
+    private final Set<ResourceKey> extractedResources = new HashSet<>();
 
     public FuzzyGridOperations(final ServerPlayer player,
                                final FuzzyRootStorage fuzzyRootStorage,
@@ -56,20 +59,26 @@ public class FuzzyGridOperations implements GridOperations {
                            final GridExtractMode extractMode,
                            final InsertableStorage destination) {
         final boolean success = delegate.extract(resource, extractMode, destination);
-        if (!success) {
-            LOGGER.warn("Failed to extract resource in Grid: {}", resource);
-            if (resource instanceof ItemResource itemResource) {
-                itemResource.components().entrySet().forEach(e -> {
-                    final DataComponentType<?> componentType = e.getKey();
-                    final Identifier key = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(componentType);
-                    LOGGER.warn("Component {} = {}", key, e.getValue());
-                });
-            }
-        }
-        if (!success && tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(resource, extractMode, destination)) {
+        if (success) {
+            extractedResources.add(resource);
             return true;
         }
-        return success;
+        // A simultaneous left- and right-click sends two extract requests for the same resource.
+        // If an earlier request already extracted it and nothing is left, this failure is
+        // exhaustion, not unstable data component equality: don't fuzzy-extract another
+        // resource with the same ID, and don't warn about an inaccurate extraction.
+        if (extractedResources.contains(resource) && fuzzyRootStorage.get(resource) == 0) {
+            return false;
+        }
+        LOGGER.warn("Failed to extract resource in Grid: {}", resource);
+        if (resource instanceof ItemResource itemResource) {
+            itemResource.components().entrySet().forEach(e -> {
+                final DataComponentType<?> componentType = e.getKey();
+                final Identifier key = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(componentType);
+                LOGGER.warn("Component {} = {}", key, e.getValue());
+            });
+        }
+        return tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(resource, extractMode, destination);
     }
 
     private boolean tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(final ResourceKey resource,
