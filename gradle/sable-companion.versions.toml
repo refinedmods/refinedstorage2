@@ -1,0 +1,5 @@
+[versions]
+sableCompanion = "1.6.0"
+
+[libraries]
+common = { module = "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1", version.ref = "sableCompanion" }

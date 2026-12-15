@@ -2,6 +2,17 @@ plugins {
     id("com.refinedmods.refinedarchitect.common")
 }
 
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = uri("https://maven.ryanhcode.dev/releases") }
+        }
+        filter {
+            includeGroup("dev.ryanhcode.sable-companion")
+        }
+    }
+}
+
 refinedarchitect {
     common()
     testing()
@@ -16,6 +27,7 @@ base {
 }
 
 dependencies {
+    api(sableCompanion.common)
     api(project(":refinedstorage-common-api"))
     api(project(":refinedstorage-core-api"))
     api(project(":refinedstorage-resource-api"))

@@ -7,11 +7,22 @@ dependencyResolutionManagement {
                 includeGroupAndSubgroups("com.refinedmods.refinedarchitect")
             }
         }
+        exclusiveContent {
+            forRepository {
+                maven { url = uri("https://maven.ryanhcode.dev/releases") }
+            }
+            filter {
+                includeGroup("dev.ryanhcode.sable-companion")
+            }
+        }
     }
     versionCatalogs {
         create("libs") {
             val refinedarchitectVersion: String by settings
             from("com.refinedmods.refinedarchitect:refinedarchitect-versioning:${refinedarchitectVersion}")
+        }
+        create("sableCompanion") {
+            from(files("gradle/sable-companion.versions.toml"))
         }
     }
 }
