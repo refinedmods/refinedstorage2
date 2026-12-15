@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import dev.ryanhcode.sable.companion.SableCompanion;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
@@ -8,12 +9,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 record NetworkReceiverKey(GlobalPos pos) {
-    int getDistance(final BlockPos from) {
-        return (int) Math.sqrt(
-            Math.pow(from.getX() - (double) pos.pos().getX(), 2)
-                + Math.pow(from.getY() - (double) pos.pos().getY(), 2)
-                + Math.pow(from.getZ() - (double) pos.pos().getZ(), 2)
-        );
+
+    int getDistance(final Level level, final BlockPos from) {
+        return (int)  Math.sqrt(
+            SableCompanion.INSTANCE.distanceSquaredWithSubLevels(
+                level,
+                from.getX(), from.getY(), from.getZ(),
+                pos.pos().getX(), pos.pos().getY(), pos.pos().getZ()
+            ));
     }
 
     MutableComponent getDimensionName() {

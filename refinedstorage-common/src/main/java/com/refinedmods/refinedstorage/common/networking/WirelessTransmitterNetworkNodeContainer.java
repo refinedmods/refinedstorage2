@@ -3,7 +3,7 @@ package com.refinedmods.refinedstorage.common.networking;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemPlayerValidator;
 import com.refinedmods.refinedstorage.common.support.network.InWorldNetworkNodeContainerImpl;
-
+import dev.ryanhcode.sable.companion.SableCompanion;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -34,10 +34,11 @@ class WirelessTransmitterNetworkNodeContainer extends InWorldNetworkNodeContaine
         final BlockPos pos = blockEntity.getBlockPos();
         final Vec3 playerPos = coordinates.position();
         final double distance = Math.sqrt(
-            Math.pow(pos.getX() - playerPos.x(), 2)
-                + Math.pow(pos.getY() - playerPos.y(), 2)
-                + Math.pow(pos.getZ() - playerPos.z(), 2)
-        );
+            SableCompanion.INSTANCE.distanceSquaredWithSubLevels(
+                level,
+                pos.getX(), pos.getY(), pos.getZ(),
+                playerPos.x, playerPos.y, playerPos.z
+        ));
         return distance <= blockEntity.getRange();
     }
 }

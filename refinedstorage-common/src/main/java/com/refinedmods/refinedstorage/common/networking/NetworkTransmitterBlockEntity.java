@@ -140,7 +140,7 @@ public class NetworkTransmitterBlockEntity
         final MutableComponent message = showDistance ? createTranslation(
             "gui",
             "network_transmitter.status.transmitting",
-            receiverKey.getDistance(worldPosition)) : receiverKey.getDimensionName();
+            receiverKey.getDistance(level, worldPosition)) : receiverKey.getDimensionName();
         return NetworkTransmitterData.message(true, message);
     }
 
