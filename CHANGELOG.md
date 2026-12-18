@@ -9,7 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
--   Quartz Enriched Iron and Quartz Enriched Copper are now also in the `c:ingots/quartz_enriched_iron` and `c:ingots/quartz_enriched_copper` item tags, for better compatibility with other mods.
+-   Quartz Enriched Iron and Quartz Enriched Copper are now also in the `c:ingots/quartz_enriched_iron` and `c:ingots/quartz_enriched_copper` item tags, for better compatibility with other mods. Refined Storage's own recipes use these tags too, so they also accept ingots from other mods in those tags.
 
 ### Fixed
 

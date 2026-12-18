@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": "refinedstorage:quartz_enriched_copper",
+    "E": "#c:ingots/quartz_enriched_copper",
     "G": "#c:glass_blocks",
     "R": "#c:dusts/redstone"
   },

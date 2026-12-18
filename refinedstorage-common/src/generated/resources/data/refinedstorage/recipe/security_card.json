@@ -4,7 +4,7 @@
   "key": {
     "A": "refinedstorage:advanced_processor",
     "C": "refinedstorage:network_card",
-    "E": "refinedstorage:quartz_enriched_iron"
+    "E": "#c:ingots/quartz_enriched_iron"
   },
   "pattern": [
     "EEE",

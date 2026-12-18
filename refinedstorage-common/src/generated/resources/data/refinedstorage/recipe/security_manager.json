@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "C": "#c:chests",
-    "E": "refinedstorage:quartz_enriched_iron",
+    "E": "#c:ingots/quartz_enriched_iron",
     "F": "refinedstorage:fallback_security_card",
     "M": "refinedstorage:machine_casing",
     "S": "refinedstorage:security_card"

@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "C": "refinedstorage:construction_core",
-    "E": "refinedstorage:quartz_enriched_iron",
+    "E": "#c:ingots/quartz_enriched_iron",
     "I": "refinedstorage:improved_processor",
     "M": "refinedstorage:cable",
     "R": "#c:gems/diamond"
