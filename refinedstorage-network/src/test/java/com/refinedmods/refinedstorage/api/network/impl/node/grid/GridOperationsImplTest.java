@@ -72,6 +72,25 @@ class GridOperationsImplTest {
                 .isEqualTo(new TrackedResource(ACTOR.getName(), 0));
         }
 
+        @Test
+        void shouldInsertExactlyTheAmountAvailableInTheCarriedStack() {
+            // Arrange
+            final Storage source = new LimitedStorageImpl(100);
+            source.insert(A, 7, Action.EXECUTE, Actor.EMPTY);
+
+            final Storage destination = new TrackedStorageImpl(new LimitedStorageImpl(100), () -> 0L);
+            rootStorage.addSource(destination);
+
+            // Act
+            final boolean success = sut.insert(A, GridInsertMode.ENTIRE_RESOURCE, source);
+
+            // Assert
+            assertThat(success).isTrue();
+            assertThat(rootStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+                new ResourceAmount(A, 7)
+            );
+            assertThat(source.getAll()).isEmpty();
+        }
         @ParameterizedTest
         @EnumSource(GridInsertMode.class)
         void shouldNotInsertIntoDestinationWhenResourceIsNotPresentInSource(final GridInsertMode insertMode) {

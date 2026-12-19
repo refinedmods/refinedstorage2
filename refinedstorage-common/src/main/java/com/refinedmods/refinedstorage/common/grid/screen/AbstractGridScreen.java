@@ -72,6 +72,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     private static final Identifier ROW_SPRITE = createIdentifier("grid/row");
     private static final Identifier PIN_SPRITE = createIdentifier("grid/pin");
     private static final int MODIFIED_JUST_NOW_MAX_SECONDS = 10;
+    // Minecraft 26.3 MouseButtonInfo uses 1 for left, 2 for middle, and 3 for right.
+    private static final int LEFT_MOUSE_BUTTON = 1;
+    private static final int RIGHT_MOUSE_BUTTON = 3;
     private static final int COLUMNS = 9;
     private static final int DISABLED_SLOT_COLOR = 0xFF5B5B5B;
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
@@ -612,13 +615,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             renderGridResourceTooltip(graphics, x, y, gridResource);
             return;
         }
-        final ItemStack carried = getMenu().getCarried();
-        if (carried.isEmpty()) {
-            return;
-        }
-        final List<ClientTooltipComponent> hints = RefinedStorageClientApi.INSTANCE.getGridInsertionHints()
-            .getHints(carried);
-        graphics.tooltip(font, hints, x, y, DefaultTooltipPositioner.INSTANCE, null, false);
+        // Insertion hint popup intentionally disabled: it obscures the grid interaction.
     }
 
     private boolean renderOverPinAreaTooltip(final GuiGraphicsExtractor graphics, final int x, final int y) {
@@ -647,68 +644,17 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         final ItemStack stackContext = resource instanceof ItemGridResource itemResource
             ? itemResource.getItemStack()
             : ItemStack.EMPTY;
-        final List<Component> lines = resource.getTooltip();
+        final List<Component> tooltipLines = resource.getTooltip();
+        final List<Component> nameOnly = tooltipLines.isEmpty() ? List.of() : List.of(tooltipLines.getFirst());
         final List<ClientTooltipComponent> processedLines = Platform.INSTANCE.processTooltipComponents(
             stackContext,
             graphics,
             mouseX,
-            resource.getTooltipImage(),
-            lines
+            java.util.Optional.empty(),
+            nameOnly
         );
-        final long amount = resource.getAmount(getMenu().getRepository());
-        if (amount > 0 && Platform.INSTANCE.getConfig().getGrid().isDetailedTooltip()) {
-            addDetailedTooltip(resource, processedLines);
-        }
-        if (resource.isAutocraftable(getMenu().getRepository())) {
-            processedLines.add(amount == 0
-                ? AutocraftableClientTooltipComponent.empty()
-                : AutocraftableClientTooltipComponent.existing());
-        }
-        if (amount > 0) {
-            processedLines.addAll(resource.getExtractionHints(getMenu().getCarried(), getMenu().getRepository()));
-        }
-        if (!getMenu().hasPin(resource)) {
-            processedLines.add(PinClientTooltipComponent.INSTANCE);
-        }
+        // Keep the Grid tooltip minimal: show only the item's own name/description.
         graphics.tooltip(font, processedLines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
-    }
-
-    private void addDetailedTooltip(final GridResource resource, final List<ClientTooltipComponent> lines) {
-        final String amountInTooltip = resource.getAmountInTooltip(getMenu().getRepository());
-        lines.add(new SmallTextClientTooltipComponent(
-            createTranslation("misc", "total", amountInTooltip).withStyle(ChatFormatting.GRAY)
-        ));
-        final TrackedResource trackedResource = resource.getTrackedResource(getMenu()::getTrackedResource);
-        if (trackedResource != null) {
-            lines.add(new SmallTextClientTooltipComponent(
-                getLastModifiedText(trackedResource).withStyle(ChatFormatting.GRAY)
-            ));
-        }
-    }
-
-    private MutableComponent getLastModifiedText(final TrackedResource trackedResource) {
-        final LastModified lastModified = LastModified.calculate(trackedResource.getTime(), System.currentTimeMillis());
-        if (isModifiedJustNow(lastModified)) {
-            return createTranslation("misc", "last_modified.just_now", trackedResource.getSourceName());
-        }
-
-        String translationKey = lastModified.type().toString().toLowerCase();
-        final boolean plural = lastModified.amount() != 1;
-        if (plural) {
-            translationKey += "s";
-        }
-
-        return createTranslation(
-            "misc",
-            "last_modified." + translationKey,
-            lastModified.amount(),
-            trackedResource.getSourceName()
-        );
-    }
-
-    private boolean isModifiedJustNow(final LastModified lastModified) {
-        return lastModified.type() == LastModified.Type.SECOND
-            && lastModified.amount() <= MODIFIED_JUST_NOW_MAX_SECONDS;
     }
 
     @API(status = API.Status.INTERNAL)
@@ -759,7 +705,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     public boolean mouseDragged(final MouseButtonEvent e, final double dx, final double dy) {
         final boolean canDrag = Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD;
         final boolean nothingOnCursor = getMenu().getCarried().isEmpty() && draggedPin == null;
-        if (e.button() == 0 && nothingOnCursor && canDrag && startDraggingPinnedResource()) {
+        if (e.button() == LEFT_MOUSE_BUTTON && nothingOnCursor && canDrag && startDraggingPinnedResource()) {
             return true;
         } else if (draggedPin != null) {
             if (!isOverPinArea((int) e.x(), (int) e.y()) || getMenu().hasPin(draggedPin)) {
@@ -818,12 +764,13 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     private boolean mouseReleased(final MouseButtonEvent e, @Nullable final GridResource resource,
                                   final ItemStack carriedStack) {
-        if (canExtract(resource, carriedStack)) {
-            mouseClickedInGrid(e.button(), resource);
-            return true;
-        }
+        // When carrying an item, a click on the grid must insert it before considering extraction.
         if (canInsert((int) e.x(), (int) e.y(), e.button(), carriedStack)) {
             mouseClickedInGrid(e.button());
+            return true;
+        }
+        if (canExtract(resource, carriedStack)) {
+            mouseClickedInGrid(e.button(), resource);
             return true;
         }
         return resource != null
@@ -860,7 +807,8 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                               final int clickedButton,
                               final ItemStack carriedStack) {
         final boolean inBounds = isOverStorageArea(mouseX, mouseY) || isOverPinArea(mouseX, mouseY);
-        return inBounds && !carriedStack.isEmpty() && (clickedButton == 0 || clickedButton == 1);
+        return inBounds && !carriedStack.isEmpty()
+            && (clickedButton == LEFT_MOUSE_BUTTON || clickedButton == RIGHT_MOUSE_BUTTON);
     }
 
     private boolean tryStartAutocrafting(final GridResource resource) {
@@ -873,23 +821,26 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private void mouseClickedInGrid(final int clickedButton) {
-        final GridInsertMode mode = clickedButton == 1
+        final GridInsertMode mode = clickedButton == RIGHT_MOUSE_BUTTON
             ? GridInsertMode.SINGLE_RESOURCE
             : GridInsertMode.ENTIRE_RESOURCE;
-        final boolean tryAlternatives = clickedButton == 1;
+        final boolean tryAlternatives = clickedButton == RIGHT_MOUSE_BUTTON;
         getMenu().onInsert(mode, tryAlternatives);
     }
 
     protected void mouseClickedInGrid(final int clickedButton, final GridResource resource) {
+        final GridExtractMode extractMode = minecraft.hasShiftDown() && resource instanceof ItemGridResource
+            ? GridExtractMode.ENTIRE_RESOURCE
+            : getExtractMode(clickedButton);
         resource.onExtract(
-            getExtractMode(clickedButton),
+            extractMode,
             shouldExtractToCursor(),
             getMenu()
         );
     }
 
     private static GridExtractMode getExtractMode(final int clickedButton) {
-        if (clickedButton == 1) {
+        if (clickedButton == RIGHT_MOUSE_BUTTON) {
             return GridExtractMode.HALF_RESOURCE;
         }
         return GridExtractMode.ENTIRE_RESOURCE;
