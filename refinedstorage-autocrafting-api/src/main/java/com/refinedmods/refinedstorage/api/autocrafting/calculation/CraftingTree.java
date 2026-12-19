@@ -4,6 +4,8 @@ import com.refinedmods.refinedstorage.api.autocrafting.Ingredient;
 import com.refinedmods.refinedstorage.api.autocrafting.Pattern;
 import com.refinedmods.refinedstorage.api.autocrafting.PatternRepository;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
+import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
+import com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 
 import java.util.Collection;
@@ -21,6 +23,7 @@ class CraftingTree<T> {
     private final PatternRepository patternRepository;
     private final CraftingCalculatorListener<T> listener;
     private final Set<Pattern> activePatterns;
+    private final MutableResourceList reusableResources;
     private CraftingState craftingState;
 
     private CraftingTree(final Pattern pattern,
@@ -35,6 +38,8 @@ class CraftingTree<T> {
         this.patternRepository = patternRepository;
         this.listener = listener;
         this.activePatterns = activePatterns;
+        this.reusableResources = MutableResourceListImpl.create();
+        pattern.layout().byproducts().forEach(reusableResources::add);
     }
 
     static <T> CraftingTree<T> root(final Pattern pattern,
@@ -97,41 +102,94 @@ class CraftingTree<T> {
             throw new NumberOverflowDuringCalculationException();
         }
         while (remaining > 0) {
-            if (resourceState.isInInternalStorage()) {
-                final long toTake = Math.min(remaining, resourceState.inInternalStorage());
-                craftingState.extractFromInternalStorage(resourceState.resource(), toTake);
-                listener.ingredientUsed(pattern, ingredientIndex, resourceState.resource(), toTake);
-                remaining -= toTake;
-            }
-            if (remaining > 0 && resourceState.isInStorage()) {
-                final long toTake = Math.min(remaining, resourceState.inStorage());
-                craftingState.extractFromStorage(resourceState.resource(), toTake);
-                listener.ingredientExtractedFromStorage(resourceState.resource(), toTake);
-                listener.ingredientUsed(pattern, ingredientIndex, resourceState.resource(), toTake);
-                remaining -= toTake;
-            }
-            if (remaining > 0) {
+            final ResourceKey resource = resourceState.resource();
+            final long reusable = getReusableAmount(resource, remaining);
+            final long required = reusable > 0 ? reusable : remaining;
+            final long taken = take(ingredientIndex, resourceState, required);
+            remaining = reduceRemaining(resource, reusable > 0, remaining, taken);
+            if (taken < required) {
+                final long missing = getMissingAmount(remaining, required - taken);
                 final CraftingState.ResourceState newState = tryCalculateChild(
                     ingredientState,
                     resourceState,
-                    remaining,
+                    required - taken,
+                    missing,
                     cancellationToken
                 );
                 if (newState == null) {
-                    craftingState.extractFromInternalStorage(resourceState.resource(), remaining);
-                    listener.ingredientUsed(pattern, ingredientIndex, resourceState.resource(), remaining);
+                    craftingState.extractFromInternalStorage(resource, missing);
+                    listener.ingredientUsed(pattern, ingredientIndex, resource, missing);
                     return CalculationResult.MISSING_RESOURCES;
-                } else {
-                    resourceState = newState;
                 }
+                resourceState = newState;
             }
         }
         return CalculationResult.SUCCESS;
     }
 
+    private long take(final int ingredientIndex, final CraftingState.ResourceState resourceState, final long required) {
+        long stillRequired = required;
+        if (resourceState.isInInternalStorage()) {
+            final long toTake = Math.min(stillRequired, resourceState.inInternalStorage());
+            craftingState.extractFromInternalStorage(resourceState.resource(), toTake);
+            listener.ingredientUsed(pattern, ingredientIndex, resourceState.resource(), toTake);
+            stillRequired -= toTake;
+        }
+        if (stillRequired > 0 && resourceState.isInStorage()) {
+            final long toTake = Math.min(stillRequired, resourceState.inStorage());
+            craftingState.extractFromStorage(resourceState.resource(), toTake);
+            listener.ingredientExtractedFromStorage(resourceState.resource(), toTake);
+            listener.ingredientUsed(pattern, ingredientIndex, resourceState.resource(), toTake);
+            stillRequired -= toTake;
+        }
+        return required - stillRequired;
+    }
+
+    /**
+     * A resource that the pattern gives back unchanged as a byproduct is not used up by an iteration.
+     * One unit of it can therefore cover the same ingredient slot for all the iterations.
+     *
+     * @param resource  the resource
+     * @param remaining the amount still needed when the resource is used up by every iteration
+     * @return the amount of the resource to reserve for all the remaining iterations, or 0 if it isn't reusable
+     */
+    private long getReusableAmount(final ResourceKey resource, final long remaining) {
+        return Math.min(reusableResources.get(resource), Math.ceilDiv(remaining, amount.iterations()));
+    }
+
+    private long reduceRemaining(final ResourceKey resource,
+                                 final boolean reusable,
+                                 final long remaining,
+                                 final long taken) {
+        if (!reusable) {
+            return remaining - taken;
+        }
+        if (taken > 0) {
+            reusableResources.remove(resource, taken);
+        }
+        return coverWithReusable(remaining, taken);
+    }
+
+    /**
+     * Calculates the amount that is missing when the required amount couldn't be found.
+     * If the required amount was a reusable amount, the iterations it would have covered are missing as well.
+     *
+     * @param remaining     the amount still needed when the resource is used up by every iteration
+     * @param stillRequired the amount that couldn't be found
+     * @return the missing amount
+     */
+    private long getMissingAmount(final long remaining, final long stillRequired) {
+        return stillRequired + coverWithReusable(remaining, stillRequired);
+    }
+
+    private long coverWithReusable(final long remaining, final long reusableAmount) {
+        return Math.max(0, remaining - (reusableAmount * amount.iterations()));
+    }
+
     private CraftingState.@Nullable ResourceState tryCalculateChild(final IngredientState ingredientState,
                                                                     final CraftingState.ResourceState resourceState,
                                                                     final long remaining,
+                                                                    final long missing,
                                                                     final CancellationToken cancellationToken)
         throws CancellationException {
         final Collection<Pattern> childPatterns = patternRepository.getByOutput(resourceState.resource());
@@ -140,7 +198,7 @@ class CraftingTree<T> {
         }
         return ingredientState.cycle()
             .orElseGet(() -> {
-                listener.ingredientsExhausted(resourceState.resource(), remaining);
+                listener.ingredientsExhausted(resourceState.resource(), missing);
                 return null;
             });
     }

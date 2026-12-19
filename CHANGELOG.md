@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+-   Autocrafting now reuses an ingredient that a recipe gives back unchanged, like a catalyst. For example, a Master Infusion Crystal from Mystical Agriculture is now needed only once instead of once per craft.
+
 ### Fixed
 
 -   Showing pins even if the Grid is inactive.

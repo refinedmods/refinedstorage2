@@ -24,6 +24,9 @@ import static com.refinedmods.refinedstorage.api.autocrafting.AutocraftingUtil.s
 import static com.refinedmods.refinedstorage.api.autocrafting.PatternBuilder.pattern;
 import static com.refinedmods.refinedstorage.api.autocrafting.PatternFixtures.SIGN_PATTERN;
 import static com.refinedmods.refinedstorage.api.autocrafting.PatternFixtures.STICKS_PATTERN;
+import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.A;
+import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.B;
+import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.C;
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.CRAFTING_TABLE;
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.OAK_LOG;
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.OAK_PLANKS;
@@ -31,6 +34,8 @@ import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.S
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.SPRUCE_LOG;
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.SPRUCE_PLANKS;
 import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.STICKS;
+import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.X;
+import static com.refinedmods.refinedstorage.api.autocrafting.ResourceFixtures.Y;
 import static com.refinedmods.refinedstorage.api.autocrafting.preview.PreviewCraftingCalculatorListener.calculatePreview;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -676,5 +681,173 @@ class PreviewTest {
         assertThat(preview).usingRecursiveComparison().isEqualTo(new Preview(
             PreviewType.CANCELLED, Collections.emptyList(), Collections.emptyList()
         ));
+    }
+
+    @ParameterizedTest
+    @ValueSource(longs = {1, 3})
+    void shouldReuseIngredientThatIsGivenBackAsByproduct(final long requestedAmount) {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 12),
+            new ResourceAmount(X, 1)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(A, 4)
+                .ingredient(X, 1)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, requestedAmount, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, requestedAmount)
+            .addAvailable(A, requestedAmount * 4)
+            .addAvailable(X, 1)
+            .build());
+    }
+
+    @Test
+    void shouldCraftIngredientThatIsGivenBackAsByproductOnlyOnce() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 12),
+            new ResourceAmount(C, 1)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(C, 1)
+                .output(X, 1)
+                .build(),
+            pattern()
+                .ingredient(A, 4)
+                .ingredient(X, 1)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, 3, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, 3)
+            .addAvailable(A, 12)
+            .addToCraft(X, 1)
+            .addAvailable(C, 1)
+            .build());
+    }
+
+    @Test
+    void shouldReportOnlyOneMissingIngredientThatIsGivenBackAsByproduct() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 12)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(A, 4)
+                .ingredient(X, 1)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, 3, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, 3)
+            .addAvailable(A, 12)
+            .addMissing(X, 1)
+            .build());
+    }
+
+    @Test
+    void shouldOnlyReuseTheAmountThatIsGivenBackAsByproduct() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(X, 4)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(C, 1)
+                .output(X, 1)
+                .build(),
+            pattern()
+                .ingredient(X, 2)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, 3, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, 3)
+            .addAvailable(X, 4)
+            .build());
+    }
+
+    @Test
+    void shouldReportMissingIngredientThatIsOnlyPartiallyGivenBackAsByproduct() {
+        // Arrange
+        final RootStorage storage = storage();
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(X, 2)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, 3, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, 3)
+            .addMissing(X, 4)
+            .build());
+    }
+
+    @Test
+    void shouldReuseAlternativeIngredientThatIsGivenBackAsByproductAfterUsingUpOtherAlternative() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(Y, 2),
+            new ResourceAmount(X, 1)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(1).input(Y).input(X).end()
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, B, 5, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(B, 5)
+            .addAvailable(Y, 2)
+            .addAvailable(X, 1)
+            .build());
     }
 }

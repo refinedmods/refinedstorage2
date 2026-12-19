@@ -94,6 +94,28 @@ abstract class AbstractTaskPattern {
         return needed == 0;
     }
 
+    /**
+     * Makes a resource that was given back by an iteration available again for the next iterations.
+     *
+     * @param resource the resource that was given back
+     * @param amount   the amount that was given back
+     */
+    protected final void restoreIngredient(final ResourceKey resource, final long amount) {
+        long remaining = amount;
+        for (final Map.Entry<Integer, Map<ResourceKey, Long>> ingredient : ingredients.entrySet()) {
+            final Long planned = ingredient.getValue().get(resource);
+            if (planned == null) {
+                continue;
+            }
+            final long restored = Math.min(remaining, pattern.layout().ingredients().get(ingredient.getKey()).amount());
+            ingredient.getValue().put(resource, planned + restored);
+            remaining -= restored;
+            if (remaining == 0) {
+                return;
+            }
+        }
+    }
+
     long beforeInsert(final ResourceKey resource, final long amount) {
         return 0;
     }

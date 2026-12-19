@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusBuilder;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
+import com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl;
 import com.refinedmods.refinedstorage.api.resource.list.ResourceList;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
@@ -49,8 +50,28 @@ class InternalTaskPattern extends AbstractTaskPattern {
         final ResourceList iterationInputs = calculateIterationInputs(Action.EXECUTE);
         extractAll(iterationInputs, internalStorage, Action.EXECUTE);
         pattern.layout().outputs().forEach(output -> returnOutput(internalStorage, rootStorage, output));
-        pattern.layout().byproducts().forEach(byproduct -> returnOutput(internalStorage, rootStorage, byproduct));
+        returnByproducts(internalStorage, rootStorage, iterationInputs);
         return useIteration();
+    }
+
+    private void returnByproducts(final MutableResourceList internalStorage,
+                                  final RootStorage rootStorage,
+                                  final ResourceList iterationInputs) {
+        final MutableResourceList reusable = MutableResourceListImpl.create();
+        iterationInputs.getAll().forEach(input -> reusable.add(input, iterationInputs.get(input)));
+        for (final ResourceAmount byproduct : pattern.layout().byproducts()) {
+            final long reused = Math.min(byproduct.amount(), reusable.get(byproduct.resource()));
+            if (reused > 0) {
+                LOGGER.debug("Keeping {}x {} in internal storage for reuse", reused, byproduct.resource());
+                reusable.remove(byproduct.resource(), reused);
+                internalStorage.add(byproduct.resource(), reused);
+                restoreIngredient(byproduct.resource(), reused);
+            }
+            if (reused < byproduct.amount()) {
+                returnOutput(internalStorage, rootStorage,
+                    new ResourceAmount(byproduct.resource(), byproduct.amount() - reused));
+            }
+        }
     }
 
     private void returnOutput(final MutableResourceList internalStorage,

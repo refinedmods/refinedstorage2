@@ -479,6 +479,200 @@ class TaskImplTest {
     }
 
     @Test
+    void shouldCompleteTaskReusingIngredientThatIsGivenBackAsByproduct() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 12),
+            new ResourceAmount(X, 1)
+        );
+        final Pattern pattern = pattern()
+            .ingredient(A, 4)
+            .ingredient(X, 1)
+            .output(B, 1)
+            .byproduct(X, 1)
+            .build();
+        final PatternRepository patterns = patterns(pattern);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, B, 3);
+
+        // Act & assert
+        assertThat(storage.getAll()).isEmpty();
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 12),
+                new ResourceAmount(X, 1)
+            );
+
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(B, 1)
+        );
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 8),
+                new ResourceAmount(X, 1)
+            );
+
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(B, 2)
+        );
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 4),
+                new ResourceAmount(X, 1)
+            );
+
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(task.getState()).isEqualTo(TaskState.RETURNING_INTERNAL_STORAGE);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(B, 3)
+        );
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(X, 1));
+
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 3),
+            new ResourceAmount(X, 1)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
+    void shouldCompleteTaskReusingAlternativeIngredientThatIsGivenBackAsByproductAfterUsingUpOtherAlternative() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(Y, 2),
+            new ResourceAmount(X, 1)
+        );
+        final Pattern pattern = pattern()
+            .ingredient(1).input(Y).input(X).end()
+            .output(B, 1)
+            .byproduct(X, 1)
+            .build();
+        final PatternRepository patterns = patterns(pattern);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, B, 5);
+
+        // Act
+        for (int i = 0; i < 5; ++i) {
+            task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+
+        // Assert
+        // The pattern gives back X on every iteration, also when Y was used.
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 5),
+            new ResourceAmount(X, 3)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
+    void shouldCompleteTaskReusingIngredientThatIsGivenBackAsByproductForMultipleIngredients() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(X, 2)
+        );
+        final Pattern pattern = pattern()
+            .ingredient(X, 1)
+            .ingredient(X, 1)
+            .output(B, 1)
+            .byproduct(X, 2)
+            .build();
+        final PatternRepository patterns = patterns(pattern);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, B, 3);
+
+        // Act
+        for (int i = 0; i < 4; ++i) {
+            task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+
+        // Assert
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 3),
+            new ResourceAmount(X, 2)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
+    void shouldCompleteTaskReturningByproductThatExceedsTheReusedIngredient() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(X, 1)
+        );
+        final Pattern pattern = pattern()
+            .ingredient(X, 1)
+            .output(B, 1)
+            .byproduct(X, 2)
+            .build();
+        final PatternRepository patterns = patterns(pattern);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, B, 2);
+
+        // Act & assert
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 1),
+            new ResourceAmount(X, 1)
+        );
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(X, 1));
+
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 2),
+            new ResourceAmount(X, 3)
+        );
+    }
+
+    @Test
+    void shouldCompleteTaskWithChildPatternCraftingIngredientThatIsGivenBackAsByproductOnlyOnce() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 3),
+            new ResourceAmount(C, 1)
+        );
+        final Pattern patternThatMakesX = pattern()
+            .ingredient(C, 1)
+            .output(X, 1)
+            .build();
+        final Pattern patternThatMakesB = pattern()
+            .ingredient(A, 1)
+            .ingredient(X, 1)
+            .output(B, 1)
+            .byproduct(X, 1)
+            .build();
+        final PatternRepository patterns = patterns(patternThatMakesX, patternThatMakesB);
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, B, 3);
+
+        // Act
+        for (int i = 0; i < 5; ++i) {
+            task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+
+        // Assert
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(B, 3),
+            new ResourceAmount(X, 1)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
     void shouldPartiallyReturnOutputsWithInternalPatterns() {
         // Arrange
         final RootStorage storage = storage(
