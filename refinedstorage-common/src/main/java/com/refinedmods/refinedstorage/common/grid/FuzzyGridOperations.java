@@ -59,10 +59,10 @@ public class FuzzyGridOperations implements GridOperations {
         if (!success) {
             LOGGER.warn("Failed to extract resource in Grid: {}", resource);
             if (resource instanceof ItemResource itemResource) {
-                itemResource.components().entrySet().forEach(e -> {
-                    final DataComponentType<?> componentType = e.getKey();
+                itemResource.components().split().added().stream().forEach(component -> {
+                    final DataComponentType<?> componentType = component.type();
                     final Identifier key = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(componentType);
-                    LOGGER.warn("Component {} = {}", key, e.getValue());
+                    LOGGER.warn("Component {} = {}", key, component.value());
                 });
             }
         }

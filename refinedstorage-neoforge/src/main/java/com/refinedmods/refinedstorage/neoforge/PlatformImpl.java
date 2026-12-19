@@ -34,7 +34,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -104,7 +103,7 @@ public final class PlatformImpl extends AbstractPlatform {
 
     public PlatformImpl(final ModContainer modContainer) {
         super(new MenuOpenerImpl(), new FluidStackFluidRenderer(), ItemGridInsertionStrategy::new);
-        modContainer.registerConfig(ModConfig.Type.COMMON, config.getSpec());
+        modContainer.registerConfig(ModConfig.Type.LOCAL, config.getSpec());
     }
 
     @Override
@@ -124,10 +123,7 @@ public final class PlatformImpl extends AbstractPlatform {
 
     @Override
     public boolean isKeyDown(final KeyMapping keyMapping) {
-        return !keyMapping.isUnbound() && InputConstants.isKeyDown(
-            Minecraft.getInstance().getWindow(),
-            keyMapping.getKey().getValue()
-        );
+        return !keyMapping.isUnbound() && keyMapping.isDown();
     }
 
     @Override

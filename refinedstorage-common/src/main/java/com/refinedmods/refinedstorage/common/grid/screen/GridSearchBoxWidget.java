@@ -68,8 +68,13 @@ class GridSearchBoxWidget extends SearchFieldWidget implements GridSearchBox {
     }
 
     private Component toComponent(final SyntaxHighlightedCharacter character) {
-        final ChatFormatting color = ChatFormatting.getByName(character.getColor());
-        return Component.literal(character.getCharacter()).withStyle(color == null ? ChatFormatting.WHITE : color);
+        final ChatFormatting color;
+        try {
+            color = ChatFormatting.valueOf(character.getColor());
+        } catch (IllegalArgumentException | NullPointerException e) {
+            return Component.literal(character.getCharacter()).withStyle(ChatFormatting.WHITE);
+        }
+        return Component.literal(character.getCharacter()).withStyle(color);
     }
 
     private Lexer createLexer(final String text) {

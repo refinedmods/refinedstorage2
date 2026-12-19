@@ -17,6 +17,6 @@ config = "refinedstorage.mixins.json"
 [[dependencies]]
 modId="neoforge"
 type="required"
-versionRange="[26.1.2.74,)"
+versionRange="[26.3.0.103,)"
 ordering="NONE"
 side="BOTH"

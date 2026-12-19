@@ -12,18 +12,17 @@ import com.refinedmods.refinedstorage.common.upgrade.UpgradeWithEnchantedBookRec
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -31,6 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
@@ -42,8 +42,11 @@ public class MainRecipeProvider extends RecipeProvider {
     private static final TagKey<Item> SILICON = TagKey.create(Registries.ITEM,
         Identifier.fromNamespaceAndPath("c", "silicon"));
 
-    public MainRecipeProvider(final HolderLookup.Provider registries, final RecipeOutput output) {
-        super(registries, output);
+    public MainRecipeProvider(
+        final BootstrapContext<Recipe<?>> recipeContext,
+        final BootstrapContext<Advancement> advancementContext
+    ) {
+        super(recipeContext, advancementContext);
     }
 
     @Override
@@ -335,10 +338,12 @@ public class MainRecipeProvider extends RecipeProvider {
                     .map(containerProvider)
                     .map(ItemLike::asItem)
                     .map(Item::builtInRegistryHolder)
-                    .map(holder -> registries.holderOrThrow(holder.key()))
+                    .map(holder -> (Holder<Item>) output.lookup(Registries.ITEM).getOrThrow(holder.key()))
                     .toList(),
-                registries.holderOrThrow(part.asItem().builtInRegistryHolder().key()),
-                registries.holderOrThrow(containerProvider.apply(variant).asItem().builtInRegistryHolder().key())
+                output.lookup(Registries.ITEM).getOrThrow(part.asItem().builtInRegistryHolder().key()),
+                output.lookup(Registries.ITEM).getOrThrow(
+                    containerProvider.apply(variant).asItem().builtInRegistryHolder().key()
+                )
             ), null);
         }
     }
@@ -929,33 +934,26 @@ public class MainRecipeProvider extends RecipeProvider {
 
     private void enchantedBookUpgrades() {
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_1_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 1,
+            new UpgradeWithEnchantedBookRecipe(
+                output.lookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE),
+                1,
                 new ItemStackTemplate(Items.INSTANCE.getFortune1Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_2_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 2,
+            new UpgradeWithEnchantedBookRecipe(
+                output.lookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE),
+                2,
                 new ItemStackTemplate(Items.INSTANCE.getFortune2Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_3_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
+            new UpgradeWithEnchantedBookRecipe(
+                output.lookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE),
+                3,
                 new ItemStackTemplate(Items.INSTANCE.getFortune3Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.SILK_TOUCH_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
+            new UpgradeWithEnchantedBookRecipe(
+                output.lookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH),
+                0,
                 new ItemStackTemplate(Items.INSTANCE.getSilkTouchUpgrade())), null);
     }
 
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(final PackOutput packOutput, final CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
 
-        @Override
-        protected RecipeProvider createRecipeProvider(final HolderLookup.Provider registries,
-                                                      final RecipeOutput output) {
-            return new MainRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Refined Storage recipes";
-        }
-    }
 }

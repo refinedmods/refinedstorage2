@@ -121,6 +121,20 @@ public class RecoloringRecipe extends ShapelessRecipe {
         );
     }
 
+    public static RecoloringRecipe create(
+        final TagKey<Item> ingredient,
+        final DyeColor color,
+        final Block result,
+        final net.minecraft.data.worldgen.BootstrapContextAccess registries
+    ) {
+        final var items = registries.lookup(Registries.ITEM);
+        return new RecoloringRecipe(
+            Ingredient.of(items.getOrThrow(ingredient)),
+            items.getOrThrow(createTag(color)),
+            result.asItem().builtInRegistryHolder()
+        );
+    }
+
     private static TagKey<Item> createTag(final DyeColor color) {
         return TagKey.create(
             Registries.ITEM,

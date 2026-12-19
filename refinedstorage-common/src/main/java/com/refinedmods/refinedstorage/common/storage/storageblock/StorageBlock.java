@@ -1,12 +1,15 @@
 package com.refinedmods.refinedstorage.common.storage.storageblock;
 
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.storage.StorageBlockEntity;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseBlock;
 import com.refinedmods.refinedstorage.common.support.AbstractBlockEntityTicker;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -35,6 +38,21 @@ public class StorageBlock<T extends BlockEntity> extends AbstractBaseBlock imple
             }
         };
         this.provider = provider;
+    }
+
+    @Override
+    public void setPlacedBy(final Level level,
+                            final BlockPos pos,
+                            final BlockState state,
+                            @Nullable final LivingEntity entity,
+                            final ItemStack stack) {
+        super.setPlacedBy(level, pos, state, entity, stack);
+
+        if (!level.isClientSide()
+            && level.getBlockEntity(pos) instanceof StorageBlockEntity storageBlockEntity) {
+            RefinedStorageApi.INSTANCE.getStorageContainerItemHelper()
+                .transferToBlockEntity(stack, storageBlockEntity);
+        }
     }
 
     @Override
