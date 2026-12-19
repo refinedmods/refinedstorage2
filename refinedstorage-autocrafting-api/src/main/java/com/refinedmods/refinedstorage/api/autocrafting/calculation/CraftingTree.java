@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -24,6 +25,7 @@ class CraftingTree<T> {
     private final CraftingCalculatorListener<T> listener;
     private final Set<Pattern> activePatterns;
     private final MutableResourceList reusableResources;
+    private final MutableResourceList reusedResources;
     private CraftingState craftingState;
 
     private CraftingTree(final Pattern pattern,
@@ -40,6 +42,7 @@ class CraftingTree<T> {
         this.activePatterns = activePatterns;
         this.reusableResources = MutableResourceListImpl.create();
         pattern.layout().byproducts().forEach(reusableResources::add);
+        this.reusedResources = MutableResourceListImpl.create();
     }
 
     static <T> CraftingTree<T> root(final Pattern pattern,
@@ -76,7 +79,7 @@ class CraftingTree<T> {
         }
         CalculationResult result = CalculationResult.SUCCESS;
         final List<Ingredient> ingredients = pattern.layout().ingredients();
-        for (int ingredientIndex = 0; ingredientIndex < ingredients.size(); ++ingredientIndex) {
+        for (final int ingredientIndex : getIngredientCalculationOrder(ingredients)) {
             final Ingredient ingredient = ingredients.get(ingredientIndex);
             final IngredientState ingredientState = new IngredientState(ingredient, craftingState);
             final CalculationResult ingredientResult = calculateIngredient(ingredientIndex, ingredientState,
@@ -89,8 +92,33 @@ class CraftingTree<T> {
             }
         }
         craftingState.addOutputsToInternalStorage(pattern, amount);
+        reusedResources.copyState().forEach(craftingState::addToInternalStorage);
         activePatterns.remove(pattern);
         return result;
+    }
+
+    /**
+     * Ingredients that can be reused are calculated last.
+     * That way, the child calculations of the other ingredients can still use a reusable resource that
+     * this pattern will reserve, as they give it back once they are done.
+     *
+     * @param ingredients the ingredients
+     * @return the ingredient indices in calculation order
+     */
+    private List<Integer> getIngredientCalculationOrder(final List<Ingredient> ingredients) {
+        final List<Integer> order = new ArrayList<>(ingredients.size());
+        final List<Integer> reusable = new ArrayList<>();
+        for (int ingredientIndex = 0; ingredientIndex < ingredients.size(); ++ingredientIndex) {
+            final boolean isReusable = ingredients.get(ingredientIndex).inputs().stream()
+                .anyMatch(input -> reusableResources.get(input) > 0);
+            if (isReusable) {
+                reusable.add(ingredientIndex);
+            } else {
+                order.add(ingredientIndex);
+            }
+        }
+        order.addAll(reusable);
+        return order;
     }
 
     private CalculationResult calculateIngredient(final int ingredientIndex, final IngredientState ingredientState,
@@ -166,6 +194,7 @@ class CraftingTree<T> {
         }
         if (taken > 0) {
             reusableResources.remove(resource, taken);
+            reusedResources.add(resource, taken);
         }
         return coverWithReusable(remaining, taken);
     }

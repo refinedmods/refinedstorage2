@@ -37,6 +37,10 @@ class CraftingState {
         internalStorage.add(output.resource(), totalAmount);
     }
 
+    void addToInternalStorage(final ResourceAmount resourceAmount) {
+        internalStorage.add(resourceAmount);
+    }
+
     CraftingState copy() {
         return new CraftingState(storage.copy(), internalStorage.copy());
     }

@@ -850,4 +850,45 @@ class PreviewTest {
             .addAvailable(X, 1)
             .build());
     }
+
+    @Test
+    void shouldShareIngredientThatIsGivenBackAsByproductBetweenChildPatterns() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 48),
+            new ResourceAmount(X, 1)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(A, 1)
+                .ingredient(A, 1)
+                .ingredient(X, 1)
+                .ingredient(A, 1)
+                .ingredient(A, 1)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build(),
+            pattern()
+                .ingredient(B, 1)
+                .ingredient(B, 1)
+                .ingredient(X, 1)
+                .ingredient(B, 1)
+                .ingredient(B, 1)
+                .output(C, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final CraftingCalculator sut = new CraftingCalculatorImpl(patterns, storage);
+
+        // Act
+        final Preview preview = calculatePreview(sut, C, 3, CancellationToken.NONE);
+
+        // Assert
+        assertThat(preview).usingRecursiveComparison().isEqualTo(PreviewBuilder.create()
+            .addToCraft(C, 3)
+            .addToCraft(B, 12)
+            .addAvailable(A, 48)
+            .addAvailable(X, 1)
+            .build());
+    }
 }

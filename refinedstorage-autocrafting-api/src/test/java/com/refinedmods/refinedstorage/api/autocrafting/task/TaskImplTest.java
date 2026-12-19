@@ -639,6 +639,49 @@ class TaskImplTest {
     }
 
     @Test
+    void shouldCompleteTaskSharingIngredientThatIsGivenBackAsByproductBetweenPatterns() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(A, 48),
+            new ResourceAmount(X, 1)
+        );
+        final PatternRepository patterns = patterns(
+            pattern()
+                .ingredient(A, 1)
+                .ingredient(A, 1)
+                .ingredient(X, 1)
+                .ingredient(A, 1)
+                .ingredient(A, 1)
+                .output(B, 1)
+                .byproduct(X, 1)
+                .build(),
+            pattern()
+                .ingredient(B, 1)
+                .ingredient(B, 1)
+                .ingredient(X, 1)
+                .ingredient(B, 1)
+                .ingredient(B, 1)
+                .output(C, 1)
+                .byproduct(X, 1)
+                .build()
+        );
+        final Task task = getRunningTask(storage, patterns, EMPTY_SINK_PROVIDER, C, 3);
+
+        // Act
+        for (int i = 0; i < 20 && task.getState() != TaskState.COMPLETED; ++i) {
+            task.step(storage, EMPTY_SINK_PROVIDER, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+
+        // Assert
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(C, 3),
+            new ResourceAmount(X, 1)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
     void shouldCompleteTaskWithChildPatternCraftingIngredientThatIsGivenBackAsByproductOnlyOnce() {
         // Arrange
         final RootStorage storage = storage(
