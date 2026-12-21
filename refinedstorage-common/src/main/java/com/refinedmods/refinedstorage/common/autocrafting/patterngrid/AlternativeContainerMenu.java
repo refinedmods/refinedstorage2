@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.common.autocrafting.patterngrid;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
+import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceTag;
 import com.refinedmods.refinedstorage.common.support.containermenu.AbstractResourceContainerMenu;
@@ -30,9 +31,10 @@ class AlternativeContainerMenu extends AbstractResourceContainerMenu {
     AlternativeContainerMenu(final ResourceSlot amountSlot) {
         super(null, 0);
         this.amountSlot = amountSlot.forAmountScreen(127, 48);
-        final List<ResourceTag> tags = amountSlot.getResource() == null
+        final PlatformResourceKey resource = amountSlot.getResource();
+        final List<ResourceTag> tags = resource == null
             ? Collections.emptyList()
-            : amountSlot.getResource().getTags();
+            : resource.getTags();
         this.alternatives = tags.stream().map(tag -> new Alternative(
             tag.key().location(),
             getTagTranslationKey(tag.key()),

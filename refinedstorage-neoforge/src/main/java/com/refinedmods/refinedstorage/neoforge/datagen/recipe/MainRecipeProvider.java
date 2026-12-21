@@ -41,6 +41,7 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.MOD_ID;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 
 public class MainRecipeProvider extends RecipeProvider {
+    private static final String HAS_QUARTZ_ENRICHED_IRON = "has_quartz_enriched_iron";
     private static final TagKey<Item> SILICON = TagKey.create(Registries.ITEM,
         Identifier.fromNamespaceAndPath("c", "silicon"));
 
@@ -225,7 +226,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
         // 4k
         ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC,
@@ -276,7 +277,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.BUCKETS_EMPTY)
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
         // 256b
         ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC,
@@ -368,7 +369,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Tags.Items.STONES)
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -465,7 +466,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern(" E ")
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.BASIC))
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -548,7 +549,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -560,7 +561,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -633,7 +634,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', net.minecraft.world.item.Items.PAPER)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -645,7 +646,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', net.minecraft.world.item.Items.PAPER)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -691,7 +692,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
-            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
+            .unlockedBy(HAS_QUARTZ_ENRICHED_IRON, has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
