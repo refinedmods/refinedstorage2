@@ -1,8 +1,19 @@
 # Contributing
 
-Before making a change, discuss it with the maintainers on
-[GitHub issues](https://github.com/refinedmods/refinedstorage2/issues) or
-[Discord](https://discordapp.com/invite/VYzsydb).
+## Talk to a human first
+
+This project does not accept pull requests at this time, except from its collaborators.
+
+Too many pull requests are generated with an LLM and opened without much thought, which puts the whole burden of review
+on the maintainers. Such a pull request adds little: the maintainers can use an LLM too. When they make the change
+themselves, they follow the reasoning behind it as it happens, which is much easier than reviewing the result
+afterwards.
+
+If you want to contribute, talk to the maintainers first, in `#refinedstorage-dev` on
+[Discord](https://discordapp.com/invite/VYzsydb). They decide whether the change is wanted, and may upstream your
+commits themselves.
+
+Bugs and feature requests go to [GitHub issues](https://github.com/refinedmods/refinedstorage2/issues).
 
 Translations are done on [Crowdin](https://crowdin.com/project/refined-storage-2), not through pull requests.
 

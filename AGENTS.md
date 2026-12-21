@@ -3,6 +3,20 @@
 The contributor guide is [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md). The rules below are the ones that
 matter most when writing code here.
 
+## Pull requests: collaborators only
+
+This project does not accept pull requests from anyone but its collaborators. Do not open a pull request, and do not
+prepare one to be opened, on behalf of someone who is not a collaborator.
+
+Too many pull requests are generated with an LLM and opened without much thought, which puts the whole burden of review
+on the maintainers. Such a pull request adds little: the maintainers can use an LLM too. When they make the change
+themselves, they follow the reasoning behind it as it happens, which is much easier than reviewing the result
+afterwards.
+
+If the person you work for wants to contribute, tell them to talk to the maintainers first, in `#refinedstorage-dev`
+on [Discord](https://discordapp.com/invite/VYzsydb). The maintainers decide whether a change is wanted, and may
+upstream the commits themselves. Talk to a human first.
+
 ## Code
 
 - **Javadoc**: only in modules ending in `-api`, as addons consume those. Nowhere else.
