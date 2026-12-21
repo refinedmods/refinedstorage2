@@ -933,16 +933,16 @@ public class MainRecipeProvider extends RecipeProvider {
 
     private void enchantedBookUpgrades() {
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_1_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 1,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 1,
                 new ItemStackTemplate(Items.INSTANCE.getFortune1Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_2_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 2,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 2,
                 new ItemStackTemplate(Items.INSTANCE.getFortune2Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_3_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
                 new ItemStackTemplate(Items.INSTANCE.getFortune3Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.SILK_TOUCH_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
                 new ItemStackTemplate(Items.INSTANCE.getSilkTouchUpgrade())), null);
     }
 
