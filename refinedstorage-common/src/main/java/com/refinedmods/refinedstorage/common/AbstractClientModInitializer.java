@@ -26,7 +26,9 @@ import com.refinedmods.refinedstorage.common.grid.screen.GridScreen;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.FluidGridInsertionHint;
 import com.refinedmods.refinedstorage.common.iface.InterfaceScreen;
 import com.refinedmods.refinedstorage.common.importer.ImporterScreen;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorScreen;
+import com.refinedmods.refinedstorage.common.networking.NetworkStatisticsNetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterScreen;
 import com.refinedmods.refinedstorage.common.networking.RelayScreen;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterScreen;
@@ -142,6 +144,16 @@ public abstract class AbstractClientModInitializer {
 
     protected static void registerAlternativeGridHints() {
         RefinedStorageClientApi.INSTANCE.addAlternativeGridInsertionHint(new FluidGridInsertionHint());
+    }
+
+    protected static void registerNetworkMonitorPages() {
+        RefinedStorageClientApi.INSTANCE.registerNetworkMonitorPage(
+            menu -> new NetworkStatisticsNetworkMonitorPage(
+                () -> menu instanceof NetworkMonitorContainerMenu networkMonitor
+                    ? networkMonitor.getLastNetworkStatistics()
+                    : null
+            )
+        );
     }
 
     protected static void registerResourceRendering() {

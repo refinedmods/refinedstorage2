@@ -2,15 +2,14 @@ package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
-import com.refinedmods.refinedstorage.common.api.storage.StorageType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.stretching.AbstractStretchingScreen;
-import com.refinedmods.refinedstorage.common.support.tooltip.SmallText;
 import com.refinedmods.refinedstorage.common.support.widget.AutoSelectedSideButtonWidget;
 import com.refinedmods.refinedstorage.common.support.widget.History;
-import com.refinedmods.refinedstorage.common.support.widget.ProgressBarWidget;
 import com.refinedmods.refinedstorage.common.support.widget.RedstoneModeSideButtonWidget;
 import com.refinedmods.refinedstorage.common.support.widget.ScrollbarWidget;
 import com.refinedmods.refinedstorage.common.support.widget.SearchFieldWidget;
@@ -38,7 +37,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
-import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createStoredWithCapacityTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -48,21 +46,14 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private static final Identifier TEXTURE = createIdentifier("textures/gui/network_monitor.png");
     private static final Identifier DEVICES = createIdentifier("network_monitor/devices");
     private static final Component SEARCH_HELP = createTranslation("gui", "network_monitor.search_help");
-    private static final Component ENERGY = createTranslation("gui",
-        "network_monitor.network.energy");
     private static final Component ACTIVE = createTranslation("gui", "network_monitor.details.active");
     private static final Component INACTIVE = createTranslation("gui", "network_monitor.details.inactive");
-    private static final Component STORAGE_DISKS_AND_BLOCKS = createTranslation("gui",
-        "network_monitor.network.storage_disks_and_blocks");
 
     private static final int DEVICES_TOP_HEIGHT = 19;
     private static final int DEVICES_BOTTOM_HEIGHT = 7;
     private static final int DEVICES_SPRITE_WIDTH = 91;
     private static final int DEVICES_SPRITE_HEIGHT = 46;
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
-    private static final int NETWORK_STATISTICS_PADDING = 4;
-    private static final int NETWORK_STATISTICS_TOP_PADDING = 5;
-    private static final int PROGRESS_BAR_HEIGHT = 16;
     private static final int DETAILS_WIDTH = 162;
     private static final int DETAILS_TOP_PADDING = 5;
 
@@ -72,12 +63,17 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private SearchFieldWidget searchField;
     private List<ClientTooltipComponent> detailsTooltip = Collections.emptyList();
     @Nullable
-    private NetworkMonitorNetworkWidget networkWidget;
-    @Nullable
     private NetworkMonitorViewTypeSideButtonWidget viewTypeSideButtonWidget;
-    private boolean showNetworkStatistics;
 
     private int detailsHeight;
+    private int pageHeight;
+
+    private final List<NetworkMonitorPage> pages;
+    private final List<NetworkMonitorPageWidget> pageWidgets = new ArrayList<>();
+    @Nullable
+    private NetworkMonitorPage selectedPage;
+    @Nullable
+    private NetworkMonitorPage openedPage;
 
     private final List<AbstractWidget> detailsWidgets = new ArrayList<>();
     private final NetworkNodeDetailsElementRenderers elementRenderers = new NetworkNodeDetailsElementRenderers();
@@ -97,6 +93,10 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         elementRenderers.register(NetworkNodeDetailsElement.Items.class, new ItemsElementRenderer());
         elementRenderers.register(NetworkNodeDetailsElement.Patterns.class, new PatternsElementRenderer());
         elementRenderers.register(NetworkNodeDetailsElement.StorageContents.class, storageContentsRenderer);
+        this.pages = RefinedStorageClientApi.INSTANCE.getNetworkMonitorPages().stream()
+            .map(factory -> factory.create(menu))
+            .toList();
+        this.selectedPage = pages.isEmpty() ? null : pages.getFirst();
     }
 
     @Override
@@ -159,21 +159,41 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             ScrollbarWidget.Type.NORMAL, (getVisibleRows() * ROW_SIZE) - 2);
         devicesScrollbar.setListener(this::onScrolledDevices);
         int y = getDevicesY();
-        y += addNetworkWidget(y);
+        y += addPageWidgets(y);
         addDeviceWidgets(previouslyExpandedDeviceGroup, previouslyExpandedDeviceCategory, previouslySelectedDevice, y);
         updateDevicesScrollbar();
         loadCurrentDevice();
     }
 
-    private int addNetworkWidget(final int y) {
-        this.networkWidget = new NetworkMonitorNetworkWidget(getDevicesX(), y,
-            this::onClickOnNetwork, networkWidget != null && networkWidget.active);
-        addWidget(networkWidget);
-        detectWhetherNetworkWidgetIsHiddenOrOutOfFrame();
-        return networkWidget.getHeight();
+    private int addPageWidgets(final int startY) {
+        pageWidgets.clear();
+        int y = startY;
+        for (final NetworkMonitorPage page : pages) {
+            final NetworkMonitorPageWidget pageWidget = new NetworkMonitorPageWidget(getDevicesX(), y, page,
+                () -> onClickOnPage(page));
+            pageWidgets.add(addWidget(pageWidget));
+            detectWhetherPageWidgetIsHiddenOrOutOfFrame(pageWidget);
+            y += pageWidget.getHeight();
+        }
+        updatePageWidgets();
+        return y - startY;
     }
 
-    private void onClickOnNetwork() {
+    private void updatePageWidgets() {
+        final boolean nothingSelected = isNothingSelected();
+        for (final NetworkMonitorPageWidget pageWidget : pageWidgets) {
+            pageWidget.active = !nothingSelected || pageWidget.getPage() != selectedPage;
+        }
+    }
+
+    private boolean isNothingSelected() {
+        return menu.getCurrentDeviceGroup() == null
+            && menu.getCurrentDeviceCategory() == null
+            && menu.getCurrentDevice() == null;
+    }
+
+    private void onClickOnPage(final NetworkMonitorPage page) {
+        this.selectedPage = page;
         switch (menu.getGroupType()) {
             case DEVICE_TYPE -> menu.setCurrentDeviceGroup(null);
             case DEVICE_CATEGORY -> menu.setCurrentDeviceCategory(null);
@@ -255,8 +275,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     private void loadCurrentDetails() {
         detailsWidgets.clear();
-        onDetailsChanged(menu.getCurrentDeviceGroup() == null
-            && menu.getCurrentDeviceCategory() == null && menu.getCurrentDevice() == null, menu.getCurrentDetails());
+        onDetailsChanged(isNothingSelected(), menu.getCurrentDetails());
     }
 
     @Nullable
@@ -289,20 +308,17 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         return selected;
     }
 
-    private void detectWhetherNetworkWidgetIsHiddenOrOutOfFrame() {
-        if (networkWidget == null) {
-            return;
-        }
+    private void detectWhetherPageWidgetIsHiddenOrOutOfFrame(final NetworkMonitorPageWidget widget) {
         if (!menu.isActive() || menu.isSearching()) {
-            networkWidget.setOutOfFrame(false);
-            networkWidget.visible = false;
+            widget.setOutOfFrame(false);
+            widget.visible = false;
             return;
         }
+        widget.visible = true;
         final int minY = getDevicesY();
-        final int y = networkWidget.getY();
-        final int height = networkWidget.getHeight();
-        networkWidget.setOutOfFrame(y < minY - height || y > minY + (getVisibleRows() * ROW_SIZE));
-        networkWidget.visible = true;
+        final int y = widget.getY();
+        final int height = widget.getHeight();
+        widget.setOutOfFrame(y < minY - height || y > minY + (getVisibleRows() * ROW_SIZE));
     }
 
     private void detectWhetherDeviceGroupWidgetIsHiddenOrOutOfFrame(final NetworkMonitorDeviceGroupWidget widget) {
@@ -372,9 +388,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void onCurrentDeviceGroupChanged(@Nullable final NetworkMonitorDeviceGroup deviceGroup) {
-        if (networkWidget != null) {
-            networkWidget.active = deviceGroup != null;
-        }
+        updatePageWidgets();
         for (final NetworkMonitorDeviceGroupWidget deviceGroupWidget : deviceGroupWidgets) {
             deviceGroupWidget.onCurrentDeviceGroupChanged(deviceGroup);
         }
@@ -388,9 +402,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void onCurrentDeviceCategoryChanged(@Nullable final NetworkMonitorDeviceCategory deviceCategory) {
-        if (networkWidget != null) {
-            networkWidget.active = deviceCategory != null;
-        }
+        updatePageWidgets();
         for (final NetworkMonitorDeviceGroupWidget deviceGroupWidget : deviceGroupWidgets) {
             deviceGroupWidget.onCurrentDeviceGroupChanged(null);
         }
@@ -404,9 +416,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void onCurrentDeviceChanged(@Nullable final NetworkMonitorDevice device) {
-        if (networkWidget != null) {
-            networkWidget.active = device != null;
-        }
+        updatePageWidgets();
         for (final NetworkMonitorDeviceGroupWidget deviceGroupWidget : deviceGroupWidgets) {
             deviceGroupWidget.onCurrentDeviceChanged(device);
         }
@@ -600,15 +610,34 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     public void onDetailsChanged(final boolean nothingSelected, @Nullable final NetworkNodeDetails details) {
         storageContentsRenderer.setRepository(menu.getDetailsRepository());
         updateDetailsWidgets(details);
+        updateOpenedPage(nothingSelected && menu.isActive() ? selectedPage : null);
         if (details != null) {
-            showNetworkStatistics = false;
             updateDetailsScrollbar(getDetailsHeight(details));
             return;
         }
         detailsHeight = 0;
-        showNetworkStatistics = nothingSelected && menu.isActive();
-        updateScrollbarContentHeight(showNetworkStatistics ? getNetworkStatisticsHeight() : 0);
+        pageHeight = openedPage != null ? openedPage.getHeight(DETAILS_WIDTH) : 0;
+        updateScrollbarContentHeight(pageHeight);
         resetScrollbarOffset();
+    }
+
+    private void updateOpenedPage(@Nullable final NetworkMonitorPage page) {
+        if (page == openedPage) {
+            return;
+        }
+        if (openedPage != null) {
+            openedPage.onClosed();
+        }
+        openedPage = page;
+        if (page != null) {
+            page.onOpened();
+        }
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        updateOpenedPage(null);
     }
 
     private void updateDetailsWidgets(@Nullable final NetworkNodeDetails details) {
@@ -725,6 +754,16 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         relayoutDevices();
     }
 
+    private int relayoutPageWidgets(final int startY) {
+        int y = startY;
+        for (final NetworkMonitorPageWidget pageWidget : pageWidgets) {
+            pageWidget.setY(y);
+            detectWhetherPageWidgetIsHiddenOrOutOfFrame(pageWidget);
+            y += pageWidget.getHeight();
+        }
+        return y;
+    }
+
     private void relayoutDevices() {
         if (devicesScrollbar == null) {
             return;
@@ -732,12 +771,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int scrollOffset = devicesScrollbar.isSmoothScrolling()
             ? (int) devicesScrollbar.getOffset()
             : (int) devicesScrollbar.getOffset() * ROW_SIZE;
-        int y = getDevicesY() - scrollOffset;
-        if (networkWidget != null) {
-            networkWidget.setY(y);
-            detectWhetherNetworkWidgetIsHiddenOrOutOfFrame();
-            y += networkWidget.getHeight();
-        }
+        final int y = relayoutPageWidgets(getDevicesY() - scrollOffset);
         relayoutDeviceGroups(y);
         relayoutDeviceCategories(y);
         relayoutDevices(y);
@@ -798,8 +832,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
                 case NONE -> deviceWidgets.stream()
                     .mapToInt(NetworkMonitorDeviceWidget::getHeight).sum();
             };
-            final int networkHeight = networkWidget != null ? networkWidget.getHeight() : 0;
-            return totalHeight + networkHeight - (getVisibleRows() * ROW_SIZE);
+            final int pagesHeight = pageWidgets.stream().mapToInt(NetworkMonitorPageWidget::getHeight).sum();
+            return totalHeight + pagesHeight - (getVisibleRows() * ROW_SIZE);
         }
         final int totalRows = switch (menu.getGroupType()) {
             case DEVICE_TYPE -> deviceGroupWidgets.stream().mapToInt(NetworkMonitorDeviceGroupWidget::getRows).sum();
@@ -807,8 +841,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
                 .sum();
             case NONE -> deviceWidgets.size();
         };
-        final int networkRow = networkWidget != null && networkWidget.visible ? 1 : 0;
-        return totalRows + networkRow - getVisibleRows();
+        final long pageRows = pageWidgets.stream().filter(pageWidget -> pageWidget.visible).count();
+        return totalRows + (int) pageRows - getVisibleRows();
     }
 
     private void onScrolledDevices(final double value) {
@@ -818,12 +852,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int scrollOffset = devicesScrollbar.isSmoothScrolling()
             ? (int) value
             : (int) value * ROW_SIZE;
-        int y = getDevicesY() - scrollOffset;
-        if (networkWidget != null) {
-            networkWidget.setY(y);
-            detectWhetherNetworkWidgetIsHiddenOrOutOfFrame();
-            y += networkWidget.getHeight();
-        }
+        final int y = relayoutPageWidgets(getDevicesY() - scrollOffset);
         switch (menu.getGroupType()) {
             case DEVICE_TYPE -> relayoutDeviceGroups(y);
             case DEVICE_CATEGORY -> relayoutDeviceCategories(y);
@@ -892,8 +921,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int x = getDevicesX();
         final int y = getDevicesY();
         graphics.enableScissor(x, y, x + 64, y + (getVisibleRows() * ROW_SIZE) - 2);
-        if (networkWidget != null) {
-            networkWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        for (final NetworkMonitorPageWidget pageWidget : pageWidgets) {
+            pageWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         switch (menu.getGroupType()) {
             case DEVICE_TYPE -> {
@@ -929,9 +958,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int baseY = y + topHeight;
         final int scrollY = baseY - getScrollbarOffset();
         final int xx = x + 7;
-        if (showNetworkStatistics) {
+        if (openedPage != null) {
             this.detailsTooltip = Collections.emptyList();
-            renderNetworkStatistics(graphics, xx, scrollY);
+            renderPage(openedPage, graphics, xx, scrollY, mouseX, mouseY);
             return;
         }
         final NetworkNodeDetails details = menu.getCurrentDetails();
@@ -950,101 +979,14 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         }
     }
 
-    private int getNetworkStatisticsHeight() {
-        final NetworkMonitorNetworkStatistics networkStatistics = menu.getLastNetworkStatistics();
-        final float scale = SmallText.correctScale(SmallText.DEFAULT_SCALE);
-        final int lineHeight = (int) (font.lineHeight * scale) + NETWORK_STATISTICS_PADDING;
-        final int energyHeight = lineHeight * 3 + PROGRESS_BAR_HEIGHT + NETWORK_STATISTICS_PADDING;
-        final int devicesHeight = lineHeight * 2;
-        final int storageTitleHeight = lineHeight;
-        final int storageStatisticHeight = lineHeight + PROGRESS_BAR_HEIGHT + NETWORK_STATISTICS_PADDING;
-        final int storageStatisticsHeight = storageStatisticHeight * networkStatistics.storageStatistics().size()
-            - NETWORK_STATISTICS_PADDING;
-        return NETWORK_STATISTICS_TOP_PADDING + energyHeight + devicesHeight + storageTitleHeight
-            + storageStatisticsHeight;
-    }
-
-    private void renderNetworkStatistics(final GuiGraphicsExtractor graphics, final int x, final int startY) {
-        final NetworkMonitorNetworkStatistics networkStatistics = menu.getLastNetworkStatistics();
-        int y = startY + NETWORK_STATISTICS_TOP_PADDING;
-        final float scale = SmallText.correctScale(SmallText.DEFAULT_SCALE);
-        final int lineHeight = (int) (font.lineHeight * scale) + NETWORK_STATISTICS_PADDING;
-        y = renderEnergyUsageAndStored(graphics, x, networkStatistics, y, scale, lineHeight);
-        y = renderAmountOfDevices(graphics, x, networkStatistics, y, scale, lineHeight);
-        y += lineHeight;
-        renderStorageStatistics(graphics, x, y, scale, lineHeight, networkStatistics);
-    }
-
-    private int renderEnergyUsageAndStored(final GuiGraphicsExtractor graphics, final int x,
-                                           final NetworkMonitorNetworkStatistics networkStatistics,
-                                           final int startY, final float scale, final int lineHeight) {
-        int y = startY;
-        SmallText.render(graphics, font, ENERGY.getVisualOrderText(), x + 4, y, 0xFF404040, false,
-            scale);
-        y += lineHeight;
-        final Component storedAndCapacity = createStoredWithCapacityTranslation(
-            networkStatistics.energyStored(), networkStatistics.energyCapacity(), networkStatistics.energyPct(),
-            0xFF404040
-        ).withColor(0xFF404040);
-        final Component energyUsage = createTranslation("gui", "network_monitor.network.energy.usage_per_tick",
-            format(networkStatistics.energyUsage()));
-        SmallText.render(graphics, font, storedAndCapacity.getVisualOrderText(), x + 4 + 4, y, 0xFF404040,
-            false, scale);
-        y += lineHeight;
-        SmallText.render(graphics, font, energyUsage.getVisualOrderText(), x + 4 + 4, y, 0xFF404040, false, scale);
-        y += lineHeight;
-        ProgressBarWidget.renderHorizontal(graphics, x + 4 + 4, y, 150, 16, networkStatistics.energyPct());
-        y += 16 + NETWORK_STATISTICS_PADDING;
-        return y;
-    }
-
-    private int renderAmountOfDevices(final GuiGraphicsExtractor graphics, final int x,
-                                      final NetworkMonitorNetworkStatistics networkStatistics, final int startY,
-                                      final float scale,
-                                      final int lineHeight) {
-        int y = startY;
-        final Component text = createTranslation("gui", "network_monitor.network.energy.amount_of_devices",
-            format(networkStatistics.amountOfDevices()));
-        SmallText.render(graphics, font, text.getVisualOrderText(), x + 4 + 4, y, 0xFF404040, false, scale);
-        y += lineHeight;
-        return y;
-    }
-
-    private void renderStorageStatistics(final GuiGraphicsExtractor graphics, final int x,
-                                         final int startY, final float scale, final int lineHeight,
-                                         final NetworkMonitorNetworkStatistics networkStatistics) {
-        int y = startY;
-        SmallText.render(graphics, font, STORAGE_DISKS_AND_BLOCKS.getVisualOrderText(), x + 4, y, 0xFF404040, false,
-            scale);
-        y += lineHeight;
-        for (final NetworkMonitorNetworkStatistics.StorageStatistics storage : networkStatistics.storageStatistics()) {
-            y = renderStorageStatistics(graphics, x, scale, lineHeight, networkStatistics, storage, y);
+    private void renderPage(final NetworkMonitorPage page, final GuiGraphicsExtractor graphics, final int x,
+                            final int y, final int mouseX, final int mouseY) {
+        final int newPageHeight = page.getHeight(DETAILS_WIDTH);
+        if (newPageHeight != pageHeight) {
+            pageHeight = newPageHeight;
+            updateScrollbarContentHeight(newPageHeight);
         }
-    }
-
-    private int renderStorageStatistics(final GuiGraphicsExtractor graphics,
-                                        final int x, final float scale, final int lineHeight,
-                                        final NetworkMonitorNetworkStatistics networkStatistics,
-                                        final NetworkMonitorNetworkStatistics.StorageStatistics storage,
-                                        final int startY) {
-        int y = startY;
-        final StorageType storageType = storage.type();
-        SmallText.render(graphics, font, storageType.getName().getVisualOrderText(), x + 4 + 4, y, 0xFF404040,
-            false, scale);
-        final double pct = networkStatistics.storageTypePct(storageType);
-        final Component storedAndCapacity = createStoredWithCapacityTranslation(
-            networkStatistics.stored(storageType),
-            networkStatistics.capacity(storageType),
-            pct,
-            0xFF404040
-        ).withColor(0xFF404040);
-        SmallText.render(graphics, font, storedAndCapacity.getVisualOrderText(),
-            x + 4 + 153 - (int) (font.width(storedAndCapacity) * scale),
-            y, 0xFF404040, false, scale);
-        y += lineHeight;
-        ProgressBarWidget.renderHorizontal(graphics, x + 4 + 4, y, 150, 16, pct);
-        y += 16 + NETWORK_STATISTICS_PADDING;
-        return y;
+        page.render(graphics, x, y, DETAILS_WIDTH, mouseX, mouseY);
     }
 
     @Override

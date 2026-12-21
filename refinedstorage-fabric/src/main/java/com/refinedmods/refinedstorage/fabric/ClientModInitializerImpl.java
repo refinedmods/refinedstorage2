@@ -118,6 +118,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         registerKeyMappings();
         registerResourceRendering();
         registerAlternativeGridHints();
+        registerNetworkMonitorPages();
         registerItemProperties();
     }
 

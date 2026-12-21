@@ -81,6 +81,7 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
         registerBlockEntityRenderer();
         registerResourceRendering();
         registerAlternativeGridHints();
+        registerNetworkMonitorPages();
         registerDiskModels();
     }
 

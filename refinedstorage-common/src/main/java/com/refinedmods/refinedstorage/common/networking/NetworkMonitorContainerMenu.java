@@ -469,7 +469,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         this.lastNetworkStatistics = networkStatistics;
     }
 
-    NetworkMonitorNetworkStatistics getLastNetworkStatistics() {
+    public NetworkMonitorNetworkStatistics getLastNetworkStatistics() {
         return lastNetworkStatistics;
     }
 

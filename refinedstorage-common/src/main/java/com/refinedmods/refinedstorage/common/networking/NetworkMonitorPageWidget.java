@@ -1,33 +1,35 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.support.tooltip.SmallText;
 import com.refinedmods.refinedstorage.common.support.widget.TextMarquee;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.network.chat.Component;
 
-import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
-
-class NetworkMonitorNetworkWidget extends Button {
+class NetworkMonitorPageWidget extends Button {
     private static final int WIDTH = 64;
     private static final int HEIGHT = 18;
-    private static final Component NETWORK = createTranslation("gui", "network_monitor.network");
 
+    private final NetworkMonitorPage page;
     private final TextMarquee text;
     private boolean outOfFrame;
 
-    NetworkMonitorNetworkWidget(final int x, final int y, final Runnable onPress, final boolean active) {
-        super(x, y, WIDTH, HEIGHT, NETWORK, btn -> onPress.run(), DEFAULT_NARRATION);
-        this.active = active;
+    NetworkMonitorPageWidget(final int x, final int y, final NetworkMonitorPage page, final Runnable onPress) {
+        super(x, y, WIDTH, HEIGHT, page.getName(), btn -> onPress.run(), DEFAULT_NARRATION);
+        this.page = page;
         this.text = new TextMarquee(
-            NETWORK,
+            page.getName(),
             WIDTH - 4 - 4,
             0xFFFFFFFF,
             true,
             TextMarquee.Style.SMALL
         );
+    }
+
+    NetworkMonitorPage getPage() {
+        return page;
     }
 
     void setOutOfFrame(final boolean outOfFrame) {
