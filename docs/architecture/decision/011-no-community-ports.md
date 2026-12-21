@@ -11,6 +11,9 @@ Accepted
 When a new Minecraft version comes out, people regularly open pull requests that port Refined Storage to it. These
 are often generated with an LLM.
 
+This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
+spent on the mod than on reviewing generated changes that nobody has carefully thought through.
+
 We must decide whether we accept those pull requests.
 
 ## Decision
@@ -24,7 +27,7 @@ We don't accept them because:
   as doing the port ourselves, step by step.
 - A change this big can't be checked thoroughly for security issues. Accepting it means shipping code that nobody has
   really assessed.
-- These pull requests are often incomplete. They usually only port NeoForge and Fabric.
+- These pull requests are often incomplete. They usually only port NeoForge or Fabric.
 - The authors often can't take ownership of their changes. An LLM lowers the bar so far that anyone can open a port,
   including people who couldn't have written it themselves. They can't explain the changes or maintain them afterwards.
 - A port rarely fits the roadmap of the project. Which Minecraft versions we support, and when, is a decision for the

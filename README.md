@@ -43,6 +43,9 @@ generated with an LLM and opened without much thought, which puts the whole burd
 maintainers can use an LLM too, and when they make a change themselves, they follow the reasoning behind it as it
 happens.
 
+This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
+spent on the mod than on reviewing generated changes that nobody has carefully thought through.
+
 **Talk to a human first.** If you want to contribute, talk to the maintainers in `#refinedstorage-dev` on
 [Discord](https://discordapp.com/invite/VYzsydb). They decide whether the change is wanted, and may upstream your
 commits themselves.

@@ -9,6 +9,9 @@ on the maintainers. Such a pull request adds little: the maintainers can use an 
 themselves, they follow the reasoning behind it as it happens, which is much easier than reviewing the result
 afterwards.
 
+This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
+spent on the mod than on reviewing generated changes that nobody has carefully thought through.
+
 If you want to contribute, talk to the maintainers first, in `#refinedstorage-dev` on
 [Discord](https://discordapp.com/invite/VYzsydb). They decide whether the change is wanted, and may upstream your
 commits themselves.
