@@ -73,13 +73,10 @@ it. Then copy the files to `docs/assets/` with kebab-case names
 cd local-docs && ./build-docs.sh
 ```
 
-This downloads Refined Sites if needed, builds the docs from this checkout (`playbook.json`
-points at `../`) into `local-docs/output/`, and opens the index page. To open a specific page
-in Chrome:
-
-```shell
-open -a "Google Chrome" local-docs/output/refined-storage/<section>/<page>.html
-```
+This downloads Refined Sites if needed and builds the docs from this checkout
+(`playbook.json` points at `../`) into `local-docs/output/`.
 
 Check the build log ends with `Done!`, and that the new pages and icons are in
-`local-docs/output/`. `output/` and the jar are gitignored.
+`local-docs/output/`. Give the user the full path of the pages you changed
+(`local-docs/output/refined-storage/<section>/<page>.html`) so they can open them
+themselves. `output/` and the jar are gitignored.
