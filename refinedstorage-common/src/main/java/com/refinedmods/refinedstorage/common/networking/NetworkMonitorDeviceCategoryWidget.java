@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -68,8 +67,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
     NetworkMonitorDeviceCategoryWidget(final int x, final int y, final NetworkMonitorDeviceCategory deviceCategory,
                                        final List<NetworkMonitorDevice> devices,
                                        final Runnable selected, final Consumer<NetworkMonitorDevice> deviceSelected,
-                                       final Predicate<NetworkMonitorDevice> deviceVisible,
-                                       final boolean expanded) {
+                                       final Predicate<NetworkMonitorDevice> deviceVisible) {
         this.deviceCategory = deviceCategory;
         this.x = x;
         this.y = y;
@@ -81,9 +79,6 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
         this.deviceSelected = deviceSelected;
         for (final NetworkMonitorDevice device : devices) {
             addDevice(device);
-        }
-        if (expanded) {
-            expand();
         }
     }
 
@@ -126,10 +121,10 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
     }
 
     private boolean areCoordinatesInRectangle(final double mouseX, final double mouseY) {
-        return mouseX >= (double) this.getX()
-            && mouseY >= (double) this.getY()
-            && mouseX < (double) this.getRight()
-            && mouseY < (double) this.getBottom();
+        return mouseX >= this.getX()
+            && mouseY >= this.getY()
+            && mouseX < this.getRight()
+            && mouseY < this.getBottom();
     }
 
     private int getRight() {
@@ -239,7 +234,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
     }
 
     private int getExpandedHeight() {
-        return (int) ((double) (DEVICE_HEIGHT * visibleDeviceButtons) * expandCollapseState.getExpandedPercentage());
+        return (int) (DEVICE_HEIGHT * visibleDeviceButtons * expandCollapseState.getExpandedPercentage());
     }
 
     @Override
@@ -294,7 +289,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
         deviceButtons.forEach(deviceButton -> deviceButton.onCurrentDeviceChanged(currentDevice));
     }
 
-    private void expand() {
+    void expand() {
         expandCollapseState.expand();
         expandCollapseButton.setSprites(ExpandCollapseSprites.COLLAPSE);
     }
@@ -392,7 +387,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
                 .map(NetworkMonitorDevice::item)
                 .map(Holder::value)
                 .map(Item::getDefaultInstance)
-                .collect(Collectors.toList());
+                .toList();
         }
 
         @Override
@@ -414,8 +409,8 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
             extractDefaultSprite(graphics);
             renderIcon(graphics);
             final int yOffset = SmallText.isSmall() ? 6 : 3;
-            final int textX = getX() + 4 + 16;
-            final int textY = getY() + yOffset;
+            final int textX = super.getX() + 4 + 16;
+            final int textY = super.getY() + yOffset;
             text.updateStateAndRender(graphics, textX, textY, Minecraft.getInstance().font, isHovered, partialTicks);
             if (isHovered) {
                 graphics.setTooltipForNextFrame(createTranslation(
@@ -434,8 +429,8 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
         }
 
         private void renderIcon(final GuiGraphicsExtractor graphics) {
-            final int resourceX = getX() + 1;
-            final int resourceY = getY() + 1;
+            final int resourceX = super.getX() + 1;
+            final int resourceY = super.getY() + 1;
             final ItemStack stack = stacks.get(currentCycle % stacks.size());
             graphics.fakeItem(stack, resourceX, resourceY);
             final boolean large = Minecraft.getInstance().isEnforceUnicode()

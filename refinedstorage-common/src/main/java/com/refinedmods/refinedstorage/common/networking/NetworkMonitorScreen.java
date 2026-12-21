@@ -462,9 +462,11 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             deviceGroup,
             () -> menu.setCurrentDeviceGroup(deviceGroup),
             device -> menu.setCurrentDevice(deviceGroup, null, device),
-            menu::isVisible,
-            expanded
+            menu::isVisible
         );
+        if (expanded) {
+            widget.expand();
+        }
         deviceGroupWidgets.add(addWidget(widget));
         return widget;
     }
@@ -495,9 +497,11 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             devices,
             () -> menu.setCurrentDeviceCategory(deviceCategory),
             device -> menu.setCurrentDevice(null, deviceCategory, device),
-            menu::isVisible,
-            expanded
+            menu::isVisible
         );
+        if (expanded) {
+            widget.expand();
+        }
         deviceCategoryWidgets.add(addWidget(widget));
         return widget;
     }

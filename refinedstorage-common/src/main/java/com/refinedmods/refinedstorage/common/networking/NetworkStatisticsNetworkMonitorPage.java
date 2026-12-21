@@ -120,15 +120,16 @@ public class NetworkStatisticsNetworkMonitorPage implements NetworkMonitorPage {
             scale);
         y += lineHeight;
         for (final NetworkMonitorNetworkStatistics.StorageStatistics storage : networkStatistics.storageStatistics()) {
-            y = renderStorageStatistics(graphics, font, x, scale, lineHeight, networkStatistics, storage, y);
+            y = renderStorageStatistics(graphics, font, x, lineHeight, networkStatistics, storage, y);
         }
     }
 
     private static int renderStorageStatistics(final GuiGraphicsExtractor graphics, final Font font,
-                                               final int x, final float scale, final int lineHeight,
+                                               final int x, final int lineHeight,
                                                final NetworkMonitorNetworkStatistics networkStatistics,
                                                final NetworkMonitorNetworkStatistics.StorageStatistics storage,
                                                final int startY) {
+        final float scale = getScale();
         int y = startY;
         final StorageType storageType = storage.type();
         SmallText.render(graphics, font, storageType.getName().getVisualOrderText(), x + 4 + 4, y, TEXT_COLOR,

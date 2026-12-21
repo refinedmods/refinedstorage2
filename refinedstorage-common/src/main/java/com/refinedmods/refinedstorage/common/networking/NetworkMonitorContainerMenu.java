@@ -90,7 +90,9 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         updateEmptyDeviceCategoryWarning();
         this.active = data.active();
         this.lastNetworkStatistics = data.networkStatistics();
-        updateSorters();
+        this.deviceGroupSorter = createDeviceGroupSorter();
+        this.deviceCategorySorter = createDeviceCategorySorter();
+        this.deviceSorter = createDeviceSorter();
     }
 
     NetworkMonitorContainerMenu(final MenuType<?> menuType,
@@ -105,7 +107,9 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         this.player = player;
         this.lastNetworkStatistics = networkMonitor.getNetworkStatistics();
         networkMonitor.addListener(this);
-        updateSorters();
+        this.deviceGroupSorter = createDeviceGroupSorter();
+        this.deviceCategorySorter = createDeviceCategorySorter();
+        this.deviceSorter = createDeviceSorter();
         this.serverSelection = new NetworkMonitorServerSelection(networkMonitor, this::sendDetails, this::handleEvent);
     }
 
@@ -215,17 +219,28 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     }
 
     private void updateSorters() {
-        this.deviceGroupSorter = sortingType.getDeviceGroupComparator()
-            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceGroupComparator());
-        this.deviceCategorySorter = sortingType.getDeviceCategoryComparator().apply(devices)
-            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceCategoryComparator().apply(devices));
-        this.deviceSorter = sortingType.getDeviceComparator()
-            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceComparator());
-        if (sortingDirection == NetworkMonitorSortingDirection.DESCENDING) {
-            this.deviceGroupSorter = deviceGroupSorter.reversed();
-            this.deviceCategorySorter = deviceCategorySorter.reversed();
-            this.deviceSorter = deviceSorter.reversed();
-        }
+        this.deviceGroupSorter = createDeviceGroupSorter();
+        this.deviceCategorySorter = createDeviceCategorySorter();
+        this.deviceSorter = createDeviceSorter();
+    }
+
+    private Comparator<NetworkMonitorDeviceGroup> createDeviceGroupSorter() {
+        return applySortingDirection(sortingType.getDeviceGroupComparator()
+            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceGroupComparator()));
+    }
+
+    private Comparator<NetworkMonitorDeviceCategory> createDeviceCategorySorter() {
+        return applySortingDirection(sortingType.getDeviceCategoryComparator().apply(devices)
+            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceCategoryComparator().apply(devices)));
+    }
+
+    private Comparator<NetworkMonitorDevice> createDeviceSorter() {
+        return applySortingDirection(sortingType.getDeviceComparator()
+            .thenComparing(NetworkMonitorSortingType.NAME.getDeviceComparator()));
+    }
+
+    private <T> Comparator<T> applySortingDirection(final Comparator<T> comparator) {
+        return sortingDirection == NetworkMonitorSortingDirection.DESCENDING ? comparator.reversed() : comparator;
     }
 
     Comparator<NetworkMonitorDeviceGroup> getDeviceGroupSorter() {

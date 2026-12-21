@@ -28,6 +28,7 @@ public class ConfigImpl implements Config {
     private static final String ENERGY_USAGE = "energyUsage";
     private static final String ENERGY_CAPACITY = "energyCapacity";
     private static final String OPEN_ENERGY_USAGE = "openEnergyUsage";
+    private static final String VIEW_TYPE = "viewType";
 
     private final ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
     private final ModConfigSpec spec;
@@ -519,7 +520,7 @@ public class ConfigImpl implements Config {
                 .defineEnum("sortingType", GridSortingTypes.QUANTITY);
             viewType = builder
                 .translation(translationKey("grid.viewType"))
-                .defineEnum("viewType", GridViewType.ALL);
+                .defineEnum(VIEW_TYPE, GridViewType.ALL);
             builder.pop();
         }
 
@@ -1086,7 +1087,7 @@ public class ConfigImpl implements Config {
                 .defineEnum("searchMode", AutocrafterManagerSearchMode.ALL);
             viewType = builder
                 .translation(translationKey("autocrafterManager.viewType"))
-                .defineEnum("viewType", AutocrafterManagerViewType.VISIBLE);
+                .defineEnum(VIEW_TYPE, AutocrafterManagerViewType.VISIBLE);
             builder.pop();
         }
 
@@ -1215,7 +1216,7 @@ public class ConfigImpl implements Config {
                 .defineEnum("groupType", NetworkMonitorGroupType.DEVICE_TYPE);
             viewType = builder
                 .translation(translationKey("networkMonitor.viewType"))
-                .define("viewType", "");
+                .define(VIEW_TYPE, "");
             sortingType = builder
                 .translation(translationKey("networkMonitor.sortingType"))
                 .defineEnum("sortingType", NetworkMonitorSortingType.ENERGY_USAGE);

@@ -79,9 +79,8 @@ public class ExternalStorageNetworkNode extends ConfigurableEnergyNetworkNode
     }
 
     @Override
-    @Nullable
     public PriorityProvider getPriority() {
-        return storage;
+        return storageConfiguration;
     }
 
     private long getStored() {
@@ -120,13 +119,6 @@ public class ExternalStorageNetworkNode extends ConfigurableEnergyNetworkNode
         }
     }
 
-    private void onContentsChanged(final ResourceKey resource, final long change) {
-        if (!hasListeners()) {
-            return;
-        }
-        notifyListeners(new StorageContentsChangedEvent(resource, change, getStored(), 0));
-    }
-
     private class ContentsListener implements ParentComposite {
         @Override
         public void onSourceAddedToChild(final Storage source) {
@@ -146,6 +138,13 @@ public class ExternalStorageNetworkNode extends ConfigurableEnergyNetworkNode
         @Override
         public void removeFromCache(final ResourceKey resource, final long amount) {
             onContentsChanged(resource, -amount);
+        }
+
+        private void onContentsChanged(final ResourceKey resource, final long change) {
+            if (!hasListeners()) {
+                return;
+            }
+            notifyListeners(new StorageContentsChangedEvent(resource, change, getStored(), 0));
         }
     }
 }

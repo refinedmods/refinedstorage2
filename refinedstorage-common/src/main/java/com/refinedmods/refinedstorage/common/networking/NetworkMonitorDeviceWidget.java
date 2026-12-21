@@ -60,10 +60,10 @@ class NetworkMonitorDeviceWidget extends AbstractButton {
     }
 
     private boolean areCoordinatesInRectangle(final double mouseX, final double mouseY) {
-        return mouseX >= (double) this.getX()
-            && mouseY >= (double) this.getY()
-            && mouseX < (double) this.getRight()
-            && mouseY < (double) this.getBottom();
+        return mouseX >= this.getX()
+            && mouseY >= this.getY()
+            && mouseX < this.getRight()
+            && mouseY < this.getBottom();
     }
 
     boolean isSelected() {

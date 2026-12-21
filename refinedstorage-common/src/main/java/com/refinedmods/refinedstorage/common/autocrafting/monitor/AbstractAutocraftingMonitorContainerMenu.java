@@ -22,8 +22,8 @@ import org.jspecify.annotations.Nullable;
 public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractBaseContainerMenu
     implements TaskStatusListener, AutocraftingMonitorWatcher, AutocraftingTaskButton.StateProvider {
     private final Map<TaskId, TaskStatus> statusByTaskId;
+    private final List<TaskStatus.TaskInfo> modifiableTasks;
     private final List<TaskStatus.TaskInfo> tasks;
-    private final List<TaskStatus.TaskInfo> tasksView;
     @Nullable
     private final AutocraftingMonitor autocraftingMonitor;
     private final Player player;
@@ -43,8 +43,8 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
             s -> s.info().id(),
             s -> s
         ));
-        this.tasks = data.statuses().stream().map(TaskStatus::info).collect(Collectors.toList());
-        this.tasksView = Collections.unmodifiableList(tasks);
+        this.modifiableTasks = data.statuses().stream().map(TaskStatus::info).collect(Collectors.toList());
+        this.tasks = Collections.unmodifiableList(modifiableTasks);
         this.currentTaskId = data.statuses().isEmpty() ? null : data.statuses().getFirst().info().id();
         this.autocraftingMonitor = null;
         this.active = data.active();
@@ -57,8 +57,8 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
                                              final AutocraftingMonitor autocraftingMonitor) {
         super(menuType, syncId);
         this.statusByTaskId = Collections.emptyMap();
+        this.modifiableTasks = Collections.emptyList();
         this.tasks = Collections.emptyList();
-        this.tasksView = Collections.emptyList();
         this.currentTaskId = null;
         this.autocraftingMonitor = autocraftingMonitor;
         this.player = player;
@@ -88,7 +88,7 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
     }
 
     List<TaskStatus.TaskInfo> getTasks() {
-        return tasksView;
+        return tasks;
     }
 
     @Override
@@ -131,12 +131,12 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
             return;
         }
         statusByTaskId.remove(id);
-        tasks.removeIf(task -> task.id().equals(id));
+        modifiableTasks.removeIf(task -> task.id().equals(id));
         if (listener != null) {
             listener.taskRemoved(id);
         }
         if (id.equals(currentTaskId)) {
-            this.currentTaskId = tasks.isEmpty() ? null : tasks.getFirst().id();
+            this.currentTaskId = modifiableTasks.isEmpty() ? null : modifiableTasks.getFirst().id();
             loadCurrentTask();
         }
     }
@@ -148,7 +148,7 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
             return;
         }
         statusByTaskId.put(status.info().id(), status);
-        tasks.add(status.info());
+        modifiableTasks.add(status.info());
         if (listener != null) {
             listener.taskAdded(status);
         }

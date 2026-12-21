@@ -39,7 +39,7 @@ public sealed interface NetworkNodeDetailsElement {
                 ArrayList::new,
                 ByteBufCodecs.optional(ResourceCodecs.STREAM_CODEC.map(
                     resource -> resource,
-                    resource -> (PlatformResourceKey) resource
+                    PlatformResourceKey.class::cast
                 ))
             ), Resources::resources,
             Resources::new

@@ -9,7 +9,6 @@ import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDevice
 
 import java.util.Collections;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -26,7 +25,8 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTr
 class NetworkMonitorDevices {
     private final List<NetworkMonitorDeviceGroup> deviceGroups;
     private final List<NetworkMonitorDeviceGroup> deviceGroupsView;
-    private final Map<NetworkMonitorDeviceCategory, Set<NetworkMonitorDevice>> devicesByCategory = new HashMap<>();
+    private final Map<NetworkMonitorDeviceCategory, Set<NetworkMonitorDevice>> devicesByCategory
+        = new EnumMap<>(NetworkMonitorDeviceCategory.class);
     private final Set<NetworkMonitorDeviceGroup> visibleDeviceGroups = new HashSet<>();
     private final Set<NetworkMonitorDeviceCategory> visibleDeviceCategories = new HashSet<>();
     private final Set<NetworkMonitorDevice> visibleDevices = new HashSet<>();
@@ -217,7 +217,7 @@ class NetworkMonitorDevices {
         final NetworkMonitorDeviceCategory deviceCategory = RefinedStorageApi.INSTANCE
             .getNetworkMonitorDeviceCategory(type);
         final boolean visible = deviceFilter.test(deviceCategory, device);
-        final NetworkMonitorDeviceGroup deviceGroup = findOrAddDeviceGroupById(groupId, type, device, visible);
+        final NetworkMonitorDeviceGroup deviceGroup = findOrAddDeviceGroupById(groupId, type, visible);
         deviceGroup.devices().add(device);
         addDeviceToCategoryAndCreateCategoryIfItDoesNotExist(device, deviceCategory, visible);
         if (visible) {
@@ -249,7 +249,6 @@ class NetworkMonitorDevices {
 
     private NetworkMonitorDeviceGroup findOrAddDeviceGroupById(final MonitorNodeTypeId groupId,
                                                                final NetworkMonitorDeviceType type,
-                                                               final NetworkMonitorDevice device,
                                                                final boolean deviceVisible) {
         final NetworkMonitorDeviceGroup deviceGroup = findDeviceGroupById(groupId);
         if (deviceGroup != null) {
