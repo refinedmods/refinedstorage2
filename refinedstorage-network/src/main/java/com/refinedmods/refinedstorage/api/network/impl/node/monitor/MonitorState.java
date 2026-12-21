@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
 
-public class MonitorTracker implements GraphListener {
+public class MonitorState implements GraphListener {
     @Nullable
     private Network network;
     private final Map<MonitorNodeId, TrackedNode> trackedById = new HashMap<>();
@@ -34,7 +34,7 @@ public class MonitorTracker implements GraphListener {
     private final Map<NetworkNodeType, TrackedType> trackedByType = new HashMap<>();
     private final Map<MonitorNodeTypeId, TrackedType> trackedTypeById = new HashMap<>();
     private final Map<MonitorNodeId, Set<NetworkNodeListener>> nodeListeners = new HashMap<>();
-    private final Set<MonitorListener> listeners = new HashSet<>();
+    private final Set<MonitorStateListener> listeners = new HashSet<>();
     private final Set<StorageNetworkNodeDetailsProvider> storageProviders = new HashSet<>();
 
     public void setNetwork(@Nullable final Network newNetwork) {
@@ -54,11 +54,11 @@ public class MonitorTracker implements GraphListener {
         listeners.forEach(listener -> listener.onActiveChanged(newActive));
     }
 
-    public void addListener(final MonitorListener listener) {
+    public void addListener(final MonitorStateListener listener) {
         listeners.add(listener);
     }
 
-    public void removeListener(final MonitorListener listener) {
+    public void removeListener(final MonitorStateListener listener) {
         listeners.remove(listener);
     }
 

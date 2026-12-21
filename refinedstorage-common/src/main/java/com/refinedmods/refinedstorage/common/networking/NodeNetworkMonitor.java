@@ -6,7 +6,7 @@ class NodeNetworkMonitor extends AbstractNetworkMonitor {
     private final MonitorNetworkNode node;
 
     NodeNetworkMonitor(final MonitorNetworkNode node) {
-        super(node.getTracker());
+        super(node.getState());
         this.node = node;
     }
 

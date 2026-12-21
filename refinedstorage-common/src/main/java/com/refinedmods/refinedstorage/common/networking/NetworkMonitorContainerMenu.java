@@ -1,19 +1,14 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
-import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.content.Menus;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
@@ -35,8 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jspecify.annotations.Nullable;
 
-public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener,
-    MonitorListener {
+public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener {
     private final RateLimiter networkStatisticsUpdateRateLimiter = RateLimiter.create(2);
     private final Predicate<Player> stillValid;
     private final NetworkMonitorDevices devices;
@@ -61,7 +55,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     private boolean emptyDeviceCategoryWarningVisible;
     private final NetworkMonitorClientSelection clientSelection = new NetworkMonitorClientSelection();
     @Nullable
-    private NetworkMonitorServerSelection serverSelection;
+    private NetworkMonitorSession session;
 
     public NetworkMonitorContainerMenu(final int syncId, final NetworkMonitorData data) {
         this(Menus.INSTANCE.getNetworkMonitor(), syncId, data);
@@ -106,29 +100,28 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         this.devices = new NetworkMonitorDevices(Collections.emptyList());
         this.player = player;
         this.lastNetworkStatistics = networkMonitor.getNetworkStatistics();
-        networkMonitor.addListener(this);
         this.deviceGroupSorter = createDeviceGroupSorter();
         this.deviceCategorySorter = createDeviceCategorySorter();
         this.deviceSorter = createDeviceSorter();
-        this.serverSelection = new NetworkMonitorServerSelection(networkMonitor, this::sendDetails, this::handleEvent);
+        if (player instanceof ServerPlayer serverPlayer) {
+            this.session = networkMonitor.open(new ServerNetworkMonitorSessionListener(serverPlayer));
+        }
     }
 
     @Override
     public void removed(final Player playerEntity) {
         super.removed(playerEntity);
-        if (serverSelection != null) {
-            serverSelection.removed();
-        }
-        if (networkMonitor != null) {
-            networkMonitor.removeListener(this);
+        if (session != null) {
+            session.close();
+            session = null;
         }
     }
 
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
-        if (serverSelection != null) {
-            serverSelection.tick();
+        if (session != null) {
+            session.tick();
         }
         if (networkMonitor != null
             && player instanceof ServerPlayer serverPlayer
@@ -287,10 +280,9 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     public void updateServerSelection(@Nullable final MonitorNodeId deviceId,
                                       @Nullable final MonitorNodeTypeId deviceGroupId,
                                       @Nullable final NetworkMonitorDeviceCategory deviceCategory) {
-        if (serverSelection == null) {
-            return;
+        if (session != null) {
+            session.select(NetworkMonitorSelector.of(deviceId, deviceGroupId, deviceCategory));
         }
-        serverSelection.setSelectedDevice(deviceId, deviceGroupId, deviceCategory);
     }
 
     void setCurrentDeviceGroup(@Nullable final NetworkMonitorDeviceGroup deviceGroup) {
@@ -336,33 +328,6 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
             && clientSelection.getDeviceCategory() == null
             && clientSelection.getDevice() == null;
         listener.onDetailsChanged(nothingSelected, clientSelection.getDetails());
-    }
-
-    private void sendDetails(@Nullable final MonitorNodeId id, final NetworkNodeDetails details) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            S2CPackets.sendNetworkMonitorDetailsUpdate(serverPlayer, id, details);
-        }
-    }
-
-    private void handleEvent(final MonitorNodeId deviceId, final Object event) {
-        if (!(player instanceof ServerPlayer serverPlayer)) {
-            return;
-        }
-        switch (event) {
-            case StorageContentsChangedEvent(ResourceKey resource, long change, long stored, long capacity) -> {
-                if (resource instanceof PlatformResourceKey platformResource) {
-                    S2CPackets.sendNetworkMonitorDetailsResourceUpdate(serverPlayer, platformResource, change, stored,
-                        capacity);
-                }
-            }
-            case EnergyChangedEvent(long stored, long capacity) ->
-                S2CPackets.sendNetworkMonitorDetailsEnergyUpdate(serverPlayer, stored, capacity);
-            case NetworkNodeDetailsChangedEvent(long energyUsage, boolean newActive) ->
-                S2CPackets.sendNetworkMonitorDeviceUpdated(serverPlayer, deviceId, energyUsage, newActive);
-            default -> {
-                // no op
-            }
-        }
     }
 
     public void updateDevice(final MonitorNodeId deviceId, final long energyUsage, final boolean newActive) {
@@ -414,39 +379,10 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         // no op
     }
 
-    @Override
-    public void onNodeTracked(final MonitorNodeId id, final MonitorNodeTypeId typeId) {
-        if (!(player instanceof ServerPlayer serverPlayer) || networkMonitor == null) {
-            return;
-        }
-        if (serverSelection != null) {
-            serverSelection.onNodeTracked(id, typeId);
-        }
-        final NetworkMonitorDevice device = networkMonitor.getDevice(id);
-        if (device == null) {
-            return;
-        }
-        final NetworkMonitorDeviceType type = networkMonitor.getDeviceType(typeId);
-        if (type == null) {
-            return;
-        }
-        S2CPackets.sendNetworkMonitorDeviceAdded(serverPlayer, typeId, type, device);
-    }
-
     public void addDevice(final MonitorNodeTypeId groupId, final NetworkMonitorDeviceType type,
                           final NetworkMonitorDevice device) {
         devices.addDevice(groupId, type, device);
         updateEmptyDeviceCategoryWarning();
-    }
-
-    @Override
-    public void onNodeUntracked(final MonitorNodeId id) {
-        if (serverSelection != null) {
-            serverSelection.onNodeUntracked(id);
-        }
-        if (player instanceof ServerPlayer serverPlayer) {
-            S2CPackets.sendNetworkMonitorDeviceRemoved(serverPlayer, id);
-        }
     }
 
     public void removeDevice(final MonitorNodeId id) {
@@ -471,12 +407,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         return selectionRemoved;
     }
 
-    @Override
-    public void onActiveChanged(final boolean newActive) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            S2CPackets.sendNetworkMonitorActive(serverPlayer, newActive);
-            return;
-        }
+    public void updateActive(final boolean newActive) {
         this.active = newActive;
         if (!active) {
             clientSelection.update(null, null, null);

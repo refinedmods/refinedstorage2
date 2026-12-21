@@ -7,7 +7,7 @@ import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import org.jspecify.annotations.Nullable;
 
 public class MonitorNetworkNode extends ConfigurableEnergyNetworkNode {
-    private final MonitorTracker tracker = new MonitorTracker();
+    private final MonitorState state = new MonitorState();
 
     public MonitorNetworkNode(final NetworkNodeType type, final long energyUsage) {
         super(type, energyUsage);
@@ -15,17 +15,17 @@ public class MonitorNetworkNode extends ConfigurableEnergyNetworkNode {
 
     @Override
     public void setNetwork(@Nullable final Network newNetwork) {
-        tracker.setNetwork(newNetwork);
+        state.setNetwork(newNetwork);
         super.setNetwork(newNetwork);
     }
 
     @Override
     protected void onActiveChanged(final boolean newActive) {
         super.onActiveChanged(newActive);
-        tracker.activeChanged(newActive);
+        state.activeChanged(newActive);
     }
 
-    public MonitorTracker getTracker() {
-        return tracker;
+    public MonitorState getState() {
+        return state;
     }
 }

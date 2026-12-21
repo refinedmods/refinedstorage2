@@ -2,8 +2,7 @@ package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
-import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorTracker;
+import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorState;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemContext;
 
@@ -15,10 +14,10 @@ class WirelessNetworkMonitor extends AbstractNetworkMonitor {
     private final Network network;
 
     WirelessNetworkMonitor(@Nullable final Network network, final NetworkItemContext context) {
-        super(new MonitorTracker());
+        super(new MonitorState());
         this.network = network;
         this.context = context;
-        this.tracker.setNetwork(network);
+        this.state.setNetwork(network);
     }
 
     @Override
@@ -29,8 +28,7 @@ class WirelessNetworkMonitor extends AbstractNetworkMonitor {
     }
 
     @Override
-    public void removeListener(final MonitorListener monitorListener) {
-        super.removeListener(monitorListener);
-        tracker.setNetwork(null);
+    protected void onSessionClosed() {
+        state.setNetwork(null);
     }
 }

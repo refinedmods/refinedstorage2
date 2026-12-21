@@ -23,7 +23,7 @@ public record NetworkMonitorActivePacket(boolean active) implements CustomPacket
     public static void handle(final NetworkMonitorActivePacket packet, final PacketContext ctx) {
         final AbstractContainerMenu menu = ctx.getPlayer().containerMenu;
         if (menu instanceof NetworkMonitorContainerMenu networkMonitor) {
-            networkMonitor.onActiveChanged(packet.active);
+            networkMonitor.updateActive(packet.active);
         }
     }
 
