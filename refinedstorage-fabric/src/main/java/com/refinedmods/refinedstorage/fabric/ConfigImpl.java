@@ -153,6 +153,9 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
     private WirelessAutocraftingMonitorEntryImpl wirelessAutocraftingMonitor =
         new WirelessAutocraftingMonitorEntryImpl();
 
+    @ConfigEntry.Gui.CollapsibleObject
+    private WirelessNetworkMonitorEntryImpl wirelessNetworkMonitor = new WirelessNetworkMonitorEntryImpl();
+
     public static ConfigImpl get() {
         return AutoConfig.getConfigHolder(ConfigImpl.class).getConfig();
     }
@@ -379,6 +382,11 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
     @Override
     public NetworkMonitorEntry getNetworkMonitor() {
         return networkMonitor;
+    }
+
+    @Override
+    public WirelessNetworkMonitorEntry getWirelessNetworkMonitor() {
+        return wirelessNetworkMonitor;
     }
 
     private static class GridEntryImpl implements GridEntry {
@@ -899,6 +907,23 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
         @Override
         public long getCancelAllEnergyUsage() {
             return cancelAllEnergyUsage;
+        }
+    }
+
+    private static class WirelessNetworkMonitorEntryImpl implements WirelessNetworkMonitorEntry {
+        @ConfigEntry.BoundedDiscrete(min = 1L, max = Long.MAX_VALUE)
+        private long energyCapacity = DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_CAPACITY;
+
+        private long openEnergyUsage = DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_OPEN;
+
+        @Override
+        public long getEnergyCapacity() {
+            return energyCapacity;
+        }
+
+        @Override
+        public long getOpenEnergyUsage() {
+            return openEnergyUsage;
         }
     }
 

@@ -75,6 +75,10 @@ public final class ContentIds {
         "creative_wireless_autocrafting_monitor"
     );
     public static final Identifier NETWORK_MONITOR = createIdentifier("network_monitor");
+    public static final Identifier WIRELESS_NETWORK_MONITOR = createIdentifier("wireless_network_monitor");
+    public static final Identifier CREATIVE_WIRELESS_NETWORK_MONITOR = createIdentifier(
+        "creative_wireless_network_monitor"
+    );
     public static final Identifier DEBUG_STICK = createIdentifier("debug_stick");
 
     private ContentIds() {

@@ -166,5 +166,10 @@ public final class CreativeModeTabItems {
             consumer.accept(Items.INSTANCE.getWirelessAutocraftingMonitor().createAtEnergyCapacity());
             itemConsumer.accept(Items.INSTANCE.getCreativeWirelessAutocraftingMonitor());
         }
+        itemConsumer.accept(Items.INSTANCE.getWirelessNetworkMonitor());
+        if (requireEnergy) {
+            consumer.accept(Items.INSTANCE.getWirelessNetworkMonitor().createAtEnergyCapacity());
+            itemConsumer.accept(Items.INSTANCE.getCreativeWirelessNetworkMonitor());
+        }
     }
 }

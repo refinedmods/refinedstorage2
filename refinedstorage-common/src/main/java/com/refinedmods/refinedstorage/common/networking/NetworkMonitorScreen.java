@@ -133,7 +133,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         searchField.setResponder(this::onSearchTextChanged);
         addWidget(searchField);
 
-        addSideButton(new RedstoneModeSideButtonWidget(menu.getProperty(PropertyTypes.REDSTONE_MODE)));
+        if (menu.hasProperty(PropertyTypes.REDSTONE_MODE)) {
+            addSideButton(new RedstoneModeSideButtonWidget(menu.getProperty(PropertyTypes.REDSTONE_MODE)));
+        }
         addSideButton(new NetworkMonitorGroupTypeSideButtonWidget(getMenu()));
         viewTypeSideButtonWidget = new NetworkMonitorViewTypeSideButtonWidget(getMenu());
         addSideButton(viewTypeSideButtonWidget);

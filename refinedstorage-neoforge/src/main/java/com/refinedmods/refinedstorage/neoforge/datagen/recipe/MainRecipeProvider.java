@@ -99,6 +99,7 @@ public class MainRecipeProvider extends RecipeProvider {
         wirelessTransmitter();
         wirelessGrid();
         wirelessAutocraftingMonitor();
+        wirelessNetworkMonitor();
         silicon();
         enchantedBookUpgrades();
     }
@@ -927,6 +928,20 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .unlockedBy("has_autocrafting_monitor",
                 has(com.refinedmods.refinedstorage.common.content.Tags.AUTOCRAFTING_MONITORS))
+            .save(output);
+    }
+
+    private void wirelessNetworkMonitor() {
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, Items.INSTANCE.getWirelessNetworkMonitor())
+            .pattern("EPE")
+            .pattern("EME")
+            .pattern("EAE")
+            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('P', Tags.Items.ENDER_PEARLS)
+            .define('M', com.refinedmods.refinedstorage.common.content.Tags.NETWORK_MONITORS)
+            .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
+            .unlockedBy("has_network_monitor",
+                has(com.refinedmods.refinedstorage.common.content.Tags.NETWORK_MONITORS))
             .save(output);
     }
 

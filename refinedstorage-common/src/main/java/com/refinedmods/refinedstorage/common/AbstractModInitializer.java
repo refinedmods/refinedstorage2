@@ -98,6 +98,7 @@ import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
 import com.refinedmods.refinedstorage.common.networking.RangeUpgradeWirelessTransmitterRangeModifier;
 import com.refinedmods.refinedstorage.common.networking.RelayBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.RelayContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterData;
@@ -887,6 +888,13 @@ public abstract class AbstractModInitializer {
             ContentIds.NETWORK_MONITOR,
             () -> extendedMenuTypeFactory.create((syncId, inv, data) -> new NetworkMonitorContainerMenu(syncId, data),
                 NetworkMonitorData.STREAM_CODEC)
+        ));
+        Menus.INSTANCE.setWirelessNetworkMonitor(callback.register(
+            ContentIds.WIRELESS_NETWORK_MONITOR,
+            () -> extendedMenuTypeFactory.create(
+                (syncId, inv, data) -> new WirelessNetworkMonitorContainerMenu(syncId, data),
+                NetworkMonitorData.STREAM_CODEC
+            )
         ));
     }
 

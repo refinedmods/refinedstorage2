@@ -370,6 +370,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             InputConstants.UNKNOWN.getValue(),
             category
         )));
+        KeyMappings.INSTANCE.setOpenWirelessNetworkMonitor(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            ContentNames.OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            category
+        )));
         ClientTickEvents.END_CLIENT_TICK.register(client -> handleInputEvents());
     }
 

@@ -21,6 +21,7 @@ import com.refinedmods.refinedstorage.common.content.RegistryCallback;
 import com.refinedmods.refinedstorage.common.controller.ControllerBlockItem;
 import com.refinedmods.refinedstorage.common.grid.WirelessGridItem;
 import com.refinedmods.refinedstorage.common.iface.InterfaceBlockEntity;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorItem;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
@@ -185,12 +186,14 @@ import team.reborn.energy.api.EnergyStorage;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_PORTABLE_GRID;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_AUTOCRAFTING_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_GRID;
+import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_NETWORK_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.FALLBACK_SECURITY_CARD;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.PORTABLE_GRID;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.REGULATOR_UPGRADE;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.SECURITY_CARD;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_AUTOCRAFTING_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_GRID;
+import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_NETWORK_MONITOR;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.fabric.support.resource.VariantUtil.toFluidVariant;
 import static com.refinedmods.refinedstorage.fabric.support.resource.VariantUtil.toItemVariant;
@@ -478,6 +481,30 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         Items.INSTANCE.setCreativeWirelessAutocraftingMonitor(callback.register(
             CREATIVE_WIRELESS_AUTOCRAFTING_MONITOR,
             () -> new WirelessAutocraftingMonitorItem(true) {
+                @Override
+                public boolean allowComponentsUpdateAnimation(final Player player,
+                                                              final InteractionHand hand,
+                                                              final ItemStack oldStack,
+                                                              final ItemStack newStack) {
+                    return AbstractModInitializer.allowComponentsUpdateAnimation(oldStack, newStack);
+                }
+            }
+        ));
+        Items.INSTANCE.setWirelessNetworkMonitor(callback.register(
+            WIRELESS_NETWORK_MONITOR,
+            () -> new WirelessNetworkMonitorItem(false) {
+                @Override
+                public boolean allowComponentsUpdateAnimation(final Player player,
+                                                              final InteractionHand hand,
+                                                              final ItemStack oldStack,
+                                                              final ItemStack newStack) {
+                    return AbstractModInitializer.allowComponentsUpdateAnimation(oldStack, newStack);
+                }
+            }
+        ));
+        Items.INSTANCE.setCreativeWirelessNetworkMonitor(callback.register(
+            CREATIVE_WIRELESS_NETWORK_MONITOR,
+            () -> new WirelessNetworkMonitorItem(true) {
                 @Override
                 public boolean allowComponentsUpdateAnimation(final Player player,
                                                               final InteractionHand hand,
@@ -1024,6 +1051,9 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         EnergyStorage.ITEM.registerForItems((stack, context) -> new EnergyStorageAdapter(
             WirelessAutocraftingMonitorItem.createEnergyStorage(stack,
                 new ContainerItemContextEnergyItemContext(context))), Items.INSTANCE.getWirelessAutocraftingMonitor());
+        EnergyStorage.ITEM.registerForItems((stack, context) -> new EnergyStorageAdapter(
+            WirelessNetworkMonitorItem.createEnergyStorage(stack,
+                new ContainerItemContextEnergyItemContext(context))), Items.INSTANCE.getWirelessNetworkMonitor());
     }
 
     private void registerTickHandler() {

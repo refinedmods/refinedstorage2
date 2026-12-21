@@ -72,6 +72,7 @@ public class ConfigImpl implements Config {
     private final SimpleEnergyUsageEntry autocraftingMonitor;
     private final WirelessAutocraftingMonitorEntryImpl wirelessAutocraftingMonitor;
     private final NetworkMonitorEntryImpl networkMonitor;
+    private final WirelessNetworkMonitorEntryImpl wirelessNetworkMonitor;
 
     public ConfigImpl() {
         screenSize = builder
@@ -139,6 +140,7 @@ public class ConfigImpl implements Config {
         );
         wirelessAutocraftingMonitor = new WirelessAutocraftingMonitorEntryImpl();
         networkMonitor = new NetworkMonitorEntryImpl();
+        wirelessNetworkMonitor = new WirelessNetworkMonitorEntryImpl();
         spec = builder.build();
     }
 
@@ -376,6 +378,11 @@ public class ConfigImpl implements Config {
     @Override
     public NetworkMonitorEntry getNetworkMonitor() {
         return networkMonitor;
+    }
+
+    @Override
+    public WirelessNetworkMonitorEntry getWirelessNetworkMonitor() {
+        return wirelessNetworkMonitor;
     }
 
     private static String translationKey(final String value) {
@@ -1160,6 +1167,34 @@ public class ConfigImpl implements Config {
         @Override
         public long getCancelAllEnergyUsage() {
             return cancelAllEnergyUsage.get();
+        }
+    }
+
+    private class WirelessNetworkMonitorEntryImpl implements WirelessNetworkMonitorEntry {
+        private final ModConfigSpec.LongValue energyCapacity;
+        private final ModConfigSpec.LongValue openEnergyUsage;
+
+        WirelessNetworkMonitorEntryImpl() {
+            builder.translation(translationKey("wirelessNetworkMonitor")).push("wirelessNetworkMonitor");
+            energyCapacity = builder
+                .translation(translationKey("wirelessNetworkMonitor." + ENERGY_CAPACITY))
+                .defineInRange(ENERGY_CAPACITY, DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_CAPACITY, 1,
+                    Long.MAX_VALUE);
+            openEnergyUsage = builder
+                .translation(translationKey("wirelessNetworkMonitor.openEnergyUsage"))
+                .defineInRange(OPEN_ENERGY_USAGE, DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_OPEN, 0,
+                    Long.MAX_VALUE);
+            builder.pop();
+        }
+
+        @Override
+        public long getEnergyCapacity() {
+            return energyCapacity.get();
+        }
+
+        @Override
+        public long getOpenEnergyUsage() {
+            return openEnergyUsage.get();
         }
     }
 

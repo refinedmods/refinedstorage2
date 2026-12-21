@@ -137,6 +137,7 @@ public abstract class AbstractClientModInitializer {
         registration.register(Menus.INSTANCE.getAutocraftingMonitor(), AutocraftingMonitorScreen::new);
         registration.register(Menus.INSTANCE.getWirelessAutocraftingMonitor(), AutocraftingMonitorScreen::new);
         registration.register(Menus.INSTANCE.getNetworkMonitor(), NetworkMonitorScreen::new);
+        registration.register(Menus.INSTANCE.getWirelessNetworkMonitor(), NetworkMonitorScreen::new);
     }
 
     protected static void registerAlternativeGridHints() {
@@ -177,6 +178,14 @@ public abstract class AbstractClientModInitializer {
                 player,
                 Items.INSTANCE.getWirelessAutocraftingMonitor(),
                 Items.INSTANCE.getCreativeWirelessAutocraftingMonitor()
+            );
+        }
+        final KeyMapping openWirelessNetworkMonitor = KeyMappings.INSTANCE.getOpenWirelessNetworkMonitor();
+        while (openWirelessNetworkMonitor != null && openWirelessNetworkMonitor.consumeClick()) {
+            RefinedStorageApi.INSTANCE.usePlayerSlotReferencedItem(
+                player,
+                Items.INSTANCE.getWirelessNetworkMonitor(),
+                Items.INSTANCE.getCreativeWirelessNetworkMonitor()
             );
         }
     }

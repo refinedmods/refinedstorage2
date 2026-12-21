@@ -287,6 +287,9 @@ public class ModelProviders extends ModelProvider {
         registerNetworkBound(itemModels, "wireless_autocrafting_monitor",
             Items.INSTANCE.getWirelessAutocraftingMonitor(),
             Items.INSTANCE.getCreativeWirelessAutocraftingMonitor());
+        registerNetworkBound(itemModels, "wireless_network_monitor",
+            Items.INSTANCE.getWirelessNetworkMonitor(),
+            Items.INSTANCE.getCreativeWirelessNetworkMonitor());
         registerSimpleItems(itemModels);
     }
 

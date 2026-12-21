@@ -30,8 +30,8 @@ import java.util.function.Predicate;
 import com.google.common.util.concurrent.RateLimiter;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
 import org.jspecify.annotations.Nullable;
 
 public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener,
@@ -42,7 +42,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     @Nullable
     private NetworkMonitorListener listener;
     @Nullable
-    private NetworkMonitorBlockEntity networkMonitor;
+    private NetworkMonitor networkMonitor;
     @Nullable
     private Player player;
     private NetworkMonitorNetworkStatistics lastNetworkStatistics;
@@ -63,9 +63,28 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     private NetworkMonitorServerSelection serverSelection;
 
     public NetworkMonitorContainerMenu(final int syncId, final NetworkMonitorData data) {
-        super(Menus.INSTANCE.getNetworkMonitor(), syncId);
-        this.stillValid = p -> true;
+        this(Menus.INSTANCE.getNetworkMonitor(), syncId, data);
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
+    }
+
+    NetworkMonitorContainerMenu(final int syncId,
+                                final Player player,
+                                final NetworkMonitorBlockEntity blockEntity,
+                                final NetworkMonitor networkMonitor) {
+        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, networkMonitor,
+            p -> Container.stillValidBlockEntity(blockEntity, p));
+        registerProperty(new ServerProperty<>(
+            PropertyTypes.REDSTONE_MODE,
+            blockEntity::getRedstoneMode,
+            blockEntity::setRedstoneMode
+        ));
+    }
+
+    NetworkMonitorContainerMenu(final MenuType<?> menuType,
+                                final int syncId,
+                                final NetworkMonitorData data) {
+        super(menuType, syncId);
+        this.stillValid = p -> true;
         this.devices = new NetworkMonitorDevices(data.deviceGroups());
         updateEmptyDeviceCategoryWarning();
         this.active = data.active();
@@ -73,20 +92,17 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         updateSorters();
     }
 
-    public NetworkMonitorContainerMenu(final int syncId,
-                                       final Inventory playerInventory,
-                                       final NetworkMonitorBlockEntity networkMonitor) {
-        super(Menus.INSTANCE.getNetworkMonitor(), syncId);
-        this.stillValid = p -> Container.stillValidBlockEntity(networkMonitor, p);
+    NetworkMonitorContainerMenu(final MenuType<?> menuType,
+                                final int syncId,
+                                final Player player,
+                                final NetworkMonitor networkMonitor,
+                                final Predicate<Player> stillValid) {
+        super(menuType, syncId);
+        this.stillValid = stillValid;
         this.networkMonitor = networkMonitor;
         this.devices = new NetworkMonitorDevices(Collections.emptyList());
-        this.player = playerInventory.player;
+        this.player = player;
         this.lastNetworkStatistics = networkMonitor.getNetworkStatistics();
-        registerProperty(new ServerProperty<>(
-            PropertyTypes.REDSTONE_MODE,
-            networkMonitor::getRedstoneMode,
-            networkMonitor::setRedstoneMode
-        ));
         networkMonitor.addListener(this);
         updateSorters();
         this.serverSelection = new NetworkMonitorServerSelection(networkMonitor, this::sendDetails, this::handleEvent);
@@ -95,11 +111,11 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     @Override
     public void removed(final Player playerEntity) {
         super.removed(playerEntity);
-        if (networkMonitor != null) {
-            networkMonitor.removeListener(this);
-        }
         if (serverSelection != null) {
             serverSelection.removed();
+        }
+        if (networkMonitor != null) {
+            networkMonitor.removeListener(this);
         }
     }
 

@@ -106,6 +106,8 @@ public interface Config {
 
     NetworkMonitorEntry getNetworkMonitor();
 
+    WirelessNetworkMonitorEntry getWirelessNetworkMonitor();
+
     interface SimpleEnergyUsageEntry {
         long getEnergyUsage();
     }
@@ -260,6 +262,12 @@ public interface Config {
         long getCancelEnergyUsage();
 
         long getCancelAllEnergyUsage();
+    }
+
+    interface WirelessNetworkMonitorEntry {
+        long getEnergyCapacity();
+
+        long getOpenEnergyUsage();
     }
 
     interface NetworkMonitorEntry extends SimpleEnergyUsageEntry {

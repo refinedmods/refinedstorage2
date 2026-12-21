@@ -55,6 +55,14 @@ public final class ContentNames {
         "creative_wireless_autocrafting_monitor"
     );
     public static final MutableComponent NETWORK_MONITOR = name("network_monitor");
+    public static final MutableComponent WIRELESS_NETWORK_MONITOR = createTranslation(
+        "item",
+        "wireless_network_monitor"
+    );
+    public static final MutableComponent CREATIVE_WIRELESS_NETWORK_MONITOR = createTranslation(
+        "item",
+        "creative_wireless_network_monitor"
+    );
 
     public static final String CLEAR_CRAFTING_MATRIX_TO_NETWORK_TRANSLATION_KEY =
         createTranslationKey("key", "clear_crafting_grid_matrix_to_network");
@@ -66,6 +74,10 @@ public final class ContentNames {
     public static final String OPEN_WIRELESS_AUTOCRAFTING_MONITOR_TRANSLATION_KEY = createTranslationKey(
         "key",
         "open_wireless_autocrafting_monitor"
+    );
+    public static final String OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY = createTranslationKey(
+        "key",
+        "open_wireless_network_monitor"
     );
 
     private ContentNames() {

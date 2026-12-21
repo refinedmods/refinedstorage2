@@ -19,13 +19,13 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
 
 class NetworkMonitorServerSelection {
-    private final NetworkMonitorBlockEntity networkMonitor;
+    private final NetworkMonitor networkMonitor;
     private final BiConsumer<@Nullable MonitorNodeId, NetworkNodeDetails> detailsListener;
     private final BiConsumer<MonitorNodeId, Object> nodeEventListener;
     @Nullable
     private Selection selection;
 
-    NetworkMonitorServerSelection(final NetworkMonitorBlockEntity networkMonitor,
+    NetworkMonitorServerSelection(final NetworkMonitor networkMonitor,
                                   final BiConsumer<@Nullable MonitorNodeId, NetworkNodeDetails> detailsListener,
                                   final BiConsumer<MonitorNodeId, Object> nodeEventListener) {
         this.networkMonitor = networkMonitor;

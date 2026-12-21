@@ -184,6 +184,15 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
         );
         e.register(openWirelessAutocraftingMonitor);
         KeyMappings.INSTANCE.setOpenWirelessAutocraftingMonitor(openWirelessAutocraftingMonitor);
+
+        final KeyMapping openWirelessNetworkMonitor = new KeyMapping(
+            ContentNames.OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY,
+            KeyConflictContext.IN_GAME,
+            InputConstants.UNKNOWN,
+            category
+        );
+        e.register(openWirelessNetworkMonitor);
+        KeyMappings.INSTANCE.setOpenWirelessNetworkMonitor(openWirelessNetworkMonitor);
     }
 
     private static void registerBlockEntityRenderer() {

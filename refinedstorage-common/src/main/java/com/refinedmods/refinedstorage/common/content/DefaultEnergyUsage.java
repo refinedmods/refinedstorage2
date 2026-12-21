@@ -74,6 +74,9 @@ public final class DefaultEnergyUsage {
     public static final long WIRELESS_AUTOCRAFTING_MONITOR_CANCEL = 5;
     public static final long WIRELESS_AUTOCRAFTING_MONITOR_CANCEL_ALL = 5;
 
+    public static final long WIRELESS_NETWORK_MONITOR_CAPACITY = 1000;
+    public static final long WIRELESS_NETWORK_MONITOR_OPEN = 5;
+
     private DefaultEnergyUsage() {
     }
 }

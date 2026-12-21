@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.common.controller.ControllerBlockItem;
 import com.refinedmods.refinedstorage.common.controller.CreativeControllerBlockItem;
 import com.refinedmods.refinedstorage.common.grid.WirelessGridItem;
 import com.refinedmods.refinedstorage.common.misc.ProcessorItem;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorItem;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
@@ -111,6 +112,10 @@ public final class Items {
     private Supplier<WirelessAutocraftingMonitorItem> wirelessAutocraftingMonitor;
     @Nullable
     private Supplier<WirelessAutocraftingMonitorItem> creativeWirelessAutocraftingMonitor;
+    @Nullable
+    private Supplier<WirelessNetworkMonitorItem> wirelessNetworkMonitor;
+    @Nullable
+    private Supplier<WirelessNetworkMonitorItem> creativeWirelessNetworkMonitor;
     @Nullable
     private Supplier<Item> debugStick;
 
@@ -499,6 +504,22 @@ public final class Items {
 
     public void setCreativeWirelessAutocraftingMonitor(final Supplier<WirelessAutocraftingMonitorItem> supplier) {
         this.creativeWirelessAutocraftingMonitor = supplier;
+    }
+
+    public WirelessNetworkMonitorItem getWirelessNetworkMonitor() {
+        return requireNonNull(wirelessNetworkMonitor).get();
+    }
+
+    public void setWirelessNetworkMonitor(final Supplier<WirelessNetworkMonitorItem> supplier) {
+        this.wirelessNetworkMonitor = supplier;
+    }
+
+    public WirelessNetworkMonitorItem getCreativeWirelessNetworkMonitor() {
+        return requireNonNull(creativeWirelessNetworkMonitor).get();
+    }
+
+    public void setCreativeWirelessNetworkMonitor(final Supplier<WirelessNetworkMonitorItem> supplier) {
+        this.creativeWirelessNetworkMonitor = supplier;
     }
 
     public Item getDebugStick() {
