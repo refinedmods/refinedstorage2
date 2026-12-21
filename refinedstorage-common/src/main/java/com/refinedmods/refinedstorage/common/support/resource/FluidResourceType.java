@@ -33,7 +33,7 @@ class FluidResourceType implements ResourceType {
         return new GridOperationsImpl(
             rootStorage,
             actor,
-            fluidResource -> Long.MAX_VALUE,
+            _ -> Long.MAX_VALUE,
             Platform.INSTANCE.getBucketAmount()
         );
     }

@@ -97,11 +97,11 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
             TASKS_HEIGHT
         ));
         final int cancelButtonsY = topPos + 204;
-        cancelButton = addRenderableWidget(Button.builder(CANCEL, button -> getMenu().cancelCurrentTask())
+        cancelButton = addRenderableWidget(Button.builder(CANCEL, _ -> getMenu().cancelCurrentTask())
             .pos(leftPos + 7, cancelButtonsY)
             .size(font.width(CANCEL) + 14, 20).build());
         cancelButton.active = false;
-        cancelAllButton = addRenderableWidget(Button.builder(CANCEL_ALL, button -> getMenu().cancelAllTasks())
+        cancelAllButton = addRenderableWidget(Button.builder(CANCEL_ALL, _ -> getMenu().cancelAllTasks())
             .pos(cancelButton.getX() + cancelButton.getWidth() + 4, cancelButtonsY)
             .size(font.width(CANCEL_ALL) + 14, 20).build());
         cancelAllButton.active = false;
@@ -124,7 +124,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
             ScrollbarWidget.Type.NORMAL,
             168
         );
-        taskButtonsScrollbar.setListener(value -> {
+        taskButtonsScrollbar.setListener(_ -> {
             final int scrollOffset = taskButtonsScrollbar.isSmoothScrolling()
                 ? (int) taskButtonsScrollbar.getOffset()
                 : (int) taskButtonsScrollbar.getOffset() * TASK_BUTTON_HEIGHT;

@@ -76,7 +76,7 @@ class PendingGridUpdates {
         } else if (resourceType == FluidResource.class) {
             return fluidRateLimiter;
         } else {
-            return otherRateLimiters.computeIfAbsent(resourceType, k -> createRateLimiter());
+            return otherRateLimiters.computeIfAbsent(resourceType, _ -> createRateLimiter());
         }
     }
 

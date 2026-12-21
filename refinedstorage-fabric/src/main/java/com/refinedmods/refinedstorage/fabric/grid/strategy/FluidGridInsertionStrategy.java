@@ -51,7 +51,7 @@ public class FluidGridInsertionStrategy implements GridInsertionStrategy {
             return false;
         }
         final FluidResource fluidResource = ofFluidVariant(extractableResource);
-        gridOperations.insert(fluidResource, insertMode, (resource, amount, action, source) -> {
+        gridOperations.insert(fluidResource, insertMode, (resource, amount, action, _) -> {
             if (!(resource instanceof FluidResource fluidResource2)) {
                 return 0;
             }
@@ -90,7 +90,7 @@ public class FluidGridInsertionStrategy implements GridInsertionStrategy {
             return false;
         }
         final FluidResource fluidResource = ofFluidVariant(extractableResource);
-        gridOperations.insert(fluidResource, GridInsertMode.ENTIRE_RESOURCE, (resource, amount, action, source) -> {
+        gridOperations.insert(fluidResource, GridInsertMode.ENTIRE_RESOURCE, (resource, amount, action, _) -> {
             if (!(resource instanceof FluidResource fluidResource2)) {
                 return 0;
             }

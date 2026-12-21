@@ -717,8 +717,8 @@ class ExternalStorageNetworkNodeTest {
         sut.detectChanges();
 
         // Act & assert
-        assertThat(sut.getStored(s -> true)).isZero();
-        assertThat(sut.getCapacity(s -> true)).isZero();
+        assertThat(sut.getStored(_ -> true)).isZero();
+        assertThat(sut.getCapacity(_ -> true)).isZero();
     }
 
     @Test

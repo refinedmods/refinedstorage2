@@ -22,7 +22,7 @@ public class ExportingIndicators {
     public ExportingIndicators(final List<ExportingIndicator> indicators) {
         this.filterContainer = null;
         this.indicators = indicators;
-        this.indicatorProvider = i -> ExportingIndicator.NONE;
+        this.indicatorProvider = _ -> ExportingIndicator.NONE;
         this.includeEmptySlots = false;
     }
 

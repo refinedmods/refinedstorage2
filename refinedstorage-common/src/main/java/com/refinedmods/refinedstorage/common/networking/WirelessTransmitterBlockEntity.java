@@ -46,7 +46,7 @@ public class WirelessTransmitterBlockEntity
         ));
         this.upgradeContainer = new UpgradeContainer(
             UpgradeDestinations.WIRELESS_TRANSMITTER,
-            (c, upgradeEnergyUsage) -> {
+            (_, upgradeEnergyUsage) -> {
                 final long baseUsage = Platform.INSTANCE.getConfig().getWirelessTransmitter().getEnergyUsage();
                 mainNetworkNode.setEnergyUsage(baseUsage + upgradeEnergyUsage);
             },

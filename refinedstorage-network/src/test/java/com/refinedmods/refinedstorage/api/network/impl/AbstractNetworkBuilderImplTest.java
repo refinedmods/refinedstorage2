@@ -29,7 +29,7 @@ abstract class AbstractNetworkBuilderImplTest {
         componentMapFactory = NetworkTestFixtures.NETWORK_COMPONENT_MAP_FACTORY.copy();
         componentMapFactory.addFactory(
             InterceptingNetworkComponent.class,
-            network -> new InterceptingNetworkComponent()
+            _ -> new InterceptingNetworkComponent()
         );
         sut = new NetworkBuilderImpl(new NetworkFactory(componentMapFactory));
     }
@@ -39,7 +39,7 @@ abstract class AbstractNetworkBuilderImplTest {
     }
 
     protected NetworkNodeContainer createContainerWithNetwork() {
-        return createContainerWithNetwork(container -> new NetworkImpl(componentMapFactory));
+        return createContainerWithNetwork(_ -> new NetworkImpl(componentMapFactory));
     }
 
     protected static NetworkNodeContainer createContainerWithNetwork(

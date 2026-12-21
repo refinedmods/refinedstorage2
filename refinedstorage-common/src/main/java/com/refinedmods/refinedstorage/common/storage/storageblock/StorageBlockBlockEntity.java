@@ -156,7 +156,7 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
         LOGGER.debug("Updating storage ID from {} to {}. Removing old storage", storageId, newStorageId);
         final StorageRepository storageRepository = RefinedStorageApi.INSTANCE.getStorageRepository(level);
         storageRepository.removeIfEmpty(storageId).ifPresentOrElse(
-            storage -> LOGGER.debug("Storage {} successfully removed", storageId),
+            _ -> LOGGER.debug("Storage {} successfully removed", storageId),
             () -> LOGGER.warn("Storage {} could not be removed", storageId)
         );
     }

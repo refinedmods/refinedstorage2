@@ -1013,8 +1013,8 @@ class StorageNetworkNodeTest {
     @Test
     void shouldReturnZeroCapacityAndStoredWithFilterWhenNoStoragesArePresent() {
         // Act & assert
-        assertThat(sut.getCapacity(storage -> true)).isZero();
-        assertThat(sut.getStored(storage -> true)).isZero();
+        assertThat(sut.getCapacity(_ -> true)).isZero();
+        assertThat(sut.getStored(_ -> true)).isZero();
     }
 
     @Test
@@ -1036,8 +1036,8 @@ class StorageNetworkNodeTest {
         sut.setProvider(provider);
 
         // Assert
-        assertThat(sut.getCapacity(storage -> true)).isEqualTo(150);
-        assertThat(sut.getStored(storage -> true)).isEqualTo(50);
+        assertThat(sut.getCapacity(_ -> true)).isEqualTo(150);
+        assertThat(sut.getStored(_ -> true)).isEqualTo(50);
     }
 
     @Test
@@ -1070,8 +1070,8 @@ class StorageNetworkNodeTest {
         sut.setProvider(provider);
 
         // Assert
-        assertThat(sut.getCapacity(storage -> false)).isZero();
-        assertThat(sut.getStored(storage -> false)).isZero();
+        assertThat(sut.getCapacity(_ -> false)).isZero();
+        assertThat(sut.getStored(_ -> false)).isZero();
     }
 
     @Test
@@ -1085,8 +1085,8 @@ class StorageNetworkNodeTest {
         sut.setProvider(provider);
 
         // Assert
-        assertThat(sut.getCapacity(storage -> true)).isZero();
-        assertThat(sut.getStored(storage -> true)).isZero();
+        assertThat(sut.getCapacity(_ -> true)).isZero();
+        assertThat(sut.getStored(_ -> true)).isZero();
     }
 
     private void initializeAndActivate() {

@@ -130,7 +130,7 @@ public class AutocrafterScreen extends AbstractBaseScreen<AutocrafterContainerMe
         nameField.setCanLoseFocus(false);
         addWidget(nameField);
 
-        editButton = addRenderableWidget(Button.builder(EDIT, button -> setEditName(true))
+        editButton = addRenderableWidget(Button.builder(EDIT, _ -> setEditName(true))
             .pos(getEditButtonX(), topPos + titleLabelY - 3)
             .size(getEditButtonWidth(), 14)
             .build());

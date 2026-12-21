@@ -29,7 +29,7 @@ public final class FluidDiskDriveTest {
 
     @MinecraftIntegrationTest
     public static void shouldInsert(final GameTestHelper helper) {
-        preparePlot(helper, false, (diskDrive, pos, sequence) -> {
+        preparePlot(helper, false, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network ->
                 insert(helper, network, WATER, Platform.INSTANCE.getBucketAmount() * 2)));
@@ -187,7 +187,7 @@ public final class FluidDiskDriveTest {
 
     @MinecraftIntegrationTest
     public static void shouldExtract(final GameTestHelper helper) {
-        preparePlot(helper, false, (diskDrive, pos, sequence) -> {
+        preparePlot(helper, false, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, WATER, Platform.INSTANCE.getBucketAmount() * 16);

@@ -68,7 +68,7 @@ public abstract class AbstractExporterBlockEntity extends AbstractCableLikeBlock
                 Platform.INSTANCE.getConfig().getExporter().getEnergyUsage()
             )
         );
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.EXPORTER, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.EXPORTER, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getExporter().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             if (level instanceof ServerLevel serverLevel) {

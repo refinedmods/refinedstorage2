@@ -22,7 +22,7 @@ public class ExporterTransferStrategyImpl implements ExporterTransferStrategy {
 
     public ExporterTransferStrategyImpl(final InsertableStorage destination,
                                         final ToLongFunction<ResourceKey> transferQuotaProvider) {
-        this(destination, transferQuotaProvider, (rootStorage, resource) -> Collections.singletonList(resource));
+        this(destination, transferQuotaProvider, (_, resource) -> Collections.singletonList(resource));
     }
 
     public ExporterTransferStrategyImpl(final InsertableStorage destination,

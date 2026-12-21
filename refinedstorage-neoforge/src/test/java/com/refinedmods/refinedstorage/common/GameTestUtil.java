@@ -349,7 +349,7 @@ public final class GameTestUtil {
                                                            final BlockPos pos,
                                                            final ResourceAmount... expected) {
         final ResourceList expectedList = toResourceList(expected);
-        return networkIsAvailable(helper, pos, network -> {
+        return networkIsAvailable(helper, pos, _ -> {
             final var diskDrive = helper.getBlockEntity(pos, AbstractDiskDriveBlockEntity.class);
             final DiskInventory diskInventory = (DiskInventory) diskDrive.getDiskInventory();
             final MutableResourceList given = MutableResourceListImpl.create();
@@ -375,7 +375,7 @@ public final class GameTestUtil {
                                                            final BlockPos pos,
                                                            final ResourceAmount... expected) {
         final ResourceList expectedList = toResourceList(expected);
-        return networkIsAvailable(helper, pos, network -> {
+        return networkIsAvailable(helper, pos, _ -> {
             final var storageBlock = helper.getBlockEntity(pos, StorageBlockBlockEntity.class);
             final MutableResourceList given = MutableResourceListImpl.create();
 

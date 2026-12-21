@@ -38,7 +38,7 @@ class PriorityNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
         // Arrange
         final Network originalNetwork = new NetworkImpl(componentMapFactory);
         final NetworkSide master = createNetworkSide(MASTER, () -> originalNetwork);
-        final NetworkNodeContainer connector = createContainerWithNetwork(container -> originalNetwork);
+        final NetworkNodeContainer connector = createContainerWithNetwork(_ -> originalNetwork);
         final NetworkSide slave = createNetworkSide(SLAVE, () -> originalNetwork);
         clearInvocations(master.watcher);
 
@@ -129,17 +129,17 @@ class PriorityNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
             0, 0, 1);
         final StorageImpl storage = new StorageImpl();
         storage.insert(side, 10, Action.EXECUTE, ActorFixture.INSTANCE);
-        nodeA.setProvider(index -> Optional.of(storage));
+        nodeA.setProvider(_ -> Optional.of(storage));
         final NetworkNodeContainer a = createContainerWithNetwork(
             nodeA,
-            container -> networkFactory.get(),
+            _ -> networkFactory.get(),
             0
         );
         nodeA.setActive(true);
         final GridNetworkNode nodeB = new GridNetworkNode(GridNetworkNodeFactory.TYPE, 0);
         final NetworkNodeContainer b = createContainerWithNetwork(
             nodeB,
-            container -> a.getNode().getNetwork(),
+            _ -> a.getNode().getNetwork(),
             NetworkNodeContainerPriorities.GRID
         );
         final GridWatcher watcher = mock(GridWatcher.class, "watcher for " + side.name());

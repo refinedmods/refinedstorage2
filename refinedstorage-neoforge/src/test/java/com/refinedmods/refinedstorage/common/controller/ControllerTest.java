@@ -20,7 +20,7 @@ public final class ControllerTest {
     public static void shouldConsumeEnergy(final GameTestHelper helper) {
         preparePlot(helper, false, (controller, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -54,7 +54,7 @@ public final class ControllerTest {
             // Arrange
             final EnergyStorage energyStorage = controller.getEnergyStorage();
 
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Assert

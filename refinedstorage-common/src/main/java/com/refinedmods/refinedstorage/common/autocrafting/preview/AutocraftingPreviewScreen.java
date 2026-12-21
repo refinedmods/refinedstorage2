@@ -236,7 +236,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             leftPos + imageWidth - 6 - ImageButton.BUTTON_SIZE,
             topPos + 97 - ImageButton.BUTTON_SIZE,
             ZOOM_ICON,
-            btn -> zoom()
+            _ -> zoom()
         );
         zoomButton.setTooltip(Tooltip.create(ZOOM));
         zoomButton.active = false;
@@ -262,7 +262,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CheckboxWidget.Size.SMALL
         );
         notifyCheckbox.setHelpTooltip(NOTIFY_HELP);
-        notifyCheckbox.setOnPressed((checkbox, notify) -> menu.setNotify(notify));
+        notifyCheckbox.setOnPressed((_, notify) -> menu.setNotify(notify));
         addRenderableWidget(notifyCheckbox);
 
         getExclusionZones().add(new Rect2i(
@@ -319,7 +319,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             ScrollbarWidget.Type.NORMAL,
             96
         );
-        requestButtonsScrollbar.setListener(value -> {
+        requestButtonsScrollbar.setListener(_ -> {
             final int scrollOffset = requestButtonsScrollbar.isSmoothScrolling()
                 ? (int) requestButtonsScrollbar.getOffset()
                 : (int) requestButtonsScrollbar.getOffset() * REQUEST_BUTTON_HEIGHT;

@@ -30,7 +30,7 @@ public final class DestructorTest {
 
     @MinecraftIntegrationTest
     public static void shouldBreakBlock(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (destructor, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, DIRT, 10);

@@ -52,7 +52,7 @@ public class ItemGridScrollingStrategy implements GridScrollingStrategy {
 
     private void handleInventoryToGridScroll(final ItemResource itemResource,
                                              final Storage<ItemVariant> sourceStorage) {
-        gridOperations.insert(itemResource, GridInsertMode.SINGLE_RESOURCE, (resource, amount, action, source) -> {
+        gridOperations.insert(itemResource, GridInsertMode.SINGLE_RESOURCE, (resource, amount, action, _) -> {
             if (!(resource instanceof ItemResource itemResource2)) {
                 return 0;
             }
@@ -69,7 +69,7 @@ public class ItemGridScrollingStrategy implements GridScrollingStrategy {
 
     private void handleGridToInventoryScroll(final ItemResource itemResource,
                                              final Storage<ItemVariant> destinationStorage) {
-        gridOperations.extract(itemResource, GridExtractMode.SINGLE_RESOURCE, (resource, amount, action, source) -> {
+        gridOperations.extract(itemResource, GridExtractMode.SINGLE_RESOURCE, (resource, amount, action, _) -> {
             if (!(resource instanceof ItemResource itemResource2)) {
                 return 0;
             }

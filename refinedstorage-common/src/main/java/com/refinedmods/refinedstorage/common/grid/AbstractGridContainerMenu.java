@@ -260,7 +260,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
             repository.setFilterAndSort(andFilter(QUERY_PARSER.parse(text), createBaseFilter()));
             return true;
         } catch (GridQueryParserException e) {
-            repository.setFilterAndSort((v, resource) -> false);
+            repository.setFilterAndSort((_, _) -> false);
             return false;
         }
     }
@@ -270,7 +270,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     }
 
     private static ResourceRepositoryFilter<GridResource> createResourceTypeFilter() {
-        return (v, resource) -> Platform.INSTANCE.getConfig().getGrid().getResourceType().flatMap(resourceTypeId ->
+        return (_, resource) -> Platform.INSTANCE.getConfig().getGrid().getResourceType().flatMap(resourceTypeId ->
             RefinedStorageApi.INSTANCE
                 .getGridResourceTypeRegistry()
                 .get(resourceTypeId)

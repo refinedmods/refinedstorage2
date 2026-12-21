@@ -41,7 +41,7 @@ public class AccessModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<AccessMode> property) {
-        return btn -> property.setValue(toggle(property.getValue()));
+        return _ -> property.setValue(toggle(property.getValue()));
     }
 
     private static AccessMode toggle(final AccessMode accessMode) {

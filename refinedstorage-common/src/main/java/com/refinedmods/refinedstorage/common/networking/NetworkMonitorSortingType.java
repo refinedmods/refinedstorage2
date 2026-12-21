@@ -9,7 +9,7 @@ public enum NetworkMonitorSortingType {
     NAME(
         Comparator.comparing(
             group -> group.type().name().getString()),
-        devices -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
+        _ -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
             category -> NetworkMonitorDevices.createDeviceCategoryTranslation(category)
                 .getString()),
         Comparator.comparing(
@@ -23,7 +23,7 @@ public enum NetworkMonitorSortingType {
     INSERT_PRIORITY(
         Comparator.comparing(
             group -> group.type().name().getString()),
-        devices -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
+        _ -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
             category -> NetworkMonitorDevices.createDeviceCategoryTranslation(category)
                 .getString()),
         Comparator.comparingInt(d -> d.insertPriority().orElse(0))
@@ -31,7 +31,7 @@ public enum NetworkMonitorSortingType {
     EXTRACT_PRIORITY(
         Comparator.comparing(
             group -> group.type().name().getString()),
-        devices -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
+        _ -> Comparator.<NetworkMonitorDeviceCategory, String>comparing(
             category -> NetworkMonitorDevices.createDeviceCategoryTranslation(category)
                 .getString()),
         Comparator.comparingInt(d -> d.extractPriority().orElse(0))

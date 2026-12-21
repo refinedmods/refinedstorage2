@@ -79,7 +79,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             dim.size().x,
             dim.size().y,
             RESET_TEXT,
-            btn -> reset()
+            _ -> reset()
         );
         button.setIcon(ActionIcon.RESET);
         addRenderableWidget(button);
@@ -92,7 +92,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             dim.size().x,
             dim.size().y,
             configuration.getConfirmButtonText(),
-            btn -> tryConfirmAndCloseToParent()
+            _ -> tryConfirmAndCloseToParent()
         );
         button.setIcon(getConfirmButtonIcon());
         confirmButton = addRenderableWidget(button);
@@ -110,7 +110,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             dim.size().x,
             dim.size().y,
             CANCEL_TEXT,
-            btn -> close()
+            _ -> close()
         );
         button.setIcon(ActionIcon.CANCEL);
         cancelButton = addRenderableWidget(button);
@@ -141,7 +141,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         amountField.setVisible(true);
         amountField.setCanLoseFocus(this instanceof AlternativesScreen);
         amountField.setFocused(true);
-        amountField.setResponder(value -> onAmountFieldChanged());
+        amountField.setResponder(_ -> onAmountFieldChanged());
         setFocused(amountField);
 
         addRenderableWidget(amountField);
@@ -195,7 +195,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
 
     private Button createIncrementButton(final int x, final int y, final int increment) {
         final Component text = Component.literal((increment > 0 ? "+" : "") + increment);
-        return Button.builder(text, btn -> changeAmount(increment))
+        return Button.builder(text, _ -> changeAmount(increment))
             .pos(x, y)
             .size(INCREMENT_BUTTON_WIDTH, 20)
             .build();

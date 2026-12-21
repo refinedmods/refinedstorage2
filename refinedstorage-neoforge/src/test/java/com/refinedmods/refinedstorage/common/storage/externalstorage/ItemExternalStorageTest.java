@@ -41,7 +41,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldExpose(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -68,7 +68,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldExposeInterface(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -97,7 +97,7 @@ public final class ItemExternalStorageTest {
     public static void shouldInsertAllowlist(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -164,7 +164,7 @@ public final class ItemExternalStorageTest {
     public static void shouldInsertFuzzyAllowlist(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, false, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -245,7 +245,7 @@ public final class ItemExternalStorageTest {
     public static void shouldInsertBlocklist(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -310,7 +310,7 @@ public final class ItemExternalStorageTest {
     public static void shouldInsertFuzzyBlocklist(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, false, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -466,7 +466,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldExtract(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -507,7 +507,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldExtractInterface(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -548,7 +548,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagateExternalExtractions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -595,7 +595,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagatePartialExternalExtractions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -649,7 +649,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagateExternalInsertions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -700,7 +700,7 @@ public final class ItemExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldNoLongerExposeWhenExternalBlockIsBroken(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -807,7 +807,7 @@ public final class ItemExternalStorageTest {
     public static void shouldVoidExcess(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -950,7 +950,7 @@ public final class ItemExternalStorageTest {
     public static void shouldRespectInsertAccessMode(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, false, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -1004,7 +1004,7 @@ public final class ItemExternalStorageTest {
     public static void shouldRespectExtractAccessMode(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, false, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act

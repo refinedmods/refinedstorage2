@@ -48,7 +48,7 @@ public class FilterModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<FilterMode> property) {
-        return btn -> property.setValue(toggle(property.getValue()));
+        return _ -> property.setValue(toggle(property.getValue()));
     }
 
     private static FilterMode toggle(final FilterMode filterMode) {

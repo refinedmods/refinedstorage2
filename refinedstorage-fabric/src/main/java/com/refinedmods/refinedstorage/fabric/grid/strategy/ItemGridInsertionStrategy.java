@@ -42,7 +42,7 @@ public class ItemGridInsertionStrategy implements GridInsertionStrategy {
             return false;
         }
         final ItemResource itemResource = ItemResource.ofItemStack(carried);
-        gridOperations.insert(itemResource, insertMode, (resource, amount, action, source) -> {
+        gridOperations.insert(itemResource, insertMode, (resource, amount, action, _) -> {
             if (!(resource instanceof ItemResource itemResource2)) {
                 return 0;
             }
@@ -68,7 +68,7 @@ public class ItemGridInsertionStrategy implements GridInsertionStrategy {
             return false;
         }
         final ItemResource itemResource = ofItemVariant(itemVariantInSlot);
-        gridOperations.insert(itemResource, GridInsertMode.ENTIRE_RESOURCE, (resource, amount, action, source) -> {
+        gridOperations.insert(itemResource, GridInsertMode.ENTIRE_RESOURCE, (resource, amount, action, _) -> {
             if (!(resource instanceof ItemResource itemResource2)) {
                 return 0;
             }

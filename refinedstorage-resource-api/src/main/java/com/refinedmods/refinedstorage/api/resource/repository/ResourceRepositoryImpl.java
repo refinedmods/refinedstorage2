@@ -26,7 +26,7 @@ public class ResourceRepositoryImpl<T> implements ResourceRepository<T> {
 
     private ViewList<T> viewList = new ViewList<>();
     private Comparator<T> sort;
-    private ResourceRepositoryFilter<T> filter = (view, resource) -> true;
+    private ResourceRepositoryFilter<T> filter = (_, _) -> true;
     @Nullable
     private Runnable listener;
     private boolean preventSorting;

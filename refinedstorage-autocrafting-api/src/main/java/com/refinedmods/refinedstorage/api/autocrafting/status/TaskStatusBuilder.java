@@ -64,7 +64,7 @@ public class TaskStatusBuilder {
     }
 
     private MutableItem get(final ResourceKey resource) {
-        return items.computeIfAbsent(resource, key -> new MutableItem(TaskStatus.ItemType.NORMAL));
+        return items.computeIfAbsent(resource, _ -> new MutableItem(TaskStatus.ItemType.NORMAL));
     }
 
     public TaskStatus build(final double percentageCompleted) {

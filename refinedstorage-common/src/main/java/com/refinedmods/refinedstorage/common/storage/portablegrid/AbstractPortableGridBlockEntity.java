@@ -81,7 +81,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
 
     protected AbstractPortableGridBlockEntity(final PortableGridType type, final BlockPos pos, final BlockState state) {
         super(getBlockEntityType(type), pos, state);
-        this.diskInventory = new DiskInventory(inv -> onDiskChanged(), 1);
+        this.diskInventory = new DiskInventory(_ -> onDiskChanged(), 1);
         this.energyStorage = createEnergyStorage(type, this);
         this.grid = new InWorldPortableGrid(energyStorage, diskInventory, diskStateListener, this);
         this.type = type;

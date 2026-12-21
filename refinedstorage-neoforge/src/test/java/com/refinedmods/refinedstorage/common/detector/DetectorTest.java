@@ -25,9 +25,9 @@ public final class DetectorTest {
 
     @MinecraftIntegrationTest
     public static void shouldNotEmitRedstone(final GameTestHelper helper) {
-        preparePlot(helper, Direction.DOWN, (detector, pos, sequence) -> {
+        preparePlot(helper, Direction.DOWN, (_, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Assert

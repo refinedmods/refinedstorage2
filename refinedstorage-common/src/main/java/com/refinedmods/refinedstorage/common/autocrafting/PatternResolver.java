@@ -83,7 +83,7 @@ public class PatternResolver {
             if (input.isEmpty()) {
                 inputs.add(Collections.emptyList());
             } else if (state.fuzzyMode()) {
-                inputs.add(getFuzzyInput(recipe, state, i, input));
+                inputs.add(getFuzzyInput(recipe, i, input));
             } else {
                 inputs.add(List.of(ItemResource.ofItemStack(input)));
             }
@@ -92,8 +92,7 @@ public class PatternResolver {
     }
 
     @SuppressWarnings("deprecation")
-    private List<ResourceKey> getFuzzyInput(final CraftingRecipe recipe, final CraftingPatternState state,
-                                            final int index, final ItemStack input) {
+    private List<ResourceKey> getFuzzyInput(final CraftingRecipe recipe, final int index, final ItemStack input) {
         final PlacementInfo placementInfo = recipe.placementInfo();
         final List<net.minecraft.world.item.crafting.Ingredient> ingredients = placementInfo.ingredients();
         final IntList slotsToIngredientIndex = placementInfo.slotsToIngredientIndex();

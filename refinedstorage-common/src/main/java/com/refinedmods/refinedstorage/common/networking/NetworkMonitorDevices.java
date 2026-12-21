@@ -72,14 +72,14 @@ class NetworkMonitorDevices {
     }
 
     private static BiPredicate<NetworkMonitorDeviceCategory, NetworkMonitorDevice> createDeviceBaseFilter() {
-        return (deviceCategory, device) -> Platform.INSTANCE.getConfig().getNetworkMonitor().getViewType()
+        return (deviceCategory, _) -> Platform.INSTANCE.getConfig().getNetworkMonitor().getViewType()
             .map(otherDeviceCategory -> deviceCategory == otherDeviceCategory)
             .orElse(true);
     }
 
     private void loadDeviceGroupIntoCategorizedIndex(final NetworkMonitorDeviceGroup deviceGroup,
                                                      final NetworkMonitorDeviceCategory deviceCategory) {
-        devicesByCategory.computeIfAbsent(deviceCategory, k -> new HashSet<>()).addAll(deviceGroup.devices());
+        devicesByCategory.computeIfAbsent(deviceCategory, _ -> new HashSet<>()).addAll(deviceGroup.devices());
     }
 
     private void updateDeviceVisibility() {
@@ -335,7 +335,7 @@ class NetworkMonitorDevices {
             || group.type().name().getString().trim().toLowerCase(Locale.ROOT).contains(normalizedText));
         deviceCategoryFilter = createDeviceCategoryBaseFilter().and(category -> normalizedText.isEmpty()
             || deviceCategoryTranslations.get(category).trim().toLowerCase(Locale.ROOT).contains(normalizedText));
-        deviceFilter = createDeviceBaseFilter().and((group, device) -> normalizedText.isEmpty()
+        deviceFilter = createDeviceBaseFilter().and((_, device) -> normalizedText.isEmpty()
             || device.name().getString().trim().toLowerCase(Locale.ROOT).contains(normalizedText));
     }
 

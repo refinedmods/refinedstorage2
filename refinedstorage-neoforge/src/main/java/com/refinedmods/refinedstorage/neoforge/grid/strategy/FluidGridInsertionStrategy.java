@@ -39,12 +39,12 @@ public class FluidGridInsertionStrategy implements GridInsertionStrategy {
             return false;
         }
         final net.neoforged.neoforge.transfer.fluid.FluidResource extractableFluid =
-            ResourceHandlerUtil.findExtractableResource(playerCursor, r -> true, null);
+            ResourceHandlerUtil.findExtractableResource(playerCursor, _ -> true, null);
         if (extractableFluid == null) {
             return false;
         }
         final FluidResource fluidResource = ofPlatform(extractableFluid);
-        gridOperations.insert(fluidResource, insertMode, (resource, amount, action, source) -> {
+        gridOperations.insert(fluidResource, insertMode, (resource, amount, action, _) -> {
             if (!(resource instanceof FluidResource fluidResource2)) {
                 return 0;
             }

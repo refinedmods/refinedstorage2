@@ -69,7 +69,7 @@ class TaskImplTest {
     private static final RecursiveComparisonConfiguration STATUS_CONFIG = RecursiveComparisonConfiguration.builder()
         .withIgnoredFields("info.startTime")
         .build();
-    private static final ExternalPatternSinkProvider EMPTY_SINK_PROVIDER = pattern -> Collections.emptyList();
+    private static final ExternalPatternSinkProvider EMPTY_SINK_PROVIDER = _ -> Collections.emptyList();
 
     @Test
     void testInitialState() {

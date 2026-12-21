@@ -62,7 +62,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.setNetwork(null);
@@ -83,7 +83,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.setActive(false);
@@ -152,7 +152,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(2, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.doWork();
@@ -193,7 +193,7 @@ class StorageTransferNetworkNodeTest {
         provider.set((sut.getSize() / 2) - 1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A, B));
 
@@ -232,7 +232,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.BLOCK);
         sut.setFilters(Set.of(A, B));
 
@@ -262,7 +262,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
 
         // Act
         sut.doWork();
@@ -285,7 +285,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
 
         // Act
         sut.doWork();
@@ -308,7 +308,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
 
@@ -344,7 +344,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
 
@@ -381,7 +381,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 100L);
+        sut.setTransferQuotaProvider(_ -> 100L);
 
         // Act
         sut.doWork();
@@ -418,7 +418,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -454,7 +454,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A, B));
@@ -491,7 +491,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
         sut.setFilterMode(FilterMode.BLOCK);
         sut.setFilters(Set.of(A, B));
@@ -520,7 +520,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -544,7 +544,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -574,7 +574,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
@@ -606,7 +606,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
@@ -639,7 +639,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 100L);
+        sut.setTransferQuotaProvider(_ -> 100L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -671,7 +671,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setNormalizer(resource -> resource == A || resource == A_ALTERNATIVE ? A : resource);
@@ -703,7 +703,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(sut.getSize() / 2, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.doWork();

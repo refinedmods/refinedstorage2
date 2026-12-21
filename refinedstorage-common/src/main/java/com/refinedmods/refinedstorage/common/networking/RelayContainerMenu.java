@@ -41,7 +41,7 @@ public class RelayContainerMenu extends AbstractSimpleFilterContainerMenu<RelayB
             null,
             FILTER_HELP
         );
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     RelayContainerMenu(final int syncId,

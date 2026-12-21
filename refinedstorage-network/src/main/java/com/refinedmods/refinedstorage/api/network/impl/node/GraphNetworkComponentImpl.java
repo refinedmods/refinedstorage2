@@ -84,7 +84,7 @@ public class GraphNetworkComponentImpl implements GraphNetworkComponent {
     }
 
     private void addToIndex(final Class<?> indexKey, final NetworkNodeContainer container) {
-        byClassIndex.computeIfAbsent(indexKey, k -> new HashSet<>()).add(container);
+        byClassIndex.computeIfAbsent(indexKey, _ -> new HashSet<>()).add(container);
     }
 
     private void removeFromIndex(final NetworkNodeContainer container) {

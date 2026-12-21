@@ -33,7 +33,7 @@ class ResourceRepositoryImplTest {
     void setUp() {
         builder = new ResourceRepositoryBuilderImpl<>(
             resource -> resource,
-            repository -> Comparator.comparing(ResourceKey::toString),
+            _ -> Comparator.comparing(ResourceKey::toString),
             repository -> Comparator.comparingLong(repository::getAmount)
         );
     }
@@ -126,8 +126,8 @@ class ResourceRepositoryImplTest {
             .addResource(B, 10)
             .build();
 
-        final ResourceRepositoryFilter<ResourceKey> filter1 = (v, resource) -> resource == A;
-        final ResourceRepositoryFilter<ResourceKey> filter2 = (v, resource) -> resource == B;
+        final ResourceRepositoryFilter<ResourceKey> filter1 = (_, resource) -> resource == A;
+        final ResourceRepositoryFilter<ResourceKey> filter2 = (_, resource) -> resource == B;
 
         // Act
         final ResourceRepositoryFilter<ResourceKey> previousFilter1 = sut.setFilterAndSort(filter1);
@@ -150,23 +150,23 @@ class ResourceRepositoryImplTest {
         when(mapper.apply(B)).thenReturn(B);
         builder = new ResourceRepositoryBuilderImpl<>(
             mapper,
-            repository -> Comparator.comparing(ResourceKey::toString),
+            _ -> Comparator.comparing(ResourceKey::toString),
             repository -> Comparator.comparingLong(repository::getAmount)
         );
         builder.addResource(A, 15).addResource(B, 20);
         final ResourceRepository<ResourceKey> sut = builder.build();
 
         // Act & assert
-        sut.setFilterAndSort((v, resource) -> true);
+        sut.setFilterAndSort((_, _) -> true);
         verify(mapper, times(1)).apply(A);
         verify(mapper, times(1)).apply(B);
         verifyNoMoreInteractions(mapper);
         clearInvocations(mapper);
 
-        sut.setFilterAndSort((v, resource) -> false);
+        sut.setFilterAndSort((_, _) -> false);
         verifyNoMoreInteractions(mapper);
 
-        sut.setFilterAndSort((v, resource) -> true);
+        sut.setFilterAndSort((_, _) -> true);
         verifyNoMoreInteractions(mapper);
     }
 
@@ -180,7 +180,7 @@ class ResourceRepositoryImplTest {
         }
         final ResourceRepository<ResourceKey> sut = builder.build();
 
-        sut.setFilterAndSort((v, resource) -> resource != A);
+        sut.setFilterAndSort((_, resource) -> resource != A);
 
         final Runnable listener = mock(Runnable.class);
         sut.setListener(listener);
@@ -277,7 +277,7 @@ class ResourceRepositoryImplTest {
             .addResource(D, 10)
             .build();
 
-        sut.setFilterAndSort((v, resource) -> resource != B);
+        sut.setFilterAndSort((_, resource) -> resource != B);
 
         final Runnable listener = mock(Runnable.class);
         sut.setListener(listener);
@@ -389,7 +389,7 @@ class ResourceRepositoryImplTest {
             .addResource(D, 10)
             .build();
 
-        sut.setFilterAndSort((v, resource) -> resource != B);
+        sut.setFilterAndSort((_, resource) -> resource != B);
 
         final Runnable listener = mock(Runnable.class);
         sut.setListener(listener);
@@ -689,7 +689,7 @@ class ResourceRepositoryImplTest {
         // Arrange
         final ResourceRepositoryBuilder<WrappedGridResource> wrappedBuilder = new ResourceRepositoryBuilderImpl<>(
             resourceKey -> new WrappedGridResource((WrappedResourceKey) resourceKey),
-            view -> Comparator.comparing(WrappedGridResource::toString),
+            _ -> Comparator.comparing(WrappedGridResource::toString),
             view -> Comparator.comparingLong(wgr -> view.getAmount(wgr.wrappedResourceKey))
         );
         final ResourceRepository<WrappedGridResource> sut = wrappedBuilder.build();

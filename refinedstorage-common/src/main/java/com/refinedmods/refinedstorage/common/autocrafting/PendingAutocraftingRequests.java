@@ -16,7 +16,7 @@ public class PendingAutocraftingRequests {
 
     public <T> void add(final CompletableFuture<T> future, final CancellationToken cancellationToken) {
         cancellationTokens.add(cancellationToken);
-        future.whenComplete((value, e) -> cancellationTokens.remove(cancellationToken));
+        future.whenComplete((_, _) -> cancellationTokens.remove(cancellationToken));
     }
 
     public void cancelAll() {

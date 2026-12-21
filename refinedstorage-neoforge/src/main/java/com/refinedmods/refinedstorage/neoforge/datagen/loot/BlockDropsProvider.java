@@ -26,11 +26,11 @@ public class BlockDropsProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        Blocks.INSTANCE.getCable().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getGrid().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getCraftingGrid().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getPatternGrid().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getController().forEach((color, id, block) -> add(block.get(),
+        Blocks.INSTANCE.getCable().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getGrid().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getCraftingGrid().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getPatternGrid().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getController().forEach((_, _, block) -> add(block.get(),
             createSingleItemTable(block.get())
                 .apply(EnergyLootItemFunction::new)
                 .apply(copyName())
@@ -41,23 +41,23 @@ public class BlockDropsProvider extends BlockLootSubProvider {
         add(Blocks.INSTANCE.getCreativePortableGrid(), createSingleItemTable(Blocks.INSTANCE.getCreativePortableGrid())
             .apply(copyName())
             .apply(PortableGridLootItemFunction::new));
-        Blocks.INSTANCE.getCreativeController().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getDetector().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getConstructor().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getDestructor().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getExternalStorage().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getImporter().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getExporter().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getWirelessTransmitter().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getNetworkReceiver().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getNetworkTransmitter().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getSecurityManager().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getRelay().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getDiskInterface().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getAutocrafter().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getAutocrafterManager().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getAutocraftingMonitor().forEach((color, id, block) -> drop(block.get()));
-        Blocks.INSTANCE.getNetworkMonitor().forEach((color, id, block) -> drop(block.get()));
+        Blocks.INSTANCE.getCreativeController().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getDetector().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getConstructor().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getDestructor().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getExternalStorage().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getImporter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getExporter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getWirelessTransmitter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getNetworkReceiver().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getNetworkTransmitter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getSecurityManager().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getRelay().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getDiskInterface().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getAutocrafter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getAutocrafterManager().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getAutocraftingMonitor().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getNetworkMonitor().forEach((_, _, block) -> drop(block.get()));
         drop(Blocks.INSTANCE.getInterface());
         drop(Blocks.INSTANCE.getDiskDrive());
         drop(Blocks.INSTANCE.getStorageMonitor());

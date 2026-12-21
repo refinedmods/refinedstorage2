@@ -242,11 +242,11 @@ public abstract class AbstractModInitializer {
     }
 
     private void registerConstructorStrategyFactories() {
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceBlockConstructorStrategy(level, pos, direction)));
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceFireworksConstructorStrategy(level, pos, direction)));
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceFluidConstructorStrategy(level, pos, direction)));
         RefinedStorageApi.INSTANCE.addConstructorStrategyFactory(new ItemDropConstructorStrategyFactory());
     }
@@ -264,7 +264,7 @@ public abstract class AbstractModInitializer {
     private void registerNetworkComponents() {
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             EnergyNetworkComponent.class,
-            network -> new EnergyNetworkComponentImpl()
+            _ -> new EnergyNetworkComponentImpl()
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             GraphNetworkComponent.class,
@@ -272,17 +272,17 @@ public abstract class AbstractModInitializer {
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             StorageNetworkComponent.class,
-            network -> new PlatformStorageNetworkComponent()
+            _ -> new PlatformStorageNetworkComponent()
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             PlatformSecurityNetworkComponent.class,
-            network -> new PlatformSecurityNetworkComponentImpl(
+            _ -> new PlatformSecurityNetworkComponentImpl(
                 RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy()
             )
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             SecurityNetworkComponent.class,
-            network -> new SecurityNetworkComponentImpl(RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy())
+            _ -> new SecurityNetworkComponentImpl(RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy())
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             AutocraftingNetworkComponent.class,
@@ -823,7 +823,7 @@ public abstract class AbstractModInitializer {
         Menus.INSTANCE.setAutocraftingStorageMonitor(callback.register(
             createIdentifier("autocrafting_storage_monitor"),
             () -> extendedMenuTypeFactory.create(
-                (syncId, playerInventory, data) -> new AutocraftingStorageMonitorContainerMenu(syncId, data),
+                (syncId, _, data) -> new AutocraftingStorageMonitorContainerMenu(syncId, data),
                 ResourceCodecs.STREAM_CODEC
             )
         ));
@@ -886,13 +886,13 @@ public abstract class AbstractModInitializer {
         ));
         Menus.INSTANCE.setNetworkMonitor(callback.register(
             ContentIds.NETWORK_MONITOR,
-            () -> extendedMenuTypeFactory.create((syncId, inv, data) -> new NetworkMonitorContainerMenu(syncId, data),
+            () -> extendedMenuTypeFactory.create((syncId, _, data) -> new NetworkMonitorContainerMenu(syncId, data),
                 NetworkMonitorData.STREAM_CODEC)
         ));
         Menus.INSTANCE.setWirelessNetworkMonitor(callback.register(
             ContentIds.WIRELESS_NETWORK_MONITOR,
             () -> extendedMenuTypeFactory.create(
-                (syncId, inv, data) -> new WirelessNetworkMonitorContainerMenu(syncId, data),
+                (syncId, _, data) -> new WirelessNetworkMonitorContainerMenu(syncId, data),
                 NetworkMonitorData.STREAM_CODEC
             )
         ));

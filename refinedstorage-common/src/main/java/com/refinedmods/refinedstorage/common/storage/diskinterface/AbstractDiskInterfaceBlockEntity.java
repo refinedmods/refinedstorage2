@@ -56,7 +56,7 @@ public abstract class AbstractDiskInterfaceBlockEntity
             Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsagePerDisk(),
             AMOUNT_OF_DISKS
         ));
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DISK_INTERFACE, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DISK_INTERFACE, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage();
             mainNetworkNode.setBaseEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
         }, this::setChanged);

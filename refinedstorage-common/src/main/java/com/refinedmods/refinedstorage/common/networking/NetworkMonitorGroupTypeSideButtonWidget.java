@@ -37,7 +37,7 @@ class NetworkMonitorGroupTypeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final NetworkMonitorContainerMenu menu) {
-        return btn -> menu.setGroupType(toggle(menu.getGroupType()));
+        return _ -> menu.setGroupType(toggle(menu.getGroupType()));
     }
 
     private static NetworkMonitorGroupType toggle(final NetworkMonitorGroupType groupType) {

@@ -18,7 +18,7 @@ public class InMemoryTrackedStorageRepository implements TrackedStorageRepositor
     public void update(final ResourceKey resource, final Actor actor, final long time) {
         final Map<ResourceKey, TrackedResource> resourceMap = trackedResourcesByActorType.computeIfAbsent(
             actor.getClass(),
-            k -> new HashMap<>()
+            _ -> new HashMap<>()
         );
         final TrackedResource existing = resourceMap.get(resource);
         if (existing == null) {

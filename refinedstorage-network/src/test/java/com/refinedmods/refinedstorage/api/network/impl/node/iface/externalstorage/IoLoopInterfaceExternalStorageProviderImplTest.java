@@ -57,7 +57,7 @@ class IoLoopInterfaceExternalStorageProviderImplTest {
         interfaceWithExternalStorageState = new InterfaceExportStateImpl(2);
         interfaceWithExternalStorageState.setRequestedResource(1, A, 10);
         interfaceWithExternalStorage.setExportState(interfaceWithExternalStorageState);
-        interfaceWithExternalStorage.setTransferQuotaProvider(resource -> 100);
+        interfaceWithExternalStorage.setTransferQuotaProvider(_ -> 100);
         externalStorageConnectionToInterface.initialize(
             new InterfaceExternalStorageProviderImpl(interfaceWithExternalStorage)
         );
@@ -65,7 +65,7 @@ class IoLoopInterfaceExternalStorageProviderImplTest {
         interfaceWithExternalStorageState2 = new InterfaceExportStateImpl(2);
         interfaceWithExternalStorageState2.setRequestedResource(1, A, 10);
         interfaceWithExternalStorage2.setExportState(interfaceWithExternalStorageState2);
-        interfaceWithExternalStorage2.setTransferQuotaProvider(resource -> 100);
+        interfaceWithExternalStorage2.setTransferQuotaProvider(_ -> 100);
         externalStorageConnectionToInterface2.initialize(
             new InterfaceExternalStorageProviderImpl(interfaceWithExternalStorage2)
         );
@@ -73,7 +73,7 @@ class IoLoopInterfaceExternalStorageProviderImplTest {
         regularInterfaceState = new InterfaceExportStateImpl(2);
         regularInterfaceState.setRequestedResource(1, A, 10);
         regularInterface.setExportState(regularInterfaceState);
-        regularInterface.setTransferQuotaProvider(resource -> 100);
+        regularInterface.setTransferQuotaProvider(_ -> 100);
 
         regularStorageInNetwork = new StorageImpl();
         regularStorageInNetwork.insert(A, 10, Action.EXECUTE, Actor.EMPTY);

@@ -88,7 +88,7 @@ public class DiskInterfaceContainerMenu extends AbstractResourceContainerMenu {
             DiskInterfacePropertyTypes.TRANSFER_MODE,
             StorageTransferMode.INSERT_INTO_NETWORK
         ));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     private void addSlots(final Player player,

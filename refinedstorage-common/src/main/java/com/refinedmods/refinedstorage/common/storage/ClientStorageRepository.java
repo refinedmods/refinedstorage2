@@ -49,7 +49,7 @@ public class ClientStorageRepository implements StorageRepository {
     }
 
     private ClientStorageInfo getOrCreateClientInfo(final UUID id) {
-        return info.computeIfAbsent(id, k -> new ClientStorageInfo());
+        return info.computeIfAbsent(id, _ -> new ClientStorageInfo());
     }
 
     public void updateInfo(final UUID id, final long stored, final long capacity) {

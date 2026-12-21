@@ -25,67 +25,67 @@ public class RecoloringRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
-        Blocks.INSTANCE.getCable().forEach((color, id, block) ->
+        Blocks.INSTANCE.getCable().forEach((color, _, block) ->
             output.accept(recipeId(color, "cable"),
                 RecoloringRecipe.create(Tags.CABLES, color, block.get(), registries), null));
-        Blocks.INSTANCE.getImporter().forEach((color, id, block) ->
+        Blocks.INSTANCE.getImporter().forEach((color, _, block) ->
             output.accept(recipeId(color, "importer"),
                 RecoloringRecipe.create(Tags.IMPORTERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getExporter().forEach((color, id, block) ->
+        Blocks.INSTANCE.getExporter().forEach((color, _, block) ->
             output.accept(recipeId(color, "exporter"),
                 RecoloringRecipe.create(Tags.EXPORTERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getExternalStorage().forEach((color, id, block) ->
+        Blocks.INSTANCE.getExternalStorage().forEach((color, _, block) ->
             output.accept(recipeId(color, "external_storage"),
                 RecoloringRecipe.create(Tags.EXTERNAL_STORAGES, color, block.get(), registries), null));
-        Blocks.INSTANCE.getController().forEach((color, id, block) ->
+        Blocks.INSTANCE.getController().forEach((color, _, block) ->
             output.accept(recipeId(color, "controller"),
                 RecoloringRecipe.create(Tags.CONTROLLERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getGrid().forEach((color, id, block) ->
+        Blocks.INSTANCE.getGrid().forEach((color, _, block) ->
             output.accept(recipeId(color, "grid"),
                 RecoloringRecipe.create(Tags.GRIDS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getCraftingGrid().forEach((color, id, block) ->
+        Blocks.INSTANCE.getCraftingGrid().forEach((color, _, block) ->
             output.accept(recipeId(color, "crafting_grid"),
                 RecoloringRecipe.create(Tags.CRAFTING_GRIDS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getPatternGrid().forEach((color, id, block) ->
+        Blocks.INSTANCE.getPatternGrid().forEach((color, _, block) ->
             output.accept(recipeId(color, "pattern_grid"),
                 RecoloringRecipe.create(Tags.PATTERN_GRIDS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getDetector().forEach((color, id, block) ->
+        Blocks.INSTANCE.getDetector().forEach((color, _, block) ->
             output.accept(recipeId(color, "detector"),
                 RecoloringRecipe.create(Tags.DETECTORS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getConstructor().forEach((color, id, block) ->
+        Blocks.INSTANCE.getConstructor().forEach((color, _, block) ->
             output.accept(recipeId(color, "constructor"),
                 RecoloringRecipe.create(Tags.CONSTRUCTORS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getDestructor().forEach((color, id, block) ->
+        Blocks.INSTANCE.getDestructor().forEach((color, _, block) ->
             output.accept(recipeId(color, "destructor"),
                 RecoloringRecipe.create(Tags.DESTRUCTORS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getWirelessTransmitter().forEach((color, id, block) ->
+        Blocks.INSTANCE.getWirelessTransmitter().forEach((color, _, block) ->
             output.accept(recipeId(color, "wireless_transmitter"),
                 RecoloringRecipe.create(Tags.WIRELESS_TRANSMITTERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getNetworkReceiver().forEach((color, id, block) ->
+        Blocks.INSTANCE.getNetworkReceiver().forEach((color, _, block) ->
             output.accept(recipeId(color, "network_receiver"),
                 RecoloringRecipe.create(Tags.NETWORK_RECEIVERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getNetworkTransmitter().forEach((color, id, block) ->
+        Blocks.INSTANCE.getNetworkTransmitter().forEach((color, _, block) ->
             output.accept(recipeId(color, "network_transmitter"),
                 RecoloringRecipe.create(Tags.NETWORK_TRANSMITTERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getSecurityManager().forEach((color, id, block) ->
+        Blocks.INSTANCE.getSecurityManager().forEach((color, _, block) ->
             output.accept(recipeId(color, "security_manager"),
                 RecoloringRecipe.create(Tags.SECURITY_MANAGERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getRelay().forEach((color, id, block) ->
+        Blocks.INSTANCE.getRelay().forEach((color, _, block) ->
             output.accept(recipeId(color, "relay"),
                 RecoloringRecipe.create(Tags.RELAYS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getDiskInterface().forEach((color, id, block) ->
+        Blocks.INSTANCE.getDiskInterface().forEach((color, _, block) ->
             output.accept(recipeId(color, "disk_interface"),
                 RecoloringRecipe.create(Tags.DISK_INTERFACES, color, block.get(), registries), null));
-        Blocks.INSTANCE.getAutocrafter().forEach((color, id, block) ->
+        Blocks.INSTANCE.getAutocrafter().forEach((color, _, block) ->
             output.accept(recipeId(color, "autocrafter"),
                 RecoloringRecipe.create(Tags.AUTOCRAFTERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getAutocrafterManager().forEach((color, id, block) ->
+        Blocks.INSTANCE.getAutocrafterManager().forEach((color, _, block) ->
             output.accept(recipeId(color, "autocrafter_manager"),
                 RecoloringRecipe.create(Tags.AUTOCRAFTER_MANAGERS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getAutocraftingMonitor().forEach((color, id, block) ->
+        Blocks.INSTANCE.getAutocraftingMonitor().forEach((color, _, block) ->
             output.accept(recipeId(color, "autocrafting_monitor"),
                 RecoloringRecipe.create(Tags.AUTOCRAFTING_MONITORS, color, block.get(), registries), null));
-        Blocks.INSTANCE.getNetworkMonitor().forEach((color, id, block) ->
+        Blocks.INSTANCE.getNetworkMonitor().forEach((color, _, block) ->
             output.accept(recipeId(color, "network_monitor"),
                 RecoloringRecipe.create(Tags.NETWORK_MONITORS, color, block.get(), registries), null));
     }

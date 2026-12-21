@@ -120,7 +120,7 @@ public class StorageContainerItemHelperImpl implements StorageContainerItemHelpe
 
         return storageId
             .flatMap(id -> RefinedStorageApi.INSTANCE.getStorageRepository(level).removeIfEmpty(id))
-            .map(disk -> returnByproducts(level, player, primaryByproduct, secondaryByproduct))
+            .map(_ -> returnByproducts(level, player, primaryByproduct, secondaryByproduct))
             .orElse(InteractionResult.FAIL);
     }
 

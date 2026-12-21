@@ -139,7 +139,7 @@ public final class PlatformImpl extends AbstractPlatform {
         final ResourceHandler<net.neoforged.neoforge.transfer.fluid.FluidResource> source =
             container.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forHandlerIndex(interceptingHandler, 0));
         try (Transaction tx = Transaction.openRoot()) {
-            final var extracted = ResourceHandlerUtil.extractFirst(source, r -> true, Integer.MAX_VALUE,
+            final var extracted = ResourceHandlerUtil.extractFirst(source, _ -> true, Integer.MAX_VALUE,
                 tx);
             if (extracted == null) {
                 return Optional.empty();

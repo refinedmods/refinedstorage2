@@ -29,7 +29,7 @@ class ResourceTypeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AbstractGridContainerMenu menu) {
-        return btn -> menu.toggleResourceType();
+        return _ -> menu.toggleResourceType();
     }
 
     @Override

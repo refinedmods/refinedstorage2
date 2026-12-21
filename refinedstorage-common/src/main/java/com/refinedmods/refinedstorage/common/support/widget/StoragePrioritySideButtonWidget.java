@@ -64,7 +64,7 @@ public class StoragePrioritySideButtonWidget extends AbstractSideButtonWidget {
                                              final ClientProperty<Integer> extractProperty,
                                              final Inventory playerInventory,
                                              final Screen parent) {
-        return btn -> {
+        return _ -> {
             final MutableComponent title;
             final int priority;
             final IntConsumer listener;

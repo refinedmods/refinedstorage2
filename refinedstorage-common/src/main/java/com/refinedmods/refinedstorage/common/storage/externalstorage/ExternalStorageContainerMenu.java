@@ -28,7 +28,7 @@ public class ExternalStorageContainerMenu extends AbstractStorageContainerMenu {
                                         final ResourceContainerData resourceContainerData) {
         super(Menus.INSTANCE.getExternalStorage(), syncId);
         addSlots(playerInventory.player, ResourceContainerImpl.createForFilter(resourceContainerData));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     ExternalStorageContainerMenu(final int syncId,

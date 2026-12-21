@@ -42,7 +42,7 @@ class NetworkMonitorSortingTypeSideButtonWidget extends AbstractSideButtonWidget
     }
 
     private static OnPress createPressAction(final NetworkMonitorContainerMenu menu) {
-        return btn -> menu.setSortingType(toggle(menu.getSortingType()));
+        return _ -> menu.setSortingType(toggle(menu.getSortingType()));
     }
 
     private static NetworkMonitorSortingType toggle(final NetworkMonitorSortingType sortingType) {

@@ -328,7 +328,7 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
             return;
         }
         final ConnectionProviderImpl connectionProvider = new ConnectionProviderImpl(level);
-        ServerListener.queue(server -> {
+        ServerListener.queue(_ -> {
             // The container could've been removed by the time it has been placed, and by the time the event queue has
             // run. In that case, don't initialize the network node because it no longer exists.
             // This is a workaround for the "Carry On" mod. The mod places the block (which creates a block entity and
@@ -624,10 +624,10 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
         if (id == null) {
             return Optional.empty();
         }
-        final Map<UUID, Pattern> patternLevelCache = patternCache.computeIfAbsent(level, l -> new HashMap<>());
+        final Map<UUID, Pattern> patternLevelCache = patternCache.computeIfAbsent(level, _ -> new HashMap<>());
         return Optional.ofNullable(patternLevelCache.computeIfAbsent(
             id,
-            i -> providerItem.getPattern(stack, level).orElse(null)
+            _ -> providerItem.getPattern(stack, level).orElse(null)
         ));
     }
 

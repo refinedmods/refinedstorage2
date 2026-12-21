@@ -116,7 +116,7 @@ class StorageContentsElementRenderer
             repository.setFilterAndSort(QUERY_PARSER.parse(text));
             setValid(true);
         } catch (final GridQueryParserException e) {
-            repository.setFilterAndSort((view, resource) -> false);
+            repository.setFilterAndSort((_, _) -> false);
             setValid(false);
         }
     }

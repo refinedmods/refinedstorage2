@@ -33,7 +33,7 @@ public class DetectorContainerMenu extends AbstractSingleAmountContainerMenu {
         super(Menus.INSTANCE.getDetector(), syncId, playerInventory, singleAmountData, FILTER_HELP);
         registerProperty(new ClientProperty<>(PropertyTypes.FUZZY_MODE, false));
         registerProperty(new ClientProperty<>(DetectorPropertyTypes.MODE, DetectorMode.EQUAL));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     DetectorContainerMenu(final int syncId,

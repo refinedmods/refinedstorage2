@@ -31,7 +31,7 @@ public class AutoSelectedSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final SearchFieldWidget searchFieldWidget) {
-        return btn -> {
+        return _ -> {
             final boolean autoSelected = !Platform.INSTANCE.getConfig().isSearchFieldAutoSelected();
             Platform.INSTANCE.getConfig().setSearchFieldAutoSelected(autoSelected);
             searchFieldWidget.setAutoSelected(autoSelected);

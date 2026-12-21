@@ -961,8 +961,8 @@ class MonitorNetworkNodeTest {
     @Test
     void shouldReturnZeroStoredAndCapacityWhenNoStorageProvidersAreTracked() {
         // Act & assert
-        assertThat(tracker.getStored(storage -> true)).isZero();
-        assertThat(tracker.getCapacity(storage -> true)).isZero();
+        assertThat(tracker.getStored(_ -> true)).isZero();
+        assertThat(tracker.getCapacity(_ -> true)).isZero();
     }
 
     @Test
@@ -982,8 +982,8 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> storageNode2);
 
         // Assert
-        assertThat(tracker.getStored(storage -> true)).isEqualTo(30);
-        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(150);
+        assertThat(tracker.getStored(_ -> true)).isEqualTo(30);
+        assertThat(tracker.getCapacity(_ -> true)).isEqualTo(150);
     }
 
     @Test
@@ -1001,8 +1001,8 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> nonStorageNode);
 
         // Assert
-        assertThat(tracker.getStored(storage -> true)).isEqualTo(10);
-        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(100);
+        assertThat(tracker.getStored(_ -> true)).isEqualTo(10);
+        assertThat(tracker.getCapacity(_ -> true)).isEqualTo(100);
     }
 
     @Test
@@ -1024,8 +1024,8 @@ class MonitorNetworkNodeTest {
         graph.onContainerRemoved(container1);
 
         // Assert
-        assertThat(tracker.getStored(storage -> true)).isEqualTo(20);
-        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(50);
+        assertThat(tracker.getStored(_ -> true)).isEqualTo(20);
+        assertThat(tracker.getCapacity(_ -> true)).isEqualTo(50);
     }
 
     @Test

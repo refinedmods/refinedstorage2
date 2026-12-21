@@ -39,7 +39,7 @@ public class ScreenSizeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AbstractStretchingScreen<?> stretchingScreen) {
-        return btn -> {
+        return _ -> {
             Platform.INSTANCE.getConfig().setScreenSize(Platform.INSTANCE.getConfig().getScreenSize().toggle());
             stretchingScreen.init();
         };

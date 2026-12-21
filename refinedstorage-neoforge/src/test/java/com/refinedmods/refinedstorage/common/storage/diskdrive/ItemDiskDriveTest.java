@@ -32,7 +32,7 @@ public final class ItemDiskDriveTest {
 
     @MinecraftIntegrationTest
     public static void shouldInsert(final GameTestHelper helper) {
-        preparePlot(helper, true, (diskDrive, pos, sequence) -> {
+        preparePlot(helper, true, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -91,7 +91,7 @@ public final class ItemDiskDriveTest {
     public static void shouldInsertFuzzyAllowlist(final GameTestHelper helper) {
         preparePlot(helper, true, (diskDrive, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -153,7 +153,7 @@ public final class ItemDiskDriveTest {
     public static void shouldInsertFuzzyBlocklist(final GameTestHelper helper) {
         preparePlot(helper, true, (diskDrive, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -249,7 +249,7 @@ public final class ItemDiskDriveTest {
 
     @MinecraftIntegrationTest
     public static void shouldExtract(final GameTestHelper helper) {
-        preparePlot(helper, true, (diskDrive, pos, sequence) -> {
+        preparePlot(helper, true, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, STONE, 64);

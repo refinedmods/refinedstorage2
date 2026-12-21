@@ -220,8 +220,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         final Storage destination = new StorageImpl();
         final ExporterTransferStrategy strategy = new ExporterTransferStrategyImpl(
             destination,
-            resource -> 5,
-            (rootStorage, resource) -> resource.equals(A)
+            _ -> 5,
+            (_, resource) -> resource.equals(A)
                 ? List.of(A, A_ALTERNATIVE)
                 : List.of(resource)
         );
@@ -264,8 +264,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         final Storage destination = new StorageImpl();
         final ExporterTransferStrategy strategy = new ExporterTransferStrategyImpl(
             destination,
-            resource -> 5,
-            (rootStorage, resource) -> resource.equals(A)
+            _ -> 5,
+            (_, resource) -> resource.equals(A)
                 ? List.of(A, A_ALTERNATIVE)
                 : List.of(resource)
         );
@@ -308,8 +308,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         };
         final ExporterTransferStrategy strategy = new ExporterTransferStrategyImpl(
             destination,
-            resource -> 10,
-            (rootStorage, resource) -> resource.equals(A)
+            _ -> 10,
+            (_, resource) -> resource.equals(A)
                 ? List.of(A, A_ALTERNATIVE)
                 : List.of(resource)
         );
@@ -352,8 +352,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         };
         final ExporterTransferStrategy strategy = new ExporterTransferStrategyImpl(
             destination,
-            resource -> 5,
-            (rootStorage, resource) -> resource.equals(A)
+            _ -> 5,
+            (_, resource) -> resource.equals(A)
                 ? List.of(A, A_ALTERNATIVE, A_ALTERNATIVE2)
                 : List.of(resource)
         );
@@ -422,8 +422,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
 
         final Storage destination = new LimitedStorageImpl(100);
         final ExporterTransferStrategy strategy = new MissingResourcesListeningExporterTransferStrategy(
-            new ExporterTransferStrategyImpl(destination, resource -> 10),
-            scheduleAutocrafting(resource -> 1)
+            new ExporterTransferStrategyImpl(destination, _ -> 10),
+            scheduleAutocrafting(_ -> 1)
         );
 
         sut.setTransferStrategy(strategy);
@@ -457,8 +457,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
 
         final Storage destination = new LimitedStorageImpl(100);
         final ExporterTransferStrategy strategy = new MissingResourcesListeningExporterTransferStrategy(
-            new ExporterTransferStrategyImpl(destination, resource -> 10),
-            scheduleAutocrafting(resource -> 1)
+            new ExporterTransferStrategyImpl(destination, _ -> 10),
+            scheduleAutocrafting(_ -> 1)
         );
 
         sut.setTransferStrategy(strategy);
@@ -492,10 +492,10 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         storage.insert(B, 100, Action.EXECUTE, Actor.EMPTY);
         storage.insert(C, 100, Action.EXECUTE, Actor.EMPTY);
 
-        final InsertableStorage destination = (resource, amount, action, actor) -> 0;
+        final InsertableStorage destination = (_, _, _, _) -> 0;
         final ExporterTransferStrategy strategy = new MissingResourcesListeningExporterTransferStrategy(
-            new ExporterTransferStrategyImpl(destination, resource -> 10),
-            scheduleAutocrafting(resource -> 1)
+            new ExporterTransferStrategyImpl(destination, _ -> 10),
+            scheduleAutocrafting(_ -> 1)
         );
 
         sut.setTransferStrategy(strategy);
@@ -526,8 +526,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
 
         final Storage destination = new LimitedStorageImpl(100);
         final ExporterTransferStrategy strategy = new MissingResourcesListeningExporterTransferStrategy(
-            new ExporterTransferStrategyImpl(destination, resource -> 10),
-            scheduleAutocrafting(resource -> amount)
+            new ExporterTransferStrategyImpl(destination, _ -> 10),
+            scheduleAutocrafting(_ -> amount)
         );
 
         sut.setTransferStrategy(strategy);
@@ -562,8 +562,8 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
 
         final Storage destination = new LimitedStorageImpl(100);
         final ExporterTransferStrategy strategy = new MissingResourcesListeningExporterTransferStrategy(
-            new ExporterTransferStrategyImpl(destination, resource -> 10),
-            scheduleAutocrafting(resource -> 1)
+            new ExporterTransferStrategyImpl(destination, _ -> 10),
+            scheduleAutocrafting(_ -> 1)
         );
 
         sut.setTransferStrategy(strategy);

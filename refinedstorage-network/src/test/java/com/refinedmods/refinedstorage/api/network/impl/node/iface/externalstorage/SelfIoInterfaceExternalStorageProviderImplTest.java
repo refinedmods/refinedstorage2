@@ -29,7 +29,7 @@ class SelfIoInterfaceExternalStorageProviderImplTest {
     void setUp() {
         exportState = new InterfaceExportStateImpl(2);
         iface.setExportState(exportState);
-        iface.setTransferQuotaProvider(resource -> 100);
+        iface.setTransferQuotaProvider(_ -> 100);
         connection.initialize(new InterfaceExternalStorageProviderImpl(iface));
     }
 

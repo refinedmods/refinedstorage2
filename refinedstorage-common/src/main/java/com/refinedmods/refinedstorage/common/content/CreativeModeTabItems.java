@@ -101,7 +101,7 @@ public final class CreativeModeTabItems {
     }
 
     private static void appendColoredBlocks(final Consumer<ItemStack> consumer, final BlockColorMap<?, ?> map) {
-        map.forEach((color, id, block) -> {
+        map.forEach((color, _, block) -> {
             if (!map.isDefaultColor(color)) {
                 consumer.accept(new ItemStack(block.get()));
             }

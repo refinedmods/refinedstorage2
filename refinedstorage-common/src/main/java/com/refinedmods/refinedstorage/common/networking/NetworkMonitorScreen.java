@@ -222,7 +222,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             .sorted(menu.getDeviceGroupSorter()).toList()) {
             final NetworkMonitorDeviceCategory deviceCategory = RefinedStorageApi.INSTANCE
                 .getNetworkMonitorDeviceCategory(deviceGroup.type());
-            deviceGroupsByCategory.computeIfAbsent(deviceCategory, k -> new ArrayList<>())
+            deviceGroupsByCategory.computeIfAbsent(deviceCategory, _ -> new ArrayList<>())
                 .addAll(deviceGroup.devices());
 
             final NetworkMonitorDeviceGroupWidget deviceGroupWidget = addDeviceGroupWithoutRelayoutOrSort(deviceGroup,

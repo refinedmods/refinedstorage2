@@ -110,7 +110,7 @@ public class PatternGridScreen extends AbstractGridScreen<PatternGridContainerMe
             CREATE_PATTERN_BUTTON_SIZE,
             CREATE_PATTERN_BUTTON_SIZE,
             CREATE_PATTERN_BUTTON_SPRITES,
-            b -> getMenu().sendCreatePattern(),
+            _ -> getMenu().sendCreatePattern(),
             CREATE_PATTERN
         );
         button.setTooltip(Tooltip.create(CREATE_PATTERN));
@@ -125,7 +125,7 @@ public class PatternGridScreen extends AbstractGridScreen<PatternGridContainerMe
             final PatternTypeButton button = new PatternTypeButton(
                 leftPos + 172,
                 topPos + imageHeight - bottomHeight + 4 + (i * (16 + 3)),
-                btn -> getMenu().setPatternType(patternType),
+                _ -> getMenu().setPatternType(patternType),
                 patternType,
                 patternType == currentPatternType
             );
@@ -141,7 +141,7 @@ public class PatternGridScreen extends AbstractGridScreen<PatternGridContainerMe
             CLEAR_BUTTON_SIZE,
             CLEAR_BUTTON_SIZE,
             CLEAR_BUTTON_SPRITES,
-            b -> getMenu().sendClear(),
+            _ -> getMenu().sendClear(),
             CLEAR
         );
         button.setTooltip(Tooltip.create(CLEAR));

@@ -30,7 +30,7 @@ public class ControllerContainerMenu extends AbstractBaseContainerMenu implement
             controllerData.capacity()
         );
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     ControllerContainerMenu(final int syncId,

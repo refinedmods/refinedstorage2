@@ -592,32 +592,32 @@ public class ModInitializer extends AbstractModInitializer {
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getDiskDrive(),
-            (be, side) -> VanillaContainerWrapper.of(be.getDiskInventory())
+            (be, _) -> VanillaContainerWrapper.of(be.getDiskInventory())
         );
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getInterface(),
-            (be, side) -> VanillaContainerWrapper.of(be.getExportedResourcesAsContainer())
+            (be, _) -> VanillaContainerWrapper.of(be.getExportedResourcesAsContainer())
         );
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getPatternGrid(),
-            (be, side) -> VanillaContainerWrapper.of(be.getPatternInput())
+            (be, _) -> VanillaContainerWrapper.of(be.getPatternInput())
         );
         event.registerBlockEntity(
             Capabilities.Fluid.BLOCK,
             BlockEntities.INSTANCE.getInterface(),
-            (be, side) -> new ResourceContainerFluidResourceHandlerAdapter(be.getExportedResources())
+            (be, _) -> new ResourceContainerFluidResourceHandlerAdapter(be.getExportedResources())
         );
         event.registerBlockEntity(
             Capabilities.Energy.BLOCK,
             BlockEntities.INSTANCE.getController(),
-            (be, side) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
+            (be, _) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
         );
         event.registerBlockEntity(
             Capabilities.Energy.BLOCK,
             BlockEntities.INSTANCE.getPortableGrid(),
-            (be, side) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
+            (be, _) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
         );
         event.registerItem(
             Capabilities.Energy.ITEM,
@@ -654,7 +654,7 @@ public class ModInitializer extends AbstractModInitializer {
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getDiskInterface(),
-            (be, side) -> {
+            (be, _) -> {
                 final ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> diskHandler =
                     VanillaContainerWrapper.of(be.getDiskInventory());
                 return new InsertExtractResourceHandler<>(
@@ -680,7 +680,7 @@ public class ModInitializer extends AbstractModInitializer {
         event.registerBlockEntity(
             RefinedStorageNeoForgeApi.INSTANCE.getNetworkNodeContainerProviderCapability(),
             type,
-            (be, side) -> be.getContainerProvider()
+            (be, _) -> be.getContainerProvider()
         );
     }
 
@@ -709,14 +709,14 @@ public class ModInitializer extends AbstractModInitializer {
     public void onRegister(final RegisterEvent e) {
         e.register(
             Registries.LOOT_FUNCTION_TYPE,
-            helper -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
+            _ -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
         );
         e.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(
             RefinedStorageApi.INSTANCE.getCreativeModeTabId(),
             CreativeModeTab.builder()
                 .title(ContentNames.MOD)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().getDefault()))
-                .displayItems((params, output) -> {
+                .displayItems((_, output) -> {
                     CreativeModeTabItems.append(output::accept);
                     if (Platform.INSTANCE.getConfig().isDebug()) {
                         output.accept(Items.INSTANCE.getDebugStick());
@@ -729,7 +729,7 @@ public class ModInitializer extends AbstractModInitializer {
             CreativeModeTab.builder()
                 .title(ContentNames.MOD_COLORIZED)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().get(DyeColor.LIME)))
-                .displayItems((params, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
+                .displayItems((_, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
                 .build()
         ));
     }
@@ -803,7 +803,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             GridClearPacket.PACKET_TYPE,
             GridClearPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> GridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> GridClearPacket.handle(ctx))
         );
         registrar.playToClient(
             GridUpdatePacket.PACKET_TYPE,
@@ -823,7 +823,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             StorageInfoResponsePacket.PACKET_TYPE,
             StorageInfoResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> StorageInfoResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> StorageInfoResponsePacket.handle(packet))
         );
         registrar.playToClient(
             WirelessTransmitterDataPacket.PACKET_TYPE,
@@ -833,7 +833,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             MessagePacket.PACKET_TYPE,
             MessagePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> MessagePacket.handle(packet))
+            wrapHandler((packet, _) -> MessagePacket.handle(packet))
         );
         registrar.playToClient(
             PatternGridAllowedAlternativesUpdatePacket.PACKET_TYPE,
@@ -853,27 +853,27 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             AutocraftingPreviewResponsePacket.PACKET_TYPE,
             AutocraftingPreviewResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingTreePreviewResponsePacket.PACKET_TYPE,
             AutocraftingTreePreviewResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingTreePreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTreePreviewResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingPreviewCancelResponsePacket.PACKET_TYPE,
             AutocraftingPreviewCancelResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelResponsePacket.handle())
+            wrapHandler((_, _) -> AutocraftingPreviewCancelResponsePacket.handle())
         );
         registrar.playToClient(
             AutocraftingPreviewMaxAmountResponsePacket.PACKET_TYPE,
             AutocraftingPreviewMaxAmountResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingResponsePacket.PACKET_TYPE,
             AutocraftingResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingMonitorTaskAddedPacket.PACKET_TYPE,
@@ -898,7 +898,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
             AutocraftingTaskCompletedPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingTaskCompletedPacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTaskCompletedPacket.handle(packet))
         );
         registrar.playToClient(
             ExportingIndicatorUpdatePacket.PACKET_TYPE,
@@ -971,12 +971,12 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             PatternGridClearPacket.PACKET_TYPE,
             PatternGridClearPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> PatternGridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridClearPacket.handle(ctx))
         );
         registrar.playToServer(
             PatternGridCreatePatternPacket.PACKET_TYPE,
             PatternGridCreatePatternPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
         );
         registrar.playToServer(
             CraftingGridRecipeTransferPacket.PACKET_TYPE,
@@ -1091,7 +1091,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             AutocraftingPreviewCancelRequestPacket.PACKET_TYPE,
             AutocraftingPreviewCancelRequestPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
         );
         registrar.playToServer(
             AutocraftingPreviewMaxAmountRequestPacket.PACKET_TYPE,
@@ -1111,7 +1111,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             AutocraftingMonitorCancelAllPacket.PACKET_TYPE,
             AutocraftingMonitorCancelAllPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
         );
         registrar.playToServer(
             GridAutocraftingTasksSubscriptionPacket.PACKET_TYPE,

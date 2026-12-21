@@ -189,7 +189,7 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
         final CraftingCalculatorImpl calculator = new CraftingCalculatorImpl(patternRepository, rootStorage);
         return calculatePlan(calculator, resource, correctedAmount, cancellationToken)
             .map(plan -> addTask(resource, correctedAmount, actor, plan, false))
-            .map(taskId -> EnsureResult.TASK_CREATED)
+            .map(_ -> EnsureResult.TASK_CREATED)
             .orElseGet(() -> ensureTaskForCraftableAmount(resource, actor, correctedAmount, calculator,
                 cancellationToken));
     }
@@ -206,7 +206,7 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
         }
         return calculatePlan(calculator, resource, correctedAmount, cancellationToken)
             .map(plan -> addTask(resource, correctedAmount, actor, plan, false))
-            .map(taskId -> EnsureResult.TASK_CREATED)
+            .map(_ -> EnsureResult.TASK_CREATED)
             .orElse(EnsureResult.MISSING_RESOURCES);
     }
 
@@ -284,7 +284,7 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
         providerByPattern.put(pattern, provider);
         final List<ExternalPatternSink> sinks = sinksByPatternLayout.computeIfAbsent(
             pattern.layout(),
-            layout -> new ArrayList<>()
+            _ -> new ArrayList<>()
         );
         if (!sinks.contains(provider)) {
             sinks.add(provider);

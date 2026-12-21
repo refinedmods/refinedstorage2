@@ -62,7 +62,7 @@ class InitializeNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer existingContainer1 = createContainerWithNetwork();
         final NetworkNodeContainer existingContainer2 =
-            createContainerWithNetwork(container -> existingContainer1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> existingContainer1.getNode().getNetwork());
         final NetworkNodeContainer newContainer = createContainer();
         final NetworkNodeContainer unrelatedContainer = createContainerWithNetwork();
 
@@ -115,7 +115,7 @@ class InitializeNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer existingContainer0 = createContainerWithNetwork();
         final NetworkNodeContainer existingContainer1 =
-            createContainerWithNetwork(container -> existingContainer0.getNode().getNetwork());
+            createContainerWithNetwork(_ -> existingContainer0.getNode().getNetwork());
         final NetworkNodeContainer existingContainer2 = createContainerWithNetwork();
         final Network initialNetworkOfExistingContainer2 = existingContainer2.getNode().getNetwork();
         final NetworkNodeContainer unrelatedContainer = createContainerWithNetwork();
@@ -220,7 +220,7 @@ class InitializeNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer left = createContainerWithNetwork();
         final NetworkNodeContainer right =
-            createContainerWithNetwork(container -> left.getNode().getNetwork());
+            createContainerWithNetwork(_ -> left.getNode().getNetwork());
 
         final NetworkNodeContainer otherCausingOverrideOfRightNetwork = createContainerWithNetwork();
 

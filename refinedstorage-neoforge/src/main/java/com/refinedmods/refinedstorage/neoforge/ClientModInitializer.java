@@ -199,23 +199,23 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
     private static void registerBlockEntityRenderer() {
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskDrive(),
-            ctx -> new ForgeDiskDriveBlockEntityRenderer<>()
+            _ -> new ForgeDiskDriveBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskInterface(),
-            ctx -> new ForgeDiskInterfaceBlockEntityRenderer<>()
+            _ -> new ForgeDiskInterfaceBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getStorageMonitor(),
-            ctx -> new StorageMonitorBlockEntityRenderer()
+            _ -> new StorageMonitorBlockEntityRenderer()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getPortableGrid(),
-            ctx -> new ForgePortableGridBlockEntityRenderer<>()
+            _ -> new ForgePortableGridBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getCreativePortableGrid(),
-            ctx -> new ForgePortableGridBlockEntityRenderer<>()
+            _ -> new ForgePortableGridBlockEntityRenderer<>()
         );
     }
 

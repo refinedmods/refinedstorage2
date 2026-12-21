@@ -43,14 +43,14 @@ class StorageNetworkComponentImplTest {
         storage1 = new StorageNetworkNode(StorageNetworkNodeFactory.TYPE, 0, 0, 1);
         storage1.setNetwork(new NetworkImpl(NetworkTestFixtures.NETWORK_COMPONENT_MAP_FACTORY));
         final var storage1S = new LimitedStorageImpl(100);
-        storage1.setProvider(index -> Optional.of(storage1S));
+        storage1.setProvider(_ -> Optional.of(storage1S));
         storage1.setActive(true);
         storage1Container = () -> storage1;
 
         storage2 = new StorageNetworkNode(StorageNetworkNodeFactory.TYPE, 0, 0, 1);
         storage2.setNetwork(new NetworkImpl(NetworkTestFixtures.NETWORK_COMPONENT_MAP_FACTORY));
         final var storage2S = new LimitedStorageImpl(100);
-        storage2.setProvider(index -> Optional.of(storage2S));
+        storage2.setProvider(_ -> Optional.of(storage2S));
         storage2.setActive(true);
         storage2Container = () -> storage2;
     }

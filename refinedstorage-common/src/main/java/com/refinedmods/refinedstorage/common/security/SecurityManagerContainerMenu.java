@@ -32,7 +32,7 @@ public class SecurityManagerContainerMenu extends AbstractBaseContainerMenu {
             new FilteredContainer(1, SecurityManagerBlockEntity::isValidFallbackSecurityCard)
         );
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
-        this.stillValid = player -> true;
+        this.stillValid = _ -> true;
     }
 
     SecurityManagerContainerMenu(final int syncId,

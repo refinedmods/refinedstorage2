@@ -24,7 +24,7 @@ public class PatternRepositoryImpl implements PatternRepository {
         patterns.add(pattern);
         pattern.layout().outputs().forEach(output -> outputs.add(output.resource()));
         for (final ResourceAmount output : pattern.layout().outputs()) {
-            patternsByOutput.computeIfAbsent(output.resource(), k -> new PriorityQueue<>(
+            patternsByOutput.computeIfAbsent(output.resource(), _ -> new PriorityQueue<>(
                 Comparator.comparingInt(PatternHolder::priority).reversed()
             )).add(new PatternHolder(pattern, priority));
         }

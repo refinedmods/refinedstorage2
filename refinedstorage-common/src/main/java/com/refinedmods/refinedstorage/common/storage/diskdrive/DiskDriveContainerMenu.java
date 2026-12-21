@@ -51,7 +51,7 @@ public class DiskDriveContainerMenu extends AbstractStorageContainerMenu impleme
             new FilteredContainer(AbstractDiskDriveBlockEntity.AMOUNT_OF_DISKS, StorageContainerItem.VALIDATOR),
             ResourceContainerImpl.createForFilter(resourceContainerData)
         );
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     DiskDriveContainerMenu(final int syncId,

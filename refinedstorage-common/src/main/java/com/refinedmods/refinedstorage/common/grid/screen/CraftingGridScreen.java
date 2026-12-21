@@ -153,7 +153,7 @@ public class CraftingGridScreen extends AbstractGridScreen<AbstractCraftingGridC
             CLEAR_BUTTON_SIZE,
             CLEAR_BUTTON_SIZE,
             widgetSprites,
-            b -> getMenu().clear(toPlayerInventory),
+            _ -> getMenu().clear(toPlayerInventory),
             text
         );
         button.setTooltip(Tooltip.create(text));

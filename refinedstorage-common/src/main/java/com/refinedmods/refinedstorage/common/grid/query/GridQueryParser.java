@@ -44,7 +44,7 @@ public class GridQueryParser {
 
     public ResourceRepositoryFilter<GridResource> parse(final String query) throws GridQueryParserException {
         if (query.trim().isEmpty()) {
-            return (repository, resource) -> true;
+            return (_, _) -> true;
         }
         final List<Token> tokens = getTokens(query);
         final List<Node> nodes = getNodes(tokens);
@@ -166,7 +166,7 @@ public class GridQueryParser {
         final String query
     ) {
         final String normalizedQuery = normalize(query);
-        return (repository, resource) -> {
+        return (_, resource) -> {
             for (final GridResourceAttributeKey key : keys) {
                 for (final String value : resource.getAttribute(key)) {
                     if (normalize(value).contains(normalizedQuery)) {
@@ -184,7 +184,7 @@ public class GridQueryParser {
 
     private static ResourceRepositoryFilter<GridResource> parseLiteral(final LiteralNode node) {
         final String normalizedQuery = normalize(node.token().content());
-        return (repository, resource) -> {
+        return (_, resource) -> {
             for (final String name : resource.getSearchableNames()) {
                 if (normalize(name).contains(normalizedQuery)) {
                     return true;

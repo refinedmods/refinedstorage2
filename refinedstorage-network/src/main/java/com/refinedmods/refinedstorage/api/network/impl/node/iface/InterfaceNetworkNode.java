@@ -26,7 +26,7 @@ public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     private InterfaceExportState exportState;
     @Nullable
     private InterfaceTransferResult @Nullable [] lastResults;
-    private ToLongFunction<ResourceKey> transferQuotaProvider = resource -> Long.MAX_VALUE;
+    private ToLongFunction<ResourceKey> transferQuotaProvider = _ -> Long.MAX_VALUE;
     private OnMissingResources onMissingResources = OnMissingResources.EMPTY;
 
     public InterfaceNetworkNode(final NetworkNodeType type, final long energyUsage) {
@@ -217,7 +217,7 @@ public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
 
     @FunctionalInterface
     public interface OnMissingResources {
-        OnMissingResources EMPTY = (resource, amount, a, network)
+        OnMissingResources EMPTY = (_, _, _, _)
             -> InterfaceTransferResult.RESOURCE_MISSING;
 
         InterfaceTransferResult onMissingResources(ResourceKey resource, long amount, Actor actor, Network network);

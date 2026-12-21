@@ -122,7 +122,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             : overflowingAlternatives * ROWS_PER_ALTERNATIVE;
         scrollbar.setMaxOffset(maxOffset);
         scrollbar.setEnabled(maxOffset > 0);
-        scrollbar.setListener(value -> updateWidgets());
+        scrollbar.setListener(_ -> updateWidgets());
         addWidget(scrollbar);
         searchField = new EditBox(
             font,

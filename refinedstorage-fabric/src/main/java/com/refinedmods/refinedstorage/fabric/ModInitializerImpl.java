@@ -524,7 +524,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(ContentNames.MOD)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().getDefault()))
-                .displayItems((params, output) -> CreativeModeTabItems.append(output::accept))
+                .displayItems((_, output) -> CreativeModeTabItems.append(output::accept))
                 .build()
         );
         Registry.register(
@@ -533,7 +533,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             CreativeModeTab.builder(CreativeModeTab.Row.TOP, 1)
                 .title(ContentNames.MOD_COLORIZED)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().get(DyeColor.LIME)))
-                .displayItems((params, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
+                .displayItems((_, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
                 .build()
         );
     }
@@ -817,11 +817,11 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         );
         ServerPlayNetworking.registerGlobalReceiver(
             PatternGridClearPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> PatternGridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridClearPacket.handle(ctx))
         );
         ServerPlayNetworking.registerGlobalReceiver(
             PatternGridCreatePatternPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
         );
         ServerPlayNetworking.registerGlobalReceiver(
             CraftingGridRecipeTransferPacket.PACKET_TYPE,
@@ -897,7 +897,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         );
         ServerPlayNetworking.registerGlobalReceiver(
             AutocraftingPreviewCancelRequestPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
         );
         ServerPlayNetworking.registerGlobalReceiver(
             AutocraftingPreviewMaxAmountRequestPacket.PACKET_TYPE,
@@ -913,7 +913,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         );
         ServerPlayNetworking.registerGlobalReceiver(
             AutocraftingMonitorCancelAllPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
         );
         ServerPlayNetworking.registerGlobalReceiver(
             GridAutocraftingTasksSubscriptionPacket.PACKET_TYPE,
@@ -1003,7 +1003,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             return new CombinedStorage<>(parts);
         }, BlockEntities.INSTANCE.getDiskInterface());
         FluidStorage.SIDED.registerForBlockEntity(
-            (blockEntity, context) -> new ResourceContainerFluidStorageAdapter(blockEntity.getExportedResources()),
+            (blockEntity, _) -> new ResourceContainerFluidStorageAdapter(blockEntity.getExportedResources()),
             BlockEntities.INSTANCE.getInterface()
         );
         registerEnergyBlockEntityProviders();
@@ -1014,7 +1014,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         final BlockEntityType<? extends AbstractNetworkNodeContainerBlockEntity<?>> type
     ) {
         RefinedStorageFabricApi.INSTANCE.getNetworkNodeContainerProviderLookup().registerForBlockEntity(
-            (be, dir) -> be.getContainerProvider(),
+            (be, _) -> be.getContainerProvider(),
             type
         );
     }
@@ -1034,11 +1034,11 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
 
     private void registerEnergyBlockEntityProviders() {
         EnergyStorage.SIDED.registerForBlockEntity(
-            (blockEntity, context) -> new EnergyStorageAdapter(blockEntity.getEnergyStorage()),
+            (blockEntity, _) -> new EnergyStorageAdapter(blockEntity.getEnergyStorage()),
             BlockEntities.INSTANCE.getController()
         );
         EnergyStorage.SIDED.registerForBlockEntity(
-            (blockEntity, context) -> new EnergyStorageAdapter(blockEntity.getEnergyStorage()),
+            (blockEntity, _) -> new EnergyStorageAdapter(blockEntity.getEnergyStorage()),
             BlockEntities.INSTANCE.getPortableGrid()
         );
     }
@@ -1063,8 +1063,8 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
 
     private void registerTickHandler() {
         ServerTickEvents.START_SERVER_TICK.register(ServerListener::tick);
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> ServerListener.starting());
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> ServerListener.stopped());
+        ServerLifecycleEvents.SERVER_STARTING.register(_ -> ServerListener.starting());
+        ServerLifecycleEvents.SERVER_STOPPED.register(_ -> ServerListener.stopped());
     }
 
     private void registerWrenchingEvent() {

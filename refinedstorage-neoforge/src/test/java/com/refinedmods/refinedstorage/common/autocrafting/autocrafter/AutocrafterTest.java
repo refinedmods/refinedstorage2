@@ -111,7 +111,7 @@ public final class AutocrafterTest {
 
     @MinecraftIntegrationTest
     public static void shouldProcessItemChained(final GameTestHelper helper) {
-        preparePlot(helper, true, (autocrafter, pos, sequence) -> {
+        preparePlot(helper, true, (_, pos, sequence) -> {
             // Arrange
             final BlockPos secondAutocrafterPos = pos.above();
             helper.setBlock(secondAutocrafterPos, MOD_BLOCKS.getAutocrafter().getDefault().rotated(Direction.DOWN));

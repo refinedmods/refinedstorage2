@@ -72,7 +72,7 @@ public abstract class AbstractImporterBlockEntity extends AbstractCableLikeBlock
             this::setFilters
         );
         this.mainNetworkNode.setNormalizer(filter.createNormalizer());
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.IMPORTER, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.IMPORTER, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getImporter().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             if (level instanceof ServerLevel serverLevel) {

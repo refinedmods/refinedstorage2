@@ -38,7 +38,7 @@ public class StorageBlockContainerMenu extends AbstractStorageContainerMenu impl
             player,
             ResourceContainerImpl.createForFilter(resourceFactory, storageBlockData.resources())
         );
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     public StorageBlockContainerMenu(final MenuType<?> type,

@@ -116,7 +116,7 @@ class InterfaceNetworkNodeTest {
         exportState.setRequestedResource(1, A, 1);
 
         sut.setActive(false);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();
@@ -144,7 +144,7 @@ class InterfaceNetworkNodeTest {
         exportState.setRequestedResource(1, A, 1);
 
         sut.setNetwork(null);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();
@@ -170,7 +170,7 @@ class InterfaceNetworkNodeTest {
         storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
 
         sut.setExportState(null);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();

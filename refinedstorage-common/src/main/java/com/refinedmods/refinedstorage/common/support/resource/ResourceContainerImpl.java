@@ -358,7 +358,7 @@ public class ResourceContainerImpl implements ResourceContainer {
     public static ResourceContainer createForFilter(final int size) {
         return new ResourceContainerImpl(
             size,
-            resource -> Long.MAX_VALUE,
+            _ -> Long.MAX_VALUE,
             RefinedStorageApi.INSTANCE.getItemResourceFactory(),
             RefinedStorageApi.INSTANCE.getAlternativeResourceFactories()
         );
@@ -371,7 +371,7 @@ public class ResourceContainerImpl implements ResourceContainer {
     public static ResourceContainer createForFilter(final ResourceFactory resourceFactory, final int size) {
         return new ResourceContainerImpl(
             size,
-            resource -> Long.MAX_VALUE,
+            _ -> Long.MAX_VALUE,
             resourceFactory,
             Collections.emptySet()
         );

@@ -85,7 +85,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
                                 final int syncId,
                                 final NetworkMonitorData data) {
         super(menuType, syncId);
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
         this.devices = new NetworkMonitorDevices(data.deviceGroups());
         updateEmptyDeviceCategoryWarning();
         this.active = data.active();

@@ -60,7 +60,7 @@ public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorage
                                                final BlockState state,
                                                final T node) {
         super(type, pos, state, node);
-        this.diskInventory = new DiskInventory(inv -> onDiskChanged(), mainNetworkNode.getSize());
+        this.diskInventory = new DiskInventory(_ -> onDiskChanged(), mainNetworkNode.getSize());
         this.filter = FilterWithFuzzyMode.createAndListenForUniqueFilters(
             ResourceContainerImpl.createForFilter(),
             this::setChanged,

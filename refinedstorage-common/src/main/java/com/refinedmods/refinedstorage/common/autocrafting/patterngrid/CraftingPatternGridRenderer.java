@@ -55,7 +55,7 @@ class CraftingPatternGridRenderer implements PatternGridRenderer {
             menu.isFuzzyMode(),
             CheckboxWidget.Size.SMALL
         );
-        checkbox.setOnPressed((c, selected) -> menu.setFuzzyMode(selected));
+        checkbox.setOnPressed((_, selected) -> menu.setFuzzyMode(selected));
         checkbox.setHelpTooltip(getFuzzyModeTooltip(menu.isFuzzyMode()));
         checkbox.visible = isFuzzyModeCheckboxVisible();
         return checkbox;

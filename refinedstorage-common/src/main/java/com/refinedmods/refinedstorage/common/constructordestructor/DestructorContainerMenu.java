@@ -37,7 +37,7 @@ public class DestructorContainerMenu extends AbstractSimpleFilterContainerMenu<A
             UpgradeDestinations.DESTRUCTOR,
             FILTER_HELP
         );
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     DestructorContainerMenu(final int syncId,

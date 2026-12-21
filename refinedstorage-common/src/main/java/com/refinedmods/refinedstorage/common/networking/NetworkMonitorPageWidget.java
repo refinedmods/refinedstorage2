@@ -17,7 +17,7 @@ class NetworkMonitorPageWidget extends Button {
     private boolean outOfFrame;
 
     NetworkMonitorPageWidget(final int x, final int y, final NetworkMonitorPage page, final Runnable onPress) {
-        super(x, y, WIDTH, HEIGHT, page.getName(), btn -> onPress.run(), DEFAULT_NARRATION);
+        super(x, y, WIDTH, HEIGHT, page.getName(), _ -> onPress.run(), DEFAULT_NARRATION);
         this.page = page;
         this.text = new TextMarquee(
             page.getName(),

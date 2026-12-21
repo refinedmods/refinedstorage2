@@ -59,7 +59,7 @@ public abstract class AbstractStretchingScreen<T extends AbstractBaseContainerMe
             ScrollbarWidget.Type.NORMAL,
             (visibleRows * ROW_SIZE) - 2
         );
-        this.scrollbar.setListener(offset -> scrollbarChanged(visibleRows));
+        this.scrollbar.setListener(_ -> scrollbarChanged(visibleRows));
         addWidget(scrollbar);
 
         final int topOffset = getTopOffset();

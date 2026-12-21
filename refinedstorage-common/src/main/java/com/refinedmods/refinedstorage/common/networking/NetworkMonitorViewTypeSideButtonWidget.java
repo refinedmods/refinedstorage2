@@ -45,7 +45,7 @@ class NetworkMonitorViewTypeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final NetworkMonitorContainerMenu menu) {
-        return btn -> menu.setViewType(toggle(menu.getViewType()));
+        return _ -> menu.setViewType(toggle(menu.getViewType()));
     }
 
     @Nullable

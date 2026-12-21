@@ -48,14 +48,14 @@ public class PinManager {
     }
 
     public void addAutocraftingTask(final PlatformResourceKey resource, final TaskId taskId) {
-        currentlyAutocrafting.computeIfAbsent(resource, r -> new HashSet<>()).add(taskId);
+        currentlyAutocrafting.computeIfAbsent(resource, _ -> new HashSet<>()).add(taskId);
         tryAddAutocraftingPin(resource);
     }
 
     public void removeAutocraftingTask(final TaskId id) {
         // Keep the (possibly now empty) set so the next loadAutocrafting() can detect the resource is no longer
         // active and mark its pin for the deferred purge.
-        currentlyAutocrafting.forEach((resource, taskIds) -> taskIds.remove(id));
+        currentlyAutocrafting.forEach((_, taskIds) -> taskIds.remove(id));
     }
 
     private void purgeAutocraftingPins() {
