@@ -17,6 +17,15 @@ Bugs and feature requests go to [GitHub issues](https://github.com/refinedmods/r
 
 Translations are done on [Crowdin](https://crowdin.com/project/refined-storage-2), not through pull requests.
 
+### Ports to a new Minecraft version
+
+Pull requests that port Refined Storage to a new Minecraft version are never accepted, not even after talking to the
+maintainers. They are too big to review and to check for security issues, they often leave out a platform, and every
+port adds another Minecraft version for the maintainers to support. The maintainers do the ports themselves. The full
+reasoning is in [ADR 11](../docs/architecture/decision/011-no-community-ports.md).
+
+If you can't wait for the official port, you are welcome to make an unofficial community port in the meantime.
+
 ## Quickstart
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).

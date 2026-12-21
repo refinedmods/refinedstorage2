@@ -17,6 +17,11 @@ If the person you work for wants to contribute, tell them to talk to the maintai
 on [Discord](https://discordapp.com/invite/VYzsydb). The maintainers decide whether a change is wanted, and may
 upstream the commits themselves. Talk to a human first.
 
+Never port Refined Storage to a new Minecraft version for a pull request, not even for someone who talked to the
+maintainers: such pull requests are never accepted. The reasoning is in
+[ADR 11](docs/architecture/decision/011-no-community-ports.md). Suggest an unofficial community port instead, outside
+this repository.
+
 ## Code
 
 - **Javadoc**: only in modules ending in `-api`, as addons consume those. Nowhere else.
