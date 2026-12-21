@@ -55,6 +55,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private static final int DEVICES_SPRITE_HEIGHT = 46;
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
     private static final int DETAILS_WIDTH = 162;
+    private static final int DETAILS_INDENT = 4;
     private static final int DETAILS_TOP_PADDING = 5;
 
     @Nullable
@@ -89,7 +90,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         elementRenderers.register(NetworkNodeDetailsElement.Resources.class, new ResourcesElementRenderer());
         elementRenderers.register(NetworkNodeDetailsElement.ResourceAmounts.class,
             new ResourceAmountsElementRenderer());
-        elementRenderers.register(NetworkNodeDetailsElement.Progress.class, new ProgressElementRenderer());
+        final ProgressElementRenderer progressRenderer = new ProgressElementRenderer();
+        elementRenderers.register(NetworkNodeDetailsElement.Progress.class, progressRenderer);
+        elementRenderers.register(NetworkNodeDetailsElement.Energy.class, new EnergyElementRenderer(progressRenderer));
         elementRenderers.register(NetworkNodeDetailsElement.Items.class, new ItemsElementRenderer());
         elementRenderers.register(NetworkNodeDetailsElement.Patterns.class, new PatternsElementRenderer());
         elementRenderers.register(NetworkNodeDetailsElement.StorageContents.class, storageContentsRenderer);
@@ -668,10 +671,22 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     private int getDetailsHeight(final NetworkNodeDetails details) {
         int height = getDetailsHeaderHeight();
-        for (final NetworkNodeDetailsElement element : getElements(details)) {
-            height += elementRenderers.get(element).getHeight(element, DETAILS_WIDTH);
+        final List<NetworkNodeDetailsElement> elements = getElements(details);
+        for (int i = 0; i < elements.size(); ++i) {
+            final NetworkNodeDetailsElement element = elements.get(i);
+            final int indent = getIndent(details, i, elementRenderers.get(element));
+            height += elementRenderers.get(element).getHeight(element, DETAILS_WIDTH - indent);
         }
         return height;
+    }
+
+    private static int getIndent(final NetworkNodeDetails details,
+                                 final int index,
+                                 final NetworkNodeDetailsElementRenderer<?> renderer) {
+        final boolean indented = details instanceof PlatformNetworkNodeDetails platformDetails
+            && platformDetails.isIndented(index)
+            && renderer.isIndentable();
+        return indented ? DETAILS_INDENT : 0;
     }
 
     private static int getDetailsHeaderHeight() {
@@ -690,13 +705,16 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int elementMouseY = mouseInViewport ? mouseY : Integer.MIN_VALUE;
         List<ClientTooltipComponent> tooltip = Collections.emptyList();
         int y = scrollY + getDetailsHeaderHeight();
-        for (final NetworkNodeDetailsElement element : getElements(details)) {
+        final List<NetworkNodeDetailsElement> elements = getElements(details);
+        for (int i = 0; i < elements.size(); ++i) {
+            final NetworkNodeDetailsElement element = elements.get(i);
             final NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement> renderer = elementRenderers.get(element);
-            final int elementHeight = renderer.getHeight(element, viewport.width());
-            renderer.positionWidgets(viewport, y);
+            final NetworkNodeDetailsViewport elementViewport = viewport.indent(getIndent(details, i, renderer));
+            final int elementHeight = renderer.getHeight(element, elementViewport.width());
+            renderer.positionWidgets(elementViewport, y);
             if (viewport.isVisible(y, elementHeight)) {
-                final List<ClientTooltipComponent> elementTooltip = renderer.render(element, graphics, viewport, y,
-                    elementMouseX, elementMouseY);
+                final List<ClientTooltipComponent> elementTooltip = renderer.render(element, graphics,
+                    elementViewport, y, elementMouseX, elementMouseY);
                 if (!elementTooltip.isEmpty()) {
                     tooltip = elementTooltip;
                 }

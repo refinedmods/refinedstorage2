@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
@@ -339,6 +340,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
                         capacity);
                 }
             }
+            case EnergyChangedEvent(long stored, long capacity) ->
+                S2CPackets.sendNetworkMonitorDetailsEnergyUpdate(serverPlayer, stored, capacity);
             case NetworkNodeDetailsChangedEvent(long energyUsage, boolean newActive) ->
                 S2CPackets.sendNetworkMonitorDeviceUpdated(serverPlayer, deviceId, energyUsage, newActive);
             default -> {
@@ -371,6 +374,10 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
 
     public void updateResource(final ResourceKey resource, final long change, final long stored, final long capacity) {
         clientSelection.updateResource(resource, change, stored, capacity);
+    }
+
+    public void updateEnergy(final long stored, final long capacity) {
+        clientSelection.updateEnergy(stored, capacity);
     }
 
     void setListener(final NetworkMonitorListener listener) {

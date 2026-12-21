@@ -78,6 +78,18 @@ public sealed interface NetworkNodeDetailsElement {
         }
     }
 
+    record Energy(long stored, long capacity) implements NetworkNodeDetailsElement {
+        static final StreamCodec<RegistryFriendlyByteBuf, Energy> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.LONG, Energy::stored,
+            ByteBufCodecs.LONG, Energy::capacity,
+            Energy::new
+        );
+
+        Progress toProgress() {
+            return new Progress(stored, capacity, true);
+        }
+    }
+
     record Items(List<ItemStack> items) implements NetworkNodeDetailsElement {
         static final StreamCodec<RegistryFriendlyByteBuf, Items> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.collection(ArrayList::new, ItemStack.OPTIONAL_STREAM_CODEC), Items::items,

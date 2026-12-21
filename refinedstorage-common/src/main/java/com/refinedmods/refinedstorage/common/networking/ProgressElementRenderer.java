@@ -21,6 +21,11 @@ class ProgressElementRenderer implements NetworkNodeDetailsElementRenderer<Netwo
     private static final int BAR_HEIGHT = 16;
 
     @Override
+    public boolean isIndentable() {
+        return true;
+    }
+
+    @Override
     public int getHeight(final NetworkNodeDetailsElement.Progress element, final int width) {
         return getLineHeight() + BAR_HEIGHT + PADDING;
     }

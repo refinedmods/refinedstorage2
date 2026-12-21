@@ -18,6 +18,11 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 
 class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Text> {
     @Override
+    public boolean isIndentable() {
+        return true;
+    }
+
+    @Override
     public int getHeight(final NetworkNodeDetailsElement.Text element, final int width) {
         return getLines(element, width).size() * getLineHeight();
     }

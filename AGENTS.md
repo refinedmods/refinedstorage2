@@ -14,6 +14,9 @@ Don't add Javadoc to classes, methods or fields in the other modules (`refinedst
 Don't write inline code comments (`//` or `/* */`), in any module. Let the code speak for itself:
 pick clear names, or extract a well-named method or variable instead of explaining with a comment.
 
+The exception is tests: split a test into its phases with `// Arrange`, `// Act` and `// Assert`
+comments, as the existing tests do.
+
 ## Checkstyle
 
 Run Checkstyle once a piece of work is done (a feature, a fix, a refactoring), and fix what it

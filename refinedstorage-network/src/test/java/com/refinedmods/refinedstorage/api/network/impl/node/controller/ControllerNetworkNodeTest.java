@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.controller;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.impl.energy.EnergyStorageImpl;
+import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
@@ -59,7 +60,7 @@ class ControllerNetworkNodeTest {
         doWorkUntilNotified();
 
         // Assert
-        assertThat(listener.events).containsExactly(new ControllerEnergyChangedEvent(10, 100));
+        assertThat(listener.events).containsExactly(new EnergyChangedEvent(10, 100));
     }
 
     @Test

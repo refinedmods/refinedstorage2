@@ -135,7 +135,7 @@ public class ControllerBlockEntity extends AbstractBaseNetworkNodeContainerBlock
     @Override
     public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
         return new NetworkNodeDetailsBuilderImpl()
-            .progress(getActualStored(), getActualCapacity())
+            .energy(getActualStored(), getActualCapacity())
             .build(details);
     }
 

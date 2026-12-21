@@ -130,8 +130,14 @@ class NetworkMonitorClientSelection {
         if (detailsRepository != null && change != 0) {
             detailsRepository.update(resource, change);
         }
-        if (details instanceof PlatformNetworkNodeDetails platformDetails) {
+        if (detailsRepository != null && details instanceof PlatformNetworkNodeDetails platformDetails) {
             platformDetails.updateProgress(stored, capacity);
+        }
+    }
+
+    void updateEnergy(final long stored, final long capacity) {
+        if (details instanceof PlatformNetworkNodeDetails platformDetails) {
+            platformDetails.updateEnergy(stored, capacity);
         }
     }
 

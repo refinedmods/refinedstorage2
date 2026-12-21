@@ -21,20 +21,36 @@ public class PlatformNetworkNodeDetails extends NetworkNodeDetails {
                 PlatformNetworkNodeDetails::decodeElement
             )),
             PlatformNetworkNodeDetails::getElements,
+            ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.BOOL),
+            PlatformNetworkNodeDetails::getIndented,
             PlatformNetworkNodeDetails::new
         );
 
     private List<NetworkNodeDetailsElement> elements;
+    private final List<Boolean> indented;
 
     public PlatformNetworkNodeDetails(final long energyUsage,
                                       final boolean active,
-                                      final List<NetworkNodeDetailsElement> elements) {
+                                      final List<NetworkNodeDetailsElement> elements,
+                                      final List<Boolean> indented) {
         super(energyUsage, active);
+        if (elements.size() != indented.size()) {
+            throw new IllegalArgumentException("Every element needs an indentation");
+        }
         this.elements = List.copyOf(elements);
+        this.indented = List.copyOf(indented);
     }
 
     public List<NetworkNodeDetailsElement> getElements() {
         return elements;
+    }
+
+    private List<Boolean> getIndented() {
+        return indented;
+    }
+
+    public boolean isIndented(final int index) {
+        return indented.get(index);
     }
 
     public Optional<NetworkNodeDetailsElement.Progress> getProgress() {
@@ -60,6 +76,14 @@ public class PlatformNetworkNodeDetails extends NetworkNodeDetails {
             }
         }
         return false;
+    }
+
+    public void updateEnergy(final long stored, final long capacity) {
+        this.elements = elements.stream()
+            .map(element -> element instanceof NetworkNodeDetailsElement.Energy
+                ? new NetworkNodeDetailsElement.Energy(stored, capacity)
+                : element)
+            .toList();
     }
 
     public void updateProgress(final long stored, final long capacity) {
@@ -100,6 +124,10 @@ public class PlatformNetworkNodeDetails extends NetworkNodeDetails {
                 buf.writeVarInt(6);
                 NetworkNodeDetailsElement.StorageContents.STREAM_CODEC.encode(buf, storageContents);
             }
+            case NetworkNodeDetailsElement.Energy energy -> {
+                buf.writeVarInt(7);
+                NetworkNodeDetailsElement.Energy.STREAM_CODEC.encode(buf, energy);
+            }
         }
     }
 
@@ -112,6 +140,7 @@ public class PlatformNetworkNodeDetails extends NetworkNodeDetails {
             case 4 -> NetworkNodeDetailsElement.Progress.STREAM_CODEC.decode(buf);
             case 5 -> NetworkNodeDetailsElement.Patterns.STREAM_CODEC.decode(buf);
             case 6 -> NetworkNodeDetailsElement.StorageContents.STREAM_CODEC.decode(buf);
+            case 7 -> NetworkNodeDetailsElement.Energy.STREAM_CODEC.decode(buf);
             default -> throw new IllegalArgumentException("Unknown network node details element");
         };
     }

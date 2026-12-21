@@ -17,6 +17,7 @@ import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -31,16 +32,31 @@ public class NetworkNodeDetailsBuilderImpl implements NetworkNodeDetailsBuilder 
     private static final Component UPGRADES = createTranslation("gui", "network_monitor.details.upgrades");
 
     private final List<NetworkNodeDetailsElement> elements = new ArrayList<>();
+    private final List<Boolean> indented = new ArrayList<>();
+    private boolean indent;
+
+    private void add(final NetworkNodeDetailsElement element) {
+        elements.add(element);
+        indented.add(indent);
+    }
+
+    public NetworkNodeDetailsBuilderImpl indented(final Consumer<NetworkNodeDetailsBuilderImpl> indentedBuilder) {
+        final boolean wasIndented = indent;
+        indent = true;
+        indentedBuilder.accept(this);
+        indent = wasIndented;
+        return this;
+    }
 
     @Override
     public NetworkNodeDetailsBuilderImpl text(final Component text) {
-        elements.add(new NetworkNodeDetailsElement.Text(text));
+        add(new NetworkNodeDetailsElement.Text(text));
         return this;
     }
 
     @Override
     public NetworkNodeDetailsBuilderImpl text(final Component text, final Component rightText) {
-        elements.add(new NetworkNodeDetailsElement.Text(text, rightText));
+        add(new NetworkNodeDetailsElement.Text(text, rightText));
         return this;
     }
 
@@ -54,70 +70,89 @@ public class NetworkNodeDetailsBuilderImpl implements NetworkNodeDetailsBuilder 
 
     @Override
     public NetworkNodeDetailsBuilderImpl resources(final List<Optional<ResourceKey>> resources) {
-        elements.add(new NetworkNodeDetailsElement.Resources(resources));
+        add(new NetworkNodeDetailsElement.Resources(resources));
         return this;
     }
 
     @Override
     public NetworkNodeDetailsBuilderImpl resourceAmounts(final List<Optional<ResourceAmount>> resources) {
-        elements.add(new NetworkNodeDetailsElement.ResourceAmounts(resources));
+        add(new NetworkNodeDetailsElement.ResourceAmounts(resources));
         return this;
     }
 
     @Override
     public NetworkNodeDetailsBuilderImpl progress(final long stored, final long capacity) {
-        elements.add(new NetworkNodeDetailsElement.Progress(stored, capacity, true));
+        add(new NetworkNodeDetailsElement.Progress(stored, capacity, true));
+        return this;
+    }
+
+    public NetworkNodeDetailsBuilderImpl energy(final long stored, final long capacity) {
+        add(new NetworkNodeDetailsElement.Energy(stored, capacity));
+        return this;
+    }
+
+    public NetworkNodeDetailsBuilderImpl storageContents(final long stored, final List<ResourceAmount> contents) {
+        add(new NetworkNodeDetailsElement.Progress(stored, 0, false));
+        add(new NetworkNodeDetailsElement.StorageContents(contents));
         return this;
     }
 
     public NetworkNodeDetailsBuilderImpl storage(final StorageContentsNetworkNodeDetails details,
                                                  final FilterWithFuzzyMode filter) {
-        elements.add(new NetworkNodeDetailsElement.Progress(
+        add(new NetworkNodeDetailsElement.Progress(
             details.getStored(),
             details.getCapacity(),
             details.hasCapacity()
         ));
         storageConfiguration(details.getConfiguration(), filter);
-        elements.add(new NetworkNodeDetailsElement.StorageContents(details.getContents()));
+        add(new NetworkNodeDetailsElement.StorageContents(details.getContents()));
         return this;
     }
 
     public NetworkNodeDetailsBuilderImpl storage(final MergedStorageContentsNetworkNodeDetails merged) {
-        elements.add(new NetworkNodeDetailsElement.Progress(
+        add(new NetworkNodeDetailsElement.Progress(
             merged.getStored(),
             merged.getCapacity(),
             merged.hasCapacity()
         ));
-        elements.add(new NetworkNodeDetailsElement.StorageContents(List.copyOf(merged.getContents().copyState())));
+        add(new NetworkNodeDetailsElement.StorageContents(List.copyOf(merged.getContents().copyState())));
         return this;
     }
 
     private void storageConfiguration(final StorageConfigurationDetails configuration,
                                       final FilterWithFuzzyMode filter) {
         filters(configuration.filterMode(), filter);
-        property("access_mode", createAccessModeText(configuration.accessMode()));
-        if (configuration.insertPriority() == configuration.extractPriority()) {
-            property("priority", configuration.insertPriority());
-        } else {
-            property("insert_priority", configuration.insertPriority());
-            property("extract_priority", configuration.extractPriority());
-        }
+        accessModeAndPriority(configuration.accessMode(), configuration.insertPriority(),
+            configuration.extractPriority());
         if (configuration.voidExcess()) {
             property("void_excess");
         }
     }
 
+    public NetworkNodeDetailsBuilderImpl accessModeAndPriority(final AccessMode accessMode,
+                                                               final int insertPriority,
+                                                               final int extractPriority) {
+        property("access_mode", createAccessModeText(accessMode));
+        if (insertPriority == extractPriority) {
+            property("priority", insertPriority);
+        } else {
+            property("insert_priority", insertPriority);
+            property("extract_priority", extractPriority);
+        }
+        return this;
+    }
+
     @Override
     public NetworkNodeDetailsBuilderImpl items(final Component title, final List<ItemStack> items) {
         text(title);
-        elements.add(new NetworkNodeDetailsElement.Items(items));
+        add(new NetworkNodeDetailsElement.Items(items));
         return this;
     }
 
     @Override
     public NetworkNodeDetailsBuilderImpl patterns(final Component title, final List<ItemStack> patterns) {
         text(title);
-        elements.add(new NetworkNodeDetailsElement.Patterns(patterns));
+        add(new NetworkNodeDetailsElement.Patterns(patterns));
         return this;
     }
 
@@ -163,7 +198,7 @@ public class NetworkNodeDetailsBuilderImpl implements NetworkNodeDetailsBuilder 
 
     @Override
     public NetworkNodeDetails build(final NetworkNodeDetails details) {
-        return new PlatformNetworkNodeDetails(details.getEnergyUsage(), details.isActive(), elements);
+        return new PlatformNetworkNodeDetails(details.getEnergyUsage(), details.isActive(), elements, indented);
     }
 
     public static MutableComponent createDetailsTranslation(final String name, final Object... args) {

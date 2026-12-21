@@ -209,6 +209,12 @@ public final class S2CPackets {
             new NetworkMonitorDetailsResourceUpdatePacket(resource, change, stored, capacity));
     }
 
+    public static void sendNetworkMonitorDetailsEnergyUpdate(final ServerPlayer player,
+                                                             final long stored,
+                                                             final long capacity) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDetailsEnergyUpdatePacket(stored, capacity));
+    }
+
     public static void sendNetworkMonitorNetworkStatisticsUpdate(
         final ServerPlayer player,
         final NetworkMonitorNetworkStatistics networkStatistics

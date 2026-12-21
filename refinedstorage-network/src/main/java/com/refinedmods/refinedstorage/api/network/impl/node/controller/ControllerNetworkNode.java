@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyProvider;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractDetailsProviderNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 
 import org.jspecify.annotations.Nullable;
@@ -65,7 +66,7 @@ public class ControllerNetworkNode extends AbstractDetailsProviderNetworkNode im
         }
         notifiedStored = stored;
         notifiedCapacity = capacity;
-        notifyListeners(new ControllerEnergyChangedEvent(stored, capacity));
+        notifyListeners(new EnergyChangedEvent(stored, capacity));
     }
 
     @Override

@@ -1,14 +1,19 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.autocrafting.Pattern;
 import com.refinedmods.refinedstorage.api.autocrafting.task.ExternalPatternSinkId;
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayComponentType;
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayInputNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayOutputNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
@@ -24,6 +29,8 @@ import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerD
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -42,11 +49,12 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
 import static com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock.tryExtractDirection;
 import static java.util.Objects.requireNonNull;
 
 public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<RelayInputNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData> {
+    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_PASS_THROUGH = "passthrough";
     private static final String TAG_PASS_ENERGY = "passenergy";
     private static final String TAG_PASS_SECURITY = "passsecurity";
@@ -219,6 +227,94 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         super.activenessChanged(newActive);
         outputNode.setActive(newActive);
         containers.update(level);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        if (!(details instanceof RelayNetworkNodeDetails relayDetails)) {
+            return details;
+        }
+        final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl()
+            .property("relay.pass_through", passThrough);
+        if (passThrough) {
+            addPassThroughDetails(builder, relayDetails.isActive());
+        } else {
+            addComponentDetails(builder, relayDetails);
+        }
+        return builder.build(details);
+    }
+
+    private void addPassThroughDetails(final NetworkNodeDetailsBuilderImpl builder, final boolean active) {
+        builder.indented(indented -> indented.property("relay.passing_through", active));
+    }
+
+    private void addComponentDetails(final NetworkNodeDetailsBuilderImpl builder,
+                                     final RelayNetworkNodeDetails details) {
+        final boolean active = details.isActive();
+        if (RefinedStorageApi.INSTANCE.isEnergyRequired()) {
+            component(builder, "energy", isPassEnergy(), active);
+            if (isPassEnergy() && active) {
+                builder.indented(indented -> indented.energy(details.getEnergyStored(), details.getEnergyCapacity()));
+            }
+        }
+        component(builder, "security", isPassSecurity(), active);
+        if (isPassStorage() || isPassAutocrafting()) {
+            builder.filters(filterMode, filter);
+        }
+        addStorageDetails(builder, details);
+        addAutocraftingDetails(builder, details);
+    }
+
+    private void addStorageDetails(final NetworkNodeDetailsBuilderImpl builder,
+                                   final RelayNetworkNodeDetails details) {
+        component(builder, "storage", isPassStorage(), details.isActive());
+        if (!isPassStorage()) {
+            return;
+        }
+        builder.indented(indented -> {
+            indented.accessModeAndPriority(accessMode, insertPriority, extractPriority);
+            if (details.isActive()) {
+                indented.text(createDetailsTranslation("relay.exposed_resources"))
+                    .storageContents(details.getExposedStored(), details.getExposedResources());
+            }
+        });
+    }
+
+    private void addAutocraftingDetails(final NetworkNodeDetailsBuilderImpl builder,
+                                        final RelayNetworkNodeDetails details) {
+        component(builder, "autocrafting", isPassAutocrafting(), details.isActive());
+        if (isPassAutocrafting() && details.isActive()) {
+            final List<Pattern> patterns = details.getExposedPatterns();
+            builder.indented(indented -> indented.property("relay.exposed_patterns", patterns.size())
+                .resources(getPatternOutputs(patterns)));
+        }
+    }
+
+    private static void component(final NetworkNodeDetailsBuilderImpl builder,
+                                  final String name,
+                                  final boolean enabled,
+                                  final boolean active) {
+        final String status;
+        if (!enabled) {
+            status = "not_passed";
+        } else if (active) {
+            status = "passed";
+        } else {
+            status = "inactive";
+        }
+        builder.text(
+            createDetailsTranslation("relay." + name),
+            createDetailsTranslation("relay." + status)
+        );
+    }
+
+    private static List<Optional<ResourceKey>> getPatternOutputs(final List<Pattern> patterns) {
+        return patterns.stream()
+            .flatMap(pattern -> pattern.layout().outputs().stream().findFirst().stream())
+            .map(ResourceAmount::resource)
+            .distinct()
+            .map(Optional::of)
+            .toList();
     }
 
     @Override

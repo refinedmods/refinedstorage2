@@ -26,6 +26,8 @@ Select a device to see more information about it, such as whether it is active, 
 
 For storage devices, you can also browse the resources they contain.
 
+For a xref:relay.adoc[], you can see whether it is passing through. When pass-through mode is off, you can see which components are passed to the output network, and browse the resources and patterns that are exposed to it.
+
 Select a group of devices to see combined information for all devices in that group.
 
 include::../../partials/connections-all.adoc[]

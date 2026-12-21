@@ -13,6 +13,10 @@ interface NetworkNodeDetailsElementRenderer<T extends NetworkNodeDetailsElement>
     List<ClientTooltipComponent> render(T element, GuiGraphicsExtractor graphics, NetworkNodeDetailsViewport viewport,
                                         int y, int mouseX, int mouseY);
 
+    default boolean isIndentable() {
+        return false;
+    }
+
     default List<AbstractWidget> getWidgets(final int width) {
         return Collections.emptyList();
     }

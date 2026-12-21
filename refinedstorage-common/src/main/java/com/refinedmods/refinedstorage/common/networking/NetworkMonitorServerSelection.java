@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
@@ -176,7 +177,7 @@ class NetworkMonitorServerSelection {
                     nodeEventListener.accept(id, detailsChangedEvent);
                     dirty = true;
                 }
-                case NetworkNodeDetailsOutdatedEvent _ -> dirty = true;
+                case NetworkNodeDetailsOutdatedEvent _, EnergyChangedEvent _ -> dirty = true;
                 default -> nodeEventListener.accept(id, event);
             }
         }
