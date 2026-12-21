@@ -172,7 +172,6 @@ public class ControllerBlockEntity extends AbstractBaseNetworkNodeContainerBlock
         private long capacity;
 
         private void merge(final long nodeStored, final long nodeCapacity) {
-            // A creative controller has an "infinite" amount of energy, which would overflow when added up.
             this.stored = LongMath.saturatedAdd(stored, nodeStored);
             this.capacity = LongMath.saturatedAdd(capacity, nodeCapacity);
         }

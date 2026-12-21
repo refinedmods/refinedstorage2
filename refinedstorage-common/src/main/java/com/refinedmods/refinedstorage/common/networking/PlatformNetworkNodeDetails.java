@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
-public class PlatformNetworkNodeDetails extends AbstractNetworkNodeDetails {
+public class PlatformNetworkNodeDetails extends NetworkNodeDetails {
     public static final StreamCodec<RegistryFriendlyByteBuf, PlatformNetworkNodeDetails> STREAM_CODEC =
         StreamCodec.composite(
             ByteBufCodecs.LONG, PlatformNetworkNodeDetails::getEnergyUsage,

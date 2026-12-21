@@ -1,4 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer;
 
-public record StorageTransferStoragesChangedEvent() {
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsOutdatedEvent;
+
+public record StorageTransferStoragesChangedEvent() implements NetworkNodeDetailsOutdatedEvent {
 }

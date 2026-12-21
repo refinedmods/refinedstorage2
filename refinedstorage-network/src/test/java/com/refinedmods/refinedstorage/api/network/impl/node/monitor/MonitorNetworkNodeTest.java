@@ -2,15 +2,14 @@ package com.refinedmods.refinedstorage.api.network.impl.node.monitor;
 
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
-import com.refinedmods.refinedstorage.api.network.impl.node.BaseNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeEventManager;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
@@ -115,7 +114,7 @@ class MonitorNetworkNodeTest {
         final NetworkNodeDetails details = sut.createDetails(requireId(node));
 
         // Assert
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(3, true));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(3, true));
     }
 
     @Test
@@ -131,7 +130,7 @@ class MonitorNetworkNodeTest {
 
             @Override
             public NetworkNodeDetails createDetails() {
-                return new BaseNetworkNodeDetails(10, true);
+                return new NetworkNodeDetails(10, true);
             }
 
             @Override
@@ -143,11 +142,11 @@ class MonitorNetworkNodeTest {
 
         // Act
         final NetworkNodeDetails details = sut.createDetails(id);
-        final NetworkNodeDetails mergedDetails = BaseNetworkNodeDetails.of(sut.mergeDetails(Set.of(id)));
+        final NetworkNodeDetails mergedDetails = MergedBaseNetworkNodeDetails.toDetails(sut.mergeDetails(Set.of(id)));
 
         // Assert
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(10, true));
-        assertThat(mergedDetails).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(10, true));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(10, true));
+        assertThat(mergedDetails).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(10, true));
     }
 
     @Test
@@ -1054,10 +1053,10 @@ class MonitorNetworkNodeTest {
     @Test
     void shouldCreateEmptyMergedDetailsWithoutNodes() {
         // Act
-        final NetworkNodeDetails details = BaseNetworkNodeDetails.of(sut.mergeDetails(Set.of()));
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(sut.mergeDetails(Set.of()));
 
         // Assert
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(0, false));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(0, false));
     }
 
     @Test
@@ -1076,14 +1075,14 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> notIncludedNode);
 
         // Act
-        final NetworkNodeDetails details = BaseNetworkNodeDetails.of(sut.mergeDetails(Set.of(
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(sut.mergeDetails(Set.of(
             requireId(node1),
             requireId(node2),
             MonitorNodeId.create()
         )));
 
         // Assert
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(7, true));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(7, true));
     }
 
     @Test
@@ -1099,13 +1098,13 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node2);
 
         // Act
-        final NetworkNodeDetails details = BaseNetworkNodeDetails.of(sut.mergeDetails(Set.of(
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(sut.mergeDetails(Set.of(
             requireId(node1),
             requireId(node2)
         )));
 
         // Assert
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(0, false));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(0, false));
     }
 
     @Test
@@ -1136,9 +1135,9 @@ class MonitorNetworkNodeTest {
         ));
 
         // Assert
-        assertThat(BaseNetworkNodeDetails.of(merged))
+        assertThat(MergedBaseNetworkNodeDetails.toDetails(merged))
             .usingRecursiveComparison()
-            .isEqualTo(new BaseNetworkNodeDetails(2, true));
+            .isEqualTo(new NetworkNodeDetails(2, true));
         final MergedStorageContentsNetworkNodeDetails contents = merged.get(
             MergedStorageContentsNetworkNodeDetails.ELEMENT
         );
@@ -1261,7 +1260,7 @@ class MonitorNetworkNodeTest {
 
         @Override
         public NetworkNodeDetails createDetails() {
-            return BaseNetworkNodeDetails.of(this);
+            return new NetworkNodeDetails(getEnergyUsage(), isActive());
         }
 
         @Override
@@ -1335,7 +1334,7 @@ class MonitorNetworkNodeTest {
 
         @Override
         public NetworkNodeDetails createDetails() {
-            return BaseNetworkNodeDetails.of(this);
+            return new NetworkNodeDetails(getEnergyUsage(), isActive());
         }
 
         @Override

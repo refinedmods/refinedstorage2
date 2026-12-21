@@ -1,8 +1,8 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer;
 
 import com.refinedmods.refinedstorage.api.core.Action;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.ProviderImpl;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -741,9 +741,7 @@ class StorageTransferNetworkNodeTest {
         sut.addListener(detailsListener);
 
         // Act
-        // Moves the storage from an "in use" slot to a "waiting" slot.
-        provider.remove(0);
-        provider.set(3, new StorageImpl());
+        moveStorageFromInUseSlotToWaitingSlot();
         sut.onStorageChanged();
 
         // Assert
@@ -769,5 +767,10 @@ class StorageTransferNetworkNodeTest {
         assertThat(detailsListener.events).containsExactly(
             new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
         );
+    }
+
+    private void moveStorageFromInUseSlotToWaitingSlot() {
+        provider.remove(0);
+        provider.set(3, new StorageImpl());
     }
 }

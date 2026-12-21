@@ -1,4 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.iface;
 
-public record InterfaceFiltersChangedEvent() {
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsOutdatedEvent;
+
+public record InterfaceFiltersChangedEvent() implements NetworkNodeDetailsOutdatedEvent {
 }

@@ -9,7 +9,6 @@ import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkBuilderImpl;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkFactory;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
@@ -185,11 +184,6 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     private final NetworkItemHelper networkItemHelper = new NetworkItemHelperImpl();
     private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends PlayerSlotReference>>
         playerSlotReferenceFactories = new PlatformRegistryImpl<>();
-    private final Map<Class<? extends NetworkNodeDetails>,
-        StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails>>
-        networkNodeDetailsFactoriesByClass = new HashMap<>();
-    private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails>>
-        networkNodeDetailsFactories = new PlatformRegistryImpl<>();
     private final Map<NetworkNodeType, NetworkMonitorDeviceType> networkMonitorDeviceTypes = new HashMap<>();
     private final Map<NetworkMonitorDeviceType, NetworkMonitorDeviceCategory> networkMonitorDeviceCategories
         = new HashMap<>();
@@ -553,39 +547,18 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     }
 
     @Override
-    public NetworkMonitorDeviceType getNetworkMonitorDeviceType(final NetworkNodeType type) {
-        return requireNonNull(networkMonitorDeviceTypes.get(type));
+    public Optional<NetworkMonitorDeviceType> getNetworkMonitorDeviceType(final NetworkNodeType type) {
+        return Optional.ofNullable(networkMonitorDeviceTypes.get(type));
     }
 
     @Override
     public NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(final NetworkMonitorDeviceType type) {
-        return requireNonNull(networkMonitorDeviceCategories.get(type));
+        return networkMonitorDeviceCategories.getOrDefault(type, NetworkMonitorDeviceCategory.OTHER);
     }
 
     @Override
     public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
         return new NetworkNodeDetailsBuilderImpl();
-    }
-
-    @Override
-    public void registerNetworkNodeDetailsFactory(
-        final Identifier id,
-        final Class<? extends NetworkNodeDetails> detailsClass,
-        final StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails> factory) {
-        networkNodeDetailsFactoriesByClass.put(detailsClass, factory);
-        networkNodeDetailsFactories.register(id, factory);
-    }
-
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails> getNetworkNodeDetailsFactory(
-        final Class<? extends NetworkNodeDetails> detailsClass) {
-        return requireNonNull(networkNodeDetailsFactoriesByClass.get(detailsClass));
-    }
-
-    @Override
-    public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails>>
-        getNetworkNodeDetailsFactories() {
-        return networkNodeDetailsFactories;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node;
 
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
@@ -42,7 +43,7 @@ public abstract class AbstractDetailsProviderNetworkNode extends AbstractNetwork
 
     @Override
     public NetworkNodeDetails createDetails() {
-        return BaseNetworkNodeDetails.of(this);
+        return new NetworkNodeDetails(getEnergyUsage(), isActive());
     }
 
     @Override

@@ -50,6 +50,7 @@
   "gui.refinedstorage.storage.filter_mode.allow.help": "Only allow resources into this storage that are configured in the filters.",
   "gui.refinedstorage.storage.filter_mode.block.help": "Disallow resources into this storage that are configured in the filters.",
   "gui.refinedstorage.network_monitor.search_help": "Search by the name of a network device.",
+  "gui.refinedstorage.network_monitor.unknown_device_type": "Unknown",
   "gui.refinedstorage.network_monitor.network": "Network",
   "gui.refinedstorage.network_monitor.network.energy": "Energy",
   "gui.refinedstorage.network_monitor.network.energy.usage_per_tick": "Usage per tick: %s",

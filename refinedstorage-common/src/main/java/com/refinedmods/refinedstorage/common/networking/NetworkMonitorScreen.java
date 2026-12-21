@@ -1,6 +1,5 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
@@ -62,6 +61,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private static final int DEVICES_SPRITE_HEIGHT = 46;
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
     private static final int NETWORK_STATISTICS_PADDING = 4;
+    private static final int NETWORK_STATISTICS_TOP_PADDING = 5;
+    private static final int PROGRESS_BAR_HEIGHT = 16;
     private static final int DETAILS_WIDTH = 162;
     private static final int DETAILS_TOP_PADDING = 5;
 
@@ -652,9 +653,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
                                                        final int scrollY,
                                                        final int mouseX,
                                                        final int mouseY) {
-        if (details instanceof AbstractNetworkNodeDetails baseDetails) {
-            renderDetailsHeader(graphics, viewport, scrollY + DETAILS_TOP_PADDING, baseDetails);
-        }
+        renderDetailsHeader(graphics, viewport, scrollY + DETAILS_TOP_PADDING, details);
         final boolean mouseInViewport = mouseY >= viewport.top() && mouseY < viewport.bottom();
         final int elementMouseX = mouseInViewport ? mouseX : Integer.MIN_VALUE;
         final int elementMouseY = mouseInViewport ? mouseY : Integer.MIN_VALUE;
@@ -679,7 +678,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private static void renderDetailsHeader(final GuiGraphicsExtractor graphics,
                                             final NetworkNodeDetailsViewport viewport,
                                             final int y,
-                                            final AbstractNetworkNodeDetails details) {
+                                            final NetworkNodeDetails details) {
         final Component energyUsage = createTranslation("gui", "network_monitor.details.energy_usage_per_tick",
             format(details.getEnergyUsage()));
         NetworkNodeDetailsRendering.renderLine(graphics, viewport.x(), y, energyUsage);
@@ -953,21 +952,19 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final NetworkMonitorNetworkStatistics networkStatistics = menu.getLastNetworkStatistics();
         final float scale = SmallText.correctScale(SmallText.DEFAULT_SCALE);
         final int lineHeight = (int) (font.lineHeight * scale) + NETWORK_STATISTICS_PADDING;
-        return 5 // padding on top
-            + lineHeight // energy title
-            + lineHeight // energy stored and capacity
-            + lineHeight // energy usage
-            + 16 + NETWORK_STATISTICS_PADDING // energy progress bar
-            + lineHeight // devices
-            + lineHeight // empty space
-            + lineHeight // storage title
-            + (lineHeight + 16 + NETWORK_STATISTICS_PADDING) * networkStatistics.storageStatistics().size()
-            - NETWORK_STATISTICS_PADDING; // remove last padding because we don't need it after the last progress bar
+        final int energyHeight = lineHeight * 3 + PROGRESS_BAR_HEIGHT + NETWORK_STATISTICS_PADDING;
+        final int devicesHeight = lineHeight * 2;
+        final int storageTitleHeight = lineHeight;
+        final int storageStatisticHeight = lineHeight + PROGRESS_BAR_HEIGHT + NETWORK_STATISTICS_PADDING;
+        final int storageStatisticsHeight = storageStatisticHeight * networkStatistics.storageStatistics().size()
+            - NETWORK_STATISTICS_PADDING;
+        return NETWORK_STATISTICS_TOP_PADDING + energyHeight + devicesHeight + storageTitleHeight
+            + storageStatisticsHeight;
     }
 
     private void renderNetworkStatistics(final GuiGraphicsExtractor graphics, final int x, final int startY) {
         final NetworkMonitorNetworkStatistics networkStatistics = menu.getLastNetworkStatistics();
-        int y = startY + 5;
+        int y = startY + NETWORK_STATISTICS_TOP_PADDING;
         final float scale = SmallText.correctScale(SmallText.DEFAULT_SCALE);
         final int lineHeight = (int) (font.lineHeight * scale) + NETWORK_STATISTICS_PADDING;
         y = renderEnergyUsageAndStored(graphics, x, networkStatistics, y, scale, lineHeight);

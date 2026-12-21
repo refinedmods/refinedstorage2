@@ -1,10 +1,11 @@
 package com.refinedmods.refinedstorage.api.network.impl.node;
 
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 
 import java.util.List;
 
-public class StorageContentsNetworkNodeDetails extends AbstractNetworkNodeDetails {
+public class StorageContentsNetworkNodeDetails extends NetworkNodeDetails {
     private final long stored;
     private final long capacity;
     private final boolean hasCapacity;

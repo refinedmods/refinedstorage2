@@ -2,11 +2,11 @@ package com.refinedmods.refinedstorage.api.network.impl.node.externalstorage;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
@@ -759,6 +759,27 @@ class ExternalStorageNetworkNodeTest {
                 new ResourceAmount(B, 5),
                 new ResourceAmount(C, 3)
             );
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerThatDetailsAreOutdatedWhenReloaded() {
+        // Arrange
+        final Storage storage = new StorageImpl();
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new ExternalStorageReloadedEvent(),
+            new StorageContentsChangedEvent(A, 10, 10, 0)
+        );
     }
 
     @Test

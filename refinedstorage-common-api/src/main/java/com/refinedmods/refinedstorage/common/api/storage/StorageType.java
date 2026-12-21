@@ -19,6 +19,9 @@ public interface StorageType {
 
     long getDiskInterfaceTransferQuota(boolean stackUpgrade);
 
+    /**
+     * @return the name of this storage type, as shown in the Network Monitor
+     */
     default Component getName() {
         return Component.empty();
     }

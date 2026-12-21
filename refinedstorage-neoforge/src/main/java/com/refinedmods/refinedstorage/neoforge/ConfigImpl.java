@@ -15,6 +15,8 @@ import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingDir
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingType;
 import com.refinedmods.refinedstorage.common.support.stretching.ScreenSize;
 
+import java.util.Arrays;
+import java.util.Locale;
 import java.util.Optional;
 
 import net.minecraft.resources.Identifier;
@@ -1208,11 +1210,10 @@ public class ConfigImpl implements Config {
 
         @Override
         public Optional<NetworkMonitorDeviceCategory> getViewType() {
-            final String type = viewType.get();
-            if (type.trim().isBlank()) {
-                return Optional.empty();
-            }
-            return Optional.of(type).map(NetworkMonitorDeviceCategory::valueOf);
+            final String type = viewType.get().trim().toUpperCase(Locale.ROOT);
+            return Arrays.stream(NetworkMonitorDeviceCategory.values())
+                .filter(category -> category.name().equals(type))
+                .findFirst();
         }
 
         @Override

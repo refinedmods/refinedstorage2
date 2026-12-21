@@ -35,7 +35,7 @@ public class ProgressBarWidget extends AbstractWidget {
 
     @Override
     public void playDownSound(final SoundManager handler) {
-        // intentionally empty
+        // no op
     }
 
     @Override
@@ -75,6 +75,6 @@ public class ProgressBarWidget extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(final NarrationElementOutput narrationElementOutput) {
-        // intentionally empty
+        // no op
     }
 }

@@ -6,7 +6,6 @@ import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.NetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
@@ -380,7 +379,7 @@ public class RefinedStorageApiProxy implements RefinedStorageApi {
     }
 
     @Override
-    public NetworkMonitorDeviceType getNetworkMonitorDeviceType(final NetworkNodeType type) {
+    public Optional<NetworkMonitorDeviceType> getNetworkMonitorDeviceType(final NetworkNodeType type) {
         return ensureLoaded().getNetworkMonitorDeviceType(type);
     }
 
@@ -392,26 +391,6 @@ public class RefinedStorageApiProxy implements RefinedStorageApi {
     @Override
     public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
         return ensureLoaded().createNetworkNodeDetailsBuilder();
-    }
-
-    @Override
-    public void registerNetworkNodeDetailsFactory(
-        final Identifier id,
-        final Class<? extends NetworkNodeDetails> detailsClass,
-        final StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails> factory) {
-        ensureLoaded().registerNetworkNodeDetailsFactory(id, detailsClass, factory);
-    }
-
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails> getNetworkNodeDetailsFactory(
-        final Class<? extends NetworkNodeDetails> detailsClass) {
-        return ensureLoaded().getNetworkNodeDetailsFactory(detailsClass);
-    }
-
-    @Override
-    public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetails>>
-        getNetworkNodeDetailsFactories() {
-        return ensureLoaded().getNetworkNodeDetailsFactories();
     }
 
     @Override

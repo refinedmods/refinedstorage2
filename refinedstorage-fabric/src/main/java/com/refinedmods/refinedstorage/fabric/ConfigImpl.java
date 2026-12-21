@@ -912,6 +912,7 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
         private NetworkMonitorSortingDirection sortingDirection = NetworkMonitorSortingDirection.DESCENDING;
 
         @Nullable
+        @ConfigEntry.Gui.Excluded
         private NetworkMonitorDeviceCategory viewType = null;
 
         @Override

@@ -1,12 +1,11 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.Platform;
@@ -264,26 +263,35 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
 
     void setCurrentDeviceGroup(@Nullable final NetworkMonitorDeviceGroup deviceGroup) {
         clientSelection.update(deviceGroup, null, null);
-        if (listener != null) {
-            listener.onCurrentDeviceGroupChanged(deviceGroup);
-        }
-        notifyDetailsChanged();
+        notifySelectionChanged();
     }
 
     void setCurrentDeviceCategory(@Nullable final NetworkMonitorDeviceCategory deviceCategory) {
         clientSelection.update(null, deviceCategory, null);
-        if (listener != null) {
-            listener.onCurrentDeviceCategoryChanged(deviceCategory);
-        }
-        notifyDetailsChanged();
+        notifySelectionChanged();
     }
 
     void setCurrentDevice(@Nullable final NetworkMonitorDeviceGroup deviceGroup,
                           @Nullable final NetworkMonitorDeviceCategory deviceCategory,
                           @Nullable final NetworkMonitorDevice device) {
         clientSelection.update(deviceGroup, deviceCategory, device);
+        notifySelectionChanged();
+    }
+
+    private void notifySelectionChanged() {
         if (listener != null) {
-            listener.onCurrentDeviceChanged(device);
+            final NetworkMonitorDevice device = clientSelection.getDevice();
+            final NetworkMonitorDeviceGroup deviceGroup = clientSelection.getDeviceGroup();
+            final NetworkMonitorDeviceCategory deviceCategory = clientSelection.getDeviceCategory();
+            if (device != null) {
+                listener.onCurrentDeviceChanged(device);
+            } else if (deviceGroup != null) {
+                listener.onCurrentDeviceGroupChanged(deviceGroup);
+            } else if (deviceCategory != null) {
+                listener.onCurrentDeviceCategoryChanged(deviceCategory);
+            } else {
+                listener.onCurrentDeviceChanged(null);
+            }
         }
         notifyDetailsChanged();
     }
@@ -318,7 +326,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
             case NetworkNodeDetailsChangedEvent(long energyUsage, boolean newActive) ->
                 S2CPackets.sendNetworkMonitorDeviceUpdated(serverPlayer, deviceId, energyUsage, newActive);
             default -> {
-                // no other events are of interest
+                // no op
             }
         }
     }
@@ -332,9 +340,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         if (!clientSelection.updateDetails(deviceId, details)) {
             return;
         }
-        // A device is only listened to while it is open, so it can be outdated by the time that it gets re-opened.
-        if (deviceId != null && details instanceof AbstractNetworkNodeDetails baseDetails) {
-            updateDeviceEnergyUsage(deviceId, baseDetails.getEnergyUsage());
+        if (deviceId != null) {
+            updateDeviceEnergyUsage(deviceId, details.getEnergyUsage());
         }
         notifyDetailsChanged();
     }
@@ -405,32 +412,25 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     }
 
     public void removeDevice(final MonitorNodeId id) {
-        final boolean removed = clientSelection.removeDevice(id);
-        if (removed) {
-            if (listener != null) {
-                listener.onCurrentDeviceChanged(null);
-            }
-            notifyDetailsChanged();
-        }
+        boolean selectionRemoved = clientSelection.removeDevice(id);
         final NetworkMonitorDevices.DeviceRemovalSideEffects sideEffects = devices.removeDevice(id);
-        processDeviceRemovalSideEffects(sideEffects);
+        selectionRemoved |= removeSelectionOf(sideEffects);
+        if (selectionRemoved) {
+            notifySelectionChanged();
+        }
         updateEmptyDeviceCategoryWarning();
     }
 
-    private void processDeviceRemovalSideEffects(final NetworkMonitorDevices.DeviceRemovalSideEffects sideEffects) {
+    private boolean removeSelectionOf(final NetworkMonitorDevices.DeviceRemovalSideEffects sideEffects) {
+        boolean selectionRemoved = false;
         if (sideEffects.removedDeviceGroup() != null) {
-            final boolean removed = clientSelection.removeDeviceGroup(
+            selectionRemoved = clientSelection.removeDeviceGroup(
                 new MonitorNodeTypeId(sideEffects.removedDeviceGroup().id()));
-            if (removed && listener != null) {
-                listener.onCurrentDeviceGroupChanged(null);
-            }
         }
         if (sideEffects.removedDeviceCategory() != null) {
-            final boolean removed = clientSelection.removeDeviceCategory(sideEffects.removedDeviceCategory());
-            if (removed && listener != null) {
-                listener.onCurrentDeviceCategoryChanged(null);
-            }
+            selectionRemoved |= clientSelection.removeDeviceCategory(sideEffects.removedDeviceCategory());
         }
+        return selectionRemoved;
     }
 
     @Override
@@ -443,11 +443,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         if (!active) {
             clientSelection.update(null, null, null);
         }
+        notifySelectionChanged();
         if (listener != null) {
-            listener.onCurrentDeviceChanged(clientSelection.getDevice());
-            notifyDetailsChanged();
-            listener.onCurrentDeviceGroupChanged(clientSelection.getDeviceGroup());
-            listener.onCurrentDeviceCategoryChanged(clientSelection.getDeviceCategory());
             listener.onActiveChanged(newActive);
         }
     }

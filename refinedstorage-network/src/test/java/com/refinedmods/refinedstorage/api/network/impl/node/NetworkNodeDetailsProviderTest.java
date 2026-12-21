@@ -3,8 +3,10 @@ package com.refinedmods.refinedstorage.api.network.impl.node;
 import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExternalStorageNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.security.SecurityDecisionProviderProxyNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
@@ -55,7 +57,7 @@ class NetworkNodeDetailsProviderTest {
                 ConfigurableEnergyNetworkNodeFactory.TYPE,
                 new ConfigurableEnergyNetworkNodeFactory(),
                 (node, energyUsage) -> ((ConfigurableEnergyNetworkNode) node).setEnergyUsage(energyUsage),
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "StorageNetworkNode",
@@ -70,35 +72,35 @@ class NetworkNodeDetailsProviderTest {
                 StorageTransferNetworkNodeFactory.TYPE,
                 new StorageTransferNetworkNodeFactory(),
                 (node, energyUsage) -> ((AbstractStorageContainerNetworkNode) node).setBaseEnergyUsage(energyUsage),
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "ImporterNetworkNode",
                 ImporterNetworkNodeFactory.TYPE,
                 new ImporterNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "ExporterNetworkNode",
                 ExporterNetworkNodeFactory.TYPE,
                 new ExporterNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "DetectorNetworkNode",
                 DetectorNetworkNodeFactory.TYPE,
                 new DetectorNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "PatternProviderNetworkNode",
                 PatternProviderNetworkNodeFactory.TYPE,
                 new PatternProviderNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "SecurityDecisionProviderProxyNetworkNode",
@@ -110,7 +112,7 @@ class NetworkNodeDetailsProviderTest {
                     }
                 },
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "ExternalStorageNetworkNode",
@@ -125,28 +127,28 @@ class NetworkNodeDetailsProviderTest {
                 GridNetworkNodeFactory.TYPE,
                 new GridNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "RelayInputNetworkNode",
                 RelayInputNetworkNodeFactory.TYPE,
                 new RelayInputNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "InterfaceNetworkNode",
                 InterfaceNetworkNodeFactory.TYPE,
                 new InterfaceNetworkNodeFactory(),
                 (node, energyUsage) -> ((InterfaceNetworkNode) node).setEnergyUsage(energyUsage),
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             ),
             new Fixture(
                 "MonitorNetworkNode",
                 MonitorNetworkNodeFactory.TYPE,
                 new MonitorNetworkNodeFactory(),
                 SIMPLE_ENERGY_USAGE_CHANGER,
-                BaseNetworkNodeDetails::new
+                NetworkNodeDetails::new
             )
         );
     }
@@ -172,8 +174,8 @@ class NetworkNodeDetailsProviderTest {
 
         // Assert
         assertThat(details).usingRecursiveComparison().isEqualTo(fixture.expectedDetails(3, true));
-        assertThat(((AbstractNetworkNodeDetails) details).getEnergyUsage()).isEqualTo(3);
-        assertThat(((AbstractNetworkNodeDetails) details).isActive()).isTrue();
+        assertThat(details.getEnergyUsage()).isEqualTo(3);
+        assertThat(details.isActive()).isTrue();
     }
 
     @ParameterizedTest
@@ -187,8 +189,8 @@ class NetworkNodeDetailsProviderTest {
 
         // Assert
         assertThat(details).usingRecursiveComparison().isEqualTo(fixture.expectedDetails(3, false));
-        assertThat(((AbstractNetworkNodeDetails) details).getEnergyUsage()).isEqualTo(3);
-        assertThat(((AbstractNetworkNodeDetails) details).isActive()).isFalse();
+        assertThat(details.getEnergyUsage()).isEqualTo(3);
+        assertThat(details.isActive()).isFalse();
     }
 
     @ParameterizedTest

@@ -1,10 +1,10 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.BaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
@@ -35,6 +35,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
@@ -46,10 +47,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static java.util.Objects.requireNonNull;
 
 public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<MonitorNetworkNode>
     implements NetworkNodeExtendedMenuProvider<NetworkMonitorData> {
+    private static final NetworkMonitorDeviceType UNKNOWN_DEVICE_TYPE = new NetworkMonitorDeviceType(
+        createIdentifier("unknown"),
+        createTranslation("gui", "network_monitor.unknown_device_type")
+    );
+
     public NetworkMonitorBlockEntity(final BlockPos pos, final BlockState state) {
         super(
             BlockEntities.INSTANCE.getNetworkMonitor(),
@@ -94,7 +102,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     }
 
     private NetworkMonitorDeviceGroup toDeviceGroup(final NetworkNodeType nodeType) {
-        final NetworkMonitorDeviceType deviceType = RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceType(nodeType);
+        final NetworkMonitorDeviceType deviceType = getDeviceType(nodeType);
         final List<NetworkMonitorDevice> devices = toDevices(nodeType);
         final MonitorNodeTypeId typeId = requireNonNull(mainNetworkNode.getTypeId(nodeType));
         return new NetworkMonitorDeviceGroup(typeId.id(), deviceType, devices);
@@ -119,7 +127,24 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
         if (nodeType == null) {
             return null;
         }
-        return RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceType(nodeType);
+        return getDeviceType(nodeType);
+    }
+
+    private NetworkMonitorDeviceType getDeviceType(final NetworkNodeType nodeType) {
+        return RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceType(nodeType)
+            .orElseGet(() -> createUnregisteredDeviceType(nodeType));
+    }
+
+    private NetworkMonitorDeviceType createUnregisteredDeviceType(final NetworkNodeType nodeType) {
+        return mainNetworkNode.getIds(nodeType)
+            .stream()
+            .map(mainNetworkNode::getContainer)
+            .filter(InWorldNetworkNodeContainer.class::isInstance)
+            .map(InWorldNetworkNodeContainer.class::cast)
+            .map(container -> container.getBlockState().getBlock())
+            .findFirst()
+            .map(block -> new NetworkMonitorDeviceType(BuiltInRegistries.BLOCK.getKey(block), block.getName()))
+            .orElse(UNKNOWN_DEVICE_TYPE);
     }
 
     @Nullable
@@ -134,8 +159,8 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     Set<MonitorNodeId> getDeviceIds(final NetworkMonitorDeviceCategory category) {
         return mainNetworkNode.getTypes()
             .stream()
-            .filter(nodeType -> RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceCategory(
-                RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceType(nodeType)) == category)
+            .filter(nodeType -> RefinedStorageApi.INSTANCE.getNetworkMonitorDeviceCategory(getDeviceType(nodeType))
+                == category)
             .flatMap(nodeType -> mainNetworkNode.getIds(nodeType).stream())
             .collect(Collectors.toSet());
     }
@@ -197,7 +222,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     NetworkNodeDetails createDetails(final Collection<MonitorNodeId> nodeIds) {
         final MergedNetworkNodeDetails merged = mainNetworkNode.mergeDetails(nodeIds);
-        final NetworkNodeDetails details = BaseNetworkNodeDetails.of(merged);
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(merged);
         final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl();
         for (final MergedNetworkNodeDetailsElement<?> element : merged.getElements()) {
             if (element instanceof PlatformMergedNetworkNodeDetailsElement<?> platformElement) {

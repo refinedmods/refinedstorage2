@@ -2,7 +2,6 @@ package com.refinedmods.refinedstorage.api.network.impl.node.controller;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.impl.energy.EnergyStorageImpl;
-import com.refinedmods.refinedstorage.api.network.impl.node.BaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
@@ -44,7 +43,7 @@ class ControllerNetworkNodeTest {
 
         // Assert
         assertThat(sut.getType()).isEqualTo(ControllerNetworkNodeFactory.TYPE);
-        assertThat(details).usingRecursiveComparison().isEqualTo(new BaseNetworkNodeDetails(0, true));
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(0, true));
     }
 
     @Test

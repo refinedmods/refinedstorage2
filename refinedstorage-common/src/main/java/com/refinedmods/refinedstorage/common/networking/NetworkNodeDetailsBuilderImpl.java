@@ -1,6 +1,5 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
@@ -164,10 +163,7 @@ public class NetworkNodeDetailsBuilderImpl implements NetworkNodeDetailsBuilder 
 
     @Override
     public NetworkNodeDetails build(final NetworkNodeDetails details) {
-        if (!(details instanceof AbstractNetworkNodeDetails baseDetails)) {
-            return details;
-        }
-        return new PlatformNetworkNodeDetails(baseDetails.getEnergyUsage(), baseDetails.isActive(), elements);
+        return new PlatformNetworkNodeDetails(details.getEnergyUsage(), details.isActive(), elements);
     }
 
     public static MutableComponent createDetailsTranslation(final String name, final Object... args) {

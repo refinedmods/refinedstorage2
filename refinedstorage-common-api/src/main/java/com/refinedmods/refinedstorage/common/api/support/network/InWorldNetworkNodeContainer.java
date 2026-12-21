@@ -14,6 +14,9 @@ import org.apiguardian.api.API;
 public interface InWorldNetworkNodeContainer extends NetworkNodeContainer, ConnectionStrategy {
     BlockState getBlockState();
 
+    /**
+     * @return the name of this container in the level, as shown in the Network Monitor
+     */
     default Component getLevelName() {
         return getBlockState().getBlock().getName();
     }

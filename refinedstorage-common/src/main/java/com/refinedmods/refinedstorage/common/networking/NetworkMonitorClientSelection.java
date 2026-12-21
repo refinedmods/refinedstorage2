@@ -1,6 +1,5 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
@@ -81,6 +80,8 @@ class NetworkMonitorClientSelection {
             return false;
         }
         this.deviceGroup = null;
+        this.details = null;
+        this.detailsRepository = null;
         notifyServer();
         return true;
     }
@@ -90,6 +91,8 @@ class NetworkMonitorClientSelection {
             return false;
         }
         this.deviceCategory = null;
+        this.details = null;
+        this.detailsRepository = null;
         notifyServer();
         return true;
     }
@@ -109,10 +112,10 @@ class NetworkMonitorClientSelection {
     }
 
     void updateDetails(final MonitorNodeId deviceId, final long energyUsage, final boolean active) {
-        if (details instanceof AbstractNetworkNodeDetails baseDetails
+        if (details != null
             && device != null
             && device.id().equals(deviceId.id())) {
-            baseDetails.update(energyUsage, active);
+            details.update(energyUsage, active);
         }
     }
 

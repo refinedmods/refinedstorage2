@@ -60,6 +60,7 @@ public class ExternalStorageNetworkNode extends ConfigurableEnergyNetworkNode
         if (isActive()) {
             setVisible(true);
         }
+        notifyListeners(new ExternalStorageReloadedEvent());
     }
 
     @Override

@@ -2,8 +2,8 @@ package com.refinedmods.refinedstorage.common.support.packet.s2c;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
-import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.PlatformNetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
 
 import java.util.Optional;
@@ -14,7 +14,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 
@@ -27,29 +26,42 @@ public record NetworkMonitorDetailsUpdatePacket(Optional<UUID> deviceId, Network
     private static final StreamCodec<RegistryFriendlyByteBuf, Optional<UUID>> DEVICE_ID_STREAM_CODEC =
         ByteBufCodecs.optional(UUIDUtil.STREAM_CODEC);
 
-    @SuppressWarnings("unchecked")
-    public static final StreamCodec<RegistryFriendlyByteBuf, NetworkMonitorDetailsUpdatePacket> STREAM_CODEC =
-        StreamCodec.of(
-            (buf, packet) -> {
-                DEVICE_ID_STREAM_CODEC.encode(buf, packet.deviceId);
-                final StreamCodec<RegistryFriendlyByteBuf, NetworkNodeDetails> codec =
-                    (StreamCodec<RegistryFriendlyByteBuf, NetworkNodeDetails>) RefinedStorageApi.INSTANCE
-                        .getNetworkNodeDetailsFactory(packet.details.getClass());
-                final Identifier factoryId = RefinedStorageApi.INSTANCE.getNetworkNodeDetailsFactories()
-                    .getId(codec)
-                    .orElseThrow();
-                buf.writeIdentifier(factoryId);
-                codec.encode(buf, packet.details);
-            },
-            buf -> {
-                final Optional<UUID> deviceId = DEVICE_ID_STREAM_CODEC.decode(buf);
-                final Identifier factoryId = buf.readIdentifier();
-                final var codec = RefinedStorageApi.INSTANCE.getNetworkNodeDetailsFactories()
-                    .get(factoryId)
-                    .orElseThrow();
-                return new NetworkMonitorDetailsUpdatePacket(deviceId, codec.decode(buf));
-            }
+    private static final StreamCodec<RegistryFriendlyByteBuf, NetworkNodeDetails> BASE_DETAILS_STREAM_CODEC =
+        StreamCodec.composite(
+            ByteBufCodecs.LONG, NetworkNodeDetails::getEnergyUsage,
+            ByteBufCodecs.BOOL, NetworkNodeDetails::isActive,
+            NetworkNodeDetails::new
         );
+
+    private static final StreamCodec<RegistryFriendlyByteBuf, NetworkNodeDetails> DETAILS_STREAM_CODEC =
+        StreamCodec.of(
+            NetworkMonitorDetailsUpdatePacket::encodeDetails,
+            NetworkMonitorDetailsUpdatePacket::decodeDetails
+        );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, NetworkMonitorDetailsUpdatePacket> STREAM_CODEC =
+        StreamCodec.composite(
+            DEVICE_ID_STREAM_CODEC, NetworkMonitorDetailsUpdatePacket::deviceId,
+            DETAILS_STREAM_CODEC, NetworkMonitorDetailsUpdatePacket::details,
+            NetworkMonitorDetailsUpdatePacket::new
+        );
+
+    private static void encodeDetails(final RegistryFriendlyByteBuf buf, final NetworkNodeDetails details) {
+        if (details instanceof PlatformNetworkNodeDetails platformDetails) {
+            buf.writeBoolean(true);
+            PlatformNetworkNodeDetails.STREAM_CODEC.encode(buf, platformDetails);
+        } else {
+            buf.writeBoolean(false);
+            BASE_DETAILS_STREAM_CODEC.encode(buf, details);
+        }
+    }
+
+    private static NetworkNodeDetails decodeDetails(final RegistryFriendlyByteBuf buf) {
+        final boolean platformDetails = buf.readBoolean();
+        return platformDetails
+            ? PlatformNetworkNodeDetails.STREAM_CODEC.decode(buf)
+            : BASE_DETAILS_STREAM_CODEC.decode(buf);
+    }
 
     public static void handle(final NetworkMonitorDetailsUpdatePacket packet, final PacketContext ctx) {
         if (ctx.getPlayer().containerMenu instanceof NetworkMonitorContainerMenu networkMonitor) {

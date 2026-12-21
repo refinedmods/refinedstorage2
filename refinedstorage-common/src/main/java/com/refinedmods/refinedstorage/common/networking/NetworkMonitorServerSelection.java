@@ -1,15 +1,11 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.controller.ControllerEnergyChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorActivatedChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceExportedResourcesChangedEvent;
-import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceFiltersChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
-import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferStoragesChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsOutdatedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 
@@ -111,11 +107,10 @@ class NetworkMonitorServerSelection {
         }
 
         private void onEvent(final Object event) {
-            switch (event) {
-                case InterfaceFiltersChangedEvent _, InterfaceExportedResourcesChangedEvent _,
-                     DetectorActivatedChangedEvent _, ControllerEnergyChangedEvent _,
-                     StorageTransferStoragesChangedEvent _ -> dirty = true;
-                default -> nodeEventListener.accept(deviceId, event);
+            if (event instanceof NetworkNodeDetailsOutdatedEvent) {
+                dirty = true;
+            } else {
+                nodeEventListener.accept(deviceId, event);
             }
         }
 
@@ -181,7 +176,7 @@ class NetworkMonitorServerSelection {
                     nodeEventListener.accept(id, detailsChangedEvent);
                     dirty = true;
                 }
-                case ControllerEnergyChangedEvent _ -> dirty = true;
+                case NetworkNodeDetailsOutdatedEvent _ -> dirty = true;
                 default -> nodeEventListener.accept(id, event);
             }
         }

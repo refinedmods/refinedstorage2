@@ -177,6 +177,7 @@ class NetworkMonitorDevices {
         }
         devicesInCategory.remove(device);
         visibleDevices.remove(device);
+        updateVisibility(deviceGroup, deviceCategory);
         if (listener != null) {
             listener.onDeviceRemoved(deviceGroup, deviceCategory, device);
         }
@@ -222,8 +223,27 @@ class NetworkMonitorDevices {
         if (visible) {
             visibleDevices.add(device);
         }
+        updateVisibility(deviceGroup, deviceCategory);
         if (listener != null) {
             listener.onDeviceAdded(deviceGroup, deviceCategory, device);
+        }
+    }
+
+    private void updateVisibility(final NetworkMonitorDeviceGroup deviceGroup,
+                                  final NetworkMonitorDeviceCategory deviceCategory) {
+        final boolean deviceGroupVisible = deviceGroupFilter.test(deviceGroup)
+            || deviceGroup.devices().stream().anyMatch(visibleDevices::contains);
+        setVisible(visibleDeviceGroups, deviceGroup, deviceGroupVisible);
+        final boolean deviceCategoryVisible = deviceCategoryFilter.test(deviceCategory)
+            || devicesByCategory.getOrDefault(deviceCategory, Set.of()).stream().anyMatch(visibleDevices::contains);
+        setVisible(visibleDeviceCategories, deviceCategory, deviceCategoryVisible);
+    }
+
+    private static <T> void setVisible(final Set<T> visible, final T value, final boolean isVisible) {
+        if (isVisible) {
+            visible.add(value);
+        } else {
+            visible.remove(value);
         }
     }
 
