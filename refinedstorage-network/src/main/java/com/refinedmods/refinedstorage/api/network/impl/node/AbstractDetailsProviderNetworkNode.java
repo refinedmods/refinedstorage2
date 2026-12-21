@@ -6,25 +6,23 @@ import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvide
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 
-public class SimpleNetworkNode extends AbstractNetworkNode implements NetworkNodeDetailsProvider {
+public abstract class AbstractDetailsProviderNetworkNode extends AbstractNetworkNode
+    implements NetworkNodeDetailsProvider {
     private final NetworkNodeType type;
     private final NetworkNodeEventManager eventManager = new NetworkNodeEventManager();
-    private long energyUsage;
 
-    public SimpleNetworkNode(final NetworkNodeType type, final long energyUsage) {
+    protected AbstractDetailsProviderNetworkNode(final NetworkNodeType type) {
         this.type = type;
-        this.energyUsage = energyUsage;
-    }
-
-    public void setEnergyUsage(final long energyUsage) {
-        this.energyUsage = energyUsage;
-        eventManager.notifyDetailsChanged(energyUsage, isActive());
     }
 
     @Override
     protected void onActiveChanged(final boolean newActive) {
         super.onActiveChanged(newActive);
-        eventManager.notifyDetailsChanged(getEnergyUsage(), newActive);
+        notifyDetailsChanged();
+    }
+
+    protected void notifyDetailsChanged() {
+        eventManager.notifyDetailsChanged(getEnergyUsage(), isActive());
     }
 
     protected void notifyListeners(final Object event) {
@@ -44,17 +42,12 @@ public class SimpleNetworkNode extends AbstractNetworkNode implements NetworkNod
 
     @Override
     public NetworkNodeDetails createDetails() {
-        return SimpleNetworkNodeDetails.of(this);
+        return BaseNetworkNodeDetails.of(this);
     }
 
     @Override
     public void mergeDetails(final MergedNetworkNodeDetails details) {
         details.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT).merge(getEnergyUsage(), isActive());
-    }
-
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
     }
 
     @Override

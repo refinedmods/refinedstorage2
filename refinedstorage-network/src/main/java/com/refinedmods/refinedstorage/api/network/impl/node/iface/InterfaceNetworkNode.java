@@ -4,7 +4,7 @@ import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TimeoutableCancellationToken;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExposedExternalStorage;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
@@ -20,7 +20,7 @@ import java.util.function.ToLongFunction;
 
 import org.jspecify.annotations.Nullable;
 
-public class InterfaceNetworkNode extends SimpleNetworkNode {
+public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
     @Nullable
     private InterfaceExportState exportState;

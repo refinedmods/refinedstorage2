@@ -1,12 +1,12 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.detector;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 
 import org.jspecify.annotations.Nullable;
 
-public class DetectorNetworkNode extends SimpleNetworkNode {
+public class DetectorNetworkNode extends ConfigurableEnergyNetworkNode {
     private long amount;
     private DetectorMode mode = DetectorMode.EQUAL;
     @Nullable

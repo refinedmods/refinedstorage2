@@ -1,7 +1,7 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.Platform;
@@ -40,7 +40,8 @@ import org.slf4j.LoggerFactory;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
-public class NetworkTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class NetworkTransmitterBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<NetworkTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(NetworkTransmitterBlockEntity.class);
 
@@ -76,14 +77,14 @@ public class NetworkTransmitterBlockEntity extends AbstractBaseNetworkNodeContai
     private NetworkReceiverKey receiverKey;
 
     public NetworkTransmitterBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getNetworkTransmitter(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getNetworkTransmitter(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.NETWORK_TRANSMITTER,
             Platform.INSTANCE.getConfig().getNetworkTransmitter().getEnergyUsage()
         ));
     }
 
     @Override
-    protected InWorldNetworkNodeContainer createMainContainer(final SimpleNetworkNode networkNode) {
+    protected InWorldNetworkNodeContainer createMainContainer(final ConfigurableEnergyNetworkNode networkNode) {
         return RefinedStorageApi.INSTANCE.createNetworkNodeContainer(this, networkNode)
             .connectionStrategy(new ColoredConnectionStrategy(this::getBlockState, getBlockPos()) {
                 @Override

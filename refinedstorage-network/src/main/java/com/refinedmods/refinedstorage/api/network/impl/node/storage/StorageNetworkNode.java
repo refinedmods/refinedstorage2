@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.storage;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractStorageContainerNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.storage.NetworkNodeStorageConfiguration;
 import com.refinedmods.refinedstorage.api.network.impl.storage.StorageConfiguration;
@@ -136,10 +137,10 @@ public class StorageNetworkNode extends AbstractStorageContainerNetworkNode
     }
 
     private void onStorageContentsChanged(final ResourceKey resource, final long change) {
-        if (!hasDetailsListeners()) {
+        if (!hasListeners()) {
             return;
         }
-        notifyStorageContentsChanged(resource, change, getStored(), getCapacity());
+        notifyListeners(new StorageContentsChangedEvent(resource, change, getStored(), getCapacity()));
     }
 
     @Override

@@ -2,7 +2,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.monitor;
 
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphListener;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
 
-public class MonitorNetworkNode extends SimpleNetworkNode implements GraphListener {
+public class MonitorNetworkNode extends ConfigurableEnergyNetworkNode implements GraphListener {
     private final Map<MonitorNodeId, TrackedNode> trackedById = new HashMap<>();
     private final Map<NetworkNode, TrackedNode> trackedByNode = new HashMap<>();
     private final Map<NetworkNodeType, TrackedType> trackedByType = new HashMap<>();

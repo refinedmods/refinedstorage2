@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.BaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
@@ -197,7 +197,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     NetworkNodeDetails createDetails(final Collection<MonitorNodeId> nodeIds) {
         final MergedNetworkNodeDetails merged = mainNetworkNode.mergeDetails(nodeIds);
-        final NetworkNodeDetails details = SimpleNetworkNodeDetails.of(merged);
+        final NetworkNodeDetails details = BaseNetworkNodeDetails.of(merged);
         final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl();
         for (final MergedNetworkNodeDetailsElement<?> element : merged.getElements()) {
             if (element instanceof PlatformMergedNetworkNodeDetailsElement<?> platformElement) {

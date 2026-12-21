@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.security;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.Permission;
 import com.refinedmods.refinedstorage.api.network.security.SecurityActor;
@@ -9,7 +9,8 @@ import com.refinedmods.refinedstorage.api.network.security.SecurityDecisionProvi
 
 import org.jspecify.annotations.Nullable;
 
-public class SecurityDecisionProviderProxyNetworkNode extends SimpleNetworkNode implements SecurityDecisionProvider {
+public class SecurityDecisionProviderProxyNetworkNode extends ConfigurableEnergyNetworkNode
+    implements SecurityDecisionProvider {
     private static final NetworkNodeType ACTIVE_SECURITY_DECISION_PROVIDER_TYPE = new NetworkNodeType() {
     };
 

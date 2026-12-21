@@ -1,7 +1,7 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.externalstorage;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
@@ -26,7 +26,7 @@ import java.util.function.LongSupplier;
 
 import org.jspecify.annotations.Nullable;
 
-public class ExternalStorageNetworkNode extends SimpleNetworkNode
+public class ExternalStorageNetworkNode extends ConfigurableEnergyNetworkNode
     implements StorageProvider, StorageNetworkNodeDetailsProvider {
     private final StorageConfiguration storageConfiguration;
     private final ExposedExternalStorage storage;

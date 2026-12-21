@@ -5,7 +5,7 @@ import com.refinedmods.refinedstorage.api.network.security.SecurityNetworkCompon
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.network.test.fixtures.PermissionFixtures;
 import com.refinedmods.refinedstorage.network.test.fixtures.SecurityActorFixtures;
-import com.refinedmods.refinedstorage.network.test.nodefactory.SimpleNetworkNodeFactory;
+import com.refinedmods.refinedstorage.network.test.nodefactory.ConfigurableEnergyNetworkNodeFactory;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -56,7 +56,7 @@ class SecurityNetworkComponentImplTest {
     void shouldUseDefaultPolicyIfAllSecurityDecisionProvidersAreInactive() {
         // Arrange
         sut.onContainerAdded(() -> new SecurityDecisionProviderProxyNetworkNode(
-            SimpleNetworkNodeFactory.TYPE,
+            ConfigurableEnergyNetworkNodeFactory.TYPE,
             0,
             new SecurityDecisionProviderImpl().setDefaultPolicy(SecurityPolicy.of(PermissionFixtures.OTHER))
         ));
@@ -103,7 +103,7 @@ class SecurityNetworkComponentImplTest {
         ));
 
         sut.onContainerAdded(() -> new SecurityDecisionProviderProxyNetworkNode(
-            SimpleNetworkNodeFactory.TYPE,
+            ConfigurableEnergyNetworkNodeFactory.TYPE,
             0,
             new SecurityDecisionProviderImpl()
                 .setPolicy(SecurityActorFixtures.A, SecurityPolicy.of(PermissionFixtures.ALLOW_BY_DEFAULT))

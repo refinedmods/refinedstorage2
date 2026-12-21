@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
@@ -32,14 +32,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-public class WirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class WirelessTransmitterBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<WirelessTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_UPGRADES = "upgr";
 
     private final UpgradeContainer upgradeContainer;
 
     public WirelessTransmitterBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getWirelessTransmitter(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getWirelessTransmitter(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.WIRELESS_TRANSMITTER,
             Platform.INSTANCE.getConfig().getWirelessTransmitter().getEnergyUsage()
         ));
@@ -54,7 +55,7 @@ public class WirelessTransmitterBlockEntity extends AbstractBaseNetworkNodeConta
     }
 
     @Override
-    protected InWorldNetworkNodeContainer createMainContainer(final SimpleNetworkNode networkNode) {
+    protected InWorldNetworkNodeContainer createMainContainer(final ConfigurableEnergyNetworkNode networkNode) {
         return new WirelessTransmitterNetworkNodeContainer(
             this,
             networkNode,

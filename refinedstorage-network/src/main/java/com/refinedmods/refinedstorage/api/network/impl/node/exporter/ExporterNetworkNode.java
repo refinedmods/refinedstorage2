@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.exporter;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.SchedulingMode;
@@ -13,7 +13,7 @@ import java.util.List;
 
 import org.jspecify.annotations.Nullable;
 
-public class ExporterNetworkNode extends SimpleNetworkNode {
+public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
     private final List<ExporterTask> tasks = new ArrayList<>();
     @Nullable

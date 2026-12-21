@@ -4,11 +4,11 @@ import com.refinedmods.refinedstorage.api.core.component.ComponentMapFactory;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.NetworkBuilder;
 import com.refinedmods.refinedstorage.api.network.NetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
 import com.refinedmods.refinedstorage.network.test.fixtures.NetworkTestFixtures;
-import com.refinedmods.refinedstorage.network.test.nodefactory.SimpleNetworkNodeFactory;
+import com.refinedmods.refinedstorage.network.test.nodefactory.ConfigurableEnergyNetworkNodeFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +76,7 @@ abstract class AbstractNetworkBuilderImplTest {
     }
 
     private static NetworkNode createNode() {
-        return new SimpleNetworkNode(SimpleNetworkNodeFactory.TYPE, 0);
+        return new ConfigurableEnergyNetworkNode(ConfigurableEnergyNetworkNodeFactory.TYPE, 0);
     }
 
     protected static List<NetworkNodeContainer> getAddedContainers(final Network network) {

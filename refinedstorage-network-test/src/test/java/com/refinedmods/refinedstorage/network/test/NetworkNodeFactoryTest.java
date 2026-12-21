@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.network.test;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.controller.ControllerNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.exporter.ExporterNetworkNode;
@@ -31,7 +31,7 @@ class NetworkNodeFactoryTest {
     @AddNetworkNode
     ImporterNetworkNode importer;
     @AddNetworkNode
-    SimpleNetworkNode simple;
+    ConfigurableEnergyNetworkNode simple;
     @AddNetworkNode
     StorageNetworkNode storage;
     @AddNetworkNode

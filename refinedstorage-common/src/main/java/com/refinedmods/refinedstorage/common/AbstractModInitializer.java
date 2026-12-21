@@ -3,8 +3,8 @@ package com.refinedmods.refinedstorage.common;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.energy.EnergyNetworkComponentImpl;
+import com.refinedmods.refinedstorage.api.network.impl.node.BaseNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.GraphNetworkComponentImpl;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.security.SecurityNetworkComponentImpl;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.security.SecurityNetworkComponent;
@@ -1082,11 +1082,11 @@ public abstract class AbstractModInitializer {
     protected final void registerNetworkNodeDetailsFactories() {
         RefinedStorageApi.INSTANCE.registerNetworkNodeDetailsFactory(
             createIdentifier("simple"),
-            SimpleNetworkNodeDetails.class,
+            BaseNetworkNodeDetails.class,
             StreamCodec.composite(
-                ByteBufCodecs.LONG, SimpleNetworkNodeDetails::getEnergyUsage,
-                ByteBufCodecs.BOOL, SimpleNetworkNodeDetails::isActive,
-                SimpleNetworkNodeDetails::new
+                ByteBufCodecs.LONG, BaseNetworkNodeDetails::getEnergyUsage,
+                ByteBufCodecs.BOOL, BaseNetworkNodeDetails::isActive,
+                BaseNetworkNodeDetails::new
             )
         );
         RefinedStorageApi.INSTANCE.registerNetworkNodeDetailsFactory(

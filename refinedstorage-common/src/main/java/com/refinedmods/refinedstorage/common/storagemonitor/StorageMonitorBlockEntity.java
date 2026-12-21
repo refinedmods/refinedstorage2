@@ -7,7 +7,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.preview.TreePreview;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -64,7 +64,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class StorageMonitorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class StorageMonitorBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PreviewProvider,
     PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(StorageMonitorBlockEntity.class);
@@ -82,7 +83,7 @@ public class StorageMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     private long lastExtractTime;
 
     public StorageMonitorBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getStorageMonitor(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getStorageMonitor(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.STORAGE_MONITOR,
             Platform.INSTANCE.getConfig().getStorageMonitor().getEnergyUsage()
         ));

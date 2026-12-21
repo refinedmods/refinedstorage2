@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.importer;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.importer.ImporterTransferStrategy;
@@ -14,7 +14,7 @@ import java.util.function.UnaryOperator;
 
 import org.jspecify.annotations.Nullable;
 
-public class ImporterNetworkNode extends SimpleNetworkNode {
+public class ImporterNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Filter filter = new Filter();
     private final Actor actor = new NetworkNodeActor(this);
     @Nullable

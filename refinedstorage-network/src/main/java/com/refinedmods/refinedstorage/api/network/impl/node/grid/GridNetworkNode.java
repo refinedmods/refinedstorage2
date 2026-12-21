@@ -3,7 +3,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.grid;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusProvider;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.grid.GridWatcher;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
@@ -11,7 +11,7 @@ import com.refinedmods.refinedstorage.api.storage.Actor;
 
 import org.jspecify.annotations.Nullable;
 
-public class GridNetworkNode extends SimpleNetworkNode {
+public class GridNetworkNode extends ConfigurableEnergyNetworkNode {
     private final GridWatcherManager watchers = new GridWatcherManagerImpl();
 
     public GridNetworkNode(final NetworkNodeType type, final long energyUsage) {
