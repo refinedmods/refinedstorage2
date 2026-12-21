@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNe
 import com.refinedmods.refinedstorage.api.network.impl.node.EnergyChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
@@ -23,22 +24,14 @@ import org.jspecify.annotations.Nullable;
 
 public class RelayInputNetworkNode extends ConfigurableEnergyNetworkNode {
     private static final int ENERGY_CHANGE_NOTIFICATION_INTERVAL = 5;
+    private static final long NOT_NOTIFIED = -1;
 
     private final Set<RelayComponentType<?>> componentTypes = new HashSet<>();
-    private final RelayOutputListener outputListener = new RelayOutputListener() {
-        @Override
-        public void exposedResourceChanged(final ResourceKey resource, final long change, final long totalStored) {
-            notifyListeners(new StorageContentsChangedEvent(resource, change, totalStored, 0));
-        }
-
-        @Override
-        public void exposedStorageReset() {
-            notifyListeners(new RelayStorageResetEvent());
-        }
-    };
+    private final RelayOutputListener outputListener = (resource, change, totalStored) ->
+        notifyListeners(new StorageContentsChangedEvent(resource, change, totalStored, 0));
     private int ticks;
-    private long notifiedEnergyStored;
-    private long notifiedEnergyCapacity;
+    private long notifiedEnergyStored = NOT_NOTIFIED;
+    private long notifiedEnergyCapacity = NOT_NOTIFIED;
 
     @Nullable
     private RelayOutputNetworkNode outputNode;
@@ -57,6 +50,13 @@ public class RelayInputNetworkNode extends ConfigurableEnergyNetworkNode {
     protected void onActiveChanged(final boolean newActive) {
         super.onActiveChanged(newActive);
         updateComponents();
+    }
+
+    @Override
+    public void addListener(final NetworkNodeListener listener) {
+        super.addListener(listener);
+        notifiedEnergyStored = NOT_NOTIFIED;
+        notifiedEnergyCapacity = NOT_NOTIFIED;
     }
 
     public void setOutputNode(@Nullable final RelayOutputNetworkNode outputNode) {

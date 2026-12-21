@@ -148,6 +148,7 @@ class NetworkMonitorServerSelection {
         private final Map<MonitorNodeId, NetworkNodeListener> listeners = new HashMap<>();
         private long stored;
         private long capacity;
+        private boolean hasStorageContents;
         private boolean dirty;
 
         private MergedSelection(final Supplier<Set<MonitorNodeId>> initialDeviceIds,
@@ -170,6 +171,9 @@ class NetworkMonitorServerSelection {
         private void onEvent(final MonitorNodeId id, final Object event) {
             switch (event) {
                 case StorageContentsChangedEvent(var resource, long change, _, _) -> {
+                    if (!hasStorageContents) {
+                        return;
+                    }
                     stored += change;
                     nodeEventListener.accept(id, new StorageContentsChangedEvent(resource, change, stored, capacity));
                 }
@@ -191,6 +195,8 @@ class NetworkMonitorServerSelection {
         @Override
         public void sendDetails() {
             final NetworkNodeDetails details = networkMonitor.createDetails(listeners.keySet());
+            hasStorageContents = details instanceof PlatformNetworkNodeDetails platformDetails
+                && platformDetails.getStorageContents().isPresent();
             if (details instanceof PlatformNetworkNodeDetails platformDetails) {
                 platformDetails.getProgress().ifPresent(progress -> {
                     stored = progress.stored();

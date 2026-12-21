@@ -76,7 +76,6 @@ class RelayOutputStorage implements CompositeAwareChild, RootStorageListener, Pr
     }
 
     void setDelegate(@Nullable final StorageNetworkComponent delegate) {
-        final boolean wasExposing = this.delegate != null;
         if (this.delegate != null) {
             parentComposites.forEach(parent -> getAll().forEach(resourceAmount -> parent.removeFromCache(
                 resourceAmount.resource(),
@@ -93,9 +92,6 @@ class RelayOutputStorage implements CompositeAwareChild, RootStorageListener, Pr
             delegate.addListener(this);
         }
         exposedStored = getStored();
-        if (listener != null && (wasExposing || delegate != null)) {
-            listener.exposedStorageReset();
-        }
     }
 
     @Override

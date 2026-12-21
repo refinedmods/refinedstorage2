@@ -189,37 +189,6 @@ class RelayDetailsNetworkNodeTest {
     }
 
     @Test
-    void shouldNotifyListenerWhenExposedStorageResetsBecauseFiltersChange() {
-        // Arrange
-        input.setActive(true);
-        input.setOutputNode(output);
-        input.setComponentTypes(Set.of(RelayComponentType.STORAGE));
-        final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        input.addListener(listener);
-
-        // Act
-        input.setFilters(Set.of(A));
-
-        // Assert
-        assertThat(listener.events).contains(new RelayStorageResetEvent());
-    }
-
-    @Test
-    void shouldNotifyListenerWhenExposedStorageResetsBecauseStorageIsPassed() {
-        // Arrange
-        input.setActive(true);
-        input.setOutputNode(output);
-        final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        input.addListener(listener);
-
-        // Act
-        input.updateComponentType(RelayComponentType.STORAGE, true);
-
-        // Assert
-        assertThat(listener.events).contains(new RelayStorageResetEvent());
-    }
-
-    @Test
     void shouldNotNotifyListenerWhenOtherSettingsChange(
         @InjectNetworkAutocraftingComponent(networkId = "input") final AutocraftingNetworkComponent inputAutocrafting
     ) {
@@ -278,6 +247,27 @@ class RelayDetailsNetworkNodeTest {
 
         // Assert
         assertThat(listener.events).isEmpty();
+    }
+
+    @Test
+    void shouldNotifyNewListenerOfPassedEnergyThatWasAlreadyNotified() {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        input.setComponentTypes(Set.of(RelayComponentType.ENERGY));
+        final RecordingNetworkNodeListener oldListener = new RecordingNetworkNodeListener();
+        input.addListener(oldListener);
+        doWorkUntilNotified();
+        input.removeListener(oldListener);
+        final RecordingNetworkNodeListener newListener = new RecordingNetworkNodeListener();
+
+        // Act
+        input.addListener(newListener);
+        doWorkUntilNotified();
+
+        // Assert
+        assertThat(oldListener.events).containsExactly(new EnergyChangedEvent(100, 200));
+        assertThat(newListener.events).containsExactly(new EnergyChangedEvent(100, 200));
     }
 
     @Test

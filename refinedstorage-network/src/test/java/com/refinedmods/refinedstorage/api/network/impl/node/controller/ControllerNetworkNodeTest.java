@@ -98,6 +98,29 @@ class ControllerNetworkNodeTest {
         assertThat(listener.events).isEmpty();
     }
 
+    @Test
+    void shouldNotifyNewDetailsListenerWhenEnergyReturnsToLastNotifiedValue() {
+        // Arrange
+        final EnergyStorageImpl energyStorage = new EnergyStorageImpl(100);
+        energyStorage.receive(10, Action.EXECUTE);
+        sut.setEnergyStorage(energyStorage);
+        final RecordingNetworkNodeListener oldListener = new RecordingNetworkNodeListener();
+        sut.addListener(oldListener);
+        doWorkUntilNotified();
+        sut.removeListener(oldListener);
+        energyStorage.extract(5, Action.EXECUTE);
+        doWorkUntilNotified();
+        final RecordingNetworkNodeListener newListener = new RecordingNetworkNodeListener();
+        sut.addListener(newListener);
+
+        // Act
+        energyStorage.receive(5, Action.EXECUTE);
+        doWorkUntilNotified();
+
+        // Assert
+        assertThat(newListener.events).containsExactly(new EnergyChangedEvent(10, 100));
+    }
+
     private void doWorkUntilNotified() {
         for (int i = 0; i < ENERGY_CHANGE_NOTIFICATION_INTERVAL; ++i) {
             sut.doWork();
