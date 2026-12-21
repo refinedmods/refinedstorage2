@@ -7,6 +7,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+-   Network Monitor, a block that gives an overview of your storage network: stored and used energy, connected devices and used storage space.
+-   The Network Monitor lists all devices in the network. Devices can be searched, sorted, grouped by type or category, and filtered by category.
+-   Select a device or a group of devices in the Network Monitor to see more information, such as its activeness, energy usage, configuration and stored resources.
+-   Wireless Network Monitor and Creative Wireless Network Monitor.
+-   API for addons to add their own pages to the Network Monitor.
+
 ### Fixed
 
 -   Showing pins even if the Grid is inactive.
