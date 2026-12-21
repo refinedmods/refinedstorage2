@@ -37,7 +37,7 @@ pre-existing survivors elsewhere you should not chase).
 Use the bundled script (parses `mutations.xml`, prints a compact grouped summary, exits 1 if
 any in-scope mutation survived):
 ```
-python3 .claude/skills/mutation-testing/scripts/extract_mutations.py <module> --filter <ClassOrPkg>
+python3 .agents/skills/mutation-testing/scripts/extract_mutations.py <module> --filter <ClassOrPkg>
 ```
 - `<module>` can be the module dir (it finds `build/reports/pitest/mutations.xml`), the
   pitest dir, or the `mutations.xml` file directly.
