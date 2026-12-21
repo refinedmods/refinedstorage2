@@ -28,3 +28,14 @@ Check only the modules you changed:
 Or check every module with `./gradlew checkstyleMain checkstyleTest`. Violations are printed in
 the output and written to `<module>/build/reports/checkstyle/main.xml` (or `test.xml`). The rules
 are in `config/checkstyle/checkstyle.xml`.
+
+## Documentation
+
+The player-facing documentation is in `docs/`. When a change adds or changes behavior a player
+can see (a new block or item, a new option, changed behavior), update the docs in the same
+piece of work. Keep the docs non-technical and short.
+
+Use the `docs` skill (`.claude/skills/docs/SKILL.md`): it covers the page layout, the
+navigation, exporting icons with the
+[IconExporter](https://www.curseforge.com/minecraft/mc-mods/iconexporter) mod, and building
+the docs locally with `local-docs/build-docs.sh`.

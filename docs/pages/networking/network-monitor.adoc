@@ -1,0 +1,33 @@
+= Network Monitor
+:icon: network-monitor.png
+:from: v3.3.0
+
+The {doctitle} gives you an overview of your storage network.
+
+== Network overview
+
+By default, the {doctitle} shows an overview of your storage network:
+
+- How much energy is stored, and how much is being used.
+- How many devices are connected.
+- How much storage space is used in your storage disks and blocks.
+
+== Devices
+
+All devices in your storage network are listed in the sidebar, together with their energy usage. The list stays up to date when devices are added or removed.
+
+You can search devices by name, and sort them by name, energy usage or priority.
+
+Devices can be grouped by type or by category, and you can choose to only show a single category, such as storage or autocrafting.
+
+== Device details
+
+Select a device to see more information about it, such as whether it is active, its energy usage and its configuration.
+
+For storage devices, you can also browse the resources they contain.
+
+Select a group of devices to see combined information for all devices in that group.
+
+include::../../partials/connections-all.adoc[]
+
+include::../../partials/recoloring.adoc[]

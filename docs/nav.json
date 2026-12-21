@@ -79,6 +79,9 @@
         "ref": "networking/detector.adoc"
       },
       {
+        "ref": "networking/network-monitor.adoc"
+      },
+      {
         "ref": "networking/relay.adoc"
       }
     ]
@@ -251,6 +254,12 @@
       },
       {
         "ref": "wireless-networking/creative-wireless-autocrafting-monitor.adoc"
+      },
+      {
+        "ref": "wireless-networking/wireless-network-monitor.adoc"
+      },
+      {
+        "ref": "wireless-networking/creative-wireless-network-monitor.adoc"
       },
       {
         "ref": "wireless-networking/network-card.adoc"
