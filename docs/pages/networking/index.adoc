@@ -4,4 +4,5 @@
 - xref:creative-controller.adoc[]
 - xref:cable.adoc[]
 - xref:detector.adoc[]
+- xref:network-monitor.adoc[]
 - xref:relay.adoc[]

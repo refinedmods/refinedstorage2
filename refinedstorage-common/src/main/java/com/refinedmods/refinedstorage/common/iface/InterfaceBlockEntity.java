@@ -4,21 +4,25 @@ import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceNetwo
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceTransferResult;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProvider;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProviderImpl;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainerContents;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.exportingindicator.ExportingIndicator;
 import com.refinedmods.refinedstorage.common.support.exportingindicator.ExportingIndicators;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
@@ -44,8 +48,12 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createFuzzyModeText;
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.getResourceAmounts;
+
 public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<InterfaceNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<InterfaceData> {
+    implements NetworkNodeExtendedMenuProvider<InterfaceData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_EXPORT_ITEMS = "ei";
     private static final int EXPORT_SLOTS = 9;
     private static final String TAG_UPGRADES = "upgr";
@@ -61,7 +69,10 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
             BlockEntities.INSTANCE.getInterface(),
             pos,
             state,
-            new InterfaceNetworkNode(Platform.INSTANCE.getConfig().getInterface().getEnergyUsage())
+            new InterfaceNetworkNode(
+                PlatformNetworkNodeTypes.INTERFACE,
+                Platform.INSTANCE.getConfig().getInterface().getEnergyUsage()
+            )
         );
         this.mainNetworkNode.setTransferQuotaProvider(InterfaceBlockEntity::getTransferQuota);
         this.upgradeContainer = new UpgradeContainer(1, UpgradeDestinations.INTERFACE, (c, upgradeEnergyUsage) -> {
@@ -72,9 +83,15 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
                 ? new InterfaceNetworkNode.AutocraftOnMissingResources()
                 : InterfaceNetworkNode.OnMissingResources.EMPTY);
         }, this::setChanged);
-        this.filter = FilterWithFuzzyMode.create(createFilterContainer(), this::setChanged);
+        this.filter = FilterWithFuzzyMode.create(createFilterContainer(), () -> {
+            setChanged();
+            mainNetworkNode.onFiltersChanged();
+        });
         this.exportedResources = createExportedResourcesContainer(filter);
-        this.exportedResources.setListener(this::setChanged);
+        this.exportedResources.setListener(() -> {
+            setChanged();
+            mainNetworkNode.onExportedResourcesChanged();
+        });
         this.mainNetworkNode.setExportState(exportedResources);
         this.exportedResourcesAsContainer = exportedResources.toItemContainer();
         this.externalStorageProvider = new InterfaceExternalStorageProviderImpl(mainNetworkNode);
@@ -218,6 +235,17 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
             case AUTOCRAFTING_MISSING_RESOURCES -> ExportingIndicator.AUTOCRAFTING_MISSING_RESOURCES;
             case null, default -> ExportingIndicator.NONE;
         };
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .text(createDetailsTranslation("interface.exporting"), createFuzzyModeText(filter.isFuzzyMode()))
+            .resourceAmounts(getResourceAmounts(filter.getFilterContainer()))
+            .text(createDetailsTranslation("interface.exported"))
+            .resourceAmounts(getResourceAmounts(exportedResources))
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

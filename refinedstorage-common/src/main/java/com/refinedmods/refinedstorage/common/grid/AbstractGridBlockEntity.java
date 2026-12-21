@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.container.NetworkNodeContainerPriorities;
 import com.refinedmods.refinedstorage.api.network.impl.node.grid.GridNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.grid.GridOperations;
 import com.refinedmods.refinedstorage.api.network.node.grid.GridWatcher;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
@@ -50,8 +51,9 @@ public abstract class AbstractGridBlockEntity extends AbstractBaseNetworkNodeCon
     protected AbstractGridBlockEntity(final BlockEntityType<? extends AbstractGridBlockEntity> type,
                                       final BlockPos pos,
                                       final BlockState state,
+                                      final NetworkNodeType nodeType,
                                       final long energyUsage) {
-        super(type, pos, state, new GridNetworkNode(energyUsage));
+        super(type, pos, state, new GridNetworkNode(nodeType, energyUsage));
     }
 
     @Override

@@ -1,0 +1,17 @@
+= Wireless Network Monitor
+:icon: wireless-network-monitor.png
+:from: v3.3.0
+
+The {doctitle} is a wireless version of the xref:../networking/network-monitor.adoc[]
+
+== Usage
+
+To use the {doctitle}:
+
+- Bind it to a storage network by using it on any storage network device.
+- Ensure at least one xref:wireless-transmitter.adoc[] is installed in the storage network for connectivity.
+- Charge the {doctitle}, as it consumes energy when opening it.
+
+== Keybinding
+
+An unbound keybinding is available to open the {doctitle}.

@@ -5,7 +5,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusListener
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
@@ -29,12 +29,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class AutocraftingMonitorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class AutocraftingMonitorBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<AutocraftingMonitorData>, AutocraftingMonitor {
     private final Set<AutocraftingMonitorWatcher> watchers = new HashSet<>();
 
     public AutocraftingMonitorBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getAutocraftingMonitor(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getAutocraftingMonitor(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.AUTOCRAFTING_MONITOR,
             Platform.INSTANCE.getConfig().getAutocraftingMonitor().getEnergyUsage()
         ));

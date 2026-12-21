@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.common.storage.diskdrive;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
@@ -8,6 +9,7 @@ import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.storage.AbstractDiskContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
@@ -43,6 +45,11 @@ public abstract class AbstractDiskDriveBlockEntity extends AbstractDiskContainer
             this::getRedstoneMode,
             this::setRedstoneMode
         );
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        MergedStorageContentsElement.register(details);
     }
 
     @Override

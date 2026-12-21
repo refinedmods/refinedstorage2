@@ -277,6 +277,7 @@ public class ModelProviders extends ModelProvider {
             Blocks.INSTANCE.getAutocrafterManager());
         registerDirectionalBlock(itemModels, blockModels, "autocrafting_monitor",
             Blocks.INSTANCE.getAutocraftingMonitor());
+        registerDirectionalBlock(itemModels, blockModels, "network_monitor", Blocks.INSTANCE.getNetworkMonitor());
         registerPatterns(itemModels);
         registerConfigurationCard(itemModels);
         registerNetworkCard(itemModels);
@@ -286,6 +287,9 @@ public class ModelProviders extends ModelProvider {
         registerNetworkBound(itemModels, "wireless_autocrafting_monitor",
             Items.INSTANCE.getWirelessAutocraftingMonitor(),
             Items.INSTANCE.getCreativeWirelessAutocraftingMonitor());
+        registerNetworkBound(itemModels, "wireless_network_monitor",
+            Items.INSTANCE.getWirelessNetworkMonitor(),
+            Items.INSTANCE.getCreativeWirelessNetworkMonitor());
         registerSimpleItems(itemModels);
     }
 

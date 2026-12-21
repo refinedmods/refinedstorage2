@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkBuilderImpl;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkFactory;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
@@ -27,6 +28,9 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridScrollingStra
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -58,6 +62,7 @@ import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridInsertio
 import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridScrollingStrategy;
 import com.refinedmods.refinedstorage.common.grid.view.GridResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.networking.CompositeWirelessTransmitterRangeModifier;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.storage.ClientStorageRepository;
 import com.refinedmods.refinedstorage.common.storage.StorageContainerItemHelperImpl;
 import com.refinedmods.refinedstorage.common.storage.StorageRepositoryImpl;
@@ -179,6 +184,9 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     private final NetworkItemHelper networkItemHelper = new NetworkItemHelperImpl();
     private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends PlayerSlotReference>>
         playerSlotReferenceFactories = new PlatformRegistryImpl<>();
+    private final Map<NetworkNodeType, NetworkMonitorDeviceType> networkMonitorDeviceTypes = new HashMap<>();
+    private final Map<NetworkMonitorDeviceType, NetworkMonitorDeviceCategory> networkMonitorDeviceCategories
+        = new HashMap<>();
     private final CompositePlayerSlotReferenceProvider playerSlotReferenceProvider =
         new CompositePlayerSlotReferenceProvider();
     private final PlatformRegistry<PlatformPermission> permissionRegistry = new PlatformRegistryImpl<>();
@@ -528,6 +536,29 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
         final Set<Item> validItems = new HashSet<>(Arrays.asList(items));
         playerSlotReferenceProvider.findForUse(player, items[0], validItems)
             .ifPresent(C2SPackets::sendUseSlotReferencedItem);
+    }
+
+    @Override
+    public void registerNetworkMonitorDeviceType(final NetworkNodeType nodeType,
+                                                 final NetworkMonitorDeviceType type,
+                                                 final NetworkMonitorDeviceCategory category) {
+        networkMonitorDeviceTypes.put(nodeType, type);
+        networkMonitorDeviceCategories.put(type, category);
+    }
+
+    @Override
+    public Optional<NetworkMonitorDeviceType> getNetworkMonitorDeviceType(final NetworkNodeType type) {
+        return Optional.ofNullable(networkMonitorDeviceTypes.get(type));
+    }
+
+    @Override
+    public NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(final NetworkMonitorDeviceType type) {
+        return networkMonitorDeviceCategories.getOrDefault(type, NetworkMonitorDeviceCategory.OTHER);
+    }
+
+    @Override
+    public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
+        return new NetworkNodeDetailsBuilderImpl();
     }
 
     @Override

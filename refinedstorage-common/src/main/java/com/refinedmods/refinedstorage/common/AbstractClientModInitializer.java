@@ -26,6 +26,9 @@ import com.refinedmods.refinedstorage.common.grid.screen.GridScreen;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.FluidGridInsertionHint;
 import com.refinedmods.refinedstorage.common.iface.InterfaceScreen;
 import com.refinedmods.refinedstorage.common.importer.ImporterScreen;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorScreen;
+import com.refinedmods.refinedstorage.common.networking.NetworkStatisticsNetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterScreen;
 import com.refinedmods.refinedstorage.common.networking.RelayScreen;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterScreen;
@@ -135,10 +138,22 @@ public abstract class AbstractClientModInitializer {
         registration.register(Menus.INSTANCE.getAutocrafterManager(), AutocrafterManagerScreen::new);
         registration.register(Menus.INSTANCE.getAutocraftingMonitor(), AutocraftingMonitorScreen::new);
         registration.register(Menus.INSTANCE.getWirelessAutocraftingMonitor(), AutocraftingMonitorScreen::new);
+        registration.register(Menus.INSTANCE.getNetworkMonitor(), NetworkMonitorScreen::new);
+        registration.register(Menus.INSTANCE.getWirelessNetworkMonitor(), NetworkMonitorScreen::new);
     }
 
     protected static void registerAlternativeGridHints() {
         RefinedStorageClientApi.INSTANCE.addAlternativeGridInsertionHint(new FluidGridInsertionHint());
+    }
+
+    protected static void registerNetworkMonitorPages() {
+        RefinedStorageClientApi.INSTANCE.registerNetworkMonitorPage(
+            menu -> new NetworkStatisticsNetworkMonitorPage(
+                () -> menu instanceof NetworkMonitorContainerMenu networkMonitor
+                    ? networkMonitor.getLastNetworkStatistics()
+                    : null
+            )
+        );
     }
 
     protected static void registerResourceRendering() {
@@ -175,6 +190,14 @@ public abstract class AbstractClientModInitializer {
                 player,
                 Items.INSTANCE.getWirelessAutocraftingMonitor(),
                 Items.INSTANCE.getCreativeWirelessAutocraftingMonitor()
+            );
+        }
+        final KeyMapping openWirelessNetworkMonitor = KeyMappings.INSTANCE.getOpenWirelessNetworkMonitor();
+        while (openWirelessNetworkMonitor != null && openWirelessNetworkMonitor.consumeClick()) {
+            RefinedStorageApi.INSTANCE.usePlayerSlotReferencedItem(
+                player,
+                Items.INSTANCE.getWirelessNetworkMonitor(),
+                Items.INSTANCE.getCreativeWirelessNetworkMonitor()
             );
         }
     }

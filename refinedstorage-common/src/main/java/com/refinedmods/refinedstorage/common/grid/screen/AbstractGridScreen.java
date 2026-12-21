@@ -88,7 +88,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     protected final int bottomHeight;
 
     @Nullable
-    GridSearchBoxWidget searchField;
+    GridSearchFieldWidget searchField;
 
     @Nullable
     private ResourceTypeSideButtonWidget resourceTypeSideButtonWidget;
@@ -118,13 +118,13 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     @Override
-    protected void init(final int rows) {
+    protected void initStretching(final int rows, final int topHeight) {
         LOGGER.debug("Initializing grid screen - this shouldn't happen too much!");
 
         this.pinRows = calculatePinRows(rows);
 
         if (searchField == null) {
-            searchField = new GridSearchBoxWidget(
+            searchField = new GridSearchFieldWidget(
                 font,
                 leftPos + 94 + 1,
                 topPos + 6 + 1,
@@ -136,12 +136,11 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             searchField.setX(leftPos + 94 + 1);
             searchField.setY(topPos + 6 + 1);
         }
-        getMenu().setSearchBox(searchField);
+        getMenu().setSearchField(searchField);
+        addWidget(searchField);
 
         getMenu().getRepository().setListener(this::updateScrollbar);
         updateScrollbar();
-
-        addWidget(searchField);
 
         if (getMenu().hasProperty(PropertyTypes.REDSTONE_MODE)) {
             addSideButton(new RedstoneModeSideButtonWidget(getMenu().getProperty(PropertyTypes.REDSTONE_MODE)));
@@ -180,7 +179,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         trySynchronizeToGrid();
         trySubscribeToAutocraftingTasks();
         if (resourceTypeSideButtonWidget != null) {
-            resourceTypeSideButtonWidget.setWarningVisible(getMenu().isResourceTypeWarningVisible());
+            resourceTypeSideButtonWidget.setEmptyWarningVisible(getMenu().isEmptyResourceTypeWarningVisible());
         }
         ticks++;
     }
@@ -202,7 +201,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     private void updateScrollbar() {
         this.totalRows = (int) Math.ceil((float) getMenu().getRepository().getViewList().size() / (float) COLUMNS);
-        updateScrollbar(totalRows);
+        updateScrollbarRows(totalRows);
     }
 
     private boolean isOverPinArea(final int mouseX, final int mouseY) {

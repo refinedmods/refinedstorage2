@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.api.network.impl.node;
 
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 
 import java.util.HashSet;
@@ -29,5 +30,9 @@ public class NetworkNodeEventManager {
             return;
         }
         notifyListeners(new NetworkNodeDetailsChangedEvent(energyUsage, active));
+    }
+
+    public boolean hasListeners() {
+        return !listeners.isEmpty();
     }
 }

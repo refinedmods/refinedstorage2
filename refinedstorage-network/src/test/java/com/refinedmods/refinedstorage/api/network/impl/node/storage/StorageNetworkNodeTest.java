@@ -2,8 +2,14 @@ package com.refinedmods.refinedstorage.api.network.impl.node.storage;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.ProviderImpl;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
@@ -756,6 +762,226 @@ class StorageNetworkNodeTest {
         assertThat(detailsListener.events).containsExactly(
             new NetworkNodeDetailsChangedEvent(BASE_USAGE + USAGE_PER_STORAGE, sut.isActive())
         );
+    }
+
+    @Test
+    void shouldExposeMergedStorageContentsInDetails() {
+        // Arrange
+        final Storage storage1 = new LimitedStorageImpl(100);
+        storage1.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+        storage1.insert(B, 3, Action.EXECUTE, Actor.EMPTY);
+        final Storage storage2 = new LimitedStorageImpl(100);
+        storage2.insert(A, 7, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, storage1);
+        provider.set(2, storage2);
+        sut.setProvider(provider);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        final StorageContentsNetworkNodeDetails contentsDetails = (StorageContentsNetworkNodeDetails) details;
+        assertThat(contentsDetails.getContents()).containsExactlyInAnyOrder(
+            new ResourceAmount(A, 12),
+            new ResourceAmount(B, 3)
+        );
+        assertThat(contentsDetails.getStored()).isEqualTo(15);
+        assertThat(contentsDetails.getCapacity()).isEqualTo(200);
+        assertThat(contentsDetails.hasCapacity()).isTrue();
+        assertThat(contentsDetails.getProgress()).isEqualTo(15D / 200D);
+    }
+
+    @Test
+    void shouldNotExposeCapacityInDetailsWithUnlimitedStorage() {
+        // Arrange
+        final Storage limited = new LimitedStorageImpl(100);
+        limited.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+        final Storage unlimited = new StorageImpl();
+        unlimited.insert(B, 3, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, limited);
+        provider.set(2, unlimited);
+        sut.setProvider(provider);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        final StorageContentsNetworkNodeDetails contentsDetails = (StorageContentsNetworkNodeDetails) details;
+        assertThat(contentsDetails.getStored()).isEqualTo(8);
+        assertThat(contentsDetails.getCapacity()).isEqualTo(100);
+        assertThat(contentsDetails.hasCapacity()).isFalse();
+        assertThat(contentsDetails.getProgress()).isZero();
+    }
+
+    @Test
+    void shouldStillExposeStorageContentsInDetailsWhenInactive() {
+        // Arrange
+        final Storage storage = new LimitedStorageImpl(100);
+        storage.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, storage);
+        sut.setProvider(provider);
+        sut.setActive(false);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        final StorageContentsNetworkNodeDetails contentsDetails = (StorageContentsNetworkNodeDetails) details;
+        assertThat(contentsDetails.isActive()).isFalse();
+        assertThat(contentsDetails.getContents()).containsExactly(new ResourceAmount(A, 5));
+        assertThat(contentsDetails.getStored()).isEqualTo(5);
+        assertThat(contentsDetails.getCapacity()).isEqualTo(100);
+    }
+
+    @Test
+    void shouldExposeNoStorageContentsInDetailsWithoutStorages() {
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        assertThat(((StorageContentsNetworkNodeDetails) details).getContents()).isEmpty();
+    }
+
+    @Test
+    void shouldMergeStorageContentsIntoDetails() {
+        // Arrange
+        final Storage storage1 = new LimitedStorageImpl(100);
+        storage1.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+        storage1.insert(B, 3, Action.EXECUTE, Actor.EMPTY);
+        final Storage storage2 = new LimitedStorageImpl(100);
+        storage2.insert(A, 7, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, storage1);
+        provider.set(2, storage2);
+        sut.setProvider(provider);
+
+        final MergedNetworkNodeDetails merged = new MergedNetworkNodeDetails();
+        final MergedStorageContentsNetworkNodeDetails otherContents = merged.getOrCreate(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        otherContents.merge(4, 50, true);
+        otherContents.getContents().add(A, 1);
+        otherContents.getContents().add(C, 3);
+
+        // Act
+        sut.mergeDetails(merged);
+
+        // Assert
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.getStored()).isEqualTo(19);
+        assertThat(contents.getCapacity()).isEqualTo(250);
+        assertThat(contents.hasCapacity()).isTrue();
+        assertThat(contents.getContents().copyState())
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 13),
+                new ResourceAmount(B, 3),
+                new ResourceAmount(C, 3)
+            );
+    }
+
+    @Test
+    void shouldNotHaveCapacityInMergedDetailsWithUnlimitedStorage() {
+        // Arrange
+        provider.set(1, new LimitedStorageImpl(100));
+        provider.set(2, new StorageImpl());
+        sut.setProvider(provider);
+        final MergedNetworkNodeDetails merged = new MergedNetworkNodeDetails();
+
+        // Act
+        sut.mergeDetails(merged);
+
+        // Assert
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.hasCapacity()).isFalse();
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenStorageContentsChange(
+        @InjectNetworkStorageComponent final StorageNetworkComponent networkStorage
+    ) {
+        // Arrange
+        provider.set(1, new LimitedStorageImpl(100));
+        sut.setProvider(provider);
+        sut.setActive(true);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        networkStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        networkStorage.extract(A, 4, Action.EXECUTE, Actor.EMPTY);
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new StorageContentsChangedEvent(A, 10, 10, 100),
+            new StorageContentsChangedEvent(A, -4, 6, 100)
+        );
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerWhenStorageContentsDoNotChange(
+        @InjectNetworkStorageComponent final StorageNetworkComponent networkStorage
+    ) {
+        // Arrange
+        provider.set(1, new LimitedStorageImpl(100));
+        sut.setProvider(provider);
+        sut.setActive(true);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        networkStorage.insert(A, 10, Action.SIMULATE, Actor.EMPTY);
+        networkStorage.extract(B, 1, Action.EXECUTE, Actor.EMPTY);
+
+        // Assert
+        assertThat(detailsListener.events).isEmpty();
+    }
+
+    @Test
+    void shouldExposeDefaultStorageConfigurationInDetails() {
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        final StorageConfigurationDetails configuration =
+            ((StorageContentsNetworkNodeDetails) details).getConfiguration();
+        assertThat(configuration.filterMode()).isEqualTo(FilterMode.BLOCK);
+        assertThat(configuration.accessMode()).isEqualTo(AccessMode.INSERT_EXTRACT);
+        assertThat(configuration.insertPriority()).isZero();
+        assertThat(configuration.extractPriority()).isZero();
+        assertThat(configuration.voidExcess()).isFalse();
+    }
+
+    @Test
+    void shouldExposeStorageConfigurationInDetails() {
+        // Arrange
+        sut.getStorageConfiguration().setFilterMode(FilterMode.ALLOW);
+        sut.getStorageConfiguration().setFilters(Set.of(A, B));
+        sut.getStorageConfiguration().setAccessMode(AccessMode.INSERT);
+        sut.getStorageConfiguration().setInsertPriority(3);
+        sut.getStorageConfiguration().setExtractPriority(7);
+        sut.getStorageConfiguration().setVoidExcess(true);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        final StorageConfigurationDetails configuration =
+            ((StorageContentsNetworkNodeDetails) details).getConfiguration();
+        assertThat(configuration.filterMode()).isEqualTo(FilterMode.ALLOW);
+        assertThat(configuration.accessMode()).isEqualTo(AccessMode.INSERT);
+        assertThat(configuration.insertPriority()).isEqualTo(3);
+        assertThat(configuration.extractPriority()).isEqualTo(7);
+        assertThat(configuration.voidExcess()).isTrue();
     }
 
     @Test

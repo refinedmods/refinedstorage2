@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.support.FilteredContainer;
 import com.refinedmods.refinedstorage.common.support.RecipeMatrix;
 import com.refinedmods.refinedstorage.common.support.RecipeMatrixContainer;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.network.ResourceSorters;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
@@ -123,6 +124,7 @@ public class PatternGridBlockEntity extends AbstractGridBlockEntity
             BlockEntities.INSTANCE.getPatternGrid(),
             pos,
             state,
+            PlatformNetworkNodeTypes.PATTERN_GRID,
             Platform.INSTANCE.getConfig().getPatternGrid().getEnergyUsage()
         );
         processingInput.setListener(this::setChanged);

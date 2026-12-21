@@ -1,8 +1,8 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer;
 
 import com.refinedmods.refinedstorage.api.core.Action;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.impl.node.ProviderImpl;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -730,5 +730,47 @@ class StorageTransferNetworkNodeTest {
         assertThat(detailsListener.events).containsExactly(
             new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
         );
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenStoragesChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        moveStorageFromInUseSlotToWaitingSlot();
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new StorageTransferStoragesChangedEvent(),
+            new StorageTransferStoragesChangedEvent(),
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerAboutStoragesWhenStoragesDidNotChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    private void moveStorageFromInUseSlotToWaitingSlot() {
+        provider.remove(0);
+        provider.set(3, new StorageImpl());
     }
 }

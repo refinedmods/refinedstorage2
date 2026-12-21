@@ -40,6 +40,14 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocrafting
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceAddedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -111,6 +119,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         registerKeyMappings();
         registerResourceRendering();
         registerAlternativeGridHints();
+        registerNetworkMonitorPages();
         registerItemProperties();
     }
 
@@ -223,6 +232,38 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             GridAutocraftingTasksUpdatePacket.PACKET_TYPE,
             wrapHandler(GridAutocraftingTasksUpdatePacket::handle)
         );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceAddedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceAddedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceRemovedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceRemovedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceUpdatedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceUpdatedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsResourceUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsResourceUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsEnergyUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsEnergyUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorActivePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorActivePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorNetworkStatisticsUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorNetworkStatisticsUpdatePacket::handle)
+        );
     }
 
     private static <T extends CustomPacketPayload> ClientPlayNetworking.PlayPayloadHandler<T> wrapHandler(
@@ -331,6 +372,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         )));
         KeyMappings.INSTANCE.setOpenWirelessAutocraftingMonitor(KeyMappingHelper.registerKeyMapping(new KeyMapping(
             ContentNames.OPEN_WIRELESS_AUTOCRAFTING_MONITOR_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            category
+        )));
+        KeyMappings.INSTANCE.setOpenWirelessNetworkMonitor(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            ContentNames.OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY,
             InputConstants.Type.KEYSYM,
             InputConstants.UNKNOWN.getValue(),
             category

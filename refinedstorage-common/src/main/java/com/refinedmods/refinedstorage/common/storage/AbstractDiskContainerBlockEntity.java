@@ -1,9 +1,13 @@
 package com.refinedmods.refinedstorage.common.storage;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractStorageContainerNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.FilteredContainer;
@@ -38,9 +42,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+
 public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorageContainerNetworkNode>
     extends AbstractBaseNetworkNodeContainerBlockEntity<T>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData> {
+    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DISK_INVENTORY = "inv";
     private static final String TAG_DISKS = "disks";
 
@@ -71,6 +76,16 @@ public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorage
         // It's important to sync here as the initial update packet might have failed as the network
         // could possibly be not initialized yet.
         PlatformUtil.sendBlockUpdateToClient(level, worldPosition);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        if (!(details instanceof StorageContentsNetworkNodeDetails storageDetails)) {
+            return details;
+        }
+        return new NetworkNodeDetailsBuilderImpl()
+            .storage(storageDetails, filter)
+            .build(details);
     }
 
     protected abstract void setFilters(Set<ResourceKey> filters);

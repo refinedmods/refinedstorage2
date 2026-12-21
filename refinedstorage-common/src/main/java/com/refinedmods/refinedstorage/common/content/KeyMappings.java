@@ -20,6 +20,8 @@ public final class KeyMappings {
     private KeyMapping openPortableGrid;
     @Nullable
     private KeyMapping openWirelessAutocraftingMonitor;
+    @Nullable
+    private KeyMapping openWirelessNetworkMonitor;
 
     private KeyMappings() {
     }
@@ -75,5 +77,14 @@ public final class KeyMappings {
 
     public void setOpenWirelessAutocraftingMonitor(final KeyMapping openWirelessAutocraftingMonitor) {
         this.openWirelessAutocraftingMonitor = openWirelessAutocraftingMonitor;
+    }
+
+    @Nullable
+    public KeyMapping getOpenWirelessNetworkMonitor() {
+        return openWirelessNetworkMonitor;
+    }
+
+    public void setOpenWirelessNetworkMonitor(final KeyMapping openWirelessNetworkMonitor) {
+        this.openWirelessNetworkMonitor = openWirelessNetworkMonitor;
     }
 }

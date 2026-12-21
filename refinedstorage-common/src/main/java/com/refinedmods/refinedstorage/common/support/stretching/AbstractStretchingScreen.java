@@ -22,12 +22,12 @@ public abstract class AbstractStretchingScreen<T extends AbstractBaseContainerMe
 
     private static final int INVENTORY_INCLUDING_TITLE_HEIGHT = 99;
     private static final int COLUMNS = 9;
-    private static final int MIN_ROWS = 3;
     private static final int ROW_PADDING = 3;
+    private static final int MIN_ROWS = 3;
 
-    private int visibleRows;
     @Nullable
     private ScrollbarWidget scrollbar;
+    private int visibleRows;
 
     protected AbstractStretchingScreen(final T menu,
                                        final Inventory playerInventory,
@@ -62,12 +62,13 @@ public abstract class AbstractStretchingScreen<T extends AbstractBaseContainerMe
         this.scrollbar.setListener(offset -> scrollbarChanged(visibleRows));
         addWidget(scrollbar);
 
-        init(visibleRows);
+        final int topOffset = getTopOffset();
+        initStretching(visibleRows, TOP_HEIGHT + topOffset);
 
         addSideButton(new ScreenSizeSideButtonWidget(this));
     }
 
-    protected void init(final int rows) {
+    protected void initStretching(final int rows, final int topHeight) {
         // no op
     }
 
@@ -220,17 +221,37 @@ public abstract class AbstractStretchingScreen<T extends AbstractBaseContainerMe
         };
     }
 
-    protected final void updateScrollbar(final int totalRows) {
+    protected final void updateScrollbarRows(final int totalRows) {
         if (scrollbar == null) {
             return;
         }
         final int actualVisibleRows = modifyVisibleRows(visibleRows);
-        scrollbar.setEnabled(totalRows > actualVisibleRows);
         final int rowsExcludingVisibleOnes = totalRows - actualVisibleRows;
         final int maxOffset = scrollbar.isSmoothScrolling()
             ? ((rowsExcludingVisibleOnes * ROW_SIZE) + getScrollPanePadding())
             : rowsExcludingVisibleOnes;
+        scrollbar.resetSmoothScrolling();
+        scrollbar.setEnabled(totalRows > actualVisibleRows);
         scrollbar.setMaxOffset(maxOffset);
+    }
+
+    protected final void updateScrollbarContentHeight(final int height) {
+        if (scrollbar == null) {
+            return;
+        }
+        final int visibleHeight = modifyVisibleRows(visibleRows) * ROW_SIZE;
+        final int heightExcludingVisibleHeight = height - visibleHeight;
+        final int maxOffset = heightExcludingVisibleHeight + getScrollPanePadding();
+        scrollbar.setSmoothScrolling(true);
+        scrollbar.setEnabled(maxOffset > 0);
+        scrollbar.setMaxOffset(maxOffset);
+    }
+
+    protected final void resetScrollbarOffset() {
+        if (scrollbar == null) {
+            return;
+        }
+        scrollbar.setOffset(0);
     }
 
     protected abstract int getBottomHeight();

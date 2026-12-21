@@ -1,10 +1,12 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.ConnectionSink;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
@@ -38,8 +40,9 @@ import org.slf4j.LoggerFactory;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
-public class NetworkTransmitterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<NetworkTransmitterData> {
+public class NetworkTransmitterBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
+    implements NetworkNodeExtendedMenuProvider<NetworkTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(NetworkTransmitterBlockEntity.class);
 
     private static final NetworkTransmitterData INACTIVE = NetworkTransmitterData.message(
@@ -74,14 +77,14 @@ public class NetworkTransmitterBlockEntity extends AbstractBaseNetworkNodeContai
     private NetworkReceiverKey receiverKey;
 
     public NetworkTransmitterBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getNetworkTransmitter(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getNetworkTransmitter(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.NETWORK_TRANSMITTER,
             Platform.INSTANCE.getConfig().getNetworkTransmitter().getEnergyUsage()
         ));
     }
 
     @Override
-    protected InWorldNetworkNodeContainer createMainContainer(final SimpleNetworkNode networkNode) {
+    protected InWorldNetworkNodeContainer createMainContainer(final ConfigurableEnergyNetworkNode networkNode) {
         return RefinedStorageApi.INSTANCE.createNetworkNodeContainer(this, networkNode)
             .connectionStrategy(new ColoredConnectionStrategy(this::getBlockState, getBlockPos()) {
                 @Override
@@ -232,6 +235,18 @@ public class NetworkTransmitterBlockEntity extends AbstractBaseNetworkNodeContai
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
         return new NetworkTransmitterContainerMenu(syncId, inventory, this);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        final NetworkNodeDetailsBuilderImpl builder = new NetworkNodeDetailsBuilderImpl()
+            .property("network_transmitter.status", getStatus().message());
+        if (receiverKey != null) {
+            final BlockPos receiverPos = receiverKey.pos().pos();
+            builder.property("network_transmitter.receiver", receiverPos.getX(), receiverPos.getY(), receiverPos.getZ())
+                .property("network_transmitter.dimension", receiverKey.getDimensionName());
+        }
+        return builder.build(details);
     }
 
     @Override

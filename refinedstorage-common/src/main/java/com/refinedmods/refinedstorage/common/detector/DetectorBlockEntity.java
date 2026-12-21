@@ -4,22 +4,28 @@ import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorAmo
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorAmountStrategyImpl;
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorMode;
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.containermenu.SingleAmountData;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
+import java.math.BigDecimal;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -38,8 +44,11 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
+
 public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<DetectorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<SingleAmountData> {
+    implements NetworkNodeExtendedMenuProvider<SingleAmountData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(DetectorBlockEntity.class);
     private static final int POWERED_CHANGE_STABILITY_TICKS = 20;
 
@@ -53,6 +62,7 @@ public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEn
 
     public DetectorBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getDetector(), pos, state, new DetectorNetworkNode(
+            PlatformNetworkNodeTypes.DETECTOR,
             Platform.INSTANCE.getConfig().getDetector().getEnergyUsage()
         ));
         final ResourceContainer resourceContainer = ResourceContainerImpl.createForFilter(1);
@@ -138,6 +148,25 @@ public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEn
     }
 
     @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .filters(null, filter)
+            .property("detector.mode", createDetailsTranslation(
+                "detector.mode." + getMode().name().toLowerCase(Locale.ROOT)
+            ))
+            .property("detector.amount", formatAmount())
+            .property("detector.powered", Boolean.TRUE.equals(getBlockState().getValue(DetectorBlock.POWERED)))
+            .build(details);
+    }
+
+    private String formatAmount() {
+        if (amount == Math.floor(amount) && !Double.isInfinite(amount)) {
+            return format((long) amount);
+        }
+        return BigDecimal.valueOf(amount).stripTrailingZeros().toPlainString();
+    }
+
+    @Override
     public SingleAmountData getMenuData() {
         return new SingleAmountData(
             Optional.empty(),
@@ -180,6 +209,7 @@ public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEn
         if (++poweredChangeTicks >= POWERED_CHANGE_STABILITY_TICKS) {
             poweredChangeTicks = 0;
             level.setBlockAndUpdate(getBlockPos(), state.setValue(DetectorBlock.POWERED, powered));
+            mainNetworkNode.onActivatedChanged(powered);
         }
     }
 

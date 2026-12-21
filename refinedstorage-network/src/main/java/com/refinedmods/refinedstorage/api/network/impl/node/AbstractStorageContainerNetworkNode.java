@@ -1,8 +1,5 @@
 package com.refinedmods.refinedstorage.api.network.impl.node;
 
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
-import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.storage.StateTrackedStorage;
 import com.refinedmods.refinedstorage.api.storage.Storage;
@@ -21,15 +18,12 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public abstract class AbstractStorageContainerNetworkNode extends AbstractNetworkNode
-    implements NetworkNodeDetailsProvider {
+public abstract class AbstractStorageContainerNetworkNode extends AbstractDetailsProviderNetworkNode {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractStorageContainerNetworkNode.class);
 
     @Nullable
     protected final StateTrackedStorage[] storages;
 
-    private final NetworkNodeType type;
-    private final NetworkNodeEventManager eventManager = new NetworkNodeEventManager();
     private final long energyUsagePerStorage;
 
     @Nullable
@@ -42,7 +36,7 @@ public abstract class AbstractStorageContainerNetworkNode extends AbstractNetwor
                                                   final long baseEnergyUsage,
                                                   final long energyUsagePerStorage,
                                                   final int size) {
-        this.type = type;
+        super(type);
         this.baseEnergyUsage = baseEnergyUsage;
         this.energyUsagePerStorage = energyUsagePerStorage;
         this.storages = new StateTrackedStorage[size];
@@ -54,7 +48,7 @@ public abstract class AbstractStorageContainerNetworkNode extends AbstractNetwor
 
     public void setBaseEnergyUsage(final long baseEnergyUsage) {
         this.baseEnergyUsage = baseEnergyUsage;
-        eventManager.notifyDetailsChanged(getEnergyUsage(), isActive());
+        notifyDetailsChanged();
     }
 
     public void setProvider(final Provider provider) {
@@ -116,7 +110,7 @@ public abstract class AbstractStorageContainerNetworkNode extends AbstractNetwor
 
     private void updateActiveStorageCount() {
         this.activeStorages = (int) Arrays.stream(storages).filter(Objects::nonNull).count();
-        eventManager.notifyDetailsChanged(getEnergyUsage(), isActive());
+        notifyDetailsChanged();
     }
 
     @Override
@@ -137,32 +131,6 @@ public abstract class AbstractStorageContainerNetworkNode extends AbstractNetwor
             return StorageState.INACTIVE;
         }
         return storage.getState();
-    }
-
-    @Override
-    protected void onActiveChanged(final boolean newActive) {
-        super.onActiveChanged(newActive);
-        eventManager.notifyDetailsChanged(getEnergyUsage(), newActive);
-    }
-
-    @Override
-    public NetworkNodeType getType() {
-        return type;
-    }
-
-    @Override
-    public NetworkNodeDetails createDetails() {
-        return SimpleNetworkNodeDetails.of(this);
-    }
-
-    @Override
-    public void addListener(final NetworkNodeListener listener) {
-        eventManager.addListener(listener);
-    }
-
-    @Override
-    public void removeListener(final NetworkNodeListener listener) {
-        eventManager.removeListener(listener);
     }
 
     protected record StorageChange(int index, boolean removed, StateTrackedStorage storage) {

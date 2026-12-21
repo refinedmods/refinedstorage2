@@ -1,12 +1,8 @@
 package com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager;
 
-import com.refinedmods.refinedstorage.api.autocrafting.Ingredient;
-import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
-import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
-import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
-import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.autocrafting.PatternInventory;
+import com.refinedmods.refinedstorage.common.autocrafting.PatternSearch;
 import com.refinedmods.refinedstorage.common.autocrafting.PatternSlot;
 import com.refinedmods.refinedstorage.common.content.Menus;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
@@ -194,7 +190,7 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
     }
 
     private boolean isSlotVisible(final Level level, final ViewGroup group, final int index) {
-        final String normalizedQuery = query.trim().toLowerCase(Locale.ROOT);
+        final String normalizedQuery = PatternSearch.normalizeQuery(query);
         if (normalizedQuery.isEmpty()) {
             return true;
         }
@@ -271,36 +267,11 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
         }
 
         boolean hasPatternInput(final Level level, final String normalizedQuery, final int index) {
-            final ItemStack patternStack = backingInventory.getItem(index);
-            return RefinedStorageApi.INSTANCE.getPattern(patternStack, level).map(
-                pattern -> hasIngredient(pattern.layout().ingredients(), normalizedQuery)
-            ).orElse(false);
+            return PatternSearch.hasInput(backingInventory.getItem(index), level, normalizedQuery);
         }
 
         boolean hasPatternOutput(final Level level, final String normalizedQuery, final int index) {
-            final ItemStack patternStack = backingInventory.getItem(index);
-            return RefinedStorageApi.INSTANCE.getPattern(patternStack, level).map(
-                pattern -> hasResource(pattern.layout().outputs(), normalizedQuery)
-            ).orElse(false);
-        }
-
-        private static boolean hasIngredient(final List<Ingredient> ingredients, final String normalizedQuery) {
-            return ingredients.stream().flatMap(i -> i.inputs().stream()).anyMatch(key ->
-                hasResource(normalizedQuery, key));
-        }
-
-        private static boolean hasResource(final List<ResourceAmount> resources, final String normalizedQuery) {
-            return resources.stream().map(ResourceAmount::resource).anyMatch(key ->
-                hasResource(normalizedQuery, key));
-        }
-
-        private static boolean hasResource(final String normalizedQuery, final ResourceKey key) {
-            return RefinedStorageClientApi.INSTANCE.getResourceRendering(key.getClass())
-                .getDisplayName(key)
-                .getString()
-                .toLowerCase(Locale.ROOT)
-                .trim()
-                .contains(normalizedQuery);
+            return PatternSearch.hasOutput(backingInventory.getItem(index), level, normalizedQuery);
         }
     }
 

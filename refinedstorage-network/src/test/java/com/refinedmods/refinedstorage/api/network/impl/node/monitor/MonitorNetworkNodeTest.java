@@ -2,17 +2,20 @@ package com.refinedmods.refinedstorage.api.network.impl.node.monitor;
 
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
-import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeDetailsChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.NetworkNodeEventManager;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeListener;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.node.StorageNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
+import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.api.storage.composite.PriorityProvider;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
@@ -20,15 +23,19 @@ import com.refinedmods.refinedstorage.network.test.InjectNetworkGraphComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.RecordingNetworkNodeListener;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
+import com.refinedmods.refinedstorage.network.test.nodefactory.MonitorNetworkNodeFactory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.A;
+import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.B;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -47,10 +54,12 @@ class MonitorNetworkNodeTest {
     Network energyNetwork;
 
     MonitorNetworkNode sut;
+    MonitorTracker tracker;
 
     @BeforeEach
     void setUp() {
-        sut = new MonitorNetworkNode(0);
+        sut = new MonitorNetworkNode(MonitorNetworkNodeFactory.TYPE, 0);
+        tracker = sut.getTracker();
         sut.setEnergyUsage(5);
         sut.setNetwork(network);
     }
@@ -59,10 +68,10 @@ class MonitorNetworkNodeTest {
     void testInitialState() {
         // Assert
         assertThat(sut.getEnergyUsage()).isEqualTo(5);
-        assertThat(sut.getNodes()).isEmpty();
-        assertThat(sut.getTypes()).isEmpty();
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
-        assertThat(sut.getNodeCount()).isZero();
+        assertThat(tracker.getNodes()).isEmpty();
+        assertThat(tracker.getTypes()).isEmpty();
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
+        assertThat(tracker.getNodeCount()).isZero();
     }
 
     @Test
@@ -75,23 +84,72 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(container);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactly(node);
-        assertThat(sut.getNodeCount()).isEqualTo(1);
+        assertThat(tracker.getNodes()).containsExactly(node);
+        assertThat(tracker.getNodeCount()).isEqualTo(1);
 
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
-        assertThat(sut.getNode(id)).isSameAs(node);
-        assertThat(sut.getContainer(id)).isSameAs(container);
-        assertThat(sut.getDetailsProvider(id)).isSameAs(node);
+        assertThat(tracker.getNode(id)).isSameAs(node);
+        assertThat(tracker.getContainer(id)).isSameAs(container);
+        assertThat(tracker.getDetailsProvider(id)).isSameAs(node);
     }
 
     @Test
     void shouldNotReturnAnythingForUnknownId() {
         // Act & assert
         final MonitorNodeId unknownId = MonitorNodeId.create();
-        assertThat(sut.getNode(unknownId)).isNull();
-        assertThat(sut.getContainer(unknownId)).isNull();
-        assertThat(sut.getDetailsProvider(unknownId)).isNull();
+        assertThat(tracker.getNode(unknownId)).isNull();
+        assertThat(tracker.getContainer(unknownId)).isNull();
+        assertThat(tracker.getDetailsProvider(unknownId)).isNull();
+        assertThat(tracker.createDetails(unknownId)).isNull();
+    }
+
+    @Test
+    void shouldCreateDetailsOfTrackedNode(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
+        node.setEnergyUsage(3);
+        node.setActive(true);
+        graph.onContainerAdded(() -> node);
+
+        // Act
+        final NetworkNodeDetails details = tracker.createDetails(requireId(node));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(3, true));
+    }
+
+    @Test
+    void shouldCreateAndMergeDetailsThroughContainer(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
+        node.setEnergyUsage(3);
+        graph.onContainerAdded(new NetworkNodeContainer() {
+            @Override
+            public NetworkNode getNode() {
+                return node;
+            }
+
+            @Override
+            public NetworkNodeDetails createDetails() {
+                return new NetworkNodeDetails(10, true);
+            }
+
+            @Override
+            public void mergeDetails(final MergedNetworkNodeDetails details) {
+                details.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT).merge(10, true);
+            }
+        });
+        final MonitorNodeId id = requireId(node);
+
+        // Act
+        final NetworkNodeDetails details = tracker.createDetails(id);
+        final NetworkNodeDetails mergedDetails =
+            MergedBaseNetworkNodeDetails.toDetails(tracker.mergeDetails(Set.of(id)));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(10, true));
+        assertThat(mergedDetails).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(10, true));
     }
 
     @Test
@@ -106,14 +164,14 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(duplicateContainer);
 
         // Assert
-        assertThat(sut.getNodeCount()).isEqualTo(1);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node);
+        assertThat(tracker.getNodeCount()).isEqualTo(1);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node);
 
         // The container of the first tracking wins.
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
-        assertThat(sut.getContainer(id)).isSameAs(container);
-        assertThat(sut.getDetailsProvider(id)).isSameAs(node);
+        assertThat(tracker.getContainer(id)).isSameAs(container);
+        assertThat(tracker.getDetailsProvider(id)).isSameAs(node);
     }
 
     @Test
@@ -129,9 +187,9 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node3);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactlyInAnyOrder(node1, node2, node3);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactlyInAnyOrder(node1, node2, node3);
-        assertThat(sut.getTypes()).containsExactly(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getNodes()).containsExactlyInAnyOrder(node1, node2, node3);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactlyInAnyOrder(node1, node2, node3);
+        assertThat(tracker.getTypes()).containsExactly(NetworkNodeWithDetailsAndType.TYPE);
     }
 
     @Test
@@ -143,9 +201,9 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node);
 
         // Assert
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(typeId).isNotNull();
-        assertThat(sut.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
     }
 
     @Test
@@ -154,14 +212,14 @@ class MonitorNetworkNodeTest {
         final NetworkNode node1 = new NetworkNodeWithDetailsAndType();
         final NetworkNode node2 = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node1);
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
 
         // Act
         graph.onContainerAdded(() -> node2);
 
         // Assert
         assertThat(typeId).isNotNull();
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isEqualTo(typeId);
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isEqualTo(typeId);
     }
 
     @Test
@@ -175,25 +233,25 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> otherNode);
 
         // Assert
-        assertThat(sut.getTypes()).containsExactlyInAnyOrder(
+        assertThat(tracker.getTypes()).containsExactlyInAnyOrder(
             NetworkNodeWithDetailsAndType.TYPE,
             NetworkNodeWithDetailsAndType.OTHER_TYPE
         );
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.OTHER_TYPE)).containsExactly(otherNode);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.OTHER_TYPE)).containsExactly(otherNode);
 
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
-        final MonitorNodeTypeId otherTypeId = sut.getTypeId(NetworkNodeWithDetailsAndType.OTHER_TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId otherTypeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.OTHER_TYPE);
         assertThat(typeId).isNotNull();
         assertThat(otherTypeId).isNotNull().isNotEqualTo(typeId);
-        assertThat(sut.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
-        assertThat(sut.getType(otherTypeId)).isSameAs(NetworkNodeWithDetailsAndType.OTHER_TYPE);
+        assertThat(tracker.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getType(otherTypeId)).isSameAs(NetworkNodeWithDetailsAndType.OTHER_TYPE);
     }
 
     @Test
     void shouldNotReturnAnythingForUnknownTypeId() {
         // Act & assert
-        assertThat(sut.getType(MonitorNodeTypeId.create())).isNull();
+        assertThat(tracker.getType(MonitorNodeTypeId.create())).isNull();
     }
 
     @Test
@@ -207,10 +265,10 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node);
 
         // Assert
-        assertThat(sut.getNodes()).isEmpty();
-        assertThat(sut.getNodeCount()).isZero();
-        assertThat(sut.getId(node)).isNull();
-        assertThat(sut.getTypes()).isEmpty();
+        assertThat(tracker.getNodes()).isEmpty();
+        assertThat(tracker.getNodeCount()).isZero();
+        assertThat(tracker.getId(node)).isNull();
+        assertThat(tracker.getTypes()).isEmpty();
     }
 
     @Test
@@ -222,24 +280,24 @@ class MonitorNetworkNodeTest {
         final NetworkNodeContainer container2 = () -> node2;
         graph.onContainerAdded(container1);
         graph.onContainerAdded(container2);
-        final MonitorNodeId id1 = sut.getId(node1);
+        final MonitorNodeId id1 = tracker.getId(node1);
 
         // Act
         graph.onContainerRemoved(container1);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactly(node2);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node2);
-        assertThat(sut.getId(node1)).isNull();
+        assertThat(tracker.getNodes()).containsExactly(node2);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node2);
+        assertThat(tracker.getId(node1)).isNull();
         assertThat(id1).isNotNull();
-        assertThat(sut.getNode(id1)).isNull();
-        assertThat(sut.getContainer(id1)).isNull();
-        assertThat(sut.getDetailsProvider(id1)).isNull();
+        assertThat(tracker.getNode(id1)).isNull();
+        assertThat(tracker.getContainer(id1)).isNull();
+        assertThat(tracker.getDetailsProvider(id1)).isNull();
 
-        final MonitorNodeId id2 = sut.getId(node2);
+        final MonitorNodeId id2 = tracker.getId(node2);
         assertThat(id2).isNotNull();
-        assertThat(sut.getContainer(id2)).isSameAs(container2);
-        assertThat(sut.getDetailsProvider(id2)).isSameAs(node2);
+        assertThat(tracker.getContainer(id2)).isSameAs(container2);
+        assertThat(tracker.getDetailsProvider(id2)).isSameAs(node2);
     }
 
     @Test
@@ -250,18 +308,18 @@ class MonitorNetworkNodeTest {
         final NetworkNode node = new NetworkNodeWithDetailsAndType();
         final NetworkNodeContainer container = () -> node;
         graph.onContainerAdded(container);
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(typeId).isNotNull();
 
         // Act
         graph.onContainerRemoved(container);
 
         // Assert
-        assertThat(sut.getTypes()).isEmpty();
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).isEmpty();
-        assertThat(sut.getNodeCount()).isZero();
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
-        assertThat(sut.getType(typeId)).isNull();
+        assertThat(tracker.getTypes()).isEmpty();
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).isEmpty();
+        assertThat(tracker.getNodeCount()).isZero();
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
+        assertThat(tracker.getType(typeId)).isNull();
     }
 
     @Test
@@ -274,16 +332,16 @@ class MonitorNetworkNodeTest {
         final NetworkNodeContainer container1 = () -> node1;
         graph.onContainerAdded(container1);
         graph.onContainerAdded(() -> node2);
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(typeId).isNotNull();
 
         // Act
         graph.onContainerRemoved(container1);
 
         // Assert
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isEqualTo(typeId);
-        assertThat(sut.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node2);
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isEqualTo(typeId);
+        assertThat(tracker.getType(typeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactly(node2);
     }
 
     @Test
@@ -296,7 +354,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerRemoved(NetworkNodeWithDetailsAndType::new);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactly(tracked);
+        assertThat(tracker.getNodes()).containsExactly(tracked);
     }
 
     @Test
@@ -315,16 +373,17 @@ class MonitorNetworkNodeTest {
         sut.setNetwork(otherNetwork);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactlyInAnyOrder(existing1, existing2);
-        assertThat(sut.getNodes(NetworkNodeWithDetailsAndType.TYPE)).containsExactlyInAnyOrder(existing1, existing2);
-        final MonitorNodeId id1 = sut.getId(existing1);
-        final MonitorNodeId id2 = sut.getId(existing2);
+        assertThat(tracker.getNodes()).containsExactlyInAnyOrder(existing1, existing2);
+        assertThat(tracker.getNodes(NetworkNodeWithDetailsAndType.TYPE))
+            .containsExactlyInAnyOrder(existing1, existing2);
+        final MonitorNodeId id1 = tracker.getId(existing1);
+        final MonitorNodeId id2 = tracker.getId(existing2);
         assertThat(id1).isNotNull();
         assertThat(id2).isNotNull();
-        assertThat(sut.getContainer(id1)).isSameAs(container1);
-        assertThat(sut.getContainer(id2)).isSameAs(container2);
-        assertThat(sut.getDetailsProvider(id1)).isSameAs(existing1);
-        assertThat(sut.getDetailsProvider(id2)).isSameAs(existing2);
+        assertThat(tracker.getContainer(id1)).isSameAs(container1);
+        assertThat(tracker.getContainer(id2)).isSameAs(container2);
+        assertThat(tracker.getDetailsProvider(id1)).isSameAs(existing1);
+        assertThat(tracker.getDetailsProvider(id2)).isSameAs(existing2);
     }
 
     @Test
@@ -334,27 +393,27 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNode node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        assertThat(sut.getNodeCount()).isEqualTo(1);
-        final MonitorNodeId id = sut.getId(node);
+        assertThat(tracker.getNodeCount()).isEqualTo(1);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(typeId).isNotNull();
 
         // Act
         sut.setNetwork(null);
 
         // Assert
-        assertThat(sut.getNodes()).isEmpty();
-        assertThat(sut.getTypes()).isEmpty();
-        assertThat(sut.getId(node)).isNull();
-        assertThat(sut.getContainer(id)).isNull();
-        assertThat(sut.getDetailsProvider(id)).isNull();
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
-        assertThat(sut.getType(typeId)).isNull();
+        assertThat(tracker.getNodes()).isEmpty();
+        assertThat(tracker.getTypes()).isEmpty();
+        assertThat(tracker.getId(node)).isNull();
+        assertThat(tracker.getContainer(id)).isNull();
+        assertThat(tracker.getDetailsProvider(id)).isNull();
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
+        assertThat(tracker.getType(typeId)).isNull();
 
         // The listener is detached, so the old network is no longer observed.
         graph.onContainerAdded(NetworkNodeWithDetailsAndType::new);
-        assertThat(sut.getNodes()).isEmpty();
+        assertThat(tracker.getNodes()).isEmpty();
     }
 
     @Test
@@ -365,37 +424,37 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNode oldNode = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> oldNode);
-        assertThat(sut.getNodes()).containsExactly(oldNode);
-        final MonitorNodeTypeId oldTypeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getNodes()).containsExactly(oldNode);
+        final MonitorNodeTypeId oldTypeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(oldTypeId).isNotNull();
 
         // Act
         sut.setNetwork(otherNetwork);
 
         // Assert
-        assertThat(sut.getNodes()).isEmpty();
-        assertThat(sut.getId(oldNode)).isNull();
-        assertThat(sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
+        assertThat(tracker.getNodes()).isEmpty();
+        assertThat(tracker.getId(oldNode)).isNull();
+        assertThat(tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE)).isNull();
 
         // The old network is no longer observed.
         graph.onContainerAdded(NetworkNodeWithDetailsAndType::new);
-        assertThat(sut.getNodes()).isEmpty();
+        assertThat(tracker.getNodes()).isEmpty();
 
         // The new network is observed.
         final NetworkNode newNode = new NetworkNodeWithDetailsAndType();
         otherGraph.onContainerAdded(() -> newNode);
-        assertThat(sut.getNodes()).containsExactly(newNode);
-        final MonitorNodeTypeId newTypeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getNodes()).containsExactly(newNode);
+        final MonitorNodeTypeId newTypeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(newTypeId).isNotNull().isNotEqualTo(oldTypeId);
-        assertThat(sut.getType(newTypeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
-        assertThat(sut.getType(oldTypeId)).isNull();
+        assertThat(tracker.getType(newTypeId)).isSameAs(NetworkNodeWithDetailsAndType.TYPE);
+        assertThat(tracker.getType(oldTypeId)).isNull();
     }
 
     @Test
     void shouldNotifyListenerWhenNodeIsTracked(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
         // Arrange
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
         final NetworkNode node = new NetworkNodeWithDetailsAndType(NetworkNodeWithDetailsAndType.TYPE);
         final NetworkNode otherNode = new NetworkNodeWithDetailsAndType(NetworkNodeWithDetailsAndType.OTHER_TYPE);
 
@@ -404,10 +463,10 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> otherNode);
 
         // Assert
-        final MonitorNodeId id = sut.getId(node);
-        final MonitorNodeId otherId = sut.getId(otherNode);
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
-        final MonitorNodeTypeId otherTypeId = sut.getTypeId(NetworkNodeWithDetailsAndType.OTHER_TYPE);
+        final MonitorNodeId id = tracker.getId(node);
+        final MonitorNodeId otherId = tracker.getId(otherNode);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId otherTypeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.OTHER_TYPE);
         assertThat(id).isNotNull();
         assertThat(otherId).isNotNull();
         assertThat(typeId).isNotNull();
@@ -425,7 +484,7 @@ class MonitorNetworkNodeTest {
     ) {
         // Arrange
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
         final NetworkNode node1 = new NetworkNodeWithDetailsAndType();
         final NetworkNode node2 = new NetworkNodeWithDetailsAndType();
 
@@ -434,7 +493,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node2);
 
         // Assert
-        final MonitorNodeTypeId typeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeTypeId typeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(typeId).isNotNull();
         assertThat(listener.tracked).extracting(TrackedNode::typeId).containsExactly(typeId, typeId);
     }
@@ -445,10 +504,10 @@ class MonitorNetworkNodeTest {
         final NetworkNode node = new NetworkNodeWithDetailsAndType();
         final NetworkNodeContainer container = () -> node;
         graph.onContainerAdded(container);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
 
         // Act
         graph.onContainerRemoved(container);
@@ -464,7 +523,7 @@ class MonitorNetworkNodeTest {
     ) {
         // Arrange
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
         final NetworkNode node = new NetworkNodeWithoutDetailsAndType();
         final NetworkNodeContainer container = () -> node;
 
@@ -473,7 +532,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerRemoved(container);
 
         // Assert
-        assertThat(sut.getNodes()).isEmpty();
+        assertThat(tracker.getNodes()).isEmpty();
         assertThat(listener.tracked).isEmpty();
         assertThat(listener.untracked).isEmpty();
     }
@@ -488,10 +547,10 @@ class MonitorNetworkNodeTest {
 
         // Act
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
 
         // Assert
-        assertThat(sut.getNodes()).containsExactly(node);
+        assertThat(tracker.getNodes()).containsExactly(node);
         assertThat(listener.tracked).isEmpty();
         assertThat(listener.untracked).isEmpty();
     }
@@ -502,8 +561,8 @@ class MonitorNetworkNodeTest {
         final NetworkNode node = new NetworkNodeWithDetailsAndType();
         final NetworkNodeContainer container = () -> node;
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
-        sut.removeListener(listener);
+        tracker.addListener(listener);
+        tracker.removeListener(listener);
 
         // Act
         graph.onContainerAdded(container);
@@ -524,17 +583,17 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> oldNode);
         final NetworkNode newNode = new NetworkNodeWithDetailsAndType();
         otherGraph.onContainerAdded(() -> newNode);
-        final MonitorNodeId oldId = sut.getId(oldNode);
+        final MonitorNodeId oldId = tracker.getId(oldNode);
         assertThat(oldId).isNotNull();
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
 
         // Act
         sut.setNetwork(otherNetwork);
 
         // Assert
-        final MonitorNodeId newId = sut.getId(newNode);
-        final MonitorNodeTypeId newTypeId = sut.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
+        final MonitorNodeId newId = tracker.getId(newNode);
+        final MonitorNodeTypeId newTypeId = tracker.getTypeId(NetworkNodeWithDetailsAndType.TYPE);
         assertThat(newId).isNotNull();
         assertThat(newTypeId).isNotNull();
         assertThat(listener.untracked).containsExactly(oldId);
@@ -546,12 +605,12 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
 
         // Act
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
         node.setEnergyUsage(3);
         node.setActive(true);
 
@@ -569,13 +628,13 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         node.setEnergyUsage(3);
 
         // Act
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
 
         // Assert
         assertThat(listener.events).isEmpty();
@@ -590,10 +649,10 @@ class MonitorNetworkNodeTest {
         final NetworkNodeWithDetailsAndType otherNode = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
         graph.onContainerAdded(() -> otherNode);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
 
         // Act
         otherNode.setEnergyUsage(3);
@@ -611,7 +670,7 @@ class MonitorNetworkNodeTest {
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
 
         // Act
-        sut.addNodeListener(MonitorNodeId.create(), listener);
+        tracker.addNodeListener(MonitorNodeId.create(), listener);
         node.setEnergyUsage(3);
 
         // Assert
@@ -623,15 +682,15 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
         final RecordingNetworkNodeListener otherListener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
-        sut.addNodeListener(id, otherListener);
+        tracker.addNodeListener(id, listener);
+        tracker.addNodeListener(id, otherListener);
 
         // Act
-        sut.removeNodeListener(id, listener);
+        tracker.removeNodeListener(id, listener);
         node.setEnergyUsage(3);
 
         // Assert
@@ -645,13 +704,13 @@ class MonitorNetworkNodeTest {
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         final NetworkNodeContainer container = () -> node;
         graph.onContainerAdded(container);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
         final RecordingNetworkNodeListener otherListener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
-        sut.addNodeListener(id, otherListener);
-        sut.removeNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
+        tracker.addNodeListener(id, otherListener);
+        tracker.removeNodeListener(id, listener);
 
         // Act
         graph.onContainerRemoved(container);
@@ -669,14 +728,14 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
 
         // Act & assert
-        assertDoesNotThrow(() -> sut.removeNodeListener(id, new RecordingNetworkNodeListener()));
-        assertDoesNotThrow(() -> sut.removeNodeListener(MonitorNodeId.create(), listener));
+        assertDoesNotThrow(() -> tracker.removeNodeListener(id, new RecordingNetworkNodeListener()));
+        assertDoesNotThrow(() -> tracker.removeNodeListener(MonitorNodeId.create(), listener));
 
         node.setEnergyUsage(3);
         assertThat(listener.events).containsExactly(new NetworkNodeDetailsChangedEvent(3, false));
@@ -690,10 +749,10 @@ class MonitorNetworkNodeTest {
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         final NetworkNodeContainer container = () -> node;
         graph.onContainerAdded(container);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
 
         // Act
         graph.onContainerRemoved(container);
@@ -708,10 +767,10 @@ class MonitorNetworkNodeTest {
         // Arrange
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         graph.onContainerAdded(() -> node);
-        final MonitorNodeId id = sut.getId(node);
+        final MonitorNodeId id = tracker.getId(node);
         assertThat(id).isNotNull();
         final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
-        sut.addNodeListener(id, listener);
+        tracker.addNodeListener(id, listener);
 
         // Act
         sut.setNetwork(otherNetwork);
@@ -725,7 +784,7 @@ class MonitorNetworkNodeTest {
     void shouldNotifyListenerOfActivenessChanges() {
         // Arrange
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
+        tracker.addListener(listener);
 
         // Act
         sut.setActive(true);
@@ -739,8 +798,8 @@ class MonitorNetworkNodeTest {
     void shouldNotNotifyRemovedListenerOfActivenessChanges() {
         // Arrange
         final RecordingMonitorListener listener = new RecordingMonitorListener();
-        sut.addListener(listener);
-        sut.removeListener(listener);
+        tracker.addListener(listener);
+        tracker.removeListener(listener);
 
         // Act
         sut.setActive(true);
@@ -752,7 +811,7 @@ class MonitorNetworkNodeTest {
     @Test
     void shouldReturnZeroTotalEnergyUsageWhenNoNodesAreTracked() {
         // Act & assert
-        assertThat(sut.getTotalEnergyUsage()).isZero();
+        assertThat(tracker.getTotalEnergyUsage()).isZero();
     }
 
     @Test
@@ -770,7 +829,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> node2);
 
         // Assert
-        assertThat(sut.getTotalEnergyUsage()).isEqualTo(15);
+        assertThat(tracker.getTotalEnergyUsage()).isEqualTo(15);
     }
 
     @Test
@@ -787,7 +846,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> nodeWithoutDetails);
 
         // Assert
-        assertThat(sut.getTotalEnergyUsage()).isEqualTo(5);
+        assertThat(tracker.getTotalEnergyUsage()).isEqualTo(5);
     }
 
     @Test
@@ -798,13 +857,13 @@ class MonitorNetworkNodeTest {
         final NetworkNodeWithDetailsAndType node = new NetworkNodeWithDetailsAndType();
         node.setEnergyUsage(5);
         graph.onContainerAdded(() -> node);
-        assertThat(sut.getTotalEnergyUsage()).isEqualTo(5);
+        assertThat(tracker.getTotalEnergyUsage()).isEqualTo(5);
 
         // Act
         node.setEnergyUsage(20);
 
         // Assert
-        assertThat(sut.getTotalEnergyUsage()).isEqualTo(20);
+        assertThat(tracker.getTotalEnergyUsage()).isEqualTo(20);
     }
 
     @Test
@@ -820,7 +879,7 @@ class MonitorNetworkNodeTest {
         sut.setNetwork(null);
 
         // Assert
-        assertThat(sut.getTotalEnergyUsage()).isZero();
+        assertThat(tracker.getTotalEnergyUsage()).isZero();
     }
 
     @Test
@@ -829,8 +888,8 @@ class MonitorNetworkNodeTest {
         sut.setNetwork(energyNetwork);
 
         // Assert
-        assertThat(sut.getEnergyStored()).isEqualTo(50);
-        assertThat(sut.getEnergyCapacity()).isEqualTo(100);
+        assertThat(tracker.getEnergyStored()).isEqualTo(50);
+        assertThat(tracker.getEnergyCapacity()).isEqualTo(100);
     }
 
     @Test
@@ -839,14 +898,14 @@ class MonitorNetworkNodeTest {
         sut.setNetwork(null);
 
         // Assert
-        assertThat(sut.getEnergyStored()).isZero();
-        assertThat(sut.getEnergyCapacity()).isZero();
+        assertThat(tracker.getEnergyStored()).isZero();
+        assertThat(tracker.getEnergyCapacity()).isZero();
     }
 
     @Test
     void shouldNotTrackAnyStoragesInitially() {
         // Act & assert
-        assertThat(sut.getStorages()).isEmpty();
+        assertThat(tracker.getStorages()).isEmpty();
     }
 
     @Test
@@ -864,7 +923,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> nonStorageNode);
 
         // Assert
-        assertThat(sut.getStorages()).containsExactlyInAnyOrder(storageNode1, storageNode2);
+        assertThat(tracker.getStorages()).containsExactlyInAnyOrder(storageNode1, storageNode2);
     }
 
     @Test
@@ -882,7 +941,7 @@ class MonitorNetworkNodeTest {
         graph.onContainerRemoved(container1);
 
         // Assert
-        assertThat(sut.getStorages()).containsExactly(storageNode2);
+        assertThat(tracker.getStorages()).containsExactly(storageNode2);
     }
 
     @Test
@@ -896,14 +955,14 @@ class MonitorNetworkNodeTest {
         sut.setNetwork(null);
 
         // Assert
-        assertThat(sut.getStorages()).isEmpty();
+        assertThat(tracker.getStorages()).isEmpty();
     }
 
     @Test
     void shouldReturnZeroStoredAndCapacityWhenNoStorageProvidersAreTracked() {
         // Act & assert
-        assertThat(sut.getStored(storage -> true)).isZero();
-        assertThat(sut.getCapacity(storage -> true)).isZero();
+        assertThat(tracker.getStored(storage -> true)).isZero();
+        assertThat(tracker.getCapacity(storage -> true)).isZero();
     }
 
     @Test
@@ -923,8 +982,8 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> storageNode2);
 
         // Assert
-        assertThat(sut.getStored(storage -> true)).isEqualTo(30);
-        assertThat(sut.getCapacity(storage -> true)).isEqualTo(150);
+        assertThat(tracker.getStored(storage -> true)).isEqualTo(30);
+        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(150);
     }
 
     @Test
@@ -942,8 +1001,8 @@ class MonitorNetworkNodeTest {
         graph.onContainerAdded(() -> nonStorageNode);
 
         // Assert
-        assertThat(sut.getStored(storage -> true)).isEqualTo(10);
-        assertThat(sut.getCapacity(storage -> true)).isEqualTo(100);
+        assertThat(tracker.getStored(storage -> true)).isEqualTo(10);
+        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(100);
     }
 
     @Test
@@ -965,8 +1024,169 @@ class MonitorNetworkNodeTest {
         graph.onContainerRemoved(container1);
 
         // Assert
-        assertThat(sut.getStored(storage -> true)).isEqualTo(20);
-        assertThat(sut.getCapacity(storage -> true)).isEqualTo(50);
+        assertThat(tracker.getStored(storage -> true)).isEqualTo(20);
+        assertThat(tracker.getCapacity(storage -> true)).isEqualTo(50);
+    }
+
+    @Test
+    void shouldReturnIdsByType(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNode node1 = new NetworkNodeWithDetailsAndType();
+        final NetworkNode node2 = new NetworkNodeWithDetailsAndType();
+        final NetworkNode otherNode = new NetworkNodeWithDetailsAndType(NetworkNodeWithDetailsAndType.OTHER_TYPE);
+
+        // Act
+        graph.onContainerAdded(() -> node1);
+        graph.onContainerAdded(() -> node2);
+        graph.onContainerAdded(() -> otherNode);
+
+        // Assert
+        assertThat(tracker.getIds(NetworkNodeWithDetailsAndType.TYPE)).containsExactlyInAnyOrder(
+            tracker.getId(node1),
+            tracker.getId(node2)
+        );
+        assertThat(tracker.getIds(NetworkNodeWithDetailsAndType.OTHER_TYPE)).containsExactly(tracker.getId(otherNode));
+    }
+
+    @Test
+    void shouldNotReturnIdsForUnknownType() {
+        // Act & assert
+        assertThat(tracker.getIds(NetworkNodeWithDetailsAndType.TYPE)).isEmpty();
+    }
+
+    @Test
+    void shouldCreateEmptyMergedDetailsWithoutNodes() {
+        // Act
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(tracker.mergeDetails(Set.of()));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(0, false));
+    }
+
+    @Test
+    void shouldCreateMergedDetails(@InjectNetworkGraphComponent final GraphNetworkComponent graph) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node1 = new NetworkNodeWithDetailsAndType();
+        node1.setEnergyUsage(3);
+        node1.setActive(true);
+        final NetworkNodeWithDetailsAndType node2 = new NetworkNodeWithDetailsAndType();
+        node2.setEnergyUsage(4);
+        node2.setActive(false);
+        final NetworkNodeWithDetailsAndType notIncludedNode = new NetworkNodeWithDetailsAndType();
+        notIncludedNode.setEnergyUsage(100);
+        graph.onContainerAdded(() -> node1);
+        graph.onContainerAdded(() -> node2);
+        graph.onContainerAdded(() -> notIncludedNode);
+
+        // Act
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(tracker.mergeDetails(Set.of(
+            requireId(node1),
+            requireId(node2),
+            MonitorNodeId.create()
+        )));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(7, true));
+    }
+
+    @Test
+    void shouldCreateInactiveMergedDetailsWhenAllNodesAreInactive(
+        @InjectNetworkGraphComponent final GraphNetworkComponent graph
+    ) {
+        // Arrange
+        final NetworkNodeWithDetailsAndType node1 = new NetworkNodeWithDetailsAndType();
+        node1.setActive(false);
+        final NetworkNodeWithDetailsAndType node2 = new NetworkNodeWithDetailsAndType();
+        node2.setActive(false);
+        graph.onContainerAdded(() -> node1);
+        graph.onContainerAdded(() -> node2);
+
+        // Act
+        final NetworkNodeDetails details = MergedBaseNetworkNodeDetails.toDetails(tracker.mergeDetails(Set.of(
+            requireId(node1),
+            requireId(node2)
+        )));
+
+        // Assert
+        assertThat(details).usingRecursiveComparison().isEqualTo(new NetworkNodeDetails(0, false));
+    }
+
+    @Test
+    void shouldMergeStorageContentsWhenAnyNodeHasStorage(
+        @InjectNetworkGraphComponent final GraphNetworkComponent graph
+    ) {
+        // Arrange
+        final NetworkNodeWithStorageDetails storageNode1 = new NetworkNodeWithStorageDetails();
+        storageNode1.setStored(8);
+        storageNode1.setCapacity(100);
+        storageNode1.setContents(List.of(new ResourceAmount(A, 5), new ResourceAmount(B, 3)));
+        storageNode1.setActive(true);
+        final NetworkNodeWithStorageDetails storageNode2 = new NetworkNodeWithStorageDetails();
+        storageNode2.setStored(7);
+        storageNode2.setCapacity(50);
+        storageNode2.setContents(List.of(new ResourceAmount(A, 7)));
+        final NetworkNodeWithDetailsAndType nonStorageNode = new NetworkNodeWithDetailsAndType();
+        nonStorageNode.setEnergyUsage(2);
+        graph.onContainerAdded(() -> storageNode1);
+        graph.onContainerAdded(() -> storageNode2);
+        graph.onContainerAdded(() -> nonStorageNode);
+
+        // Act
+        final MergedNetworkNodeDetails merged = tracker.mergeDetails(Set.of(
+            requireId(storageNode1),
+            requireId(storageNode2),
+            requireId(nonStorageNode)
+        ));
+
+        // Assert
+        assertThat(MergedBaseNetworkNodeDetails.toDetails(merged))
+            .usingRecursiveComparison()
+            .isEqualTo(new NetworkNodeDetails(2, true));
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.getStored()).isEqualTo(15);
+        assertThat(contents.getCapacity()).isEqualTo(150);
+        assertThat(contents.hasCapacity()).isTrue();
+        assertThat(contents.getContents().copyState())
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 12),
+                new ResourceAmount(B, 3)
+            );
+    }
+
+    @Test
+    void shouldNotHaveCapacityInMergedStorageContentsWhenAnyStorageHasNoCapacity(
+        @InjectNetworkGraphComponent final GraphNetworkComponent graph
+    ) {
+        // Arrange
+        final NetworkNodeWithStorageDetails storageNode1 = new NetworkNodeWithStorageDetails();
+        storageNode1.setCapacity(100);
+        final NetworkNodeWithStorageDetails storageNode2 = new NetworkNodeWithStorageDetails();
+        storageNode2.setHasCapacity(false);
+        graph.onContainerAdded(() -> storageNode1);
+        graph.onContainerAdded(() -> storageNode2);
+
+        // Act
+        final MergedNetworkNodeDetails merged = tracker.mergeDetails(Set.of(
+            requireId(storageNode1),
+            requireId(storageNode2)
+        ));
+
+        // Assert
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.hasCapacity()).isFalse();
+    }
+
+    private MonitorNodeId requireId(final NetworkNode node) {
+        final MonitorNodeId id = tracker.getId(node);
+        assertThat(id).isNotNull();
+        return id;
     }
 
     private record TrackedNode(MonitorNodeId id, MonitorNodeTypeId typeId) {
@@ -1044,7 +1264,12 @@ class MonitorNetworkNodeTest {
 
         @Override
         public NetworkNodeDetails createDetails() {
-            return SimpleNetworkNodeDetails.of(this);
+            return new NetworkNodeDetails(getEnergyUsage(), isActive());
+        }
+
+        @Override
+        public void mergeDetails(final MergedNetworkNodeDetails details) {
+            details.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT).merge(energyUsage, isActive());
         }
     }
 
@@ -1056,9 +1281,19 @@ class MonitorNetworkNodeTest {
         private final NetworkNodeEventManager eventManager = new NetworkNodeEventManager();
         private long stored;
         private long capacity;
+        private boolean hasCapacity = true;
+        private List<ResourceAmount> contents = List.of();
 
         private void setStored(final long stored) {
             this.stored = stored;
+        }
+
+        private void setHasCapacity(final boolean hasCapacity) {
+            this.hasCapacity = hasCapacity;
+        }
+
+        private void setContents(final List<ResourceAmount> contents) {
+            this.contents = contents;
         }
 
         private void setCapacity(final long capacity) {
@@ -1103,7 +1338,17 @@ class MonitorNetworkNodeTest {
 
         @Override
         public NetworkNodeDetails createDetails() {
-            return SimpleNetworkNodeDetails.of(this);
+            return new NetworkNodeDetails(getEnergyUsage(), isActive());
+        }
+
+        @Override
+        public void mergeDetails(final MergedNetworkNodeDetails details) {
+            details.getOrCreate(MergedBaseNetworkNodeDetails.ELEMENT).merge(getEnergyUsage(), isActive());
+            final MergedStorageContentsNetworkNodeDetails mergedContents = details.getOrCreate(
+                MergedStorageContentsNetworkNodeDetails.ELEMENT
+            );
+            mergedContents.merge(stored, capacity, hasCapacity);
+            this.contents.forEach(content -> mergedContents.getContents().add(content));
         }
     }
 

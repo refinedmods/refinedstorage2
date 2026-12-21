@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.network.test;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.controller.ControllerNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.exporter.ExporterNetworkNode;
@@ -14,6 +14,7 @@ import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayInputNetw
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayOutputNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferNetworkNode;
+import com.refinedmods.refinedstorage.network.test.nodefactory.ConfigurableEnergyNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.ControllerNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.DetectorNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.ExporterNetworkNodeFactory;
@@ -25,7 +26,6 @@ import com.refinedmods.refinedstorage.network.test.nodefactory.MonitorNetworkNod
 import com.refinedmods.refinedstorage.network.test.nodefactory.PatternProviderNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.RelayInputNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.RelayOutputNetworkNodeFactory;
-import com.refinedmods.refinedstorage.network.test.nodefactory.SimpleNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.StorageNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.StorageTransferNetworkNodeFactory;
 
@@ -44,7 +44,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @RegisterNetworkNode(value = ExporterNetworkNodeFactory.class, clazz = ExporterNetworkNode.class)
 @RegisterNetworkNode(value = GridNetworkNodeFactory.class, clazz = GridNetworkNode.class)
 @RegisterNetworkNode(value = ImporterNetworkNodeFactory.class, clazz = ImporterNetworkNode.class)
-@RegisterNetworkNode(value = SimpleNetworkNodeFactory.class, clazz = SimpleNetworkNode.class)
+@RegisterNetworkNode(value = ConfigurableEnergyNetworkNodeFactory.class, clazz = ConfigurableEnergyNetworkNode.class)
 @RegisterNetworkNode(value = InterfaceNetworkNodeFactory.class, clazz = InterfaceNetworkNode.class)
 @RegisterNetworkNode(value = ExternalStorageNetworkNodeFactory.class, clazz = ExternalStorageNetworkNode.class)
 @RegisterNetworkNode(value = DetectorNetworkNodeFactory.class, clazz = DetectorNetworkNode.class)

@@ -78,6 +78,7 @@ If you created a cycle by accident, the connection will stop working.
 
 You can use following strategies to troubleshoot pass-through issues:
 
+- Select the {doctitle} in a xref:network-monitor.adoc[] on the input network side to see which components are passed, and which resources and patterns are exposed.
 - Place a xref:../viewing-resources/grid.adoc[] on the output network side to see the storage state.
 - In the case of cycles, disable pass-through components one-by-one to identify the problematic one.
 

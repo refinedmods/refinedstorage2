@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.fabric;
 
 import com.refinedmods.refinedstorage.api.resource.repository.SortingDirection;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerSearchMode;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerViewType;
 import com.refinedmods.refinedstorage.common.autocrafting.preview.AutocraftingPreviewStyle;
@@ -8,6 +9,9 @@ import com.refinedmods.refinedstorage.common.content.DefaultEnergyUsage;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridMatrixCloseBehavior;
 import com.refinedmods.refinedstorage.common.grid.GridSortingTypes;
 import com.refinedmods.refinedstorage.common.grid.GridViewType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorGroupType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingDirection;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingType;
 import com.refinedmods.refinedstorage.common.support.stretching.ScreenSize;
 import com.refinedmods.refinedstorage.common.util.IdentifierUtil;
 
@@ -18,6 +22,7 @@ import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.annotation.ConfigEntry;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 @SuppressWarnings({"FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal"})
 @Config(name = IdentifierUtil.MOD_ID)
@@ -32,7 +37,7 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
 
     private AutocraftingPreviewStyle autocraftingPreviewStyle = AutocraftingPreviewStyle.LIST;
 
-    private boolean searchBoxAutoSelected = false;
+    private boolean searchFieldAutoSelected = false;
 
     @ConfigEntry.BoundedDiscrete(min = 3L, max = 256)
     private int maxRowsStretch = 256;
@@ -142,8 +147,14 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
     );
 
     @ConfigEntry.Gui.CollapsibleObject
+    private NetworkMonitorEntryImpl networkMonitor = new NetworkMonitorEntryImpl();
+
+    @ConfigEntry.Gui.CollapsibleObject
     private WirelessAutocraftingMonitorEntryImpl wirelessAutocraftingMonitor =
         new WirelessAutocraftingMonitorEntryImpl();
+
+    @ConfigEntry.Gui.CollapsibleObject
+    private WirelessNetworkMonitorEntryImpl wirelessNetworkMonitor = new WirelessNetworkMonitorEntryImpl();
 
     public static ConfigImpl get() {
         return AutoConfig.getConfigHolder(ConfigImpl.class).getConfig();
@@ -176,13 +187,13 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
     }
 
     @Override
-    public boolean isSearchBoxAutoSelected() {
-        return searchBoxAutoSelected;
+    public boolean isSearchFieldAutoSelected() {
+        return searchFieldAutoSelected;
     }
 
     @Override
-    public void setSearchBoxAutoSelected(final boolean searchBoxAutoSelected) {
-        this.searchBoxAutoSelected = searchBoxAutoSelected;
+    public void setSearchFieldAutoSelected(final boolean searchFieldAutoSelected) {
+        this.searchFieldAutoSelected = searchFieldAutoSelected;
         AutoConfig.getConfigHolder(ConfigImpl.class).save();
     }
 
@@ -366,6 +377,16 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
     @Override
     public WirelessAutocraftingMonitorEntry getWirelessAutocraftingMonitor() {
         return wirelessAutocraftingMonitor;
+    }
+
+    @Override
+    public NetworkMonitorEntry getNetworkMonitor() {
+        return networkMonitor;
+    }
+
+    @Override
+    public WirelessNetworkMonitorEntry getWirelessNetworkMonitor() {
+        return wirelessNetworkMonitor;
     }
 
     private static class GridEntryImpl implements GridEntry {
@@ -886,6 +907,96 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
         @Override
         public long getCancelAllEnergyUsage() {
             return cancelAllEnergyUsage;
+        }
+    }
+
+    private static class WirelessNetworkMonitorEntryImpl implements WirelessNetworkMonitorEntry {
+        @ConfigEntry.BoundedDiscrete(min = 1L, max = Long.MAX_VALUE)
+        private long energyCapacity = DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_CAPACITY;
+
+        private long openEnergyUsage = DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_OPEN;
+
+        @Override
+        public long getEnergyCapacity() {
+            return energyCapacity;
+        }
+
+        @Override
+        public long getOpenEnergyUsage() {
+            return openEnergyUsage;
+        }
+    }
+
+    private static class NetworkMonitorEntryImpl implements NetworkMonitorEntry {
+        private long energyUsage = DefaultEnergyUsage.NETWORK_MONITOR;
+
+        private NetworkMonitorGroupType groupType = NetworkMonitorGroupType.DEVICE_TYPE;
+
+        private NetworkMonitorSortingType sortingType = NetworkMonitorSortingType.ENERGY_USAGE;
+
+        private NetworkMonitorSortingDirection sortingDirection = NetworkMonitorSortingDirection.DESCENDING;
+
+        @Nullable
+        @ConfigEntry.Gui.Excluded
+        private NetworkMonitorDeviceCategory viewType = null;
+
+        @Override
+        public long getEnergyUsage() {
+            return energyUsage;
+        }
+
+        @Override
+        public NetworkMonitorGroupType getGroupType() {
+            return groupType;
+        }
+
+        @Override
+        public void setGroupType(final NetworkMonitorGroupType groupType) {
+            this.groupType = groupType;
+            save();
+        }
+
+        @Override
+        public Optional<NetworkMonitorDeviceCategory> getViewType() {
+            return Optional.ofNullable(viewType);
+        }
+
+        @Override
+        public void setViewType(final NetworkMonitorDeviceCategory viewType) {
+            this.viewType = viewType;
+            save();
+        }
+
+        @Override
+        public void clearViewType() {
+            this.viewType = null;
+            save();
+        }
+
+        @Override
+        public NetworkMonitorSortingType getSortingType() {
+            return sortingType;
+        }
+
+        @Override
+        public void setSortingType(final NetworkMonitorSortingType sortingType) {
+            this.sortingType = sortingType;
+            save();
+        }
+
+        @Override
+        public NetworkMonitorSortingDirection getSortingDirection() {
+            return sortingDirection;
+        }
+
+        @Override
+        public void setSortingDirection(final NetworkMonitorSortingDirection sortingDirection) {
+            this.sortingDirection = sortingDirection;
+            save();
+        }
+
+        private static void save() {
+            AutoConfig.getConfigHolder(ConfigImpl.class).save();
         }
     }
 }

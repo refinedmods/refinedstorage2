@@ -1,0 +1,32 @@
+{
+  "parent": "refinedstorage:root",
+  "criteria": {
+    "network_monitor_in_inventory": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#refinedstorage:network_monitors"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.refinedstorage.network_overview.description"
+    },
+    "icon": {
+      "id": "refinedstorage:network_monitor"
+    },
+    "title": {
+      "translate": "advancements.refinedstorage.network_overview"
+    }
+  },
+  "requirements": [
+    [
+      "network_monitor_in_inventory"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
