@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.support.amount.DoubleAmountOperatio
 import com.refinedmods.refinedstorage.common.support.containermenu.ResourceSlot;
 import com.refinedmods.refinedstorage.common.support.widget.CheckboxWidget;
 import com.refinedmods.refinedstorage.common.support.widget.CustomButton;
+import com.refinedmods.refinedstorage.common.support.widget.ExpandCollapseSprites;
 import com.refinedmods.refinedstorage.common.support.widget.ScrollbarWidget;
 import com.refinedmods.refinedstorage.common.support.widget.SearchIconWidget;
 import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
@@ -181,10 +182,10 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             y + 1,
             16,
             16,
-            Sprites.EXPAND,
+            ExpandCollapseSprites.EXPAND,
             btn -> {
                 final boolean expanding = alternative.toggle();
-                btn.setSprites(expanding ? Sprites.COLLAPSE : Sprites.EXPAND);
+                btn.setSprites(expanding ? ExpandCollapseSprites.COLLAPSE : ExpandCollapseSprites.EXPAND);
             },
             EXPAND
         );

@@ -2,9 +2,9 @@ package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
-import com.refinedmods.refinedstorage.common.support.Sprites;
 import com.refinedmods.refinedstorage.common.support.tooltip.SmallText;
 import com.refinedmods.refinedstorage.common.support.widget.CustomButton;
+import com.refinedmods.refinedstorage.common.support.widget.ExpandCollapseSprites;
 import com.refinedmods.refinedstorage.common.support.widget.ExpandCollapseState;
 import com.refinedmods.refinedstorage.common.support.widget.TextMarquee;
 
@@ -87,9 +87,9 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
 
     private static CustomButton createExpandCollapseButton(final int x, final int y,
                                                            final ExpandCollapseState expandCollapseState) {
-        return new CustomButton(x, y, EXPAND_COLLAPSE_WIDTH, GROUP_HEIGHT, Sprites.EXPAND, btn -> {
+        return new CustomButton(x, y, EXPAND_COLLAPSE_WIDTH, GROUP_HEIGHT, ExpandCollapseSprites.EXPAND, btn -> {
             final boolean expanding = expandCollapseState.toggle();
-            btn.setSprites(expanding ? Sprites.COLLAPSE : Sprites.EXPAND);
+            btn.setSprites(expanding ? ExpandCollapseSprites.COLLAPSE : ExpandCollapseSprites.EXPAND);
         }, Component.empty());
     }
 
@@ -298,7 +298,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
 
     private void expand() {
         expandCollapseState.expand();
-        expandCollapseButton.setSprites(Sprites.COLLAPSE);
+        expandCollapseButton.setSprites(ExpandCollapseSprites.COLLAPSE);
     }
 
     boolean isExpanded() {
