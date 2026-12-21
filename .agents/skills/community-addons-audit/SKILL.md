@@ -16,7 +16,8 @@ anything.**
 
 ## 1. Read the page and the search results
 
-Read the current page first: it defines the entry format and the existing order.
+Read the current page first: it defines the entry format and the existing order. Then read
+[ignored-addons.md](ignored-addons.md): the addons the maintainers rejected, and why.
 
 Then sweep the CurseForge category with WebFetch (`curl` is sandboxed and CurseForge sits
 behind Cloudflare), one call per page. The response reports a total count — keep paging
@@ -42,6 +43,10 @@ bucket.
 - **Miscategorized** — no RS relationship. Out of scope; list the names.
 - **Borderline** — RS is optional, or reached only through a third mod. List these
   separately and let the user decide rather than deciding for them.
+- **Ignored** — listed in `ignored-addons.md`. Never suggest these again; mention them
+  by name in one line only. When a new candidate looks like it falls under a reason
+  recorded there (an unneeded integration, a workaround for a technical limit, or
+  something Refined Storage already does natively), say so when you propose it.
 
 ## 3. Pull versions and descriptions per candidate
 
@@ -89,13 +94,21 @@ CurseForge versions. Traps that have actually bitten:
   CurseForge ships 1.21.1. Keep that entry CurseForge-only.
 
 Run this over the existing entries too, not just the new ones: entries already on the page
-sometimes gained a Modrinth release since they were written.
+sometimes gained a Modrinth release since they were written, and their links can break when
+an addon is renamed. CurseForge redirects an old slug to the renamed project, Modrinth
+returns 404: RS Insert Export Upgrade became Refined Wireless Upgrades that way.
+
+The broad sweeps also find addons that exist only on Modrinth, which the CurseForge sweep
+cannot see. Propose those too, with a Modrinth-only download cell.
 
 ## 5. Report, then wait
 
 Present additions, description changes, version bumps and deletions, each with the
 evidence (which versions, which slugs). Add the ignored-official and ignored-miscategorized
 lists, and flag the borderline calls as questions. Then stop and wait.
+
+When the user rejects an addon, add it to `ignored-addons.md` with their reason, in the
+same piece of work as the page edit.
 
 ## 6. Apply
 
