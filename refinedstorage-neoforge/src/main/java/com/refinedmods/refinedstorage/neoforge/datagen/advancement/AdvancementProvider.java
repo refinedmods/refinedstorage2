@@ -317,6 +317,23 @@ public class AdvancementProvider implements AdvancementSubProvider {
 
         Advancement.Builder.advancement()
             .display(
+                Blocks.INSTANCE.getNetworkMonitor().getDefault(),
+                createTranslation("advancements", "network_overview"),
+                createTranslation("advancements", "network_overview.description"),
+                null,
+                AdvancementType.TASK,
+                true,
+                true,
+                false
+            )
+            .parent(root)
+            .addCriterion("network_monitor_in_inventory", InventoryChangeTrigger.TriggerInstance.hasItems(
+                ItemPredicate.Builder.item().of(items, Tags.NETWORK_MONITORS).build()
+            ))
+            .save(consumer, MOD_ID + ":network_overview");
+
+        Advancement.Builder.advancement()
+            .display(
                 Blocks.INSTANCE.getInterface(),
                 createTranslation("advancements", "interface_to_the_world"),
                 createTranslation("advancements", "interface_to_the_world.description"),
