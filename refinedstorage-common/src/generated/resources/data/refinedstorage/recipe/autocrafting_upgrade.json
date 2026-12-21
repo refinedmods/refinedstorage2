@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "C": "#c:player_workstations/crafting_tables",
-    "E": "refinedstorage:quartz_enriched_iron",
+    "E": "#c:ingots/quartz_enriched_iron",
     "O": "refinedstorage:construction_core",
     "U": "refinedstorage:upgrade"
   },

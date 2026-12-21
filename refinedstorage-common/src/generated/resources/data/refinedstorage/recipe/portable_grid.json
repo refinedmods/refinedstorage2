@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "C": "#refinedstorage:controllers",
-    "E": "refinedstorage:quartz_enriched_iron",
+    "E": "#c:ingots/quartz_enriched_iron",
     "G": "#refinedstorage:grids"
   },
   "pattern": [

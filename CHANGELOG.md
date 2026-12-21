@@ -14,6 +14,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Select a device or a group of devices in the Network Monitor to see more information, such as its activeness, energy usage, configuration and stored resources.
 -   Wireless Network Monitor and Creative Wireless Network Monitor.
 -   API for addons to add their own pages to the Network Monitor.
+-   Recipes that use Quartz Enriched Iron or Quartz Enriched Copper now also accept those ingots from other mods.
 
 ### Fixed
 

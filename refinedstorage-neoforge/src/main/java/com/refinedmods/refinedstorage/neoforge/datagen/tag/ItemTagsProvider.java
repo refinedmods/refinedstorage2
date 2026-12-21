@@ -40,6 +40,8 @@ import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_MONITOR
 import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_RECEIVERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_TRANSMITTERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.PATTERN_GRIDS;
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_COPPER_INGOTS;
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_IRON_INGOTS;
 import static com.refinedmods.refinedstorage.common.content.Tags.RELAYS;
 import static com.refinedmods.refinedstorage.common.content.Tags.SECURITY_MANAGERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.STORAGE_DISKS;
@@ -158,9 +160,11 @@ public class ItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 .toList());
         tag(WRENCH).add(Items.INSTANCE.getWrench()).replace(false);
         tag(SILICON).add(Items.INSTANCE.getSilicon()).replace(false);
+        tag(QUARTZ_ENRICHED_IRON_INGOTS).add(Items.INSTANCE.getQuartzEnrichedIron()).replace(false);
+        tag(QUARTZ_ENRICHED_COPPER_INGOTS).add(Items.INSTANCE.getQuartzEnrichedCopper()).replace(false);
         tag(INGOTS)
-            .add(Items.INSTANCE.getQuartzEnrichedIron())
-            .add(Items.INSTANCE.getQuartzEnrichedCopper())
+            .addTag(QUARTZ_ENRICHED_IRON_INGOTS)
+            .addTag(QUARTZ_ENRICHED_COPPER_INGOTS)
             .replace(false);
     }
 

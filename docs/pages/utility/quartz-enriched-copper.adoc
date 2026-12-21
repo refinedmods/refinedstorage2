@@ -3,3 +3,5 @@
 :from: v2.0.0
 
 {doctitle} is used to craft xref:../networking/cable.adoc[].
+
+Quartz Enriched Copper from other mods can be used as well.

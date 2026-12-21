@@ -35,6 +35,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_COPPER_INGOTS;
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_IRON_INGOTS;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.MOD_ID;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 
@@ -128,7 +130,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
             .define('A', Items.INSTANCE.getPattern())
             .define('G', Tags.Items.GLASS_BLOCKS)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .unlockedBy("has_processor", has(Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED)))
             .save(output);
@@ -142,7 +144,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
             .define('C', net.minecraft.world.item.Items.COMPARATOR)
             .define('G', Tags.Items.GLASS_BLOCKS)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .unlockedBy("has_machine_casing", has(Blocks.INSTANCE.getMachineCasing()))
             .save(output);
@@ -160,7 +162,7 @@ public class MainRecipeProvider extends RecipeProvider {
                 .define('G', Tags.Items.GLASS_BLOCKS)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.INSTANCE.getItemStoragePart(variant))
-                .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+                .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
                 .unlockedBy("has_storage_part", has(Items.INSTANCE.getItemStoragePart(variant)))
                 .save(output);
             ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, Blocks.INSTANCE.getItemStorageBlock(variant))
@@ -170,7 +172,7 @@ public class MainRecipeProvider extends RecipeProvider {
                 .define('M', Blocks.INSTANCE.getMachineCasing())
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.INSTANCE.getItemStoragePart(variant))
-                .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+                .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
                 .unlockedBy("has_storage_part", has(Items.INSTANCE.getItemStoragePart(variant)))
                 .save(output);
             ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.INSTANCE.getItemStorageDisk(variant))
@@ -191,7 +193,7 @@ public class MainRecipeProvider extends RecipeProvider {
                 .define('G', Tags.Items.GLASS_BLOCKS)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.INSTANCE.getFluidStoragePart(variant))
-                .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+                .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
                 .unlockedBy("has_storage_part", has(Items.INSTANCE.getFluidStoragePart(variant)))
                 .save(output);
             ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, Blocks.INSTANCE.getFluidStorageBlock(variant))
@@ -201,7 +203,7 @@ public class MainRecipeProvider extends RecipeProvider {
                 .define('M', Blocks.INSTANCE.getMachineCasing())
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.INSTANCE.getFluidStoragePart(variant))
-                .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+                .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
                 .unlockedBy("has_storage_part", has(Items.INSTANCE.getFluidStoragePart(variant)))
                 .save(output);
             ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.INSTANCE.getFluidStorageDisk(variant))
@@ -220,10 +222,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("GRG")
             .pattern("SGS")
             .define('S', SILICON)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
         // 4k
         ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC,
@@ -232,7 +234,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.BASIC))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getItemStoragePart(ItemStorageVariant.ONE_K))
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .unlockedBy("has_1k_storage_part", has(Items.INSTANCE.getItemStoragePart(ItemStorageVariant.ONE_K)))
@@ -244,7 +246,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getItemStoragePart(ItemStorageVariant.FOUR_K))
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .unlockedBy("has_4k_storage_part", has(Items.INSTANCE.getItemStoragePart(ItemStorageVariant.FOUR_K)))
@@ -256,7 +258,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getItemStoragePart(ItemStorageVariant.SIXTEEN_K))
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .unlockedBy("has_16k_storage_part", has(Items.INSTANCE.getItemStoragePart(ItemStorageVariant.SIXTEEN_K)))
@@ -271,10 +273,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("GRG")
             .pattern("SGS")
             .define('S', SILICON)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.BUCKETS_EMPTY)
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
         // 256b
         ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC,
@@ -283,7 +285,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.BASIC))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getFluidStoragePart(FluidStorageVariant.SIXTY_FOUR_B))
             .define('R', Tags.Items.BUCKETS_EMPTY)
             .unlockedBy("has_64b_fluid_storage_part",
@@ -296,7 +298,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getFluidStoragePart(FluidStorageVariant.TWO_HUNDRED_FIFTY_SIX_B))
             .define('R', Tags.Items.BUCKETS_EMPTY)
             .unlockedBy("has_256b_fluid_storage_part",
@@ -309,7 +311,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("SRS")
             .pattern("PSP")
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getFluidStoragePart(FluidStorageVariant.THOUSAND_TWENTY_FOUR_B))
             .define('R', Tags.Items.BUCKETS_EMPTY)
             .unlockedBy("has_1024b_fluid_storage_part",
@@ -364,9 +366,9 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .pattern("ESE")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Tags.Items.STONES)
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -461,9 +463,9 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("EEE")
             .pattern(" E ")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.BASIC))
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -472,10 +474,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .pattern("GRG")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedCopper())
+            .define('E', QUARTZ_ENRICHED_COPPER_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .unlockedBy("has_quartz_enriched_copper", has(Items.INSTANCE.getQuartzEnrichedCopper()))
+            .unlockedBy("has_quartz_enriched_copper", has(QUARTZ_ENRICHED_COPPER_INGOTS))
             .save(output);
     }
 
@@ -484,7 +486,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("SMS")
             .pattern("ESE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .define('S', SILICON)
             .define('M', Blocks.INSTANCE.getMachineCasing())
@@ -497,7 +499,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ECE")
             .pattern("EME")
             .pattern("EPE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Tags.Items.CHESTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
@@ -513,7 +515,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
             .define('C', Items.INSTANCE.getConstructionCore())
             .define('G', Tags.Items.GLASS_BLOCKS)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .define('D', Items.INSTANCE.getDestructionCore())
             .unlockedBy("has_machine_casing", has(Blocks.INSTANCE.getMachineCasing()))
@@ -545,8 +547,8 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -555,10 +557,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EGE")
             .pattern("EPE")
             .pattern("EGE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -567,7 +569,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ESE")
             .pattern("SUS")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', net.minecraft.world.item.Items.SUGAR)
             .define('U', Items.INSTANCE.getUpgrade())
             .unlockedBy("has_upgrade", has(Items.INSTANCE.getUpgrade()))
@@ -590,7 +592,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ECE")
             .pattern("RUR")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .define('C', net.minecraft.world.item.Items.COMPARATOR)
             .define('U', Items.INSTANCE.getUpgrade())
@@ -603,7 +605,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("PUP")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Tags.Items.ENDER_PEARLS)
             .define('U', Items.INSTANCE.getUpgrade())
             .unlockedBy("has_upgrade", has(Items.INSTANCE.getUpgrade()))
@@ -615,7 +617,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EOE")
             .pattern("CUC")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES)
             .define('O', Items.INSTANCE.getConstructionCore())
             .define('U', Items.INSTANCE.getUpgrade())
@@ -628,10 +630,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .pattern("PAP")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', net.minecraft.world.item.Items.PAPER)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -640,10 +642,10 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .pattern("PAP")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', net.minecraft.world.item.Items.PAPER)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.IMPROVED))
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -652,7 +654,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .pattern("CAC")
             .pattern("EEE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Items.INSTANCE.getNetworkCard())
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .unlockedBy("has_network_card", has(Items.INSTANCE.getNetworkCard()))
@@ -672,7 +674,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ECE")
             .pattern("SMS")
             .pattern("EFE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Tags.Items.CHESTS)
             .define('S', Items.INSTANCE.getSecurityCard())
             .define('M', Blocks.INSTANCE.getMachineCasing())
@@ -688,8 +690,8 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EEE")
             .define('G', Tags.Items.GLASS_BLOCKS)
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
-            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
+            .unlockedBy("has_quartz_enriched_iron", has(QUARTZ_ENRICHED_IRON_INGOTS))
             .save(output);
     }
 
@@ -701,7 +703,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.BASIC))
             .define('C', Items.INSTANCE.getConstructionCore())
             .define('G', Tags.Items.GLASS_BLOCKS)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .define('D', Items.INSTANCE.getDestructionCore())
             .unlockedBy("has_machine_casing", has(Blocks.INSTANCE.getMachineCasing()))
@@ -713,7 +715,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EGE")
             .pattern("ECE")
             .pattern("EGE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('G', com.refinedmods.refinedstorage.common.content.Tags.GRIDS)
             .define('C', com.refinedmods.refinedstorage.common.content.Tags.CONTROLLERS)
             .unlockedBy("has_grid", has(com.refinedmods.refinedstorage.common.content.Tags.GRIDS))
@@ -747,7 +749,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('E', Blocks.INSTANCE.getExporter().getDefault())
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .define('R', Tags.Items.DUSTS_REDSTONE)
-            .define('U', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('U', QUARTZ_ENRICHED_IRON_INGOTS)
             .unlockedBy("has_machine_casing", has(Blocks.INSTANCE.getMachineCasing()))
             .save(output);
     }
@@ -758,7 +760,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("HMH")
             .pattern("EPE")
             .define('C', Items.INSTANCE.getConstructionCore())
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('D', Items.INSTANCE.getDestructionCore())
             .define('H', Tags.Items.CHESTS)
             .define('M', Blocks.INSTANCE.getCable().getDefault())
@@ -772,7 +774,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EDE")
             .pattern("ICI")
             .pattern("EPE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('D', Items.INSTANCE.getDestructionCore())
             .define('I', Tags.Items.GEMS_DIAMOND)
             .define('C', Blocks.INSTANCE.getCable().getDefault())
@@ -786,7 +788,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ECE")
             .pattern("RMR")
             .pattern("EIE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Items.INSTANCE.getConstructionCore())
             .define('R', Tags.Items.GEMS_DIAMOND)
             .define('M', Blocks.INSTANCE.getCable().getDefault())
@@ -800,7 +802,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ERE")
             .pattern("CMC")
             .pattern("EPE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', net.minecraft.world.item.Items.COMPARATOR)
             .define('R', net.minecraft.world.item.Items.REDSTONE_TORCH)
             .define('M', Blocks.INSTANCE.getMachineCasing())
@@ -824,7 +826,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ESE")
             .pattern("CMD")
             .pattern("ESE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('S', Items.INSTANCE.getStorageHousing())
             .define('C', Items.INSTANCE.getConstructionCore())
             .define('M', Blocks.INSTANCE.getMachineCasing())
@@ -838,7 +840,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("ECE")
             .pattern("AMA")
             .pattern("EDE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('C', Items.INSTANCE.getConstructionCore())
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .define('M', Blocks.INSTANCE.getMachineCasing())
@@ -855,7 +857,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('P', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .define('C', com.refinedmods.refinedstorage.common.content.Tags.AUTOCRAFTERS)
             .define('G', Tags.Items.GLASS_BLOCKS)
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .unlockedBy("has_autocrafter", has(com.refinedmods.refinedstorage.common.content.Tags.AUTOCRAFTERS))
             .save(output);
@@ -896,7 +898,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("EME")
             .pattern("EAE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
             .define('M', Blocks.INSTANCE.getMachineCasing())
             .define('P', Tags.Items.ENDER_PEARLS)
@@ -909,7 +911,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("EGE")
             .pattern("EAE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Tags.Items.ENDER_PEARLS)
             .define('G', com.refinedmods.refinedstorage.common.content.Tags.GRIDS)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
@@ -922,7 +924,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("EME")
             .pattern("EAE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Tags.Items.ENDER_PEARLS)
             .define('M', com.refinedmods.refinedstorage.common.content.Tags.AUTOCRAFTING_MONITORS)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
@@ -936,7 +938,7 @@ public class MainRecipeProvider extends RecipeProvider {
             .pattern("EPE")
             .pattern("EME")
             .pattern("EAE")
-            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .define('E', QUARTZ_ENRICHED_IRON_INGOTS)
             .define('P', Tags.Items.ENDER_PEARLS)
             .define('M', com.refinedmods.refinedstorage.common.content.Tags.NETWORK_MONITORS)
             .define('A', Items.INSTANCE.getProcessor(ProcessorItem.Type.ADVANCED))
@@ -959,16 +961,16 @@ public class MainRecipeProvider extends RecipeProvider {
 
     private void enchantedBookUpgrades() {
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_1_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 1,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 1,
                 new ItemStackTemplate(Items.INSTANCE.getFortune1Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_2_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 2,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 2,
                 new ItemStackTemplate(Items.INSTANCE.getFortune2Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.FORTUNE_3_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.FORTUNE), 3,
                 new ItemStackTemplate(Items.INSTANCE.getFortune3Upgrade())), null);
         output.accept(ResourceKey.create(Registries.RECIPE, ContentIds.SILK_TOUCH_UPGRADE),
-            new UpgradeWithEnchantedBookRecipe(this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
+            new UpgradeWithEnchantedBookRecipe(items, this.registries.holderOrThrow(Enchantments.SILK_TOUCH), 0,
                 new ItemStackTemplate(Items.INSTANCE.getSilkTouchUpgrade())), null);
     }
 
