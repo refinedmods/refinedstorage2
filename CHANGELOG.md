@@ -24,6 +24,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Action buttons in amount screens going out of bounds in certain languages.
 -   "Craft" text in Grid going out of bounds in certain languages.
 -   Slow Grid searching on networks with many different resources.
+-   Autocrafting preview being slow or timing out after reloading the world in some cases.
 
 ## [3.2.1] - 2026-06-07
 
