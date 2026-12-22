@@ -46,6 +46,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -58,6 +59,7 @@ import org.slf4j.LoggerFactory;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslationKey;
 
 public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> extends AbstractStretchingScreen<T> {
     protected static final int CLEAR_BUTTON_SIZE = 7;
@@ -351,6 +353,20 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         }
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which injects into this pre-2.0.10
+     *     signature. Not called by Refined Storage.
+     *     Must be declared before the overload below, as mixins without a descriptor target the first match.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
+    private void renderResourceWithAmount(final GuiGraphics graphics,
+                                          final int slotX,
+                                          final int slotY,
+                                          final GridResource resource) {
+        renderResourceWithAmount(graphics, slotX, slotY, resource, 0, false);
+    }
+
     private void renderResourceWithAmount(final GuiGraphics graphics,
                                           final int slotX,
                                           final int slotY,
@@ -393,6 +409,19 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         );
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which shadows this pre-2.0.10
+     *     signature. Not called by Refined Storage.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
+    private void renderAmount(final GuiGraphics graphics,
+                              final int slotX,
+                              final int slotY,
+                              final GridResource resource) {
+        renderAmount(graphics, slotX, slotY, resource, 0, false);
+    }
+
     private void renderAmount(final GuiGraphics graphics,
                               final int slotX,
                               final int slotY,
@@ -412,8 +441,38 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         ResourceSlotRendering.renderAmount(graphics, slotX, slotY, text, color, large);
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which redirects the isAutocraftable
+     *     call in here. Not called by Refined Storage.
+     *     Must be declared before the overload below, as mixins without a descriptor target the first match.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
+    private int getAmountColor(final GridResource resource, final long amount) {
+        if (amount == 0) {
+            if (resource.isAutocraftable(getMenu().getRepository())) {
+                return 0xFFFFFF;
+            }
+            return 0xFF5555;
+        }
+        return 0xFFFFFF;
+    }
+
     private static int getAmountColor(final long amount) {
         return amount == 0 ? 0xFFFF5555 : 0xFFFFFFFF;
+    }
+
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which injects into this method.
+     *     Not called by Refined Storage.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
+    private String getAmountText(final GridResource resource, final long amount) {
+        if (amount == 0 && resource.isAutocraftable(getMenu().getRepository())) {
+            return I18n.get(createTranslationKey("gui", "grid.craft"));
+        }
+        return resource.getDisplayedAmount(getMenu().getRepository());
     }
 
     private void renderDisabledSlot(final GuiGraphics graphics, final int slotX, final int slotY) {
