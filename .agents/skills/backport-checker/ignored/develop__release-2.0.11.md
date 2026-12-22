@@ -83,3 +83,5 @@ missing again. Match on the commit hash.
 | `26d942d2a` | feat: store grid pins | GH-1203 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `e2ea76bb1` | feat: grid pinning | GH-1203 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `86205d29a` | feat: config option to turn grid pins off | GH-1395 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
+| `f33a0cb3e` | feat: split grid pins config option into manual and autocrafting pins | – | – | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
+| `38192b53f` | fix: restore grid screen methods for Step Crafter compatibility | – | – | Forward-port direction: v3 doesn't keep compatibility with addons that rely on internal code. |
