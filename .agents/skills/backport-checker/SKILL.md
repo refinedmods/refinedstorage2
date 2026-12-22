@@ -23,7 +23,7 @@ ahead of `origin/<source>`, say so in one line.
 ## 2. Pick the ignore list
 
 Each branch pair has its own list in [ignored/](ignored/), named `<source>__<target>.md` with `/` replaced by `-`, e.g.
-`ignored/develop__release-2.0.10.md`. The script reads it; read it yourself for the reasons behind the topics and
+`ignored/develop__release-2.0.10.md`. The script reads it; read it yourself for the reasons behind the ignored
 commits, which help you triage.
 
 If the pair has no list yet, but another list for the same source exists (e.g. an older release branch), ask whether
@@ -50,12 +50,10 @@ source. For each commit only on one side it tries, in order:
 6. **Shared issue number** (`GH-123` or `#123` in the message): listed for review. The same issue does not always mean
    the same fix: one commit can fix the issue and another fix a different bug found while working on it.
 7. **Similar subject** (word overlap): listed for review, e.g. a subject reworded on one side.
-8. **Ignored topic**: a commit with one of the topic's issues, or a subject matching one of its keywords, is listed
-   under that topic, one line each.
-9. **Probably code cleanup** (a `refactor`, or a subject mentioning sonar, inspections, checkstyle, unused code and the
+8. **Probably code cleanup** (a `refactor`, or a subject mentioning sonar, inspections, checkstyle, unused code and the
    like): listed apart. Code cleanup is never backported.
-10. Otherwise **missing**, newest first, with the issue numbers from the message and the milestone of each issue
-    (looked up with `gh`; `PR #` marks a number that is a pull request, not an issue).
+9. Otherwise **missing**, newest first, with the issue numbers from the message and the milestone of each issue
+   (looked up with `gh`; `PR #` marks a number that is a pull request, not an issue).
 
 A pair matched by issue number or similar subject shows up in both directions; resolve it once.
 
@@ -72,12 +70,6 @@ These never need a backport, so don't report them. When the user confirms one, a
   dependencies after the port.
 
 ## 4. Triage what is left
-
-Glance over each ignored topic's list: a commit the keywords caught by accident (it mentions a keyword, but is not part
-of the feature) goes back to missing. A missing commit that does belong to a topic but slipped past the keywords is
-skipped too, judged from the subject, the body and the changed files (`git show --stat <commit>`). Don't list topic
-commits in the report; say how many you skipped per topic in one line. When the keywords missed some, propose a keyword
-to add to the topic.
 
 For each remaining commit, read its body (`git log -1 --format=%B <commit>`): it often says the bug is specific to one
 Minecraft version, or that it follows up on another commit. Resolve the review sections: say for each whether it is a
@@ -102,7 +94,7 @@ can't tell:
 The commits you think need nothing (specific to one version, already covered another way, cleanup) go in a separate
 short list instead, with the reason, so the user can confirm them in one go. Each commit appears in one place only.
 
-A feature (`feat:`) outside the ignored topics is reported like a fix. Mention its milestone as a hint (a milestone for
+A feature (`feat:`) is reported like a fix. Mention its milestone as a hint (a milestone for
 the source version only suggests it was not meant for the target), but let the user decide.
 
 ## 6. Record what the user ignores
@@ -124,8 +116,7 @@ If the milestone includes the target's major version (e.g. "v2.0.x and v3.0.x" f
 is not backported, point it out: the milestone promises a fix on the target that will not come, so the user may want
 to change it. After the user changes a milestone on GitHub, update it in the list too.
 
-A whole feature or area goes in **Ignored topics** instead, with its issues and their milestones, subject keywords that
-catch its commits (escape `|` in a regex as `\|`), and the reason. Run the script again afterwards to check the
-keywords catch the topic and nothing else.
+When the user ignores a whole feature or area, add each of its commits, with a reason that names the feature and its
+issue, so it stays clear why the commit is ignored.
 
 Create the file from an existing list's shape when the pair has none. Don't commit the change unless the user asks.

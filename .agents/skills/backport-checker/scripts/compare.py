@@ -89,31 +89,6 @@ def read_ignored(path):
     return ignored
 
 
-def read_topics(path):
-    topics = []
-    if not path:
-        return topics
-    try:
-        lines = open(path, encoding="utf-8").read().split("\n## Ignored topics", 1)[1].split("\n## ", 1)[0].splitlines()
-    except (FileNotFoundError, IndexError):
-        return topics
-    for line in lines:
-        cells = [cell.strip().replace("\\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-        if len(cells) < 4 or cells[0] in ("Topic", "") or set(cells[0]) <= {"-"}:
-            continue
-        issues = set(re.findall(r"\d+", cells[1]))
-        keywords = [re.compile(k, re.IGNORECASE) for k in re.findall(r"`([^`]+)`", cells[-2])]
-        topics.append({"name": cells[0], "issues": issues, "keywords": keywords})
-    return topics
-
-
-def topic_of(commit, topics):
-    for topic in topics:
-        if topic["issues"] & set(commit["issues"]) or any(k.search(commit["subject"]) for k in topic["keywords"]):
-            return topic["name"]
-    return None
-
-
 def ignore_reason(commit, ignored):
     for prefix, reason in ignored.items():
         if commit["sha"].startswith(prefix):
@@ -150,7 +125,7 @@ def lookup_issue(number, cache):
     return cache[number]
 
 
-def classify(side, other, equivalent, ignored, topics):
+def classify(side, other, equivalent, ignored):
     other_by_key = {}
     other_by_issue = {}
     for commit in other:
@@ -159,7 +134,7 @@ def classify(side, other, equivalent, ignored, topics):
             other_by_issue.setdefault(issue, []).append(commit)
 
     result = {"patch": [], "subject": [], "issue": [], "similar": [], "missing": [], "ignored": [], "other_types": [],
-              "gametests": [], "cleanup": [], "topics": {}}
+              "gametests": [], "cleanup": []}
     for commit in side:
         if commit["sha"] in equivalent:
             result["patch"].append((commit, None))
@@ -177,8 +152,6 @@ def classify(side, other, equivalent, ignored, topics):
             best = max(other, key=lambda c: similarity(commit["tokens"], c["tokens"]), default=None)
             if best and similarity(commit["tokens"], best["tokens"]) >= SIMILARITY_THRESHOLD:
                 result["similar"].append((commit, best))
-            elif topic := topic_of(commit, topics):
-                result["topics"].setdefault(topic, []).append((commit, None))
             elif is_cleanup(commit):
                 result["cleanup"].append((commit, None))
             else:
@@ -238,12 +211,6 @@ def report(title, source, target, result, cache, lookup):
             print(f"| `{commit['short']}` | {commit['subject']} | `{linked['short']}` {linked['subject']} |")
         print()
 
-    for topic, entries in result["topics"].items():
-        print(f"### Ignored topic: {topic} ({len(entries)}, check that each belongs to it)\n")
-        for commit, _ in entries:
-            print(f"- `{commit['short']}` {commit['subject']}")
-        print()
-
     if result["cleanup"]:
         print("### Probably code cleanup (ignored, unless it is part of a fix)\n")
         for commit, _ in result["cleanup"]:
@@ -280,17 +247,16 @@ def main():
     source_commits = read_commits(args.target, args.source)
     target_commits = read_commits(args.source, args.target)
     ignored = read_ignored(args.ignored)
-    topics = read_topics(args.ignored)
     cache = {}
 
     print(f"# Backport check: `{args.source}` → `{args.target}`\n")
     print(f"Merge base `{base[:9]}`. Only on `{args.source}`: {len(source_commits)} commits. "
           f"Only on `{args.target}`: {len(target_commits)} commits.\n")
 
-    backports = classify(source_commits, target_commits, patch_equivalent(args.target, args.source), ignored, topics)
+    backports = classify(source_commits, target_commits, patch_equivalent(args.target, args.source), ignored)
     report("Not backported", args.source, args.target, backports, cache, not args.no_lookup)
 
-    forward = classify(target_commits, source_commits, patch_equivalent(args.source, args.target), ignored, topics)
+    forward = classify(target_commits, source_commits, patch_equivalent(args.source, args.target), ignored)
     report("Not forward-ported", args.target, args.source, forward, cache, not args.no_lookup)
 
 
