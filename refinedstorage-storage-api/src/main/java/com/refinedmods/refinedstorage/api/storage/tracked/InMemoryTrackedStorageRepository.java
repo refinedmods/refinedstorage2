@@ -48,6 +48,19 @@ public class InMemoryTrackedStorageRepository implements TrackedStorageRepositor
         if (tracked == null) {
             return;
         }
+        // Tracked resources are never removed when a resource leaves the storage. Some repositories, like the one of
+        // the External Storage, keep every resource a player ever moved through them, so this map can grow far
+        // larger than the set of resources asked for. Walk whichever side is smaller, so that the cost is never
+        // higher than looking up each requested resource one by one.
+        if (resources.size() < tracked.size()) {
+            for (final ResourceKey resource : resources) {
+                final TrackedResource trackedResource = tracked.get(resource);
+                if (trackedResource != null) {
+                    consumer.accept(resource, trackedResource);
+                }
+            }
+            return;
+        }
         tracked.forEach((resource, trackedResource) -> {
             if (resources.contains(resource)) {
                 consumer.accept(resource, trackedResource);
