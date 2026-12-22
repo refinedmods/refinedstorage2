@@ -370,7 +370,7 @@ class PatternProviderNetworkNodeTest {
         storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
 
         sut.tryUpdatePattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 3).output(B, 1).build());
-        sut.setSink((resources, action) -> ExternalPatternSink.Result.REJECTED);
+        sut.setSink((_, _) -> ExternalPatternSink.Result.REJECTED);
         assertThat(autocrafting.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
 
         // Act & assert
@@ -450,7 +450,7 @@ class PatternProviderNetworkNodeTest {
 
         sut.tryUpdatePattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 3).output(B, 5).build());
         // swallow resources
-        sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+        sut.setSink((_, _) -> ExternalPatternSink.Result.ACCEPTED);
         sut.setListener(listener);
 
         // Act & assert
@@ -551,7 +551,7 @@ class PatternProviderNetworkNodeTest {
 
         sut.tryUpdatePattern(1, pattern(PatternType.EXTERNAL).ingredient(B, 1).output(A, 1).build());
         // swallow resources
-        sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+        sut.setSink((_, _) -> ExternalPatternSink.Result.ACCEPTED);
 
         // Act & assert
         assertThat(autocrafting.startTask(A, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
@@ -591,7 +591,7 @@ class PatternProviderNetworkNodeTest {
         sut.tryUpdatePattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 1).output(B, 1).build());
         sut.tryUpdatePattern(2, pattern().ingredient(B, 1).output(C, 1).build());
         // swallow resources
-        sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+        sut.setSink((_, _) -> ExternalPatternSink.Result.ACCEPTED);
 
         // Act & assert
         assertThat(autocrafting.startTask(C, 3, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
@@ -761,7 +761,7 @@ class PatternProviderNetworkNodeTest {
 
         sut.tryUpdatePattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 1).output(B, 1).build());
         // swallow resources
-        sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+        sut.setSink((_, _) -> ExternalPatternSink.Result.ACCEPTED);
 
         // Act & assert
         assertThat(autocrafting.startTask(B, 2, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
@@ -1120,7 +1120,7 @@ class PatternProviderNetworkNodeTest {
             sut.setSink(sink);
 
             sut2.tryUpdatePattern(1, patternBuilder.build());
-            sut2.setSink((resources, action) -> ExternalPatternSink.Result.REJECTED);
+            sut2.setSink((_, _) -> ExternalPatternSink.Result.REJECTED);
 
             sut3.tryUpdatePattern(1, patternBuilder.build());
             final PatternProviderExternalPatternSinkImpl sink3 = new PatternProviderExternalPatternSinkImpl();
@@ -1197,10 +1197,10 @@ class PatternProviderNetworkNodeTest {
             final PatternBuilder patternBuilder = pattern(PatternType.EXTERNAL).ingredient(A, 1).output(B, 1);
 
             sut.tryUpdatePattern(1, patternBuilder.build());
-            sut.setSink((resources, action) -> ExternalPatternSink.Result.REJECTED);
+            sut.setSink((_, _) -> ExternalPatternSink.Result.REJECTED);
 
             sut2.tryUpdatePattern(1, patternBuilder.build());
-            sut2.setSink((resources, action) -> ExternalPatternSink.Result.REJECTED);
+            sut2.setSink((_, _) -> ExternalPatternSink.Result.REJECTED);
 
             assertThat(autocrafting.startTask(B, 3, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
             assertThat(sut.getTasks()).hasSize(1);
@@ -1242,7 +1242,7 @@ class PatternProviderNetworkNodeTest {
             sut.setSink(sink);
 
             sut2.tryUpdatePattern(1, patternBuilder.build());
-            sut2.setSink((resources, action) -> ExternalPatternSink.Result.REJECTED);
+            sut2.setSink((_, _) -> ExternalPatternSink.Result.REJECTED);
 
             assertThat(autocrafting.startTask(B, 3, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
             assertThat(sut.getTasks()).hasSize(1);
@@ -1377,7 +1377,7 @@ class PatternProviderNetworkNodeTest {
                 .output(B, 1)
                 .build());
             // swallow resources
-            sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+            sut.setSink((_, _) -> ExternalPatternSink.Result.ACCEPTED);
 
             // Act & assert
             assertThat(autocrafting.startTask(A, 3, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
