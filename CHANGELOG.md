@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.10] - 2026-12-22
+
 ### Fixed
 
 -   Crash when another mod tries to extract zero amount out of an Interface, on Fabric.
