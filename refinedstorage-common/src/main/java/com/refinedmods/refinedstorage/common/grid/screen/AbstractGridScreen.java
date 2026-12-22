@@ -98,6 +98,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     private final boolean tenthAnniversaryRibbonVisible = shouldDisplayTenthAnniversaryRibbon();
     private final Inventory playerInventory;
 
+    private final TextMarquee scrollingCraftText = createCraftTextMarquee();
+    private final TextMarquee craftText = createCraftTextMarquee();
+
     protected AbstractGridScreen(final T menu,
                                  final Inventory playerInventory,
                                  final Component title,
@@ -107,7 +110,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             60,
             16777045,
             true,
-            false
+            TextMarquee.Style.NORMAL
         ) : new TextMarquee(title, 70));
         if (shouldDisplayTenthAnniversaryRibbon()) {
             this.titleLabelY -= 1;
@@ -249,7 +252,8 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                               final int topHeight,
                               final int rows,
                               final int mouseX,
-                              final int mouseY) {
+                              final int mouseY,
+                              final float partialTicks) {
         currentGridSlotIndex = -1;
         for (int row = 0; row < Math.max(totalRows, rows); ++row) {
             final int rowX = x + 7;
@@ -259,7 +263,10 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             if (isOutOfFrame) {
                 continue;
             }
-            renderRow(graphics, mouseX, mouseY, rowX, rowY, row);
+            renderRow(graphics, mouseX, mouseY, rowX, rowY, row, partialTicks);
+        }
+        if (currentGridSlotIndex == -1) {
+            scrollingCraftText.resetState();
         }
     }
 
@@ -268,10 +275,11 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                            final int mouseY,
                            final int rowX,
                            final int rowY,
-                           final int row) {
+                           final int row,
+                           final float partialTicks) {
         graphics.blitSprite(ROW_SPRITE, rowX, rowY, 162, ROW_SIZE);
         for (int column = 0; column < COLUMNS; ++column) {
-            renderCell(graphics, mouseX, mouseY, rowX, rowY, (row * COLUMNS) + column, column);
+            renderCell(graphics, mouseX, mouseY, rowX, rowY, (row * COLUMNS) + column, column, partialTicks);
         }
     }
 
@@ -281,14 +289,15 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                             final int rowX,
                             final int rowY,
                             final int idx,
-                            final int column) {
+                            final int column,
+                            final float partialTicks) {
         final ResourceRepository<GridResource> repository = getMenu().getRepository();
         final int slotX = rowX + 1 + (column * ROW_SIZE);
         final int slotY = rowY + 1;
         if (!getMenu().isActive()) {
             renderDisabledSlot(graphics, slotX, slotY);
         } else {
-            renderSlot(graphics, mouseX, mouseY, idx, repository, slotX, slotY);
+            renderSlot(graphics, mouseX, mouseY, idx, repository, slotX, slotY, partialTicks);
         }
     }
 
@@ -314,17 +323,19 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                             final int idx,
                             final ResourceRepository<GridResource> repository,
                             final int slotX,
-                            final int slotY) {
-        final boolean inBounds = mouseX >= slotX
+                            final int slotY,
+                            final float partialTicks) {
+        final boolean hovering = mouseX >= slotX
             && mouseY >= slotY
             && mouseX <= slotX + 16
             && mouseY <= slotY + 16;
+        final boolean interact = hovering && isOverStorageArea(mouseX, mouseY);
         GridResource resource = null;
         if (idx < repository.getViewList().size()) {
             resource = repository.getViewList().get(idx);
-            renderResourceWithAmount(graphics, slotX, slotY, resource);
+            renderResourceWithAmount(graphics, slotX, slotY, resource, partialTicks, interact);
         }
-        if (inBounds && isOverStorageArea(mouseX, mouseY)) {
+        if (interact) {
             AbstractContainerScreen.renderSlotHighlight(graphics, slotX, slotY, 0);
             if (resource != null) {
                 currentGridSlotIndex = idx;
@@ -342,10 +353,26 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         }
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which injects into this pre-2.0.10
+     *     signature. Not called by Refined Storage.
+     *     Must be declared before the overload below, as mixins without a descriptor target the first match.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
     private void renderResourceWithAmount(final GuiGraphics graphics,
                                           final int slotX,
                                           final int slotY,
                                           final GridResource resource) {
+        renderResourceWithAmount(graphics, slotX, slotY, resource, 0, false);
+    }
+
+    private void renderResourceWithAmount(final GuiGraphics graphics,
+                                          final int slotX,
+                                          final int slotY,
+                                          final GridResource resource,
+                                          final float partialTicks,
+                                          final boolean hovering) {
         if (resource.isAutocraftable(getMenu().getRepository())) {
             renderSlotBackground(
                 graphics,
@@ -364,7 +391,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             );
         }
         resource.render(graphics, slotX, slotY);
-        renderAmount(graphics, slotX, slotY, resource);
+        renderAmount(graphics, slotX, slotY, resource, partialTicks, hovering);
     }
 
     public static void renderSlotBackground(final GuiGraphics graphics,
@@ -382,18 +409,45 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         );
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which shadows this pre-2.0.10
+     *     signature. Not called by Refined Storage.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
     private void renderAmount(final GuiGraphics graphics,
                               final int slotX,
                               final int slotY,
                               final GridResource resource) {
+        renderAmount(graphics, slotX, slotY, resource, 0, false);
+    }
+
+    private void renderAmount(final GuiGraphics graphics,
+                              final int slotX,
+                              final int slotY,
+                              final GridResource resource,
+                              final float partialTicks,
+                              final boolean hovering) {
         final long amount = resource.getAmount(getMenu().getRepository());
-        final String text = getAmountText(resource, amount);
-        final int color = getAmountColor(resource, amount);
+        if (amount == 0 && resource.isAutocraftable(getMenu().getRepository())) {
+            final TextMarquee text = hovering ? scrollingCraftText : craftText;
+            text.updateStateAndRender(graphics, slotX, slotY, font, hovering, partialTicks);
+            return;
+        }
+        final int color = getAmountColor(amount);
         final boolean large = (minecraft != null && minecraft.isEnforceUnicode())
             || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
+        final String text = resource.getDisplayedAmount(getMenu().getRepository());
         ResourceSlotRendering.renderAmount(graphics, slotX, slotY, text, color, large);
     }
 
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which redirects the isAutocraftable
+     *     call in here. Not called by Refined Storage.
+     *     Must be declared before the overload below, as mixins without a descriptor target the first match.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
     private int getAmountColor(final GridResource resource, final long amount) {
         if (amount == 0) {
             if (resource.isAutocraftable(getMenu().getRepository())) {
@@ -404,6 +458,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         return 0xFFFFFF;
     }
 
+    private static int getAmountColor(final long amount) {
+        return amount == 0 ? 0xFFFF5555 : 0xFFFFFFFF;
+    }
+
+    /**
+     * @deprecated Only kept for compatibility with the Step Crafter addon, which injects into this method.
+     *     Not called by Refined Storage.
+     */
+    @Deprecated
+    @SuppressWarnings("unused")
     private String getAmountText(final GridResource resource, final long amount) {
         if (amount == 0 && resource.isAutocraftable(getMenu().getRepository())) {
             return I18n.get(createTranslationKey("gui", "grid.craft"));
@@ -750,5 +814,17 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         }
 
         return super.keyReleased(key, scanCode, modifiers);
+    }
+
+    private static TextMarquee createCraftTextMarquee() {
+        return new TextMarquee(
+            createTranslation("gui", "grid.craft"),
+            16,
+            0xFFFFFFFF,
+            true,
+            (Minecraft.getInstance().isEnforceUnicode() || Platform.INSTANCE.getConfig().getGrid().isLargeFont())
+                ? TextMarquee.Style.NORMAL_SLOT
+                : TextMarquee.Style.SMALL_SLOT
+        );
     }
 }

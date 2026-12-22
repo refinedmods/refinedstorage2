@@ -136,6 +136,39 @@ class PatternProviderNetworkNodeTest {
     }
 
     @Test
+    void shouldRegisterPatternsOnceWhenPatternsArePresentBeforeJoiningContainerAndActivating(
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        final PatternProviderNetworkNode loaded = new PatternProviderNetworkNode(0, 3);
+        loaded.setPattern(0, PATTERN_B);
+
+        // Act
+        autocrafting.onContainerAdded(() -> loaded);
+        loaded.setActive(true);
+
+        // Assert
+        assertThat(autocrafting.getOutputs()).containsExactly(B);
+        assertThat(autocrafting.getPatternsByOutput(B)).containsExactly(PATTERN_B);
+    }
+
+    @Test
+    void shouldRegisterPatternOnceWhenUpdatingPatternWhileInactiveAndActivating(
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        sut.setActive(false);
+        sut.setPattern(0, PATTERN_A);
+
+        // Act
+        sut.setActive(true);
+
+        // Assert
+        assertThat(autocrafting.getOutputs()).containsExactly(A);
+        assertThat(autocrafting.getPatternsByOutput(A)).containsExactly(PATTERN_A);
+    }
+
+    @Test
     void shouldNotStepTasksWithoutNetwork(
         @InjectNetworkStorageComponent final StorageNetworkComponent storage,
         @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting

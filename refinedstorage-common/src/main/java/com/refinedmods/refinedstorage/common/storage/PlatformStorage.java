@@ -13,6 +13,8 @@ import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiConsumer;
 
 class PlatformStorage extends AbstractProxyStorage implements SerializableStorage, TrackedStorage {
     private final StorageType type;
@@ -73,5 +75,12 @@ class PlatformStorage extends AbstractProxyStorage implements SerializableStorag
     public Optional<TrackedResource> findTrackedResourceByActorType(final ResourceKey resource,
                                                                     final Class<? extends Actor> actorType) {
         return trackingRepository.findTrackedResourceByActorType(resource, actorType);
+    }
+
+    @Override
+    public void collectTrackedResourcesByActorType(final Class<? extends Actor> actorType,
+                                                   final Set<ResourceKey> resources,
+                                                   final BiConsumer<ResourceKey, TrackedResource> consumer) {
+        trackingRepository.collectTrackedResourcesByActorType(actorType, resources, consumer);
     }
 }
