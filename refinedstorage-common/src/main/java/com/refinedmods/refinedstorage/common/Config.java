@@ -121,7 +121,9 @@ public interface Config {
 
         boolean isRememberSearchQuery();
 
-        boolean isPinsEnabled();
+        boolean isManualPinsEnabled();
+
+        boolean isAutomaticAutocraftingPinsEnabled();
 
         Optional<Identifier> getSynchronizer();
 

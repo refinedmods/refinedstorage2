@@ -84,7 +84,8 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     private static final PinManager PINS = new PinManager(
         FilePinRepository.create(),
         RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper(),
-        () -> Platform.INSTANCE.getConfig().getGrid().isPinsEnabled()
+        () -> Platform.INSTANCE.getConfig().getGrid().isManualPinsEnabled(),
+        () -> Platform.INSTANCE.getConfig().getGrid().isAutomaticAutocraftingPinsEnabled()
     );
 
     private static String lastSearchQuery = "";
@@ -328,8 +329,8 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         return PINS.getAll();
     }
 
-    public boolean isPinsEnabled() {
-        return PINS.isEnabled();
+    public boolean isManualPinsEnabled() {
+        return PINS.isManualPinsEnabled();
     }
 
     public boolean hasPins() {

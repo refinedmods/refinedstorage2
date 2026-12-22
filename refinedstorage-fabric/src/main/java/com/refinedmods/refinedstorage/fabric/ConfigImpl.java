@@ -400,7 +400,9 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
 
         private boolean rememberSearchQuery = false;
 
-        private boolean pins = true;
+        private boolean manualPins = true;
+
+        private boolean automaticAutocraftingPins = true;
 
         private String synchronizer = "";
 
@@ -433,8 +435,13 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
         }
 
         @Override
-        public boolean isPinsEnabled() {
-            return pins;
+        public boolean isManualPinsEnabled() {
+            return manualPins;
+        }
+
+        @Override
+        public boolean isAutomaticAutocraftingPinsEnabled() {
+            return automaticAutocraftingPins;
         }
 
         @Override

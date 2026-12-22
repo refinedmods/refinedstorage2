@@ -43,7 +43,8 @@ class PinManagerTest {
 
     private InMemoryPinRepository repository;
     private PinManager sut;
-    private boolean enabled;
+    private boolean manualPinsEnabled;
+    private boolean automaticAutocraftingPinsEnabled;
 
     private ItemResource dirt;
     private ItemResource stone;
@@ -56,8 +57,9 @@ class PinManagerTest {
     @BeforeEach
     void setUp() {
         repository = new InMemoryPinRepository();
-        enabled = true;
-        sut = new PinManager(repository, MAPPER, () -> enabled);
+        manualPinsEnabled = true;
+        automaticAutocraftingPinsEnabled = true;
+        sut = new PinManager(repository, MAPPER, () -> manualPinsEnabled, () -> automaticAutocraftingPinsEnabled);
         dirt = new ItemResource(Items.DIRT);
         stone = new ItemResource(Items.STONE);
         gold = new ItemResource(Items.GOLD_INGOT);
@@ -73,7 +75,7 @@ class PinManagerTest {
         repository.pins.add(manualPin(stoneResource));
 
         // Act
-        final PinManager pinManager = new PinManager(repository, MAPPER, () -> true);
+        final PinManager pinManager = new PinManager(repository, MAPPER, () -> true, () -> true);
 
         // Assert
         assertThat(pinManager.getAll()).containsExactly(
@@ -147,54 +149,76 @@ class PinManagerTest {
     }
 
     @Test
-    void shouldBeEnabled() {
+    void shouldHaveManualPinsEnabled() {
         // Act & Assert
-        assertThat(sut.isEnabled()).isTrue();
+        assertThat(sut.isManualPinsEnabled()).isTrue();
     }
 
     @Test
-    void shouldNotBeEnabledWhenDisabled() {
+    void shouldNotHaveManualPinsEnabledWhenDisabled() {
         // Arrange
-        enabled = false;
+        manualPinsEnabled = false;
 
         // Act & Assert
-        assertThat(sut.isEnabled()).isFalse();
+        assertThat(sut.isManualPinsEnabled()).isFalse();
     }
 
     @Test
-    void shouldNotAddManualPinWhenDisabled() {
+    void shouldNotAddManualPinWhenManualPinsDisabled() {
         // Arrange
-        enabled = false;
+        manualPinsEnabled = false;
 
         // Act
         sut.add(0, dirtResource);
 
         // Assert
-        enabled = true;
         assertThat(sut.getAll()).isEmpty();
         assertThat(repository.lastSaved).isNull();
     }
 
     @Test
-    void shouldHideExistingPinsWithoutRemovingThemWhenDisabled() {
+    void shouldKeepExistingPinsWhenManualPinsDisabled() {
         // Arrange
         sut.add(0, dirtResource);
-        repository.lastSaved = null;
 
         // Act
-        enabled = false;
+        manualPinsEnabled = false;
 
         // Assert
-        assertThat(sut.getAll()).isEmpty();
-        assertThat(repository.lastSaved).isNull();
-        enabled = true;
         assertThat(sut.getAll()).containsExactly(manualPin(dirtResource));
     }
 
     @Test
-    void shouldNotAddAutocraftingPinWhenDisabled() {
+    void shouldRemovePinWhenManualPinsDisabled() {
         // Arrange
-        enabled = false;
+        sut.add(0, dirtResource);
+        manualPinsEnabled = false;
+
+        // Act
+        final Pin removed = sut.remove(0);
+
+        // Assert
+        assertThat(removed).isEqualTo(manualPin(dirtResource));
+        assertThat(sut.getAll()).isEmpty();
+        assertThat(repository.lastSaved).isEmpty();
+    }
+
+    @Test
+    void shouldAddAutocraftingPinWhenManualPinsDisabled() {
+        // Arrange
+        manualPinsEnabled = false;
+
+        // Act
+        sut.addAutocraftingTask(dirt, TaskId.create());
+
+        // Assert
+        assertThat(sut.getAll()).containsExactly(autocraftingPin(dirtResource));
+    }
+
+    @Test
+    void shouldNotAddAutocraftingPinWhenAutomaticAutocraftingPinsDisabled() {
+        // Arrange
+        automaticAutocraftingPinsEnabled = false;
         final TaskId task = TaskId.create();
         final TaskId otherTask = TaskId.create();
 
@@ -203,10 +227,36 @@ class PinManagerTest {
         sut.addAutocraftingTask(stone, otherTask);
 
         // Assert
-        enabled = true;
         assertThat(sut.getAll()).isEmpty();
         assertThat(sut.getAutocraftingTasks(dirt)).containsExactly(task);
         assertThat(sut.getAutocraftingTasks(stone)).containsExactly(otherTask);
+    }
+
+    @Test
+    void shouldAddManualPinWhenAutomaticAutocraftingPinsDisabled() {
+        // Arrange
+        automaticAutocraftingPinsEnabled = false;
+
+        // Act
+        sut.add(0, dirtResource);
+
+        // Assert
+        assertThat(sut.getAll()).containsExactly(manualPin(dirtResource));
+    }
+
+    @Test
+    void shouldTrackAutocraftingTasksOfManualPinWhenAutomaticAutocraftingPinsDisabled() {
+        // Arrange
+        automaticAutocraftingPinsEnabled = false;
+        sut.add(0, dirtResource);
+        final TaskId task = TaskId.create();
+
+        // Act
+        sut.addAutocraftingTask(dirt, task);
+
+        // Assert
+        assertThat(sut.getAll()).containsExactly(manualPin(dirtResource));
+        assertThat(sut.getAutocraftingTasks(dirt)).containsExactly(task);
     }
 
     @Test

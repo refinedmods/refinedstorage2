@@ -23,23 +23,26 @@ public class PinManager {
     private final List<Pin> pinsView = Collections.unmodifiableList(pins);
     private final Map<ResourceKey, Set<TaskId>> currentlyAutocrafting = new HashMap<>();
     private final Set<ResourceKey> resourcesToPurge = new HashSet<>();
-    private final BooleanSupplier enabled;
+    private final BooleanSupplier manualPinsEnabled;
+    private final BooleanSupplier automaticAutocraftingPinsEnabled;
 
     public PinManager(final PinRepository repository,
                       final ResourceRepositoryMapper<GridResource> mapper,
-                      final BooleanSupplier enabled) {
+                      final BooleanSupplier manualPinsEnabled,
+                      final BooleanSupplier automaticAutocraftingPinsEnabled) {
         this.repository = repository;
         pins.addAll(repository.loadAll());
         this.mapper = mapper;
-        this.enabled = enabled;
+        this.manualPinsEnabled = manualPinsEnabled;
+        this.automaticAutocraftingPinsEnabled = automaticAutocraftingPinsEnabled;
     }
 
-    public boolean isEnabled() {
-        return enabled.getAsBoolean();
+    public boolean isManualPinsEnabled() {
+        return manualPinsEnabled.getAsBoolean();
     }
 
     public void add(final int index, final GridResource gridResource) {
-        if (!isEnabled() || contains(gridResource)) {
+        if (!isManualPinsEnabled() || contains(gridResource)) {
             return;
         }
         pins.add(index, new Pin(gridResource, true));
@@ -73,7 +76,7 @@ public class PinManager {
     }
 
     private void tryAddAutocraftingPin(final ResourceKey resource) {
-        if (!isEnabled() || contains(resource)) {
+        if (!automaticAutocraftingPinsEnabled.getAsBoolean() || contains(resource)) {
             return;
         }
         final GridResource gridResource = mapper.apply(resource);
@@ -87,9 +90,6 @@ public class PinManager {
     }
 
     public List<Pin> getAll() {
-        if (!isEnabled()) {
-            return Collections.emptyList();
-        }
         return pinsView;
     }
 

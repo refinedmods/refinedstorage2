@@ -15,7 +15,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Wireless Network Monitor and Creative Wireless Network Monitor.
 -   API for addons to add their own pages to the Network Monitor.
 -   Recipes that use Quartz Enriched Iron or Quartz Enriched Copper now also accept those ingots from other mods.
--   A `pins` config option for the Grid. Turn it off to hide the pins and stop resources from being pinned, including the automatic pins for autocrafting tasks. Your pins come back when you turn it on again.
+-   A `manualPins` config option for the Grid. Turn it off to stop resources from being pinned by dragging them. You can still unpin existing pins.
+-   An `automaticAutocraftingPins` config option for the Grid. Turn it off to stop autocrafting tasks from being pinned automatically.
 
 ### Fixed
 
