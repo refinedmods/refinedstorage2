@@ -82,3 +82,4 @@ missing again. Match on the commit hash.
 | `7bf9fe572` | fix: ability to drag when already holding an item | – | – | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `26d942d2a` | feat: store grid pins | GH-1203 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `e2ea76bb1` | feat: grid pinning | GH-1203 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
+| `86205d29a` | feat: config option to turn grid pins off | GH-1395 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
