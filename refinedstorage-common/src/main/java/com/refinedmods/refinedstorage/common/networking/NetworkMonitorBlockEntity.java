@@ -8,6 +8,8 @@ import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeEx
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -18,8 +20,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<MonitorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<NetworkMonitorData> {
-    private final NodeNetworkMonitor networkMonitor;
+    implements NetworkNodeExtendedMenuProvider<NetworkMonitorData>, NetworkMonitor {
+    private final NetworkMonitorDeviceMapper deviceMapper;
 
     public NetworkMonitorBlockEntity(final BlockPos pos, final BlockState state) {
         super(
@@ -31,7 +33,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
                 Platform.INSTANCE.getConfig().getNetworkMonitor().getEnergyUsage()
             )
         );
-        this.networkMonitor = new NodeNetworkMonitor(mainNetworkNode);
+        this.deviceMapper = new NetworkMonitorDeviceMapper(mainNetworkNode.getState());
     }
 
     @Override
@@ -41,11 +43,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     @Override
     public NetworkMonitorData getMenuData() {
-        return new NetworkMonitorData(
-            networkMonitor.isActive(),
-            networkMonitor.getNetworkStatistics(),
-            networkMonitor.getDeviceGroups()
-        );
+        return new NetworkMonitorData(isActive(), getNetworkStatistics(), getDeviceGroups());
     }
 
     @Override
@@ -55,6 +53,31 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
-        return new NetworkMonitorContainerMenu(syncId, player, this, networkMonitor);
+        return new NetworkMonitorContainerMenu(syncId, player, this);
+    }
+
+    @Override
+    public boolean isActive() {
+        return mainNetworkNode.isActive();
+    }
+
+    @Override
+    public List<NetworkMonitorDeviceGroup> getDeviceGroups() {
+        return deviceMapper.getDeviceGroups();
+    }
+
+    @Override
+    public NetworkMonitorNetworkStatistics getNetworkStatistics() {
+        return NetworkMonitorNetworkStatistics.of(mainNetworkNode.getState());
+    }
+
+    @Override
+    public NetworkMonitorSession open(final NetworkMonitorSessionListener listener) {
+        return NetworkMonitorSession.open(mainNetworkNode.getState(), deviceMapper, listener);
+    }
+
+    @Override
+    public void close(final NetworkMonitorSession session) {
+        session.close();
     }
 }

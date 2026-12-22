@@ -64,9 +64,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
 
     NetworkMonitorContainerMenu(final int syncId,
                                 final Player player,
-                                final NetworkMonitorBlockEntity blockEntity,
-                                final NetworkMonitor networkMonitor) {
-        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, networkMonitor,
+                                final NetworkMonitorBlockEntity blockEntity) {
+        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, blockEntity,
             p -> Container.stillValidBlockEntity(blockEntity, p));
         registerProperty(new ServerProperty<>(
             PropertyTypes.REDSTONE_MODE,
@@ -111,8 +110,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     @Override
     public void removed(final Player playerEntity) {
         super.removed(playerEntity);
-        if (session != null) {
-            session.close();
+        if (networkMonitor != null && session != null) {
+            networkMonitor.close(session);
             session = null;
         }
     }
