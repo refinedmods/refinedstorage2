@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.network.test;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.controller.ControllerNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.detector.DetectorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.exporter.ExporterNetworkNode;
@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.Exte
 import com.refinedmods.refinedstorage.api.network.impl.node.grid.GridNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.importer.ImporterNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayInputNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.relay.RelayOutputNetworkNode;
@@ -30,7 +31,7 @@ class NetworkNodeFactoryTest {
     @AddNetworkNode
     ImporterNetworkNode importer;
     @AddNetworkNode
-    SimpleNetworkNode simple;
+    ConfigurableEnergyNetworkNode simple;
     @AddNetworkNode
     StorageNetworkNode storage;
     @AddNetworkNode
@@ -47,6 +48,8 @@ class NetworkNodeFactoryTest {
     StorageTransferNetworkNode storageTransfer;
     @AddNetworkNode
     PatternProviderNetworkNode patternProvider;
+    @AddNetworkNode
+    MonitorNetworkNode monitor;
 
     @Test
     void testInitialization() {

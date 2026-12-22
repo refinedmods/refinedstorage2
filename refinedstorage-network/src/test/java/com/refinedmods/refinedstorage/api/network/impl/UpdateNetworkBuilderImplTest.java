@@ -66,9 +66,9 @@ class UpdateNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer container1 = createContainerWithNetwork();
         final NetworkNodeContainer container2 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
         final NetworkNodeContainer container3 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
 
         final Network originalNetwork = container1.getNode().getNetwork();
 
@@ -127,11 +127,11 @@ class UpdateNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer container1 = createContainerWithNetwork();
         final NetworkNodeContainer container2 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
         final NetworkNodeContainer container3 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
         final NetworkNodeContainer container4 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
 
         final Network originalNetwork = container1.getNode().getNetwork();
 
@@ -192,9 +192,9 @@ class UpdateNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
         final NetworkNodeContainer container1 = createContainerWithNetwork();
         final NetworkNodeContainer container2 = createContainerWithNetwork();
         final NetworkNodeContainer container3 =
-            createContainerWithNetwork(container -> container2.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container2.getNode().getNetwork());
         final NetworkNodeContainer container4 =
-            createContainerWithNetwork(container -> container2.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container2.getNode().getNetwork());
 
         final NetworkNodeContainer unrelatedContainer = createContainerWithNetwork();
 
@@ -261,11 +261,11 @@ class UpdateNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
         final NetworkNodeContainer container1 = createContainerWithNetwork();
         final NetworkNodeContainer container2 =
-            createContainerWithNetwork(container -> container1.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container1.getNode().getNetwork());
 
         final NetworkNodeContainer container3 = createContainerWithNetwork();
         final NetworkNodeContainer container4 =
-            createContainerWithNetwork(container -> container3.getNode().getNetwork());
+            createContainerWithNetwork(_ -> container3.getNode().getNetwork());
 
         final Network originalNetworkContainer1 = container1.getNode().getNetwork();
         final Network originalNetworkContainer3 = container3.getNode().getNetwork();

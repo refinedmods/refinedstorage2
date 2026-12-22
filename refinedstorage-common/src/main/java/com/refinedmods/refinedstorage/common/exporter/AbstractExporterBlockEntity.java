@@ -1,14 +1,17 @@
 package com.refinedmods.refinedstorage.common.exporter;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.exporter.ExporterNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.exporter.ExporterTransferStrategy;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.exporter.ExporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractCableLikeBlockEntity;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
@@ -17,6 +20,7 @@ import com.refinedmods.refinedstorage.common.support.SchedulingModeType;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.exportingindicator.ExportingIndicator;
 import com.refinedmods.refinedstorage.common.support.exportingindicator.ExportingIndicators;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
@@ -46,7 +50,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public abstract class AbstractExporterBlockEntity extends AbstractCableLikeBlockEntity<ExporterNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ExporterData> {
+    implements NetworkNodeExtendedMenuProvider<ExporterData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractExporterBlockEntity.class);
     private static final String TAG_UPGRADES = "upgr";
 
@@ -59,9 +63,12 @@ public abstract class AbstractExporterBlockEntity extends AbstractCableLikeBlock
             BlockEntities.INSTANCE.getExporter(),
             pos,
             state,
-            new ExporterNetworkNode(Platform.INSTANCE.getConfig().getExporter().getEnergyUsage())
+            new ExporterNetworkNode(
+                PlatformNetworkNodeTypes.EXPORTER,
+                Platform.INSTANCE.getConfig().getExporter().getEnergyUsage()
+            )
         );
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.EXPORTER, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.EXPORTER, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getExporter().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             if (level instanceof ServerLevel serverLevel) {
@@ -199,6 +206,15 @@ public abstract class AbstractExporterBlockEntity extends AbstractCableLikeBlock
             case AUTOCRAFTING_MISSING_RESOURCES -> ExportingIndicator.AUTOCRAFTING_MISSING_RESOURCES;
             case null, default -> ExportingIndicator.NONE;
         };
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .filters(null, filter)
+            .schedulingMode(schedulingModeContainer.getType())
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

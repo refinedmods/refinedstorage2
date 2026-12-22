@@ -101,7 +101,7 @@ class RelayOutputPatternProvider implements PatternProvider, PatternListener, Ta
         return delegate != null;
     }
 
-    private Set<Pattern> getPatterns() {
+    Set<Pattern> getPatterns() {
         if (delegate == null) {
             return Collections.emptySet();
         }

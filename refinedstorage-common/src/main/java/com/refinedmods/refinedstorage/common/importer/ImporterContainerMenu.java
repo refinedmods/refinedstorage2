@@ -36,7 +36,7 @@ public class ImporterContainerMenu extends AbstractSimpleFilterContainerMenu<Abs
             UpgradeDestinations.IMPORTER,
             FILTER_HELP
         );
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     ImporterContainerMenu(final int syncId,

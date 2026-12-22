@@ -10,6 +10,8 @@ import com.refinedmods.refinedstorage.api.network.security.SecurityNetworkCompon
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApiProxy;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.security.PlatformSecurityNetworkComponent;
 import com.refinedmods.refinedstorage.common.api.upgrade.AbstractUpgradeItem;
 import com.refinedmods.refinedstorage.common.autocrafting.CraftingPatternState;
@@ -50,6 +52,7 @@ import com.refinedmods.refinedstorage.common.content.BlockEntityTypeFactory;
 import com.refinedmods.refinedstorage.common.content.BlockProperties;
 import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.ContentIds;
+import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.content.ExtendedMenuTypeFactory;
 import com.refinedmods.refinedstorage.common.content.Items;
@@ -85,6 +88,9 @@ import com.refinedmods.refinedstorage.common.misc.WrenchItem;
 import com.refinedmods.refinedstorage.common.networking.BaseWirelessTransmitterRangeModifier;
 import com.refinedmods.refinedstorage.common.networking.CreativeRangeUpgradeWirelessTransmitterRangeModifier;
 import com.refinedmods.refinedstorage.common.networking.NetworkCardItem;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorBlockEntity;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorData;
 import com.refinedmods.refinedstorage.common.networking.NetworkReceiverBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterContainerMenu;
@@ -92,6 +98,7 @@ import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
 import com.refinedmods.refinedstorage.common.networking.RangeUpgradeWirelessTransmitterRangeModifier;
 import com.refinedmods.refinedstorage.common.networking.RelayBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.RelayContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterData;
@@ -139,6 +146,7 @@ import com.refinedmods.refinedstorage.common.support.SimpleItem;
 import com.refinedmods.refinedstorage.common.support.SimpleStoneBlock;
 import com.refinedmods.refinedstorage.common.support.containermenu.SingleAmountData;
 import com.refinedmods.refinedstorage.common.support.energy.EnergyLootItemFunction;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.network.component.PlatformStorageNetworkComponent;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResourceContainerInsertStrategy;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResourceFactory;
@@ -234,11 +242,11 @@ public abstract class AbstractModInitializer {
     }
 
     private void registerConstructorStrategyFactories() {
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceBlockConstructorStrategy(level, pos, direction)));
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceFireworksConstructorStrategy(level, pos, direction)));
-        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, upgradeState, dropItems) ->
+        RefinedStorageApi.INSTANCE.addConstructorStrategyFactory((level, pos, direction, _, _) ->
             Optional.of(new PlaceFluidConstructorStrategy(level, pos, direction)));
         RefinedStorageApi.INSTANCE.addConstructorStrategyFactory(new ItemDropConstructorStrategyFactory());
     }
@@ -256,7 +264,7 @@ public abstract class AbstractModInitializer {
     private void registerNetworkComponents() {
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             EnergyNetworkComponent.class,
-            network -> new EnergyNetworkComponentImpl()
+            _ -> new EnergyNetworkComponentImpl()
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             GraphNetworkComponent.class,
@@ -264,17 +272,17 @@ public abstract class AbstractModInitializer {
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             StorageNetworkComponent.class,
-            network -> new PlatformStorageNetworkComponent()
+            _ -> new PlatformStorageNetworkComponent()
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             PlatformSecurityNetworkComponent.class,
-            network -> new PlatformSecurityNetworkComponentImpl(
+            _ -> new PlatformSecurityNetworkComponentImpl(
                 RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy()
             )
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             SecurityNetworkComponent.class,
-            network -> new SecurityNetworkComponentImpl(RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy())
+            _ -> new SecurityNetworkComponentImpl(RefinedStorageApi.INSTANCE.createDefaultSecurityPolicy())
         );
         RefinedStorageApi.INSTANCE.getNetworkComponentMapFactory().addFactory(
             AutocraftingNetworkComponent.class,
@@ -359,6 +367,7 @@ public abstract class AbstractModInitializer {
         Blocks.INSTANCE.getAutocrafter().registerBlocks(callback);
         Blocks.INSTANCE.getAutocrafterManager().registerBlocks(callback);
         Blocks.INSTANCE.getAutocraftingMonitor().registerBlocks(callback);
+        Blocks.INSTANCE.getNetworkMonitor().registerBlocks(callback);
     }
 
     protected final void registerItems(final RegistryCallback<Item> callback) {
@@ -376,14 +385,15 @@ public abstract class AbstractModInitializer {
         Blocks.INSTANCE.getConstructor().registerItems(callback, Items.INSTANCE::addConstructor);
         Blocks.INSTANCE.getDestructor().registerItems(callback, Items.INSTANCE::addDestructor);
         Blocks.INSTANCE.getWirelessTransmitter().registerItems(callback, Items.INSTANCE::addWirelessTransmitter);
-        Blocks.INSTANCE.getNetworkReceiver().registerItems(callback, Items.INSTANCE::addNetworkReceiver);
-        Blocks.INSTANCE.getNetworkTransmitter().registerItems(callback, Items.INSTANCE::addNetworkTransmitter);
-        Blocks.INSTANCE.getSecurityManager().registerItems(callback, Items.INSTANCE::addSecurityManager);
+        Blocks.INSTANCE.getNetworkReceiver().registerItems(callback);
+        Blocks.INSTANCE.getNetworkTransmitter().registerItems(callback);
+        Blocks.INSTANCE.getSecurityManager().registerItems(callback);
         Blocks.INSTANCE.getRelay().registerItems(callback, Items.INSTANCE::addRelay);
         Blocks.INSTANCE.getDiskInterface().registerItems(callback, Items.INSTANCE::addDiskInterface);
         Blocks.INSTANCE.getAutocrafter().registerItems(callback, Items.INSTANCE::addAutocrafter);
-        Blocks.INSTANCE.getAutocrafterManager().registerItems(callback, Items.INSTANCE::addAutocrafterManager);
-        Blocks.INSTANCE.getAutocraftingMonitor().registerItems(callback, Items.INSTANCE::addAutocraftingMonitor);
+        Blocks.INSTANCE.getAutocrafterManager().registerItems(callback);
+        Blocks.INSTANCE.getAutocraftingMonitor().registerItems(callback);
+        Blocks.INSTANCE.getNetworkMonitor().registerItems(callback);
         registerStorageItems(callback);
         registerUpgrades(callback);
     }
@@ -717,6 +727,11 @@ public abstract class AbstractModInitializer {
             () -> typeFactory.create(AutocraftingMonitorBlockEntity::new,
                 Blocks.INSTANCE.getAutocraftingMonitor().toArray())
         ));
+        BlockEntities.INSTANCE.setNetworkMonitor(callback.register(
+            ContentIds.NETWORK_MONITOR,
+            () -> typeFactory.create(NetworkMonitorBlockEntity::new,
+                Blocks.INSTANCE.getNetworkMonitor().toArray())
+        ));
     }
 
     protected final void registerMenus(final RegistryCallback<MenuType<?>> callback,
@@ -808,7 +823,7 @@ public abstract class AbstractModInitializer {
         Menus.INSTANCE.setAutocraftingStorageMonitor(callback.register(
             createIdentifier("autocrafting_storage_monitor"),
             () -> extendedMenuTypeFactory.create(
-                (syncId, playerInventory, data) -> new AutocraftingStorageMonitorContainerMenu(syncId, data),
+                (syncId, _, data) -> new AutocraftingStorageMonitorContainerMenu(syncId, data),
                 ResourceCodecs.STREAM_CODEC
             )
         ));
@@ -868,6 +883,18 @@ public abstract class AbstractModInitializer {
             ContentIds.WIRELESS_AUTOCRAFTING_MONITOR,
             () -> extendedMenuTypeFactory.create(WirelessAutocraftingMonitorContainerMenu::new,
                 AutocraftingMonitorData.STREAM_CODEC)
+        ));
+        Menus.INSTANCE.setNetworkMonitor(callback.register(
+            ContentIds.NETWORK_MONITOR,
+            () -> extendedMenuTypeFactory.create((syncId, _, data) -> new NetworkMonitorContainerMenu(syncId, data),
+                NetworkMonitorData.STREAM_CODEC)
+        ));
+        Menus.INSTANCE.setWirelessNetworkMonitor(callback.register(
+            ContentIds.WIRELESS_NETWORK_MONITOR,
+            () -> extendedMenuTypeFactory.create(
+                (syncId, _, data) -> new WirelessNetworkMonitorContainerMenu(syncId, data),
+                NetworkMonitorData.STREAM_CODEC
+            )
         ));
     }
 
@@ -1000,6 +1027,84 @@ public abstract class AbstractModInitializer {
             createIdentifier("inventory"),
             InventoryPlayerSlotReference.STREAM_CODEC
         );
+    }
+
+    protected final void registerNetworkMonitorDeviceTypes() {
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.STORAGE_BLOCK,
+            new NetworkMonitorDeviceType(ContentIds.STORAGE_BLOCK, ContentNames.STORAGE_BLOCK),
+            NetworkMonitorDeviceCategory.STORAGE);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.DISK_DRIVE,
+            new NetworkMonitorDeviceType(ContentIds.DISK_DRIVE, ContentNames.DISK_DRIVE),
+            NetworkMonitorDeviceCategory.STORAGE);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.DISK_INTERFACE,
+            new NetworkMonitorDeviceType(ContentIds.DISK_INTERFACE, ContentNames.DISK_INTERFACE),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.AUTOCRAFTER_MANAGER,
+            new NetworkMonitorDeviceType(ContentIds.AUTOCRAFTER_MANAGER, ContentNames.AUTOCRAFTER_MANAGER),
+            NetworkMonitorDeviceCategory.AUTOCRAFTING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.WIRELESS_TRANSMITTER,
+            new NetworkMonitorDeviceType(ContentIds.WIRELESS_TRANSMITTER, ContentNames.WIRELESS_TRANSMITTER),
+            NetworkMonitorDeviceCategory.WIRELESS);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.NETWORK_RECEIVER,
+            new NetworkMonitorDeviceType(ContentIds.NETWORK_RECEIVER, ContentNames.NETWORK_RECEIVER),
+            NetworkMonitorDeviceCategory.WIRELESS);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.NETWORK_TRANSMITTER,
+            new NetworkMonitorDeviceType(ContentIds.NETWORK_TRANSMITTER, ContentNames.NETWORK_TRANSMITTER),
+            NetworkMonitorDeviceCategory.WIRELESS);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.CABLE,
+            new NetworkMonitorDeviceType(ContentIds.CABLE, ContentNames.CABLE),
+            NetworkMonitorDeviceCategory.NETWORKING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.DESTRUCTOR,
+            new NetworkMonitorDeviceType(ContentIds.DESTRUCTOR, ContentNames.DESTRUCTOR),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.CONSTRUCTOR,
+            new NetworkMonitorDeviceType(ContentIds.CONSTRUCTOR, ContentNames.CONSTRUCTOR),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.AUTOCRAFTING_MONITOR,
+            new NetworkMonitorDeviceType(ContentIds.AUTOCRAFTING_MONITOR, ContentNames.AUTOCRAFTING_MONITOR),
+            NetworkMonitorDeviceCategory.AUTOCRAFTING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.STORAGE_MONITOR,
+            new NetworkMonitorDeviceType(ContentIds.STORAGE_MONITOR, ContentNames.STORAGE_MONITOR),
+            NetworkMonitorDeviceCategory.MONITORING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.IMPORTER,
+            new NetworkMonitorDeviceType(ContentIds.IMPORTER, ContentNames.IMPORTER),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.EXPORTER,
+            new NetworkMonitorDeviceType(ContentIds.EXPORTER, ContentNames.EXPORTER),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.EXTERNAL_STORAGE,
+            new NetworkMonitorDeviceType(ContentIds.EXTERNAL_STORAGE, ContentNames.EXTERNAL_STORAGE),
+            NetworkMonitorDeviceCategory.STORAGE);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.DETECTOR,
+            new NetworkMonitorDeviceType(ContentIds.DETECTOR, ContentNames.DETECTOR),
+            NetworkMonitorDeviceCategory.MONITORING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.SECURITY_MANAGER,
+            new NetworkMonitorDeviceType(ContentIds.SECURITY_MANAGER, ContentNames.SECURITY_MANAGER),
+            NetworkMonitorDeviceCategory.SECURITY);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.AUTOCRAFTER,
+            new NetworkMonitorDeviceType(ContentIds.AUTOCRAFTER, ContentNames.AUTOCRAFTER),
+            NetworkMonitorDeviceCategory.AUTOCRAFTING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.INTERFACE,
+            new NetworkMonitorDeviceType(ContentIds.INTERFACE, ContentNames.INTERFACE),
+            NetworkMonitorDeviceCategory.INPUT_AND_OUTPUT);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.CONTROLLER,
+            new NetworkMonitorDeviceType(ContentIds.CONTROLLER, ContentNames.CONTROLLER),
+            NetworkMonitorDeviceCategory.NETWORKING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.GRID,
+            new NetworkMonitorDeviceType(ContentIds.GRID, ContentNames.GRID),
+            NetworkMonitorDeviceCategory.OTHER);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.CRAFTING_GRID,
+            new NetworkMonitorDeviceType(ContentIds.CRAFTING_GRID, ContentNames.CRAFTING_GRID),
+            NetworkMonitorDeviceCategory.OTHER);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.PATTERN_GRID,
+            new NetworkMonitorDeviceType(ContentIds.PATTERN_GRID, ContentNames.PATTERN_GRID),
+            NetworkMonitorDeviceCategory.AUTOCRAFTING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.RELAY,
+            new NetworkMonitorDeviceType(ContentIds.RELAY, ContentNames.RELAY),
+            NetworkMonitorDeviceCategory.NETWORKING);
+        RefinedStorageApi.INSTANCE.registerNetworkMonitorDeviceType(PlatformNetworkNodeTypes.NETWORK_MONITOR,
+            new NetworkMonitorDeviceType(ContentIds.NETWORK_MONITOR, ContentNames.NETWORK_MONITOR),
+            NetworkMonitorDeviceCategory.MONITORING);
     }
 
     protected static boolean allowComponentsUpdateAnimation(final ItemStack oldStack, final ItemStack newStack) {

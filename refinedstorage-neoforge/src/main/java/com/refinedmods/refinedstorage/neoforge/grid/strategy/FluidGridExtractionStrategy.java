@@ -79,7 +79,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
             if (dest == null) {
                 return;
             }
-            gridOperations.extract(fluidResource, mode, (resource2, amount, action, source) -> {
+            gridOperations.extract(fluidResource, mode, (resource2, amount, action, _) -> {
                 if (!(resource2 instanceof FluidResource fluidResource2)) {
                     return 0;
                 }
@@ -104,7 +104,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
     }
 
     private ItemStack extractContainerFromCursor(final Transaction tx) {
-        final var result = ResourceHandlerUtil.extractFirst(playerCursor, r -> true, 1, tx);
+        final var result = ResourceHandlerUtil.extractFirst(playerCursor, _ -> true, 1, tx);
         if (result == null || result.isEmpty()) {
             return ItemStack.EMPTY;
         }
@@ -153,7 +153,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
             if (dest == null) {
                 return;
             }
-            gridOperations.extract(fluidResource, mode, (resource, amount, action, source) -> {
+            gridOperations.extract(fluidResource, mode, (resource, amount, action, _) -> {
                 if (!(resource instanceof FluidResource fluidResource2)) {
                     return 0;
                 }
@@ -190,7 +190,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
 
     private boolean isFluidContainerOnCursor() {
         final net.neoforged.neoforge.transfer.item.ItemResource platformResource =
-            ResourceHandlerUtil.findExtractableResource(playerCursor, r -> true, null);
+            ResourceHandlerUtil.findExtractableResource(playerCursor, _ -> true, null);
         if (platformResource == null) {
             return false;
         }

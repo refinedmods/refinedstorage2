@@ -16,7 +16,7 @@ public final class PatternTooltipCache {
         if (CACHE.size() > 1000) {
             CACHE.clear();
         }
-        return CACHE.computeIfAbsent(key.id(), id -> new CraftingPatternClientTooltipComponent(
+        return CACHE.computeIfAbsent(key.id(), _ -> new CraftingPatternClientTooltipComponent(
             key.width(),
             key.height(),
             key.pattern()
@@ -27,14 +27,14 @@ public final class PatternTooltipCache {
         if (CACHE.size() > 1000) {
             CACHE.clear();
         }
-        return CACHE.computeIfAbsent(key.id(), id -> new ProcessingPatternClientTooltipComponent(key.state()));
+        return CACHE.computeIfAbsent(key.id(), _ -> new ProcessingPatternClientTooltipComponent(key.state()));
     }
 
     public static ClientTooltipComponent getComponent(final PatternItem.StonecutterPatternTooltipComponent key) {
         if (CACHE.size() > 1000) {
             CACHE.clear();
         }
-        return CACHE.computeIfAbsent(key.id(), id -> new StonecutterPatternClientTooltipComponent(
+        return CACHE.computeIfAbsent(key.id(), _ -> new StonecutterPatternClientTooltipComponent(
             key.pattern()
         ));
     }
@@ -43,7 +43,7 @@ public final class PatternTooltipCache {
         if (CACHE.size() > 1000) {
             CACHE.clear();
         }
-        return CACHE.computeIfAbsent(key.id(), id -> new SmithingTablePatternClientTooltipComponent(
+        return CACHE.computeIfAbsent(key.id(), _ -> new SmithingTablePatternClientTooltipComponent(
             key.pattern()
         ));
     }

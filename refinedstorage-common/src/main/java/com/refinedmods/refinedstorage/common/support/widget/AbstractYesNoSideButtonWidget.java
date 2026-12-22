@@ -32,7 +32,7 @@ public abstract class AbstractYesNoSideButtonWidget extends AbstractSideButtonWi
     }
 
     private static OnPress createPressAction(final ClientProperty<Boolean> property) {
-        return btn -> property.setValue(!property.getValue());
+        return _ -> property.setValue(!property.getValue());
     }
 
     @Override

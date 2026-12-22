@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 refinedSitesVersion="0.6.4"
 
 rm -rf output 2>/dev/null
@@ -10,5 +12,3 @@ if [ ! -f "refinedsites-$refinedSitesVersion-all.jar" ]; then
 fi
 
 java -jar "refinedsites-$refinedSitesVersion-all.jar" . playbook.json
-
-xdg-open "output/refined-storage/index.html" 2>/dev/null || open "output/refined-storage/index.html"

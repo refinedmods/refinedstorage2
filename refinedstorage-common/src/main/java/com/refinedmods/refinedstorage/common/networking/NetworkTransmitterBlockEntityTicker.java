@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.support.network.NetworkNodeBlockEntityTicker;
 
@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class NetworkTransmitterBlockEntityTicker
-    extends NetworkNodeBlockEntityTicker<SimpleNetworkNode, NetworkTransmitterBlockEntity> {
+    extends NetworkNodeBlockEntityTicker<ConfigurableEnergyNetworkNode, NetworkTransmitterBlockEntity> {
     NetworkTransmitterBlockEntityTicker() {
         super(BlockEntities.INSTANCE::getNetworkTransmitter);
     }

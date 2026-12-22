@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.common.content;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -30,11 +31,18 @@ public final class Tags {
     public static final TagKey<Item> AUTOCRAFTERS = createTag("autocrafters");
     public static final TagKey<Item> AUTOCRAFTER_MANAGERS = createTag("autocrafter_managers");
     public static final TagKey<Item> AUTOCRAFTING_MONITORS = createTag("autocrafting_monitors");
+    public static final TagKey<Item> NETWORK_MONITORS = createTag("network_monitors");
+    public static final TagKey<Item> QUARTZ_ENRICHED_IRON_INGOTS = createCommonTag("ingots/quartz_enriched_iron");
+    public static final TagKey<Item> QUARTZ_ENRICHED_COPPER_INGOTS = createCommonTag("ingots/quartz_enriched_copper");
 
     private Tags() {
     }
 
     private static TagKey<Item> createTag(final String id) {
         return TagKey.create(Registries.ITEM, createIdentifier(id));
+    }
+
+    private static TagKey<Item> createCommonTag(final String id) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", id));
     }
 }

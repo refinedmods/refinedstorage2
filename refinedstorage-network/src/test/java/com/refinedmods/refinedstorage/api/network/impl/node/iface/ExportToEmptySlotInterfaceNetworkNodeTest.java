@@ -31,7 +31,7 @@ class ExportToEmptySlotInterfaceNetworkNodeTest {
     void setUp() {
         exportState = new InterfaceExportStateImpl(3);
         sut.setExportState(exportState);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
         sut.setEnergyUsage(5);
     }
 
@@ -66,7 +66,7 @@ class ExportToEmptySlotInterfaceNetworkNodeTest {
 
         exportState.setRequestedResource(1, A, 10);
 
-        sut.setTransferQuotaProvider(resource -> 10);
+        sut.setTransferQuotaProvider(_ -> 10);
 
         // Act
         sut.doWork();

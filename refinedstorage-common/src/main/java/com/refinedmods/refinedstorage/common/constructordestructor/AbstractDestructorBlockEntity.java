@@ -1,12 +1,15 @@
 package com.refinedmods.refinedstorage.common.constructordestructor;
 
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.DestructorStrategy;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractCableLikeBlockEntity;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterModeSettings;
@@ -38,7 +41,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlockEntity<DestructorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData> {
+    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_FILTER_MODE = "fim";
     private static final String TAG_PICKUP_ITEMS = "pi";
     private static final String TAG_UPGRADES = "upgr";
@@ -60,7 +63,7 @@ public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlo
             this::setChanged,
             this::setFilters
         );
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DESTRUCTOR, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DESTRUCTOR, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             if (level instanceof ServerLevel serverLevel) {
@@ -140,6 +143,15 @@ public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlo
         if (level != null) {
             Containers.dropContents(level, pos, upgradeContainer.getDrops());
         }
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .filters(mainNetworkNode.getFilterMode(), filterWithFuzzyMode)
+            .property("destructor.pickup_items", pickupItems)
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

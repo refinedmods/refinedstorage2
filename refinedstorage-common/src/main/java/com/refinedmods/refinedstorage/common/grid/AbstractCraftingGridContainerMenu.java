@@ -140,7 +140,7 @@ public abstract class AbstractCraftingGridContainerMenu extends AbstractGridCont
     public void filterBasedOnCraftingMatrixItems() {
         final Set<ItemResource> craftingMatrixItems = getCraftingMatrixItems();
         filterBeforeFilteringBasedOnCraftingMatrixItems = getRepository().setFilterAndSort(
-            (view, resource) -> resource instanceof ItemGridResource itemResource
+            (_, resource) -> resource instanceof ItemGridResource itemResource
                 && craftingMatrixItems.contains(itemResource.getItemResource())
         );
     }

@@ -20,7 +20,7 @@ public class AutocraftingMonitorContainerMenu extends AbstractAutocraftingMonito
                                             final AutocraftingMonitorData data) {
         super(Menus.INSTANCE.getAutocraftingMonitor(), syncId, playerInventory, data);
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     AutocraftingMonitorContainerMenu(final int syncId,

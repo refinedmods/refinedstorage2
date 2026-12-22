@@ -39,7 +39,7 @@ public final class ImporterTest {
 
     @MinecraftIntegrationTest
     public static void shouldImportItem(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (importer, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, DIRT, 10);
@@ -322,7 +322,7 @@ public final class ImporterTest {
 
     @MinecraftIntegrationTest
     public static void shouldImportFluid(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (importer, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, DIRT, 10);

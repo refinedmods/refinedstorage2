@@ -81,6 +81,7 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
         registerBlockEntityRenderer();
         registerResourceRendering();
         registerAlternativeGridHints();
+        registerNetworkMonitorPages();
         registerDiskModels();
     }
 
@@ -184,28 +185,37 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
         );
         e.register(openWirelessAutocraftingMonitor);
         KeyMappings.INSTANCE.setOpenWirelessAutocraftingMonitor(openWirelessAutocraftingMonitor);
+
+        final KeyMapping openWirelessNetworkMonitor = new KeyMapping(
+            ContentNames.OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY,
+            KeyConflictContext.IN_GAME,
+            InputConstants.UNKNOWN,
+            category
+        );
+        e.register(openWirelessNetworkMonitor);
+        KeyMappings.INSTANCE.setOpenWirelessNetworkMonitor(openWirelessNetworkMonitor);
     }
 
     private static void registerBlockEntityRenderer() {
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskDrive(),
-            ctx -> new ForgeDiskDriveBlockEntityRenderer<>()
+            _ -> new ForgeDiskDriveBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskInterface(),
-            ctx -> new ForgeDiskInterfaceBlockEntityRenderer<>()
+            _ -> new ForgeDiskInterfaceBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getStorageMonitor(),
-            ctx -> new StorageMonitorBlockEntityRenderer()
+            _ -> new StorageMonitorBlockEntityRenderer()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getPortableGrid(),
-            ctx -> new ForgePortableGridBlockEntityRenderer<>()
+            _ -> new ForgePortableGridBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getCreativePortableGrid(),
-            ctx -> new ForgePortableGridBlockEntityRenderer<>()
+            _ -> new ForgePortableGridBlockEntityRenderer<>()
         );
     }
 

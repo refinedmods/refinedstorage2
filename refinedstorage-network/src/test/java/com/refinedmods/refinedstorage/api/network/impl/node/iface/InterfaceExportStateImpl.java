@@ -146,7 +146,7 @@ public class InterfaceExportStateImpl implements InterfaceExportState {
     @Override
     public void growExportedAmount(final int slotIndex, final long amount) {
         validateIndex(slotIndex);
-        this.current.compute(slotIndex, (k, resourceAmount) -> new ResourceAmount(
+        this.current.compute(slotIndex, (_, resourceAmount) -> new ResourceAmount(
             requireNonNull(resourceAmount).resource(),
             resourceAmount.amount() + amount
         ));

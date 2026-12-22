@@ -22,7 +22,7 @@ public final class FullBlocksConnectionTest {
     public static void shouldConnectDefaultBlocksToDefaultCable(final GameTestHelper helper) {
         preparePlot(helper, null, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             helper.setBlock(pos.above(), MOD_BLOCKS.getAutocrafter().getDefault()
@@ -59,7 +59,7 @@ public final class FullBlocksConnectionTest {
     public static void shouldConnectDefaultBlocksToAnyColoredCable(final GameTestHelper helper) {
         preparePlot(helper, DyeColor.WHITE, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             helper.setBlock(pos.above(), MOD_BLOCKS.getAutocrafter().getDefault()
@@ -96,7 +96,7 @@ public final class FullBlocksConnectionTest {
     public static void shouldConnectColoredBlocksToDefaultCable(final GameTestHelper helper) {
         preparePlot(helper, null, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;
@@ -134,7 +134,7 @@ public final class FullBlocksConnectionTest {
     public static void shouldConnectAnyColoredBlocksToAnyColoredCable(final GameTestHelper helper) {
         preparePlot(helper, DyeColor.WHITE, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;

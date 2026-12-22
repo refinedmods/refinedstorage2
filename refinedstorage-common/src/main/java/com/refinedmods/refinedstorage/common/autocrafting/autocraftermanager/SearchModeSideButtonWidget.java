@@ -47,7 +47,7 @@ class SearchModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AutocrafterManagerContainerMenu containerMenu) {
-        return btn -> containerMenu.setSearchMode(containerMenu.getSearchMode().toggle());
+        return _ -> containerMenu.setSearchMode(containerMenu.getSearchMode().toggle());
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.impl.node.ProviderImpl;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsChangedEvent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -14,6 +15,7 @@ import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorageImpl;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
+import com.refinedmods.refinedstorage.network.test.RecordingNetworkNodeListener;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 
 import java.util.Set;
@@ -60,7 +62,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.setNetwork(null);
@@ -81,7 +83,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.setActive(false);
@@ -150,7 +152,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(2, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.doWork();
@@ -191,7 +193,7 @@ class StorageTransferNetworkNodeTest {
         provider.set((sut.getSize() / 2) - 1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A, B));
 
@@ -230,7 +232,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.BLOCK);
         sut.setFilters(Set.of(A, B));
 
@@ -260,7 +262,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
 
         // Act
         sut.doWork();
@@ -283,7 +285,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
 
         // Act
         sut.doWork();
@@ -306,7 +308,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
 
@@ -342,7 +344,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
 
@@ -379,7 +381,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 100L);
+        sut.setTransferQuotaProvider(_ -> 100L);
 
         // Act
         sut.doWork();
@@ -416,7 +418,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -452,7 +454,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A, B));
@@ -489,7 +491,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(1, source2);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
         sut.setFilterMode(FilterMode.BLOCK);
         sut.setFilters(Set.of(A, B));
@@ -518,7 +520,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -542,7 +544,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -572,7 +574,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
@@ -604,7 +606,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 15L);
+        sut.setTransferQuotaProvider(_ -> 15L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
@@ -637,7 +639,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 100L);
+        sut.setTransferQuotaProvider(_ -> 100L);
         sut.setMode(StorageTransferMode.EXTRACT_FROM_NETWORK);
 
         // Act
@@ -669,7 +671,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(0, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
         sut.setFilterMode(FilterMode.ALLOW);
         sut.setFilters(Set.of(A));
         sut.setNormalizer(resource -> resource == A || resource == A_ALTERNATIVE ? A : resource);
@@ -701,7 +703,7 @@ class StorageTransferNetworkNodeTest {
         provider.set(sut.getSize() / 2, source);
 
         sut.setProvider(provider);
-        sut.setTransferQuotaProvider(storage -> 20L);
+        sut.setTransferQuotaProvider(_ -> 20L);
 
         // Act
         sut.doWork();
@@ -712,5 +714,63 @@ class StorageTransferNetworkNodeTest {
             new ResourceAmount(A, 5)
         );
         verify(listener, never()).onTransferSuccess(1);
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenStorageCountChanges() {
+        // Arrange
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+        provider.set(1, new StorageImpl());
+
+        // Act
+        sut.setProvider(provider);
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenStoragesChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        moveStorageFromInUseSlotToWaitingSlot();
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new StorageTransferStoragesChangedEvent(),
+            new StorageTransferStoragesChangedEvent(),
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerAboutStoragesWhenStoragesDidNotChange() {
+        // Arrange
+        provider.set(0, new StorageImpl());
+        sut.setProvider(provider);
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        sut.onStorageChanged();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new NetworkNodeDetailsChangedEvent(sut.getEnergyUsage(), sut.isActive())
+        );
+    }
+
+    private void moveStorageFromInUseSlotToWaitingSlot() {
+        provider.remove(0);
+        provider.set(3, new StorageImpl());
     }
 }

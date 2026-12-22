@@ -15,7 +15,7 @@ public class AutocraftingTasks {
 
     public void addOrUpdateStatus(final TaskStatus status) {
         final ResourceKey resource = status.info().resource();
-        tasks.computeIfAbsent(resource, r -> new MergedAutocraftingTask()).addOrUpdateStatus(status);
+        tasks.computeIfAbsent(resource, _ -> new MergedAutocraftingTask()).addOrUpdateStatus(status);
     }
 
     public void removeStatus(final TaskId id) {

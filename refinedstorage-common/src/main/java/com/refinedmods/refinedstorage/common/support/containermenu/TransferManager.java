@@ -30,7 +30,7 @@ public class TransferManager {
     }
 
     private void addTransfer(final TransferDestination from, final TransferDestination to) {
-        final List<TransferDestination> destinationList = destinationMap.computeIfAbsent(from, k -> new LinkedList<>());
+        final List<TransferDestination> destinationList = destinationMap.computeIfAbsent(from, _ -> new LinkedList<>());
         destinationList.add(to);
     }
 

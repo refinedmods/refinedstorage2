@@ -33,7 +33,7 @@ class AutocraftingInterfaceNetworkNodeTest {
     @BeforeEach
     void setUp() {
         exportState = new InterfaceExportStateImpl(2);
-        sut.setTransferQuotaProvider(resource -> 10);
+        sut.setTransferQuotaProvider(_ -> 10);
         sut.setExportState(exportState);
     }
 

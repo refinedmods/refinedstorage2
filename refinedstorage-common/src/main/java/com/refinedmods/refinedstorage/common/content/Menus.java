@@ -16,8 +16,10 @@ import com.refinedmods.refinedstorage.common.grid.GridContainerMenu;
 import com.refinedmods.refinedstorage.common.grid.WirelessGridContainerMenu;
 import com.refinedmods.refinedstorage.common.iface.InterfaceContainerMenu;
 import com.refinedmods.refinedstorage.common.importer.ImporterContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.RelayContainerMenu;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterContainerMenu;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardContainerMenu;
 import com.refinedmods.refinedstorage.common.security.SecurityCardContainerMenu;
@@ -103,6 +105,10 @@ public final class Menus {
     private Supplier<MenuType<AutocraftingMonitorContainerMenu>> autocraftingMonitor;
     @Nullable
     private Supplier<MenuType<WirelessAutocraftingMonitorContainerMenu>> wirelessAutocraftingMonitor;
+    @Nullable
+    private Supplier<MenuType<NetworkMonitorContainerMenu>> networkMonitor;
+    @Nullable
+    private Supplier<MenuType<WirelessNetworkMonitorContainerMenu>> wirelessNetworkMonitor;
 
     private Menus() {
     }
@@ -359,5 +365,23 @@ public final class Menus {
         final Supplier<MenuType<WirelessAutocraftingMonitorContainerMenu>> wirelessAutocraftingMonitor
     ) {
         this.wirelessAutocraftingMonitor = wirelessAutocraftingMonitor;
+    }
+
+    public MenuType<NetworkMonitorContainerMenu> getNetworkMonitor() {
+        return requireNonNull(networkMonitor).get();
+    }
+
+    public void setNetworkMonitor(final Supplier<MenuType<NetworkMonitorContainerMenu>> networkMonitor) {
+        this.networkMonitor = networkMonitor;
+    }
+
+    public MenuType<WirelessNetworkMonitorContainerMenu> getWirelessNetworkMonitor() {
+        return requireNonNull(wirelessNetworkMonitor).get();
+    }
+
+    public void setWirelessNetworkMonitor(
+        final Supplier<MenuType<WirelessNetworkMonitorContainerMenu>> wirelessNetworkMonitor
+    ) {
+        this.wirelessNetworkMonitor = wirelessNetworkMonitor;
     }
 }

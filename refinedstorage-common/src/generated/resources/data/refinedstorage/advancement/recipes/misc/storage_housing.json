@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "refinedstorage:quartz_enriched_iron"
+            "items": "#c:ingots/quartz_enriched_iron"
           }
         ]
       },

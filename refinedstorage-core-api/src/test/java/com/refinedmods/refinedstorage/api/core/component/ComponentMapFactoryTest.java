@@ -29,7 +29,7 @@ class ComponentMapFactoryTest {
     void shouldRegisterFactoryAndBuildComponentMapForInterfaces() {
         // Arrange
         final ComponentMapFactory<TestComponent, String> sut = new ComponentMapFactory<>();
-        sut.addFactory(AnInterface.class, ctx -> new AnImplementation());
+        sut.addFactory(AnInterface.class, _ -> new AnImplementation());
 
         // Act
         final ComponentMap<TestComponent> map = sut.buildComponentMap("TEST");

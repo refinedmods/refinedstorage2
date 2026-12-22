@@ -44,7 +44,7 @@ class ViewTypeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AutocrafterManagerContainerMenu containerMenu) {
-        return btn -> containerMenu.setViewType(containerMenu.getViewType().toggle());
+        return _ -> containerMenu.setViewType(containerMenu.getViewType().toggle());
     }
 
     @Override

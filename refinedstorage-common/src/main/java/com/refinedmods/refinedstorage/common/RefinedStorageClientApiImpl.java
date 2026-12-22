@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.GridInsertionHintsImpl;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.ItemGridInsertionHint;
@@ -15,6 +16,7 @@ import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResourceRendering;
 import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -31,10 +33,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import org.jspecify.annotations.Nullable;
 
+import static java.util.Objects.requireNonNull;
+
 public class RefinedStorageClientApiImpl implements RefinedStorageClientApi {
     private final Map<Class<?>, ResourceRendering> resourceRenderingMap = new HashMap<>();
     private final Map<Item, Identifier> diskModelsByItem = new HashMap<>();
     private final Set<Identifier> diskModels = new HashSet<>();
+    private final List<NetworkMonitorPageFactory> networkMonitorPages = new ArrayList<>();
     private final GridInsertionHintsImpl gridInsertionHints = new GridInsertionHintsImpl(
         new ItemGridInsertionHint(),
         new SingleItemGridInsertionHint()
@@ -75,6 +80,16 @@ public class RefinedStorageClientApiImpl implements RefinedStorageClientApi {
     }
 
     @Override
+    public void registerNetworkMonitorPage(final NetworkMonitorPageFactory factory) {
+        networkMonitorPages.add(factory);
+    }
+
+    @Override
+    public List<NetworkMonitorPageFactory> getNetworkMonitorPages() {
+        return Collections.unmodifiableList(networkMonitorPages);
+    }
+
+    @Override
     public void registerDiskModel(final Item item, final Identifier model) {
         diskModelsByItem.put(item, model);
         diskModels.add(model);
@@ -102,6 +117,6 @@ public class RefinedStorageClientApiImpl implements RefinedStorageClientApi {
         if (resourceClass == ItemResource.class) {
             return ItemResourceRendering.INSTANCE;
         }
-        return resourceRenderingMap.get(resourceClass);
+        return requireNonNull(resourceRenderingMap.get(resourceClass));
     }
 }

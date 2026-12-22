@@ -4,10 +4,11 @@ import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TimeoutableCancellationToken;
-import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExposedExternalStorage;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProvider;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.storage.Actor;
@@ -19,18 +20,25 @@ import java.util.function.ToLongFunction;
 
 import org.jspecify.annotations.Nullable;
 
-public class InterfaceNetworkNode extends AbstractNetworkNode {
-    private long energyUsage;
+public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
     @Nullable
     private InterfaceExportState exportState;
     @Nullable
     private InterfaceTransferResult @Nullable [] lastResults;
-    private ToLongFunction<ResourceKey> transferQuotaProvider = resource -> Long.MAX_VALUE;
+    private ToLongFunction<ResourceKey> transferQuotaProvider = _ -> Long.MAX_VALUE;
     private OnMissingResources onMissingResources = OnMissingResources.EMPTY;
 
-    public InterfaceNetworkNode(final long energyUsage) {
-        this.energyUsage = energyUsage;
+    public InterfaceNetworkNode(final NetworkNodeType type, final long energyUsage) {
+        super(type, energyUsage);
+    }
+
+    public void onFiltersChanged() {
+        notifyListeners(new InterfaceFiltersChangedEvent());
+    }
+
+    public void onExportedResourcesChanged() {
+        notifyListeners(new InterfaceExportedResourcesChangedEvent());
     }
 
     public void setTransferQuotaProvider(final ToLongFunction<ResourceKey> transferQuotaProvider) {
@@ -59,10 +67,6 @@ public class InterfaceNetworkNode extends AbstractNetworkNode {
     @Nullable
     public InterfaceExportState getExportState() {
         return exportState;
-    }
-
-    public void setEnergyUsage(final long energyUsage) {
-        this.energyUsage = energyUsage;
     }
 
     public void setExportState(@Nullable final InterfaceExportState exportState) {
@@ -211,14 +215,9 @@ public class InterfaceNetworkNode extends AbstractNetworkNode {
         return lastResults[slot];
     }
 
-    @Override
-    public long getEnergyUsage() {
-        return energyUsage;
-    }
-
     @FunctionalInterface
     public interface OnMissingResources {
-        OnMissingResources EMPTY = (resource, amount, a, network)
+        OnMissingResources EMPTY = (_, _, _, _)
             -> InterfaceTransferResult.RESOURCE_MISSING;
 
         InterfaceTransferResult onMissingResources(ResourceKey resource, long amount, Actor actor, Network network);

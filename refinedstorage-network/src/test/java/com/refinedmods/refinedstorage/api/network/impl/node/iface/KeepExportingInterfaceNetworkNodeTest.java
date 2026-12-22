@@ -32,7 +32,7 @@ class KeepExportingInterfaceNetworkNodeTest {
     void setUp() {
         exportState = new InterfaceExportStateImpl(2);
         sut.setExportState(exportState);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
         sut.setEnergyUsage(5);
     }
 

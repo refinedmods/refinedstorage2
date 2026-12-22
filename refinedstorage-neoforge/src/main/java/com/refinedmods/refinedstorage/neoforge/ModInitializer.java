@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.common.content.MenuTypeFactory;
 import com.refinedmods.refinedstorage.common.content.RegistryCallback;
 import com.refinedmods.refinedstorage.common.controller.ControllerBlockItem;
 import com.refinedmods.refinedstorage.common.grid.WirelessGridItem;
+import com.refinedmods.refinedstorage.common.networking.WirelessNetworkMonitorItem;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
@@ -46,6 +47,7 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.GridAutocrafting
 import com.refinedmods.refinedstorage.common.support.packet.c2s.GridExtractPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.GridInsertPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.GridScrollPacket;
+import com.refinedmods.refinedstorage.common.support.packet.c2s.NetworkMonitorSelectionUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.PatternGridAllowedAlternativesChangePacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.PatternGridClearPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.PatternGridCraftingRecipeTransferPacket;
@@ -85,6 +87,14 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocrafting
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceAddedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -120,7 +130,7 @@ import com.refinedmods.refinedstorage.neoforge.storage.portablegrid.ForgePortabl
 import com.refinedmods.refinedstorage.neoforge.support.energy.EnergyStorageEnergyHandlerAdapter;
 import com.refinedmods.refinedstorage.neoforge.support.energy.ItemAccessEnergyItemContext;
 import com.refinedmods.refinedstorage.neoforge.support.inventory.InsertExtractResourceHandler;
-import com.refinedmods.refinedstorage.neoforge.support.resource.ResourceContainerResourceHandlerAdapter;
+import com.refinedmods.refinedstorage.neoforge.support.resource.ResourceContainerFluidResourceHandlerAdapter;
 import com.refinedmods.refinedstorage.neoforge.support.resource.VariantUtil;
 
 import java.util.Arrays;
@@ -183,12 +193,14 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_PORTABLE_GRID;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_AUTOCRAFTING_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_GRID;
+import static com.refinedmods.refinedstorage.common.content.ContentIds.CREATIVE_WIRELESS_NETWORK_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.FALLBACK_SECURITY_CARD;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.PORTABLE_GRID;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.REGULATOR_UPGRADE;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.SECURITY_CARD;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_AUTOCRAFTING_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_GRID;
+import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_NETWORK_MONITOR;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -242,6 +254,7 @@ public class ModInitializer extends AbstractModInitializer {
         registerSounds(eventBus);
         registerRecipeSerializers(eventBus);
         registerTickHandler();
+        registerNetworkMonitorDeviceTypes();
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             AbstractClientModInitializer.initializeClientPlatformApi();
@@ -481,6 +494,28 @@ public class ModInitializer extends AbstractModInitializer {
                 }
             }
         ));
+        Items.INSTANCE.setWirelessNetworkMonitor(callback.register(
+            WIRELESS_NETWORK_MONITOR,
+            () -> new WirelessNetworkMonitorItem(false) {
+                @Override
+                public boolean shouldCauseReequipAnimation(final ItemStack oldStack,
+                                                           final ItemStack newStack,
+                                                           final boolean slotChanged) {
+                    return AbstractModInitializer.allowComponentsUpdateAnimation(oldStack, newStack);
+                }
+            }
+        ));
+        Items.INSTANCE.setCreativeWirelessNetworkMonitor(callback.register(
+            CREATIVE_WIRELESS_NETWORK_MONITOR,
+            () -> new WirelessNetworkMonitorItem(true) {
+                @Override
+                public boolean shouldCauseReequipAnimation(final ItemStack oldStack,
+                                                           final ItemStack newStack,
+                                                           final boolean slotChanged) {
+                    return AbstractModInitializer.allowComponentsUpdateAnimation(oldStack, newStack);
+                }
+            }
+        ));
     }
 
     private void registerBlockEntities(final IEventBus eventBus) {
@@ -553,35 +588,36 @@ public class ModInitializer extends AbstractModInitializer {
         registerNetworkNodeContainerProvider(event, BlockEntities.INSTANCE.getAutocrafter());
         registerNetworkNodeContainerProvider(event, BlockEntities.INSTANCE.getAutocrafterManager());
         registerNetworkNodeContainerProvider(event, BlockEntities.INSTANCE.getAutocraftingMonitor());
+        registerNetworkNodeContainerProvider(event, BlockEntities.INSTANCE.getNetworkMonitor());
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getDiskDrive(),
-            (be, side) -> VanillaContainerWrapper.of(be.getDiskInventory())
+            (be, _) -> VanillaContainerWrapper.of(be.getDiskInventory())
         );
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getInterface(),
-            (be, side) -> VanillaContainerWrapper.of(be.getExportedResourcesAsContainer())
+            (be, _) -> VanillaContainerWrapper.of(be.getExportedResourcesAsContainer())
         );
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getPatternGrid(),
-            (be, side) -> VanillaContainerWrapper.of(be.getPatternInput())
+            (be, _) -> VanillaContainerWrapper.of(be.getPatternInput())
         );
         event.registerBlockEntity(
             Capabilities.Fluid.BLOCK,
             BlockEntities.INSTANCE.getInterface(),
-            (be, side) -> new ResourceContainerResourceHandlerAdapter(be.getExportedResources())
+            (be, _) -> new ResourceContainerFluidResourceHandlerAdapter(be.getExportedResources())
         );
         event.registerBlockEntity(
             Capabilities.Energy.BLOCK,
             BlockEntities.INSTANCE.getController(),
-            (be, side) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
+            (be, _) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
         );
         event.registerBlockEntity(
             Capabilities.Energy.BLOCK,
             BlockEntities.INSTANCE.getPortableGrid(),
-            (be, side) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
+            (be, _) -> new EnergyStorageEnergyHandlerAdapter(be.getEnergyStorage())
         );
         event.registerItem(
             Capabilities.Energy.ITEM,
@@ -608,10 +644,17 @@ public class ModInitializer extends AbstractModInitializer {
             ),
             Items.INSTANCE.getWirelessAutocraftingMonitor()
         );
+        event.registerItem(
+            Capabilities.Energy.ITEM,
+            (stack, ctx) -> new EnergyStorageEnergyHandlerAdapter(
+                WirelessNetworkMonitorItem.createEnergyStorage(stack, new ItemAccessEnergyItemContext(ctx))
+            ),
+            Items.INSTANCE.getWirelessNetworkMonitor()
+        );
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             BlockEntities.INSTANCE.getDiskInterface(),
-            (be, side) -> {
+            (be, _) -> {
                 final ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> diskHandler =
                     VanillaContainerWrapper.of(be.getDiskInventory());
                 return new InsertExtractResourceHandler<>(
@@ -637,7 +680,7 @@ public class ModInitializer extends AbstractModInitializer {
         event.registerBlockEntity(
             RefinedStorageNeoForgeApi.INSTANCE.getNetworkNodeContainerProviderCapability(),
             type,
-            (be, side) -> be.getContainerProvider()
+            (be, _) -> be.getContainerProvider()
         );
     }
 
@@ -666,14 +709,14 @@ public class ModInitializer extends AbstractModInitializer {
     public void onRegister(final RegisterEvent e) {
         e.register(
             Registries.LOOT_FUNCTION_TYPE,
-            helper -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
+            _ -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
         );
         e.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(
             RefinedStorageApi.INSTANCE.getCreativeModeTabId(),
             CreativeModeTab.builder()
                 .title(ContentNames.MOD)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().getDefault()))
-                .displayItems((params, output) -> {
+                .displayItems((_, output) -> {
                     CreativeModeTabItems.append(output::accept);
                     if (Platform.INSTANCE.getConfig().isDebug()) {
                         output.accept(Items.INSTANCE.getDebugStick());
@@ -686,7 +729,7 @@ public class ModInitializer extends AbstractModInitializer {
             CreativeModeTab.builder()
                 .title(ContentNames.MOD_COLORIZED)
                 .icon(() -> new ItemStack(Blocks.INSTANCE.getCreativeController().get(DyeColor.LIME)))
-                .displayItems((params, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
+                .displayItems((_, output) -> CreativeModeTabItems.appendColoredVariants(output::accept))
                 .build()
         ));
     }
@@ -760,7 +803,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             GridClearPacket.PACKET_TYPE,
             GridClearPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> GridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> GridClearPacket.handle(ctx))
         );
         registrar.playToClient(
             GridUpdatePacket.PACKET_TYPE,
@@ -780,7 +823,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             StorageInfoResponsePacket.PACKET_TYPE,
             StorageInfoResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> StorageInfoResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> StorageInfoResponsePacket.handle(packet))
         );
         registrar.playToClient(
             WirelessTransmitterDataPacket.PACKET_TYPE,
@@ -790,7 +833,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             MessagePacket.PACKET_TYPE,
             MessagePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> MessagePacket.handle(packet))
+            wrapHandler((packet, _) -> MessagePacket.handle(packet))
         );
         registrar.playToClient(
             PatternGridAllowedAlternativesUpdatePacket.PACKET_TYPE,
@@ -810,27 +853,27 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             AutocraftingPreviewResponsePacket.PACKET_TYPE,
             AutocraftingPreviewResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingTreePreviewResponsePacket.PACKET_TYPE,
             AutocraftingTreePreviewResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingTreePreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTreePreviewResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingPreviewCancelResponsePacket.PACKET_TYPE,
             AutocraftingPreviewCancelResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelResponsePacket.handle())
+            wrapHandler((_, _) -> AutocraftingPreviewCancelResponsePacket.handle())
         );
         registrar.playToClient(
             AutocraftingPreviewMaxAmountResponsePacket.PACKET_TYPE,
             AutocraftingPreviewMaxAmountResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingResponsePacket.PACKET_TYPE,
             AutocraftingResponsePacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingResponsePacket.handle(packet))
         );
         registrar.playToClient(
             AutocraftingMonitorTaskAddedPacket.PACKET_TYPE,
@@ -855,7 +898,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToClient(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
             AutocraftingTaskCompletedPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingTaskCompletedPacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTaskCompletedPacket.handle(packet))
         );
         registrar.playToClient(
             ExportingIndicatorUpdatePacket.PACKET_TYPE,
@@ -877,6 +920,46 @@ public class ModInitializer extends AbstractModInitializer {
             GridAutocraftingTasksUpdatePacket.STREAM_CODEC,
             wrapHandler(GridAutocraftingTasksUpdatePacket::handle)
         );
+        registrar.playToClient(
+            NetworkMonitorDeviceAddedPacket.PACKET_TYPE,
+            NetworkMonitorDeviceAddedPacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDeviceAddedPacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorDeviceRemovedPacket.PACKET_TYPE,
+            NetworkMonitorDeviceRemovedPacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDeviceRemovedPacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorDeviceUpdatedPacket.PACKET_TYPE,
+            NetworkMonitorDeviceUpdatedPacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDeviceUpdatedPacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorActivePacket.PACKET_TYPE,
+            NetworkMonitorActivePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorActivePacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,
+            NetworkMonitorDetailsUpdatePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDetailsUpdatePacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorDetailsResourceUpdatePacket.PACKET_TYPE,
+            NetworkMonitorDetailsResourceUpdatePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDetailsResourceUpdatePacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorDetailsEnergyUpdatePacket.PACKET_TYPE,
+            NetworkMonitorDetailsEnergyUpdatePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorDetailsEnergyUpdatePacket::handle)
+        );
+        registrar.playToClient(
+            NetworkMonitorNetworkStatisticsUpdatePacket.PACKET_TYPE,
+            NetworkMonitorNetworkStatisticsUpdatePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorNetworkStatisticsUpdatePacket::handle)
+        );
     }
 
     private static void registerClientToServerPackets(final PayloadRegistrar registrar) {
@@ -888,12 +971,12 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             PatternGridClearPacket.PACKET_TYPE,
             PatternGridClearPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> PatternGridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridClearPacket.handle(ctx))
         );
         registrar.playToServer(
             PatternGridCreatePatternPacket.PACKET_TYPE,
             PatternGridCreatePatternPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
+            wrapHandler((_, ctx) -> PatternGridCreatePatternPacket.handle(ctx))
         );
         registrar.playToServer(
             CraftingGridRecipeTransferPacket.PACKET_TYPE,
@@ -1008,7 +1091,7 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             AutocraftingPreviewCancelRequestPacket.PACKET_TYPE,
             AutocraftingPreviewCancelRequestPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingPreviewCancelRequestPacket.handle(ctx))
         );
         registrar.playToServer(
             AutocraftingPreviewMaxAmountRequestPacket.PACKET_TYPE,
@@ -1028,12 +1111,17 @@ public class ModInitializer extends AbstractModInitializer {
         registrar.playToServer(
             AutocraftingMonitorCancelAllPacket.PACKET_TYPE,
             AutocraftingMonitorCancelAllPacket.STREAM_CODEC,
-            wrapHandler((packet, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
+            wrapHandler((_, ctx) -> AutocraftingMonitorCancelAllPacket.handle(ctx))
         );
         registrar.playToServer(
             GridAutocraftingTasksSubscriptionPacket.PACKET_TYPE,
             GridAutocraftingTasksSubscriptionPacket.STREAM_CODEC,
             wrapHandler(GridAutocraftingTasksSubscriptionPacket::handle)
+        );
+        registrar.playToServer(
+            NetworkMonitorSelectionUpdatePacket.PACKET_TYPE,
+            NetworkMonitorSelectionUpdatePacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorSelectionUpdatePacket::handle)
         );
     }
 

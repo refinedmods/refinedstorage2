@@ -39,7 +39,7 @@ class TransferModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<StorageTransferMode> property) {
-        return btn -> property.setValue(toggle(property.getValue()));
+        return _ -> property.setValue(toggle(property.getValue()));
     }
 
     private static StorageTransferMode toggle(final StorageTransferMode accessMode) {

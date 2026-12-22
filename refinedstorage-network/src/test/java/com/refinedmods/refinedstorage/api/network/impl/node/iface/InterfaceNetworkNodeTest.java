@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkEnergyComponent;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
+import com.refinedmods.refinedstorage.network.test.RecordingNetworkNodeListener;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -115,7 +116,7 @@ class InterfaceNetworkNodeTest {
         exportState.setRequestedResource(1, A, 1);
 
         sut.setActive(false);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();
@@ -143,7 +144,7 @@ class InterfaceNetworkNodeTest {
         exportState.setRequestedResource(1, A, 1);
 
         sut.setNetwork(null);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();
@@ -169,7 +170,7 @@ class InterfaceNetworkNodeTest {
         storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
 
         sut.setExportState(null);
-        sut.setTransferQuotaProvider(resource -> 2);
+        sut.setTransferQuotaProvider(_ -> 2);
 
         // Act
         sut.doWork();
@@ -183,5 +184,46 @@ class InterfaceNetworkNodeTest {
             .usingRecursiveFieldByFieldElementComparator()
             .containsExactly(new ResourceAmount(A, 10));
         assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenFiltersChange() {
+        // Arrange
+        final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
+        sut.addListener(listener);
+
+        // Act
+        sut.onFiltersChanged();
+
+        // Assert
+        assertThat(listener.events).containsExactly(new InterfaceFiltersChangedEvent());
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenExportedResourcesChange() {
+        // Arrange
+        final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
+        sut.addListener(listener);
+
+        // Act
+        sut.onExportedResourcesChanged();
+
+        // Assert
+        assertThat(listener.events).containsExactly(new InterfaceExportedResourcesChangedEvent());
+    }
+
+    @Test
+    void shouldNotNotifyRemovedDetailsListener() {
+        // Arrange
+        final RecordingNetworkNodeListener listener = new RecordingNetworkNodeListener();
+        sut.addListener(listener);
+        sut.removeListener(listener);
+
+        // Act
+        sut.onFiltersChanged();
+        sut.onExportedResourcesChanged();
+
+        // Assert
+        assertThat(listener.events).isEmpty();
     }
 }

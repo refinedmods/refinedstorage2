@@ -4,11 +4,17 @@ import com.refinedmods.refinedstorage.api.autocrafting.preview.Preview;
 import com.refinedmods.refinedstorage.api.autocrafting.preview.TreePreview;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatus;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
+import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
+import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.storage.StorageInfo;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorDevice;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorNetworkStatistics;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
 
 import java.util.List;
@@ -161,5 +167,59 @@ public final class S2CPackets {
         final List<ExportingIndicatorUpdatePacket.UpdatedIndicator> indicators
     ) {
         Platform.INSTANCE.sendPacketToClient(player, new ExportingIndicatorUpdatePacket(indicators));
+    }
+
+    public static void sendNetworkMonitorDeviceAdded(final ServerPlayer player,
+                                                     final MonitorNodeTypeId groupId,
+                                                     final NetworkMonitorDeviceType type,
+                                                     final NetworkMonitorDevice device) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDeviceAddedPacket(groupId.id(), type,
+            device));
+    }
+
+    public static void sendNetworkMonitorDeviceUpdated(final ServerPlayer player,
+                                                       final MonitorNodeId deviceId,
+                                                       final long energyUsage,
+                                                       final boolean active) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDeviceUpdatedPacket(deviceId.id(),
+            energyUsage, active));
+    }
+
+    public static void sendNetworkMonitorDeviceRemoved(final ServerPlayer player, final MonitorNodeId nodeId) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDeviceRemovedPacket(nodeId.id()));
+    }
+
+    public static void sendNetworkMonitorActive(final ServerPlayer player, final boolean active) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorActivePacket(active));
+    }
+
+    public static void sendNetworkMonitorDetailsUpdate(final ServerPlayer player,
+                                                       @Nullable final MonitorNodeId deviceId,
+                                                       final NetworkNodeDetails details) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDetailsUpdatePacket(
+            Optional.ofNullable(deviceId).map(MonitorNodeId::id), details));
+    }
+
+    public static void sendNetworkMonitorDetailsResourceUpdate(final ServerPlayer player,
+                                                               final PlatformResourceKey resource,
+                                                               final long change,
+                                                               final long stored,
+                                                               final long capacity) {
+        Platform.INSTANCE.sendPacketToClient(player,
+            new NetworkMonitorDetailsResourceUpdatePacket(resource, change, stored, capacity));
+    }
+
+    public static void sendNetworkMonitorDetailsEnergyUpdate(final ServerPlayer player,
+                                                             final long stored,
+                                                             final long capacity) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDetailsEnergyUpdatePacket(stored, capacity));
+    }
+
+    public static void sendNetworkMonitorNetworkStatisticsUpdate(
+        final ServerPlayer player,
+        final NetworkMonitorNetworkStatistics networkStatistics
+    ) {
+        Platform.INSTANCE.sendPacketToClient(player,
+            new NetworkMonitorNetworkStatisticsUpdatePacket(networkStatistics));
     }
 }

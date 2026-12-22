@@ -60,7 +60,7 @@ public class ItemGridInsertionStrategy implements GridInsertionStrategy {
         final RangedResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> handler =
             RangedResourceHandler.ofSingleIndex(VanillaContainerWrapper.of(slot.container), slot.getContainerSlot());
         final net.neoforged.neoforge.transfer.item.ItemResource itemInSlot =
-            ResourceHandlerUtil.findExtractableResource(handler, r -> true, null);
+            ResourceHandlerUtil.findExtractableResource(handler, _ -> true, null);
         if (itemInSlot == null) {
             return false;
         }

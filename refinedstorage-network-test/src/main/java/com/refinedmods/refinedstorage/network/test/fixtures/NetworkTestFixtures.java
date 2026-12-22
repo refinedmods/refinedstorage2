@@ -25,7 +25,7 @@ public final class NetworkTestFixtures {
     static {
         NETWORK_COMPONENT_MAP_FACTORY.addFactory(
             EnergyNetworkComponent.class,
-            network -> new EnergyNetworkComponentImpl()
+            _ -> new EnergyNetworkComponentImpl()
         );
         NETWORK_COMPONENT_MAP_FACTORY.addFactory(
             GraphNetworkComponent.class,
@@ -33,11 +33,11 @@ public final class NetworkTestFixtures {
         );
         NETWORK_COMPONENT_MAP_FACTORY.addFactory(
             StorageNetworkComponent.class,
-            network -> new StorageNetworkComponentImpl(MutableResourceListImpl.orderPreserving())
+            _ -> new StorageNetworkComponentImpl(MutableResourceListImpl.orderPreserving())
         );
         NETWORK_COMPONENT_MAP_FACTORY.addFactory(
             SecurityNetworkComponent.class,
-            network -> new SecurityNetworkComponentImpl(SecurityPolicy.of(PermissionFixtures.ALLOW_BY_DEFAULT))
+            _ -> new SecurityNetworkComponentImpl(SecurityPolicy.of(PermissionFixtures.ALLOW_BY_DEFAULT))
         );
         NETWORK_COMPONENT_MAP_FACTORY.addFactory(
             AutocraftingNetworkComponent.class,

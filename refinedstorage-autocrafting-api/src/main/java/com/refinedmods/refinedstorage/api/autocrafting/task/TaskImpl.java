@@ -47,7 +47,7 @@ public class TaskImpl implements Task {
         this.patterns = snapshot.patterns().entrySet().stream().collect(Collectors.toMap(
             Map.Entry::getKey,
             e -> e.getValue().toTaskPattern(),
-            (a, b) -> a,
+            (a, _) -> a,
             LinkedHashMap::new
         ));
         snapshot.completedPatterns().forEach(patternSnapshot -> completedPatterns.add(patternSnapshot.toTaskPattern()));
@@ -72,7 +72,7 @@ public class TaskImpl implements Task {
         this.patterns = plan.patterns().entrySet().stream().collect(Collectors.toMap(
             Map.Entry::getKey,
             e -> createTaskPattern(e.getKey(), e.getValue()),
-            (a, b) -> a,
+            (a, _) -> a,
             LinkedHashMap::new
         ));
         this.initialRequirements = MutableResourceListImpl.create();
@@ -176,7 +176,7 @@ public class TaskImpl implements Task {
             patterns.entrySet().stream().collect(Collectors.toMap(
                 Map.Entry::getKey,
                 e -> e.getValue().createSnapshot(),
-                (a, b) -> a,
+                (a, _) -> a,
                 LinkedHashMap::new
             )),
             completedPatterns.stream()

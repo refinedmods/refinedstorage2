@@ -27,7 +27,7 @@ class MutablePatternPlan {
     void addUsedIngredient(final int ingredientIndex, final ResourceKey resource, final long amount) {
         final Map<ResourceKey, Long> resources = ingredients.computeIfAbsent(
             ingredientIndex,
-            i -> new LinkedHashMap<>()
+            _ -> new LinkedHashMap<>()
         );
         resources.put(resource, resources.getOrDefault(resource, 0L) + amount);
     }
@@ -52,10 +52,10 @@ class MutablePatternPlan {
                     .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
-                        (a, b) -> a,
+                        (a, _) -> a,
                         LinkedHashMap::new
                     ))),
-                (a, b) -> a,
+                (a, _) -> a,
                 LinkedHashMap::new
             )));
         return new TaskPlan.PatternPlan(root, iterations, orderPreservingIngredients);

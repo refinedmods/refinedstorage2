@@ -1,7 +1,7 @@
 package com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager;
 
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.autocrafting.Autocrafter;
@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
 import java.util.Comparator;
 import java.util.HashSet;
@@ -29,12 +30,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public class AutocrafterManagerBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<SimpleNetworkNode>
+public class AutocrafterManagerBlockEntity
+    extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<AutocrafterManagerData> {
     private final Set<AutocrafterManagerWatcher> watchers = new HashSet<>();
 
     public AutocrafterManagerBlockEntity(final BlockPos pos, final BlockState state) {
-        super(BlockEntities.INSTANCE.getAutocrafterManager(), pos, state, new SimpleNetworkNode(
+        super(BlockEntities.INSTANCE.getAutocrafterManager(), pos, state, new ConfigurableEnergyNetworkNode(
+            PlatformNetworkNodeTypes.AUTOCRAFTER_MANAGER,
             Platform.INSTANCE.getConfig().getAutocrafterManager().getEnergyUsage()
         ));
     }

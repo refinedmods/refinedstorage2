@@ -48,7 +48,7 @@ class MergedAutocraftingTask {
         for (final TaskStatus status : statuses) {
             for (final TaskStatus.Item item : status.items()) {
                 final ItemMergeKey key = new ItemMergeKey(item.resource(), item.type(), item.details());
-                final MutableMergedItem accumulator = grouped.computeIfAbsent(key, k -> new MutableMergedItem());
+                final MutableMergedItem accumulator = grouped.computeIfAbsent(key, _ -> new MutableMergedItem());
                 accumulator.stored += item.stored();
                 accumulator.extracting += item.extracting();
                 accumulator.processing += item.processing();

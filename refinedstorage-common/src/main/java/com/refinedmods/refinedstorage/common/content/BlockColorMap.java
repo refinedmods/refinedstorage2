@@ -101,12 +101,12 @@ public class BlockColorMap<T extends Block & BlockItemProvider<I>, I extends Blo
     }
 
     public void registerItems(final RegistryCallback<Item> callback) {
-        registerItems(callback, itemSupplier -> {
+        registerItems(callback, _ -> {
         });
     }
 
     public void registerItems(final RegistryCallback<Item> callback, final Consumer<Supplier<I>> acceptor) {
-        forEach((color, id, block) -> {
+        forEach((_, id, block) -> {
             final Supplier<I> itemSupplier = () -> block.get().createBlockItem();
             acceptor.accept(callback.register(id, itemSupplier));
         });

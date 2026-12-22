@@ -1,13 +1,16 @@
 package com.refinedmods.refinedstorage.common.constructordestructor;
 
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategy;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractCableLikeBlockEntity;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
@@ -42,7 +45,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBlockEntity<ConstructorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ConstructorData> {
+    implements NetworkNodeExtendedMenuProvider<ConstructorData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DROP_ITEMS = "di";
     private static final String TAG_UPGRADES = "upgr";
 
@@ -59,7 +62,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
             state,
             new ConstructorNetworkNode(Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage())
         );
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.CONSTRUCTOR, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.CONSTRUCTOR, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             if (level instanceof ServerLevel serverLevel) {
@@ -214,6 +217,16 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
             case AUTOCRAFTING_MISSING_RESOURCES -> ExportingIndicator.AUTOCRAFTING_MISSING_RESOURCES;
             case null, default -> ExportingIndicator.NONE;
         };
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .filters(null, filter)
+            .schedulingMode(schedulingModeContainer.getType())
+            .property("constructor.drop_items", dropItems)
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

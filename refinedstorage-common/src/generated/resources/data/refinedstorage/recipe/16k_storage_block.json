@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": "refinedstorage:quartz_enriched_iron",
+    "E": "#c:ingots/quartz_enriched_iron",
     "M": "refinedstorage:machine_casing",
     "P": "refinedstorage:16k_storage_part",
     "R": "#c:dusts/redstone"

@@ -56,7 +56,7 @@ class TreePreviewBuilder {
         }
         final Map<ResourceKey, TreePreviewNode> parentChildren = parent.current.getChildren()
             .stream()
-            .collect(Collectors.toMap(TreePreviewNode::getResource, node -> node, (a, b) -> a, LinkedHashMap::new));
+            .collect(Collectors.toMap(TreePreviewNode::getResource, node -> node, (a, _) -> a, LinkedHashMap::new));
         parentChildren.put(current.getResource(), new TreePreviewNode(
             current.getResource(),
             current.getAmount(),

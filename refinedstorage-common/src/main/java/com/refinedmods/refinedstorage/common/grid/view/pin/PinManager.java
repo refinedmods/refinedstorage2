@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 public class PinManager {
     private final PinRepository repository;
@@ -22,15 +23,26 @@ public class PinManager {
     private final List<Pin> pinsView = Collections.unmodifiableList(pins);
     private final Map<ResourceKey, Set<TaskId>> currentlyAutocrafting = new HashMap<>();
     private final Set<ResourceKey> resourcesToPurge = new HashSet<>();
+    private final BooleanSupplier manualPinsEnabled;
+    private final BooleanSupplier automaticAutocraftingPinsEnabled;
 
-    public PinManager(final PinRepository repository, final ResourceRepositoryMapper<GridResource> mapper) {
+    public PinManager(final PinRepository repository,
+                      final ResourceRepositoryMapper<GridResource> mapper,
+                      final BooleanSupplier manualPinsEnabled,
+                      final BooleanSupplier automaticAutocraftingPinsEnabled) {
         this.repository = repository;
         pins.addAll(repository.loadAll());
         this.mapper = mapper;
+        this.manualPinsEnabled = manualPinsEnabled;
+        this.automaticAutocraftingPinsEnabled = automaticAutocraftingPinsEnabled;
+    }
+
+    public boolean isManualPinsEnabled() {
+        return manualPinsEnabled.getAsBoolean();
     }
 
     public void add(final int index, final GridResource gridResource) {
-        if (contains(gridResource)) {
+        if (!isManualPinsEnabled() || contains(gridResource)) {
             return;
         }
         pins.add(index, new Pin(gridResource, true));
@@ -48,14 +60,14 @@ public class PinManager {
     }
 
     public void addAutocraftingTask(final PlatformResourceKey resource, final TaskId taskId) {
-        currentlyAutocrafting.computeIfAbsent(resource, r -> new HashSet<>()).add(taskId);
+        currentlyAutocrafting.computeIfAbsent(resource, _ -> new HashSet<>()).add(taskId);
         tryAddAutocraftingPin(resource);
     }
 
     public void removeAutocraftingTask(final TaskId id) {
         // Keep the (possibly now empty) set so the next loadAutocrafting() can detect the resource is no longer
         // active and mark its pin for the deferred purge.
-        currentlyAutocrafting.forEach((resource, taskIds) -> taskIds.remove(id));
+        currentlyAutocrafting.forEach((_, taskIds) -> taskIds.remove(id));
     }
 
     private void purgeAutocraftingPins() {
@@ -64,7 +76,7 @@ public class PinManager {
     }
 
     private void tryAddAutocraftingPin(final ResourceKey resource) {
-        if (contains(resource)) {
+        if (!automaticAutocraftingPinsEnabled.getAsBoolean() || contains(resource)) {
             return;
         }
         final GridResource gridResource = mapper.apply(resource);

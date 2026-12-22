@@ -36,9 +36,12 @@ import static com.refinedmods.refinedstorage.common.content.Tags.EXTERNAL_STORAG
 import static com.refinedmods.refinedstorage.common.content.Tags.FLUID_STORAGE_DISKS;
 import static com.refinedmods.refinedstorage.common.content.Tags.GRIDS;
 import static com.refinedmods.refinedstorage.common.content.Tags.IMPORTERS;
+import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_MONITORS;
 import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_RECEIVERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.NETWORK_TRANSMITTERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.PATTERN_GRIDS;
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_COPPER_INGOTS;
+import static com.refinedmods.refinedstorage.common.content.Tags.QUARTZ_ENRICHED_IRON_INGOTS;
 import static com.refinedmods.refinedstorage.common.content.Tags.RELAYS;
 import static com.refinedmods.refinedstorage.common.content.Tags.SECURITY_MANAGERS;
 import static com.refinedmods.refinedstorage.common.content.Tags.STORAGE_DISKS;
@@ -151,11 +154,17 @@ public class ItemTagsProvider extends BlockTagCopyingItemTagProvider {
             Blocks.INSTANCE.getAutocraftingMonitor().values().stream()
                 .map(block -> (Supplier<Item>) block::asItem)
                 .toList());
+        addAllToTag(NETWORK_MONITORS,
+            Blocks.INSTANCE.getNetworkMonitor().values().stream()
+                .map(block -> (Supplier<Item>) block::asItem)
+                .toList());
         tag(WRENCH).add(Items.INSTANCE.getWrench()).replace(false);
         tag(SILICON).add(Items.INSTANCE.getSilicon()).replace(false);
+        tag(QUARTZ_ENRICHED_IRON_INGOTS).add(Items.INSTANCE.getQuartzEnrichedIron()).replace(false);
+        tag(QUARTZ_ENRICHED_COPPER_INGOTS).add(Items.INSTANCE.getQuartzEnrichedCopper()).replace(false);
         tag(INGOTS)
-            .add(Items.INSTANCE.getQuartzEnrichedIron())
-            .add(Items.INSTANCE.getQuartzEnrichedCopper())
+            .addTag(QUARTZ_ENRICHED_IRON_INGOTS)
+            .addTag(QUARTZ_ENRICHED_COPPER_INGOTS)
             .replace(false);
     }
 

@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.storage.diskinterface;
 import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferMode;
 import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.StorageTransferNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.common.Platform;
@@ -10,12 +11,15 @@ import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.storage.AbstractDiskContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.FilterModeSettings;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 
@@ -31,6 +35,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+
 public abstract class AbstractDiskInterfaceBlockEntity
     extends AbstractDiskContainerBlockEntity<StorageTransferNetworkNode>
     implements StorageTransferListener {
@@ -44,13 +51,14 @@ public abstract class AbstractDiskInterfaceBlockEntity
 
     protected AbstractDiskInterfaceBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getDiskInterface(), pos, state, new StorageTransferNetworkNode(
+            PlatformNetworkNodeTypes.DISK_INTERFACE,
             Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage(),
             Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsagePerDisk(),
             AMOUNT_OF_DISKS
         ));
-        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DISK_INTERFACE, (c, upgradeEnergyUsage) -> {
+        this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.DISK_INTERFACE, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage();
-            mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
+            mainNetworkNode.setBaseEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
         }, this::setChanged);
         this.ticker = upgradeContainer.getTicker();
         this.mainNetworkNode.setListener(this);
@@ -72,6 +80,24 @@ public abstract class AbstractDiskInterfaceBlockEntity
     @Override
     protected void setNormalizer(final UnaryOperator<ResourceKey> normalizer) {
         mainNetworkNode.setNormalizer(normalizer);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        final List<ItemStack> disks = diskInventory.getItems();
+        return new NetworkNodeDetailsBuilderImpl()
+            .property("disk_interface.transfer_mode", createTranslation(
+                "gui",
+                "disk_interface.transfer_mode." + mainNetworkNode.getMode().name().toLowerCase(Locale.ROOT)
+            ))
+            .filters(mainNetworkNode.getFilterMode(), filter)
+            .items(createDetailsTranslation("disk_interface.disks_in_use"), disks.subList(0, AMOUNT_OF_DISKS / 2))
+            .items(
+                createDetailsTranslation("disk_interface.disks_waiting"),
+                disks.subList(AMOUNT_OF_DISKS / 2, AMOUNT_OF_DISKS)
+            )
+            .upgrades(upgradeContainer)
+            .build(details);
     }
 
     @Override

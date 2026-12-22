@@ -1,12 +1,16 @@
 package com.refinedmods.refinedstorage.common;
 
 import com.refinedmods.refinedstorage.api.resource.repository.SortingDirection;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerSearchMode;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerViewType;
 import com.refinedmods.refinedstorage.common.autocrafting.preview.AutocraftingPreviewStyle;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridMatrixCloseBehavior;
 import com.refinedmods.refinedstorage.common.grid.GridSortingTypes;
 import com.refinedmods.refinedstorage.common.grid.GridViewType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorGroupType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingDirection;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingType;
 import com.refinedmods.refinedstorage.common.support.stretching.ScreenSize;
 
 import java.util.Optional;
@@ -24,9 +28,9 @@ public interface Config {
 
     boolean isSmoothScrolling();
 
-    boolean isSearchBoxAutoSelected();
+    boolean isSearchFieldAutoSelected();
 
-    void setSearchBoxAutoSelected(boolean searchBoxAutoSelected);
+    void setSearchFieldAutoSelected(boolean searchFieldAutoSelected);
 
     int getMaxRowsStretch();
 
@@ -100,6 +104,10 @@ public interface Config {
 
     WirelessAutocraftingMonitorEntry getWirelessAutocraftingMonitor();
 
+    NetworkMonitorEntry getNetworkMonitor();
+
+    WirelessNetworkMonitorEntry getWirelessNetworkMonitor();
+
     interface SimpleEnergyUsageEntry {
         long getEnergyUsage();
     }
@@ -112,6 +120,10 @@ public interface Config {
         boolean isDetailedTooltip();
 
         boolean isRememberSearchQuery();
+
+        boolean isManualPinsEnabled();
+
+        boolean isAutomaticAutocraftingPinsEnabled();
 
         Optional<Identifier> getSynchronizer();
 
@@ -254,5 +266,31 @@ public interface Config {
         long getCancelEnergyUsage();
 
         long getCancelAllEnergyUsage();
+    }
+
+    interface WirelessNetworkMonitorEntry {
+        long getEnergyCapacity();
+
+        long getOpenEnergyUsage();
+    }
+
+    interface NetworkMonitorEntry extends SimpleEnergyUsageEntry {
+        NetworkMonitorGroupType getGroupType();
+
+        void setGroupType(NetworkMonitorGroupType groupType);
+
+        Optional<NetworkMonitorDeviceCategory> getViewType();
+
+        void setViewType(NetworkMonitorDeviceCategory viewType);
+
+        void clearViewType();
+
+        NetworkMonitorSortingType getSortingType();
+
+        void setSortingType(NetworkMonitorSortingType sortingType);
+
+        NetworkMonitorSortingDirection getSortingDirection();
+
+        void setSortingDirection(NetworkMonitorSortingDirection sortingDirection);
     }
 }

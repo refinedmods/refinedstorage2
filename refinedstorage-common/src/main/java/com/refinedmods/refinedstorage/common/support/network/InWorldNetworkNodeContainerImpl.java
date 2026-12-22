@@ -1,6 +1,10 @@
 package com.refinedmods.refinedstorage.common.support.network;
 
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.ConnectionSink;
 import com.refinedmods.refinedstorage.common.api.support.network.ConnectionStrategy;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
@@ -10,6 +14,8 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Nameable;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -37,6 +43,13 @@ public class InWorldNetworkNodeContainerImpl implements InWorldNetworkNodeContai
         this.priority = priority;
         this.connectionStrategy = connectionStrategy;
         this.keyProvider = keyProvider;
+    }
+
+    @Override
+    public Component getLevelName() {
+        return blockEntity instanceof Nameable nameable
+            ? nameable.getName()
+            : blockEntity.getBlockState().getBlock().getName();
     }
 
     @Override
@@ -77,6 +90,31 @@ public class InWorldNetworkNodeContainerImpl implements InWorldNetworkNodeContai
     @Override
     public String getName() {
         return name;
+    }
+
+    @Override
+    @Nullable
+    public NetworkNodeDetails createDetails() {
+        final NetworkNodeDetails details = node instanceof NetworkNodeDetailsProvider provider
+            ? provider.createDetails()
+            : null;
+        if (details == null) {
+            return null;
+        }
+        return blockEntity instanceof PlatformNetworkNodeDetailsProvider platformProvider
+            ? platformProvider.wrap(details)
+            : details;
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        if (!(node instanceof NetworkNodeDetailsProvider provider)) {
+            return;
+        }
+        provider.mergeDetails(details);
+        if (blockEntity instanceof PlatformNetworkNodeDetailsProvider platformProvider) {
+            platformProvider.mergeDetails(details);
+        }
     }
 
     @Override

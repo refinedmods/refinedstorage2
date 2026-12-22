@@ -32,6 +32,13 @@ class RelayOutputStorage implements CompositeAwareChild, RootStorageListener, Pr
     private AccessMode accessMode = AccessMode.INSERT_EXTRACT;
     private int insertPriority;
     private int extractPriority;
+    private long exposedStored;
+    @Nullable
+    private RelayOutputListener listener;
+
+    void setListener(@Nullable final RelayOutputListener listener) {
+        this.listener = listener;
+    }
 
     boolean hasDelegate() {
         return delegate != null;
@@ -84,6 +91,7 @@ class RelayOutputStorage implements CompositeAwareChild, RootStorageListener, Pr
             )));
             delegate.addListener(this);
         }
+        exposedStored = getStored();
     }
 
     @Override
@@ -177,6 +185,10 @@ class RelayOutputStorage implements CompositeAwareChild, RootStorageListener, Pr
             parentComposites.forEach(parent -> parent.addToCache(resource, change.change()));
         } else {
             parentComposites.forEach(parent -> parent.removeFromCache(resource, -change.change()));
+        }
+        exposedStored += change.change();
+        if (listener != null) {
+            listener.exposedResourceChanged(resource, change.change(), exposedStored);
         }
     }
 

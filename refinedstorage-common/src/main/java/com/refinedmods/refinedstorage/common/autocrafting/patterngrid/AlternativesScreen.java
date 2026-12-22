@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.support.amount.DoubleAmountOperatio
 import com.refinedmods.refinedstorage.common.support.containermenu.ResourceSlot;
 import com.refinedmods.refinedstorage.common.support.widget.CheckboxWidget;
 import com.refinedmods.refinedstorage.common.support.widget.CustomButton;
+import com.refinedmods.refinedstorage.common.support.widget.ExpandCollapseSprites;
 import com.refinedmods.refinedstorage.common.support.widget.ScrollbarWidget;
 import com.refinedmods.refinedstorage.common.support.widget.SearchIconWidget;
 import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
@@ -23,7 +24,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -33,7 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import org.joml.Vector3f;
+import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -51,16 +51,6 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
     private static final MutableComponent EXPAND = createTranslation("gui", "pattern_grid.alternatives.expand");
     private static final Component SEARCH_HELP = createTranslation("gui", "pattern_grid.alternatives.search_help")
         .withStyle(ChatFormatting.GRAY);
-    private static final WidgetSprites EXPAND_SPRITES = new WidgetSprites(
-        createIdentifier("widget/expand"),
-        createIdentifier("widget/expand_disabled"),
-        createIdentifier("widget/expand_focused"),
-        createIdentifier("widget/expand_disabled")
-    );
-    private static final WidgetSprites COLLAPSE_SPRITES = new WidgetSprites(
-        createIdentifier("widget/collapse"),
-        createIdentifier("widget/collapse_focused")
-    );
 
     private static final int ALTERNATIVES_DISPLAYED = 2;
     private static final int ROWS_PER_ALTERNATIVE = 2;
@@ -90,12 +80,13 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             AmountScreenConfiguration.AmountScreenConfigurationBuilder.<Double>create()
                 .withInitialAmount(slot.getDisplayAmount())
                 .withIncrementsTop(1, 10, 64)
-                .withIncrementsTopStartPosition(new Vector3f(49, 20, 0))
+                .withIncrementsTopStartPosition(49, 20)
                 .withIncrementsBottom(-1, -10, -64)
-                .withIncrementsBottomStartPosition(new Vector3f(49, 71, 0))
-                .withAmountFieldPosition(new Vector3f(47, 51, 0))
-                .withActionButtonsStartPosition(new Vector3f(7, 199, 0))
-                .withHorizontalActionButtons(true)
+                .withIncrementsBottomStartPosition(49, 71)
+                .withAmountFieldPosition(47, 51)
+                .withResetButton(7, 199)
+                .withCancelButton(7, 199 + 24)
+                .withConfirmButton(width -> new Vector2i(193 - width - 7, 199 + 24))
                 .withMinAmount(() -> slot.getResource() != null
                     ? slot.getResource().getResourceType().getDisplayAmount(1)
                     : 1)
@@ -104,7 +95,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
                 .build(),
             DoubleAmountOperations.INSTANCE,
             193,
-            226
+            250
         );
         this.slot = slot;
         this.initialAllowedAlternativeIds = allowedAlternativeIds;
@@ -131,7 +122,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             : overflowingAlternatives * ROWS_PER_ALTERNATIVE;
         scrollbar.setMaxOffset(maxOffset);
         scrollbar.setEnabled(maxOffset > 0);
-        scrollbar.setListener(value -> updateWidgets());
+        scrollbar.setListener(_ -> updateWidgets());
         addWidget(scrollbar);
         searchField = new EditBox(
             font,
@@ -191,10 +182,10 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             y + 1,
             16,
             16,
-            EXPAND_SPRITES,
+            ExpandCollapseSprites.EXPAND,
             btn -> {
-                final boolean expanding = alternative.expandOrCollapse();
-                btn.setSprites(expanding ? COLLAPSE_SPRITES : EXPAND_SPRITES);
+                final boolean expanding = alternative.toggle();
+                btn.setSprites(expanding ? ExpandCollapseSprites.COLLAPSE : ExpandCollapseSprites.EXPAND);
             },
             EXPAND
         );
@@ -234,14 +225,14 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
 
             totalRows += ROWS_PER_ALTERNATIVE;
             final int overflowRows = getOverflowRows(alternative);
-            totalRows += (int) (overflowRows * alternative.getExpandPct());
+            totalRows += (int) (overflowRows * alternative.getExpandedPercentage());
             final int height = ALTERNATIVE_HEIGHT
-                + (int) (overflowRows * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandPct());
+                + (int) (overflowRows * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandedPercentage());
 
             updateAlternativeCheckbox(alternativeCheckbox, y);
             updateExpandButton(expandButton, y);
             updateAlternativeSlots(alternative.getMainSlots(), y, 0, true);
-            updateAlternativeSlots(alternative.getOverflowSlots(), y, 1, alternative.getExpandPct() > 0);
+            updateAlternativeSlots(alternative.getOverflowSlots(), y, 1, alternative.getExpandedPercentage() > 0);
 
             totalHeight += height;
             y += height;
@@ -316,6 +307,13 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
     }
 
     @Override
+    protected void extractDefaultBackground(final GuiGraphicsExtractor graphics) {
+        final int x = (width - imageWidth) / 2;
+        final int y = (height - imageHeight) / 2;
+        graphics.blit(GUI_TEXTURED, getTexture(), x, y, 0, 0, imageWidth, imageHeight, 512, 512);
+    }
+
+    @Override
     public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
                                   final float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
@@ -347,7 +345,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
             return 0;
         }
         final int height = ALTERNATIVE_HEIGHT
-            + (int) (getOverflowRows(alternative) * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandPct());
+            + (int) (getOverflowRows(alternative) * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandedPercentage());
         final boolean backgroundVisible = y >= startY - height && y < startY + INSET_HEIGHT;
         if (i % 2 == 0 && backgroundVisible) {
             graphics.fill(
@@ -395,7 +393,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
                                               final int y,
                                               final Alternative alternative) {
         final int rows = getOverflowRows(alternative);
-        final int height = (int) (rows * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandPct());
+        final int height = (int) (rows * ALTERNATIVE_ROW_HEIGHT * alternative.getExpandedPercentage());
         if (height == 0) {
             return 0;
         }

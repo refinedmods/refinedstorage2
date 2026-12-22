@@ -47,12 +47,12 @@ class GridQueryParserImplTest {
     );
 
     private final ResourceRepository<GridResource> repository = new ResourceRepositoryImpl<>(
-        resource -> {
+        _ -> {
             throw new UnsupportedOperationException();
         },
         MutableResourceListImpl.create(),
         new HashSet<>(),
-        v -> Comparator.comparing(GridResource::getSortName),
+        _ -> Comparator.comparing(GridResource::getSortName),
         v -> Comparator.comparingLong(resource -> resource.getAmount(v))
     );
 

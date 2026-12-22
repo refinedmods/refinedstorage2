@@ -34,7 +34,7 @@ class GridOperationsImplTest {
     @BeforeEach
     void setUp() {
         rootStorage = new RootStorageImpl();
-        sut = new GridOperationsImpl(rootStorage, ACTOR, r -> MAX_COUNT, 1);
+        sut = new GridOperationsImpl(rootStorage, ACTOR, _ -> MAX_COUNT, 1);
     }
 
     @Nested

@@ -1,6 +1,9 @@
 package com.refinedmods.refinedstorage.api.network.node.container;
 
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetailsProvider;
 
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
@@ -35,5 +38,28 @@ public interface NetworkNodeContainer {
      */
     default int getPriority() {
         return 0;
+    }
+
+    /**
+     * Creates the details of the node in this container, as shown in the Network Monitor.
+     * By default, these are the details of the node itself.
+     *
+     * @return the details, or null if the node doesn't provide details
+     */
+    @Nullable
+    default NetworkNodeDetails createDetails() {
+        return getNode() instanceof NetworkNodeDetailsProvider provider ? provider.createDetails() : null;
+    }
+
+    /**
+     * Merges the details of the node in this container into details that are shared with other nodes.
+     * By default, only the node itself merges its details.
+     *
+     * @param details the merged details
+     */
+    default void mergeDetails(final MergedNetworkNodeDetails details) {
+        if (getNode() instanceof NetworkNodeDetailsProvider provider) {
+            provider.mergeDetails(details);
+        }
     }
 }

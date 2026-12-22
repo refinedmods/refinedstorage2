@@ -51,7 +51,7 @@ class GridSortingTypesTest {
     void setUp() {
         builder = new ResourceRepositoryBuilderImpl<>(
             MAPPER,
-            view -> Comparator.comparing(GridResource::getSortName),
+            _ -> Comparator.comparing(GridResource::getSortName),
             view -> Comparator.comparingLong(resource -> resource.getAmount(view))
         );
         dirt = new ItemResource(Items.DIRT, DataComponentPatch.EMPTY);

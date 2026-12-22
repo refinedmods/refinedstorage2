@@ -43,7 +43,7 @@ public class ConstructorContainerMenu extends AbstractSimpleFilterContainerMenu<
             FILTER_HELP
         );
         this.indicators = new ExportingIndicators(data.exportingIndicators());
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     ConstructorContainerMenu(final int syncId,

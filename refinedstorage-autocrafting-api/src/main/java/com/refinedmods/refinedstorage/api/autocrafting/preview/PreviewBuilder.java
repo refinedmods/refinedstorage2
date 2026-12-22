@@ -36,7 +36,7 @@ public class PreviewBuilder {
     }
 
     private MutablePreviewItem get(final ResourceKey resource) {
-        return items.computeIfAbsent(resource, key -> new MutablePreviewItem());
+        return items.computeIfAbsent(resource, _ -> new MutablePreviewItem());
     }
 
     public PreviewBuilder withPatternWithCycle(final Pattern pattern) {

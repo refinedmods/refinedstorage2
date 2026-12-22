@@ -20,7 +20,7 @@ public final class CableLikePartsConnectionTest {
     public static void shouldConnectAnyColoredCableToDefaultCable(final GameTestHelper helper) {
         preparePlot(helper, null, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;
@@ -61,7 +61,7 @@ public final class CableLikePartsConnectionTest {
     public static void shouldNotConnectColoredCableToDifferentColoredCable(final GameTestHelper helper) {
         preparePlot(helper, DyeColor.WHITE, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;
@@ -102,7 +102,7 @@ public final class CableLikePartsConnectionTest {
     public static void shouldConnectAnyCableLikePartsToDefaultCable(final GameTestHelper helper) {
         preparePlot(helper, null, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;
@@ -139,7 +139,7 @@ public final class CableLikePartsConnectionTest {
     public static void shouldNotConnectColoredCableLikePartsToDifferentColoredCable(final GameTestHelper helper) {
         preparePlot(helper, DyeColor.WHITE, (pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             final DyeColor color = DyeColor.BLACK;

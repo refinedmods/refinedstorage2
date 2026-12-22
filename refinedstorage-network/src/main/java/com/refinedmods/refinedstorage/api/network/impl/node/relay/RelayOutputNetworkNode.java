@@ -67,6 +67,22 @@ public class RelayOutputNetworkNode extends AbstractNetworkNode
         this.patternProvider.setDelegate(autocraftingDelegate);
     }
 
+    void setListener(@Nullable final RelayOutputListener listener) {
+        this.storage.setListener(listener);
+    }
+
+    Collection<ResourceAmount> getExposedResources() {
+        return storage.getAll();
+    }
+
+    long getExposedStored() {
+        return storage.getStored();
+    }
+
+    Set<Pattern> getExposedPatterns() {
+        return patternProvider.getPatterns();
+    }
+
     void setAccessMode(final AccessMode accessMode) {
         this.storage.setAccessMode(accessMode);
     }

@@ -3,14 +3,14 @@ package com.refinedmods.refinedstorage.network.test;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
 import com.refinedmods.refinedstorage.api.network.security.SecurityNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory;
-import com.refinedmods.refinedstorage.network.test.nodefactory.SimpleNetworkNodeFactory;
+import com.refinedmods.refinedstorage.network.test.nodefactory.ConfigurableEnergyNetworkNodeFactory;
 import com.refinedmods.refinedstorage.network.test.nodefactory.StorageNetworkNodeFactory;
 
 import org.junit.jupiter.api.Nested;
@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SetupNetwork(id = "b")
 @RegisterNetworkNode(value = StorageNetworkNodeFactory.class, clazz = StorageNetworkNode.class)
 @RegisterNetworkNode(value = StorageNetworkNodeFactory.class, clazz = StorageNetworkNode.class)
-@RegisterNetworkNode(value = SimpleNetworkNodeFactory.class, clazz = SimpleNetworkNode.class)
+@RegisterNetworkNode(value = ConfigurableEnergyNetworkNodeFactory.class, clazz = ConfigurableEnergyNetworkNode.class)
 class NetworkTestExtensionTest {
     @InjectNetwork("a")
     Network a;
@@ -44,7 +44,7 @@ class NetworkTestExtensionTest {
     StorageNetworkNode storageInB;
 
     @AddNetworkNode(networkId = "nonexistent")
-    SimpleNetworkNode nonexistentNetworkNode;
+    ConfigurableEnergyNetworkNode nonexistentNetworkNode;
 
     @Test
     void shouldInjectNetworkThroughField() {
@@ -146,6 +146,16 @@ class NetworkTestExtensionTest {
         // Assert
         assertThat(networkEnergyA).isSameAs(a.getComponent(EnergyNetworkComponent.class));
         assertThat(networkEnergyB).isSameAs(b.getComponent(EnergyNetworkComponent.class));
+    }
+
+    @Test
+    void shouldInjectNetworkGraphComponent(
+        @InjectNetworkGraphComponent(networkId = "a") final GraphNetworkComponent networkGraphA,
+        @InjectNetworkGraphComponent(networkId = "b") final GraphNetworkComponent networkGraphB
+    ) {
+        // Assert
+        assertThat(networkGraphA).isSameAs(a.getComponent(GraphNetworkComponent.class));
+        assertThat(networkGraphB).isSameAs(b.getComponent(GraphNetworkComponent.class));
     }
 
     @Test

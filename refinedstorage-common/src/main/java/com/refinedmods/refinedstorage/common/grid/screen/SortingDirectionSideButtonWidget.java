@@ -32,7 +32,7 @@ class SortingDirectionSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AbstractGridContainerMenu menu) {
-        return btn -> menu.setSortingDirection(toggle(menu.getSortingDirection()));
+        return _ -> menu.setSortingDirection(toggle(menu.getSortingDirection()));
     }
 
     private static SortingDirection toggle(final SortingDirection sortingDirection) {

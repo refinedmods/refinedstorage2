@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.neoforge;
 
 import com.refinedmods.refinedstorage.api.resource.repository.SortingDirection;
 import com.refinedmods.refinedstorage.common.Config;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerSearchMode;
 import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerViewType;
 import com.refinedmods.refinedstorage.common.autocrafting.preview.AutocraftingPreviewStyle;
@@ -9,8 +10,13 @@ import com.refinedmods.refinedstorage.common.content.DefaultEnergyUsage;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridMatrixCloseBehavior;
 import com.refinedmods.refinedstorage.common.grid.GridSortingTypes;
 import com.refinedmods.refinedstorage.common.grid.GridViewType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorGroupType;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingDirection;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorSortingType;
 import com.refinedmods.refinedstorage.common.support.stretching.ScreenSize;
 
+import java.util.Arrays;
+import java.util.Locale;
 import java.util.Optional;
 
 import net.minecraft.resources.Identifier;
@@ -22,6 +28,7 @@ public class ConfigImpl implements Config {
     private static final String ENERGY_USAGE = "energyUsage";
     private static final String ENERGY_CAPACITY = "energyCapacity";
     private static final String OPEN_ENERGY_USAGE = "openEnergyUsage";
+    private static final String VIEW_TYPE = "viewType";
 
     private final ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
     private final ModConfigSpec spec;
@@ -31,7 +38,7 @@ public class ConfigImpl implements Config {
     private final ModConfigSpec.BooleanValue smoothScrolling;
     private final ModConfigSpec.BooleanValue debug;
     private final ModConfigSpec.IntValue maxRowsStretch;
-    private final ModConfigSpec.BooleanValue searchBoxAutoSelected;
+    private final ModConfigSpec.BooleanValue searchFieldAutoSelected;
     private final ModConfigSpec.BooleanValue autocraftingNotification;
     private final ModConfigSpec.EnumValue<AutocraftingPreviewStyle> autocraftingPreviewStyle;
     private final SimpleEnergyUsageEntry cable;
@@ -65,6 +72,8 @@ public class ConfigImpl implements Config {
     private final AutocrafterManagerEntryImpl autocrafterManager;
     private final SimpleEnergyUsageEntry autocraftingMonitor;
     private final WirelessAutocraftingMonitorEntryImpl wirelessAutocraftingMonitor;
+    private final NetworkMonitorEntryImpl networkMonitor;
+    private final WirelessNetworkMonitorEntryImpl wirelessNetworkMonitor;
 
     public ConfigImpl() {
         screenSize = builder
@@ -82,9 +91,9 @@ public class ConfigImpl implements Config {
         maxRowsStretch = builder
             .translation(translationKey("maxRowsStretch"))
             .defineInRange("maxRowsStretch", 256, 3, 256);
-        searchBoxAutoSelected = builder
-            .translation(translationKey("searchBoxAutoSelected"))
-            .define("searchBoxAutoSelected", false);
+        searchFieldAutoSelected = builder
+            .translation(translationKey("searchFieldAutoSelected"))
+            .define("searchFieldAutoSelected", false);
         autocraftingNotification = builder
             .translation(translationKey("autocraftingNotification"))
             .define("autocraftingNotification", true);
@@ -131,6 +140,8 @@ public class ConfigImpl implements Config {
             DefaultEnergyUsage.AUTOCRAFTING_MONITOR
         );
         wirelessAutocraftingMonitor = new WirelessAutocraftingMonitorEntryImpl();
+        networkMonitor = new NetworkMonitorEntryImpl();
+        wirelessNetworkMonitor = new WirelessNetworkMonitorEntryImpl();
         spec = builder.build();
     }
 
@@ -198,14 +209,14 @@ public class ConfigImpl implements Config {
     }
 
     @Override
-    public boolean isSearchBoxAutoSelected() {
-        return searchBoxAutoSelected.get();
+    public boolean isSearchFieldAutoSelected() {
+        return searchFieldAutoSelected.get();
     }
 
     @Override
-    public void setSearchBoxAutoSelected(final boolean searchBoxAutoSelected) {
-        if (searchBoxAutoSelected != Boolean.TRUE.equals(this.searchBoxAutoSelected.get())) {
-            this.searchBoxAutoSelected.set(searchBoxAutoSelected);
+    public void setSearchFieldAutoSelected(final boolean searchFieldAutoSelected) {
+        if (searchFieldAutoSelected != Boolean.TRUE.equals(this.searchFieldAutoSelected.get())) {
+            this.searchFieldAutoSelected.set(searchFieldAutoSelected);
             ConfigImpl.this.spec.save();
         }
     }
@@ -365,6 +376,16 @@ public class ConfigImpl implements Config {
         return wirelessAutocraftingMonitor;
     }
 
+    @Override
+    public NetworkMonitorEntry getNetworkMonitor() {
+        return networkMonitor;
+    }
+
+    @Override
+    public WirelessNetworkMonitorEntry getWirelessNetworkMonitor() {
+        return wirelessNetworkMonitor;
+    }
+
     private static String translationKey(final String value) {
         return createTranslationKey("text.autoconfig", "option." + value);
     }
@@ -461,6 +482,8 @@ public class ConfigImpl implements Config {
         private final ModConfigSpec.BooleanValue preventSortingWhileShiftIsDown;
         private final ModConfigSpec.BooleanValue detailedTooltip;
         private final ModConfigSpec.BooleanValue rememberSearchQuery;
+        private final ModConfigSpec.BooleanValue manualPins;
+        private final ModConfigSpec.BooleanValue automaticAutocraftingPins;
         private final ModConfigSpec.LongValue energyUsage;
         private final ModConfigSpec.ConfigValue<String> synchronizer;
         private final ModConfigSpec.ConfigValue<String> resourceType;
@@ -482,6 +505,12 @@ public class ConfigImpl implements Config {
             rememberSearchQuery = builder
                 .translation(translationKey("grid.rememberSearchQuery"))
                 .define("rememberSearchQuery", false);
+            manualPins = builder
+                .translation(translationKey("grid.manualPins"))
+                .define("manualPins", true);
+            automaticAutocraftingPins = builder
+                .translation(translationKey("grid.automaticAutocraftingPins"))
+                .define("automaticAutocraftingPins", true);
             energyUsage = builder
                 .translation(translationKey("grid." + ENERGY_USAGE))
                 .defineInRange(ENERGY_USAGE, DefaultEnergyUsage.GRID, 0, Long.MAX_VALUE);
@@ -499,7 +528,7 @@ public class ConfigImpl implements Config {
                 .defineEnum("sortingType", GridSortingTypes.QUANTITY);
             viewType = builder
                 .translation(translationKey("grid.viewType"))
-                .defineEnum("viewType", GridViewType.ALL);
+                .defineEnum(VIEW_TYPE, GridViewType.ALL);
             builder.pop();
         }
 
@@ -521,6 +550,16 @@ public class ConfigImpl implements Config {
         @Override
         public boolean isRememberSearchQuery() {
             return rememberSearchQuery.get();
+        }
+
+        @Override
+        public boolean isManualPinsEnabled() {
+            return manualPins.get();
+        }
+
+        @Override
+        public boolean isAutomaticAutocraftingPinsEnabled() {
+            return automaticAutocraftingPins.get();
         }
 
         @Override
@@ -1066,7 +1105,7 @@ public class ConfigImpl implements Config {
                 .defineEnum("searchMode", AutocrafterManagerSearchMode.ALL);
             viewType = builder
                 .translation(translationKey("autocrafterManager.viewType"))
-                .defineEnum("viewType", AutocrafterManagerViewType.VISIBLE);
+                .defineEnum(VIEW_TYPE, AutocrafterManagerViewType.VISIBLE);
             builder.pop();
         }
 
@@ -1147,6 +1186,130 @@ public class ConfigImpl implements Config {
         @Override
         public long getCancelAllEnergyUsage() {
             return cancelAllEnergyUsage.get();
+        }
+    }
+
+    private class WirelessNetworkMonitorEntryImpl implements WirelessNetworkMonitorEntry {
+        private final ModConfigSpec.LongValue energyCapacity;
+        private final ModConfigSpec.LongValue openEnergyUsage;
+
+        WirelessNetworkMonitorEntryImpl() {
+            builder.translation(translationKey("wirelessNetworkMonitor")).push("wirelessNetworkMonitor");
+            energyCapacity = builder
+                .translation(translationKey("wirelessNetworkMonitor." + ENERGY_CAPACITY))
+                .defineInRange(ENERGY_CAPACITY, DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_CAPACITY, 1,
+                    Long.MAX_VALUE);
+            openEnergyUsage = builder
+                .translation(translationKey("wirelessNetworkMonitor.openEnergyUsage"))
+                .defineInRange(OPEN_ENERGY_USAGE, DefaultEnergyUsage.WIRELESS_NETWORK_MONITOR_OPEN, 0,
+                    Long.MAX_VALUE);
+            builder.pop();
+        }
+
+        @Override
+        public long getEnergyCapacity() {
+            return energyCapacity.get();
+        }
+
+        @Override
+        public long getOpenEnergyUsage() {
+            return openEnergyUsage.get();
+        }
+    }
+
+    private class NetworkMonitorEntryImpl implements NetworkMonitorEntry {
+        private final ModConfigSpec.LongValue energyUsage;
+        private final ModConfigSpec.EnumValue<NetworkMonitorGroupType> groupType;
+        private final ModConfigSpec.ConfigValue<String> viewType;
+        private final ModConfigSpec.EnumValue<NetworkMonitorSortingType> sortingType;
+        private final ModConfigSpec.EnumValue<NetworkMonitorSortingDirection> sortingDirection;
+
+        NetworkMonitorEntryImpl() {
+            builder.translation(translationKey("networkMonitor")).push("networkMonitor");
+            energyUsage = builder
+                .translation(translationKey("networkMonitor." + ENERGY_USAGE))
+                .defineInRange(ENERGY_USAGE, DefaultEnergyUsage.NETWORK_MONITOR, 0, Long.MAX_VALUE);
+            groupType = builder
+                .translation(translationKey("networkMonitor.groupType"))
+                .defineEnum("groupType", NetworkMonitorGroupType.DEVICE_TYPE);
+            viewType = builder
+                .translation(translationKey("networkMonitor.viewType"))
+                .define(VIEW_TYPE, "");
+            sortingType = builder
+                .translation(translationKey("networkMonitor.sortingType"))
+                .defineEnum("sortingType", NetworkMonitorSortingType.ENERGY_USAGE);
+            sortingDirection = builder
+                .translation(translationKey("networkMonitor.sortingDirection"))
+                .defineEnum("sortingDirection", NetworkMonitorSortingDirection.DESCENDING);
+            builder.pop();
+        }
+
+        @Override
+        public long getEnergyUsage() {
+            return energyUsage.get();
+        }
+
+        @Override
+        public NetworkMonitorGroupType getGroupType() {
+            return groupType.get();
+        }
+
+        @Override
+        public void setGroupType(final NetworkMonitorGroupType groupType) {
+            if (groupType != this.groupType.get()) {
+                this.groupType.set(groupType);
+                ConfigImpl.this.spec.save();
+            }
+        }
+
+        @Override
+        public Optional<NetworkMonitorDeviceCategory> getViewType() {
+            final String type = viewType.get().trim().toUpperCase(Locale.ROOT);
+            return Arrays.stream(NetworkMonitorDeviceCategory.values())
+                .filter(category -> category.name().equals(type))
+                .findFirst();
+        }
+
+        @Override
+        public void setViewType(final NetworkMonitorDeviceCategory viewType) {
+            if (!viewType.name().equals(this.viewType.get())) {
+                this.viewType.set(viewType.name());
+                ConfigImpl.this.spec.save();
+            }
+        }
+
+        @Override
+        public void clearViewType() {
+            if (!viewType.get().isEmpty()) {
+                this.viewType.set("");
+                ConfigImpl.this.spec.save();
+            }
+        }
+
+        @Override
+        public NetworkMonitorSortingType getSortingType() {
+            return sortingType.get();
+        }
+
+        @Override
+        public void setSortingType(final NetworkMonitorSortingType sortingType) {
+            if (sortingType != this.sortingType.get()) {
+                this.sortingType.set(sortingType);
+                ConfigImpl.this.spec.save();
+            }
+        }
+
+        @Override
+        public NetworkMonitorSortingDirection getSortingDirection() {
+            return sortingDirection.get();
+        }
+
+        @Override
+        public void setSortingDirection(final NetworkMonitorSortingDirection sortingDirection) {
+            if (sortingDirection != this.sortingDirection.get()) {
+                this.sortingDirection.set(sortingDirection);
+                ConfigImpl.this.spec.save();
+            }
         }
     }
 }

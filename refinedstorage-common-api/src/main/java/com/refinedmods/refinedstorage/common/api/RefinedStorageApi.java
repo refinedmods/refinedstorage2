@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.NetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategyFactory;
@@ -22,6 +23,9 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridScrollingStra
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -195,6 +199,41 @@ public interface RefinedStorageApi {
     PlayerSlotReference createPlayerInventorySlotReference(Player player, InteractionHand hand);
 
     void usePlayerSlotReferencedItem(Player player, Item... items);
+
+    /**
+     * Registers how network nodes of a type are shown in the Network Monitor.
+     * Network nodes of a type that isn't registered are shown with the name of their block, in the
+     * {@link NetworkMonitorDeviceCategory#OTHER} category.
+     *
+     * @param nodeType the network node type
+     * @param type     the device type that the network nodes are grouped under
+     * @param category the category of the device type
+     */
+    void registerNetworkMonitorDeviceType(
+        NetworkNodeType nodeType,
+        NetworkMonitorDeviceType type,
+        NetworkMonitorDeviceCategory category
+    );
+
+    /**
+     * @param type the network node type
+     * @return the device type, or empty if the network node type isn't registered
+     */
+    Optional<NetworkMonitorDeviceType> getNetworkMonitorDeviceType(NetworkNodeType type);
+
+    /**
+     * @param type the device type
+     * @return the category, or {@link NetworkMonitorDeviceCategory#OTHER} if the device type isn't registered
+     */
+    NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(NetworkMonitorDeviceType type);
+
+    /**
+     * Creates a builder for the details that are shown in the Network Monitor.
+     * Use it in {@link com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider}.
+     *
+     * @return a new builder
+     */
+    NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder();
 
     PlatformRegistry<PlatformPermission> getPermissionRegistry();
 

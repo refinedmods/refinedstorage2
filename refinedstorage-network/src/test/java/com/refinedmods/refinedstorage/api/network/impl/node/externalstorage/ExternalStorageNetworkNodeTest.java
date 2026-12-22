@@ -2,6 +2,13 @@ package com.refinedmods.refinedstorage.api.network.impl.node.externalstorage;
 
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
+import com.refinedmods.refinedstorage.api.network.impl.node.MergedStorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageConfigurationDetails;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsChangedEvent;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedBaseNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
@@ -9,6 +16,7 @@ import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.api.storage.StorageImpl;
+import com.refinedmods.refinedstorage.api.storage.composite.PriorityProvider;
 import com.refinedmods.refinedstorage.api.storage.external.ExternalStorageProvider;
 import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorageImpl;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
@@ -17,6 +25,7 @@ import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
+import com.refinedmods.refinedstorage.network.test.RecordingNetworkNodeListener;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 import com.refinedmods.refinedstorage.network.test.fixtures.ActorFixture;
 
@@ -496,9 +505,12 @@ class ExternalStorageNetworkNodeTest {
                 ActorFixture.INSTANCE.getName(),
                 0
             ));
+            assertThat(networkStorage.getTrackedResourcesByActorType(ActorFixture.class, Set.of(A)))
+                .containsOnlyKeys(A);
             assertThat(trackedResourceWasPresent).describedAs("tracked resource was present").isTrue();
         } else {
             assertThat(trackedResource).isEmpty();
+            assertThat(networkStorage.getTrackedResourcesByActorType(ActorFixture.class, Set.of(A))).isEmpty();
             assertThat(trackedResourceWasPresent).describedAs("tracked resource was present").isFalse();
         }
     }
@@ -626,6 +638,210 @@ class ExternalStorageNetworkNodeTest {
             new ResourceAmount(A, 10),
             new ResourceAmount(B, 1)
         );
+    }
+
+    @Test
+    void shouldExposeContentsInDetails() {
+        // Arrange
+        final Storage storage = new StorageImpl();
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        storage.insert(B, 5, Action.EXECUTE, Actor.EMPTY);
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        final StorageContentsNetworkNodeDetails contentsDetails = (StorageContentsNetworkNodeDetails) details;
+        assertThat(contentsDetails.getContents()).containsExactlyInAnyOrder(
+            new ResourceAmount(A, 10),
+            new ResourceAmount(B, 5)
+        );
+        assertThat(contentsDetails.getStored()).isEqualTo(15);
+        assertThat(contentsDetails.getCapacity()).isZero();
+        assertThat(contentsDetails.hasCapacity()).isFalse();
+        assertThat(contentsDetails.getEnergyUsage()).isEqualTo(ENERGY_USAGE);
+        assertThat(contentsDetails.isActive()).isTrue();
+    }
+
+    @Test
+    void shouldExposeNoContentsInDetailsWhenNotInitialized() {
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(details).isInstanceOf(StorageContentsNetworkNodeDetails.class);
+        final StorageContentsNetworkNodeDetails contentsDetails = (StorageContentsNetworkNodeDetails) details;
+        assertThat(contentsDetails.getContents()).isEmpty();
+        assertThat(contentsDetails.getStored()).isZero();
+    }
+
+    @Test
+    void shouldExposeStorageConfigurationInDetails() {
+        // Arrange
+        sut.getStorageConfiguration().setFilterMode(FilterMode.ALLOW);
+        sut.getStorageConfiguration().setAccessMode(AccessMode.INSERT);
+        sut.getStorageConfiguration().setInsertPriority(3);
+        sut.getStorageConfiguration().setExtractPriority(4);
+        sut.getStorageConfiguration().setVoidExcess(true);
+
+        // Act
+        final NetworkNodeDetails details = sut.createDetails();
+
+        // Assert
+        assertThat(((StorageContentsNetworkNodeDetails) details).getConfiguration()).isEqualTo(
+            new StorageConfigurationDetails(FilterMode.ALLOW, AccessMode.INSERT, 3, 4, true)
+        );
+    }
+
+    @Test
+    void shouldExposePriority() {
+        // Arrange
+        sut.getStorageConfiguration().setInsertPriority(3);
+        sut.getStorageConfiguration().setExtractPriority(4);
+
+        // Act
+        final PriorityProvider priority = sut.getPriority();
+
+        // Assert
+        assertThat(priority).isNotNull();
+        assertThat(priority.getInsertPriority()).isEqualTo(3);
+        assertThat(priority.getExtractPriority()).isEqualTo(4);
+    }
+
+    @Test
+    void shouldNotTakeStoredAndCapacityIntoAccountForNetworkStatistics() {
+        // Arrange
+        final Storage storage = new LimitedStorageImpl(100);
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+
+        // Act & assert
+        assertThat(sut.getStored(_ -> true)).isZero();
+        assertThat(sut.getCapacity(_ -> true)).isZero();
+    }
+
+    @Test
+    void shouldMergeContentsIntoDetails() {
+        // Arrange
+        final Storage storage = new StorageImpl();
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        storage.insert(B, 5, Action.EXECUTE, Actor.EMPTY);
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+
+        final MergedNetworkNodeDetails merged = new MergedNetworkNodeDetails();
+        final MergedStorageContentsNetworkNodeDetails otherContents = merged.getOrCreate(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        otherContents.merge(4, 50, true);
+        otherContents.getContents().add(A, 1);
+        otherContents.getContents().add(C, 3);
+
+        // Act
+        sut.mergeDetails(merged);
+
+        // Assert
+        final MergedBaseNetworkNodeDetails base = merged.get(MergedBaseNetworkNodeDetails.ELEMENT);
+        assertThat(base).isNotNull();
+        assertThat(base.getEnergyUsage()).isEqualTo(ENERGY_USAGE);
+        final MergedStorageContentsNetworkNodeDetails contents = merged.get(
+            MergedStorageContentsNetworkNodeDetails.ELEMENT
+        );
+        assertThat(contents).isNotNull();
+        assertThat(contents.getStored()).isEqualTo(19);
+        assertThat(contents.getCapacity()).isEqualTo(50);
+        assertThat(contents.hasCapacity()).isFalse();
+        assertThat(contents.getContents().copyState())
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactlyInAnyOrder(
+                new ResourceAmount(A, 11),
+                new ResourceAmount(B, 5),
+                new ResourceAmount(C, 3)
+            );
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerThatDetailsAreOutdatedWhenReloaded() {
+        // Arrange
+        final Storage storage = new StorageImpl();
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        sut.detectChanges();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new ExternalStorageReloadedEvent(),
+            new StorageContentsChangedEvent(A, 10, 10, 0)
+        );
+    }
+
+    @Test
+    void shouldNotifyDetailsListenerWhenContentsChange(
+        @InjectNetworkStorageComponent final StorageNetworkComponent networkStorage
+    ) {
+        // Arrange
+        final Storage storage = new StorageImpl();
+        sut.initialize(new StorageExternalStorageProvider(storage));
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        networkStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        networkStorage.extract(A, 4, Action.EXECUTE, Actor.EMPTY);
+        storage.insert(B, 3, Action.EXECUTE, Actor.EMPTY);
+        sut.detectChanges();
+
+        // Assert
+        assertThat(detailsListener.events).containsExactly(
+            new StorageContentsChangedEvent(A, 10, 10, 0),
+            new StorageContentsChangedEvent(A, -4, 6, 0),
+            new StorageContentsChangedEvent(B, 3, 9, 0)
+        );
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerWhenContentsDoNotChange(
+        @InjectNetworkStorageComponent final StorageNetworkComponent networkStorage
+    ) {
+        // Arrange
+        sut.initialize(new StorageExternalStorageProvider(new StorageImpl()));
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        networkStorage.insert(A, 10, Action.SIMULATE, Actor.EMPTY);
+        networkStorage.extract(B, 1, Action.EXECUTE, Actor.EMPTY);
+        sut.detectChanges();
+
+        // Assert
+        assertThat(detailsListener.events).isEmpty();
+    }
+
+    @Test
+    void shouldNotNotifyDetailsListenerOfContentsOfPreviousExternalStorage() {
+        // Arrange
+        final Storage previousStorage = new StorageImpl();
+        sut.initialize(new StorageExternalStorageProvider(previousStorage));
+        sut.initialize(new StorageExternalStorageProvider(new StorageImpl()));
+        final RecordingNetworkNodeListener detailsListener = new RecordingNetworkNodeListener();
+        sut.addListener(detailsListener);
+
+        // Act
+        previousStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+        sut.detectChanges();
+
+        // Assert
+        assertThat(detailsListener.events).isEmpty();
     }
 
     @Nested

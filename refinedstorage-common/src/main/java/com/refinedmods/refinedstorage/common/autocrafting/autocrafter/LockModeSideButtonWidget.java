@@ -60,7 +60,7 @@ class LockModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<LockMode> property) {
-        return btn -> property.setValue(property.getValue().toggle());
+        return _ -> property.setValue(property.getValue().toggle());
     }
 
     @Override

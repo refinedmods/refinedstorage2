@@ -88,8 +88,8 @@ public record ProcessingPatternState(
             return Stream.concat(
                 Stream.of(input.resource()),
                 allowedAlternativeIds.stream()
-                    .filter(id -> input.resource() instanceof PlatformResourceKey)
-                    .map(id -> (PlatformResourceKey) input.resource())
+                    .filter(_ -> input.resource() instanceof PlatformResourceKey)
+                    .map(_ -> (PlatformResourceKey) input.resource())
                     .flatMap(resource -> resource.getTags().stream()
                         .filter(tag -> allowedAlternativeIds.contains(tag.key().location()))
                         .flatMap(tag -> tag.resources().stream()))

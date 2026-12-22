@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkBuilderImpl;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkFactory;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.security.SecurityPolicy;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
@@ -27,6 +28,9 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridScrollingStra
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -58,6 +62,7 @@ import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridInsertio
 import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridScrollingStrategy;
 import com.refinedmods.refinedstorage.common.grid.view.GridResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.common.networking.CompositeWirelessTransmitterRangeModifier;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.storage.ClientStorageRepository;
 import com.refinedmods.refinedstorage.common.storage.StorageContainerItemHelperImpl;
 import com.refinedmods.refinedstorage.common.storage.StorageRepositoryImpl;
@@ -179,6 +184,9 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     private final NetworkItemHelper networkItemHelper = new NetworkItemHelperImpl();
     private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends PlayerSlotReference>>
         playerSlotReferenceFactories = new PlatformRegistryImpl<>();
+    private final Map<NetworkNodeType, NetworkMonitorDeviceType> networkMonitorDeviceTypes = new HashMap<>();
+    private final Map<NetworkMonitorDeviceType, NetworkMonitorDeviceCategory> networkMonitorDeviceCategories
+        = new HashMap<>();
     private final CompositePlayerSlotReferenceProvider playerSlotReferenceProvider =
         new CompositePlayerSlotReferenceProvider();
     private final PlatformRegistry<PlatformPermission> permissionRegistry = new PlatformRegistryImpl<>();
@@ -320,7 +328,7 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
             return;
         }
         final ConnectionProviderImpl connectionProvider = new ConnectionProviderImpl(level);
-        ServerListener.queue(server -> {
+        ServerListener.queue(_ -> {
             // The container could've been removed by the time it has been placed, and by the time the event queue has
             // run. In that case, don't initialize the network node because it no longer exists.
             // This is a workaround for the "Carry On" mod. The mod places the block (which creates a block entity and
@@ -531,6 +539,29 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     }
 
     @Override
+    public void registerNetworkMonitorDeviceType(final NetworkNodeType nodeType,
+                                                 final NetworkMonitorDeviceType type,
+                                                 final NetworkMonitorDeviceCategory category) {
+        networkMonitorDeviceTypes.put(nodeType, type);
+        networkMonitorDeviceCategories.put(type, category);
+    }
+
+    @Override
+    public Optional<NetworkMonitorDeviceType> getNetworkMonitorDeviceType(final NetworkNodeType type) {
+        return Optional.ofNullable(networkMonitorDeviceTypes.get(type));
+    }
+
+    @Override
+    public NetworkMonitorDeviceCategory getNetworkMonitorDeviceCategory(final NetworkMonitorDeviceType type) {
+        return networkMonitorDeviceCategories.getOrDefault(type, NetworkMonitorDeviceCategory.OTHER);
+    }
+
+    @Override
+    public NetworkNodeDetailsBuilder createNetworkNodeDetailsBuilder() {
+        return new NetworkNodeDetailsBuilderImpl();
+    }
+
+    @Override
     public PlatformRegistry<PlatformPermission> getPermissionRegistry() {
         return permissionRegistry;
     }
@@ -593,10 +624,10 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
         if (id == null) {
             return Optional.empty();
         }
-        final Map<UUID, Pattern> patternLevelCache = patternCache.computeIfAbsent(level, l -> new HashMap<>());
+        final Map<UUID, Pattern> patternLevelCache = patternCache.computeIfAbsent(level, _ -> new HashMap<>());
         return Optional.ofNullable(patternLevelCache.computeIfAbsent(
             id,
-            i -> providerItem.getPattern(stack, level).orElse(null)
+            _ -> providerItem.getPattern(stack, level).orElse(null)
         ));
     }
 

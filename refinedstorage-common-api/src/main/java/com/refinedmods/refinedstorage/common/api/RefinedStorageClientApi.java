@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 
 import java.util.List;
@@ -46,4 +47,19 @@ public interface RefinedStorageClientApi {
     Set<Identifier> getDiskModels();
 
     Map<Item, Identifier> getDiskModelsByItem();
+
+    /**
+     * Registers a page of the Network Monitor. The pages are shown in the order in which they are registered,
+     * after the "Network" page of Refined Storage.
+     *
+     * @param factory the factory of the page
+     */
+    @API(status = API.Status.STABLE, since = "3.3.0")
+    void registerNetworkMonitorPage(NetworkMonitorPageFactory factory);
+
+    /**
+     * @return the factories of the Network Monitor pages, in the order in which they are registered
+     */
+    @API(status = API.Status.STABLE, since = "3.3.0")
+    List<NetworkMonitorPageFactory> getNetworkMonitorPages();
 }

@@ -1,79 +1,29 @@
 package com.refinedmods.refinedstorage.api.network.impl.node;
 
-import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
-import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
-import com.refinedmods.refinedstorage.network.test.InjectNetworkEnergyComponent;
-import com.refinedmods.refinedstorage.network.test.NetworkTest;
-import com.refinedmods.refinedstorage.network.test.SetupNetwork;
-
 import org.junit.jupiter.api.Test;
 
-import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ACTIVE;
-import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ENERGY_USAGE;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
-@NetworkTest
-@SetupNetwork(energyStored = 10, energyCapacity = 100)
+@SuppressWarnings("deprecation")
 class SimpleNetworkNodeTest {
-    @SuppressWarnings("DefaultAnnotationParam")
-    @AddNetworkNode(properties = {
-        @AddNetworkNode.Property(key = PROPERTY_ENERGY_USAGE, longValue = 10),
-        @AddNetworkNode.Property(key = PROPERTY_ACTIVE, boolValue = false)
-    })
-    SimpleNetworkNode sut;
-
-    @AddNetworkNode(networkId = "nonexistent")
-    SimpleNetworkNode sutWithoutNetwork;
-
     @Test
-    void testInitialState() {
+    void shouldUseInitialEnergyUsage() {
+        // Act
+        final SimpleNetworkNode sut = new SimpleNetworkNode(10);
+
         // Assert
-        assertThat(sut.isActive()).isFalse();
-        assertThat(sut.getNetwork()).isNotNull();
         assertThat(sut.getEnergyUsage()).isEqualTo(10);
-
-        assertThat(sutWithoutNetwork.isActive()).isTrue();
-        assertThat(sutWithoutNetwork.getNetwork()).isNull();
     }
 
     @Test
-    void shouldNotExtractEnergyWhenInactive(@InjectNetworkEnergyComponent final EnergyNetworkComponent energy) {
-        // Act
-        sut.doWork();
-
-        // Assert
-        assertThat(energy.getStored()).isEqualTo(10);
-    }
-
-    @Test
-    void shouldNotExtractEnergyWithoutNetwork() {
-        // Act
-        assertDoesNotThrow(sutWithoutNetwork::doWork);
-    }
-
-    @Test
-    void shouldExtractEnergy(@InjectNetworkEnergyComponent final EnergyNetworkComponent energy) {
+    void shouldChangeEnergyUsage() {
         // Arrange
-        sut.setActive(true);
+        final SimpleNetworkNode sut = new SimpleNetworkNode(10);
 
         // Act
-        sut.doWork();
+        sut.setEnergyUsage(20);
 
         // Assert
-        assertThat(energy.getStored()).isZero();
-    }
-
-    @Test
-    void shouldSetEnergyUsage(@InjectNetworkEnergyComponent final EnergyNetworkComponent energy) {
-        // Arrange
-        sut.setActive(true);
-        sut.setEnergyUsage(2);
-
-        // Act
-        sut.doWork();
-
-        // Assert
-        assertThat(energy.getStored()).isEqualTo(8);
+        assertThat(sut.getEnergyUsage()).isEqualTo(20);
     }
 }

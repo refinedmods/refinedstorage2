@@ -1,22 +1,29 @@
 package com.refinedmods.refinedstorage.common.storage.storageblock;
 
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractStorageContainerNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.StorageContentsNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.network.impl.node.storage.StorageNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockEntity;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
 import com.refinedmods.refinedstorage.common.api.storage.StorageRepository;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
+import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 
@@ -41,9 +48,10 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+
 public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<StorageNetworkNode>
     implements NetworkNodeExtendedMenuProvider<StorageBlockData>, StorageBlockEntity,
-    AbstractStorageContainerNetworkNode.Provider {
+    AbstractStorageContainerNetworkNode.Provider, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(StorageBlockBlockEntity.class);
 
     private static final String TAG_STORAGE_ID = "sid";
@@ -59,7 +67,8 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
     public StorageBlockBlockEntity(final BlockPos pos,
                                    final BlockState state,
                                    final StorageBlockProvider provider) {
-        super(provider.getBlockEntityType(), pos, state, new StorageNetworkNode(provider.getEnergyUsage(), 0, 1));
+        super(provider.getBlockEntityType(), pos, state, new StorageNetworkNode(PlatformNetworkNodeTypes.STORAGE_BLOCK,
+            provider.getEnergyUsage(), 0, 1));
         this.filter = FilterWithFuzzyMode.createAndListenForUniqueFilters(
             ResourceContainerImpl.createForFilter(provider.getResourceFactory()),
             this::setChanged,
@@ -147,9 +156,24 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
         LOGGER.debug("Updating storage ID from {} to {}. Removing old storage", storageId, newStorageId);
         final StorageRepository storageRepository = RefinedStorageApi.INSTANCE.getStorageRepository(level);
         storageRepository.removeIfEmpty(storageId).ifPresentOrElse(
-            storage -> LOGGER.debug("Storage {} successfully removed", storageId),
+            _ -> LOGGER.debug("Storage {} successfully removed", storageId),
             () -> LOGGER.warn("Storage {} could not be removed", storageId)
         );
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        if (!(details instanceof StorageContentsNetworkNodeDetails storageDetails)) {
+            return details;
+        }
+        return new NetworkNodeDetailsBuilderImpl()
+            .storage(storageDetails, filter)
+            .build(details);
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        MergedStorageContentsElement.register(details);
     }
 
     void setFilters(final Set<ResourceKey> filters) {

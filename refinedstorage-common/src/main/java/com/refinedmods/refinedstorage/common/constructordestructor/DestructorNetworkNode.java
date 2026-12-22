@@ -1,12 +1,13 @@
 package com.refinedmods.refinedstorage.common.constructordestructor;
 
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.Filter;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.DestructorStrategy;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -14,7 +15,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 
-public class DestructorNetworkNode extends SimpleNetworkNode {
+public class DestructorNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
     private final Filter filter = new Filter();
 
@@ -24,7 +25,7 @@ public class DestructorNetworkNode extends SimpleNetworkNode {
     private Supplier<Player> playerProvider;
 
     DestructorNetworkNode(final long energyUsage) {
-        super(energyUsage);
+        super(PlatformNetworkNodeTypes.DESTRUCTOR, energyUsage);
     }
 
     void setStrategy(@Nullable final DestructorStrategy strategy) {

@@ -10,6 +10,8 @@ import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 import com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -134,5 +136,22 @@ class DetectorNetworkNodeTest {
         // Assert
         assertThat(activated).isEqualTo(expectedActivated);
         assertThat(sut.getAmount()).isEqualTo(comparisonAmount);
+    }
+
+    @Test
+    void shouldNotifyListenersWhenActivatedChanges() {
+        // Arrange
+        final List<Object> events = new ArrayList<>();
+        sut.addListener(events::add);
+
+        // Act
+        sut.onActivatedChanged(true);
+        sut.onActivatedChanged(false);
+
+        // Assert
+        assertThat(events).containsExactly(
+            new DetectorActivatedChangedEvent(true),
+            new DetectorActivatedChangedEvent(false)
+        );
     }
 }

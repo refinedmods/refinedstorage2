@@ -277,6 +277,7 @@ public class ModelProviders extends ModelProvider {
             Blocks.INSTANCE.getAutocrafterManager());
         registerDirectionalBlock(itemModels, blockModels, "autocrafting_monitor",
             Blocks.INSTANCE.getAutocraftingMonitor());
+        registerDirectionalBlock(itemModels, blockModels, "network_monitor", Blocks.INSTANCE.getNetworkMonitor());
         registerPatterns(itemModels);
         registerConfigurationCard(itemModels);
         registerNetworkCard(itemModels);
@@ -286,6 +287,9 @@ public class ModelProviders extends ModelProvider {
         registerNetworkBound(itemModels, "wireless_autocrafting_monitor",
             Items.INSTANCE.getWirelessAutocraftingMonitor(),
             Items.INSTANCE.getCreativeWirelessAutocraftingMonitor());
+        registerNetworkBound(itemModels, "wireless_network_monitor",
+            Items.INSTANCE.getWirelessNetworkMonitor(),
+            Items.INSTANCE.getCreativeWirelessNetworkMonitor());
         registerSimpleItems(itemModels);
     }
 
@@ -316,7 +320,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getDiskInterface().forEach((color, id, diskInterface) -> {
+        Blocks.INSTANCE.getDiskInterface().forEach((color, _, diskInterface) -> {
             EMISSIVE_NORTH_CUTOUT_MODEL.create(
                 createIdentifier("block/disk_interface/" + color.getName()),
                 new TextureMapping()
@@ -352,7 +356,7 @@ public class ModelProviders extends ModelProvider {
     }
 
     private void registerCables(final BlockModelGenerators blockModels, final ItemModelGenerators itemModels) {
-        Blocks.INSTANCE.getCable().forEach((color, id, cable) -> {
+        Blocks.INSTANCE.getCable().forEach((color, _, cable) -> {
             final Identifier texture = createIdentifier("block/cable/" + color.getName());
             final Identifier coloredItemModel = CABLE_ITEM_MODEL.create(
                 createIdentifier("item/cable/" + color.getName()),
@@ -376,7 +380,7 @@ public class ModelProviders extends ModelProvider {
         final Identifier on = createIdentifier("block/controller/on");
         final Identifier nearlyOff = createIdentifier("block/controller/nearly_off");
         final Identifier nearlyOn = createIdentifier("block/controller/nearly_on");
-        Blocks.INSTANCE.getController().forEach((color, id, controller) -> {
+        Blocks.INSTANCE.getController().forEach((color, _, _) -> {
             final Identifier cutout = createIdentifier("block/controller/cutouts/" + color.getName());
             final TexturedModel model = new TexturedModel(new TextureMapping()
                 .put(TextureSlot.PARTICLE, texture(off))
@@ -385,9 +389,9 @@ public class ModelProviders extends ModelProvider {
             final Identifier modelId = createIdentifier("block/controller/" + color.getName());
             model.getTemplate().create(modelId, model.getMapping(), blockModels.modelOutput);
         });
-        Blocks.INSTANCE.getController().forEach((color, id, controller) ->
+        Blocks.INSTANCE.getController().forEach((color, _, controller) ->
             registerControllerBlockStates(blockModels, itemModels, color, controller.get(), off, nearlyOff, nearlyOn));
-        Blocks.INSTANCE.getCreativeController().forEach((color, id, controller) ->
+        Blocks.INSTANCE.getCreativeController().forEach((color, _, controller) ->
             registerControllerBlockStates(blockModels, itemModels, color, controller.get(), off, nearlyOff, nearlyOn));
     }
 
@@ -417,7 +421,7 @@ public class ModelProviders extends ModelProvider {
     }
 
     private void registerImporters(final BlockModelGenerators blockModels, final ItemModelGenerators itemModels) {
-        Blocks.INSTANCE.getImporter().forEach((color, id, importer) -> {
+        Blocks.INSTANCE.getImporter().forEach((color, _, importer) -> {
             final Identifier itemModel = IMPORTER_ITEM_MODEL.create(
                 createIdentifier("item/importer/" + color.getName()),
                 new TextureMapping().put(CABLE, texture(createIdentifier("block/cable/" + color.getName()))),
@@ -432,7 +436,7 @@ public class ModelProviders extends ModelProvider {
     }
 
     private void registerExporters(final BlockModelGenerators blockModels, final ItemModelGenerators itemModels) {
-        Blocks.INSTANCE.getExporter().forEach((color, id, exporter) -> {
+        Blocks.INSTANCE.getExporter().forEach((color, _, exporter) -> {
             final Identifier itemModel = EXPORTER_ITEM_MODEL.create(
                 createIdentifier("item/exporter/" + color.getName()),
                 new TextureMapping().put(CABLE, texture(createIdentifier("block/cable/" + color.getName()))),
@@ -448,7 +452,7 @@ public class ModelProviders extends ModelProvider {
 
     private void registerExternalStorages(final BlockModelGenerators blockModels,
                                           final ItemModelGenerators itemModels) {
-        Blocks.INSTANCE.getExternalStorage().forEach((color, id, externalStorage) -> {
+        Blocks.INSTANCE.getExternalStorage().forEach((color, _, externalStorage) -> {
             final Identifier itemModel = EXTERNAL_STORAGE_ITEM_MODEL.create(
                 createIdentifier("item/external_storage/" + color.getName()),
                 new TextureMapping().put(CABLE, texture(createIdentifier("block/cable/" + color.getName()))),
@@ -479,7 +483,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getConstructor().forEach((color, id, constructor) -> {
+        Blocks.INSTANCE.getConstructor().forEach((color, _, constructor) -> {
             final Identifier itemModel = CONSTRUCTOR_ITEM_MODEL.create(
                 createIdentifier("item/constructor/" + color.getName()),
                 new TextureMapping().put(CABLE, texture(createIdentifier("block/cable/" + color.getName()))),
@@ -514,7 +518,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getDestructor().forEach((color, id, destructor) -> {
+        Blocks.INSTANCE.getDestructor().forEach((color, _, destructor) -> {
             final Identifier itemModel = DESTRUCTOR_ITEM_MODEL.create(
                 createIdentifier("item/destructor/" + color.getName()),
                 new TextureMapping().put(CABLE, texture(createIdentifier("block/cable/" + color.getName()))),
@@ -536,7 +540,7 @@ public class ModelProviders extends ModelProvider {
                                               final ItemModelGenerators itemModels) {
         final Identifier inactiveBlockModel = createIdentifier("block/wireless_transmitter/inactive");
 
-        Blocks.INSTANCE.getWirelessTransmitter().forEach((color, id, transmitter) -> {
+        Blocks.INSTANCE.getWirelessTransmitter().forEach((color, _, transmitter) -> {
             final Identifier cutout = createIdentifier("block/wireless_transmitter/cutouts/" + color.getName());
 
             final Identifier itemModel = ACTIVE_WIRELESS_TRANSMITTER_MODEL.create(
@@ -567,7 +571,7 @@ public class ModelProviders extends ModelProvider {
                                    final ItemModelGenerators itemModels) {
         final Identifier unpoweredBlockModel = createIdentifier("block/detector/unpowered");
 
-        Blocks.INSTANCE.getDetector().forEach((color, id, transmitter) -> {
+        Blocks.INSTANCE.getDetector().forEach((color, _, transmitter) -> {
             final Identifier cutout = createIdentifier("block/detector/cutouts/" + color.getName());
 
             final Identifier itemModel = POWERED_DETECTOR_MODEL.create(
@@ -605,7 +609,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getNetworkReceiver().forEach((color, id, receiver) -> {
+        Blocks.INSTANCE.getNetworkReceiver().forEach((color, _, receiver) -> {
             final Identifier cutout = createIdentifier("block/network_receiver/cutouts/" + color.getName());
             final Identifier activeModel = EMISSIVE_ALL_CUTOUT_MODEL.create(
                 createIdentifier("block/network_receiver/" + color.getName()),
@@ -644,7 +648,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getNetworkTransmitter().forEach((color, id, transmitter) -> {
+        Blocks.INSTANCE.getNetworkTransmitter().forEach((color, _, transmitter) -> {
             final Identifier cutout = createIdentifier("block/network_transmitter/cutouts/" + color.getName());
             final Identifier activeModel = EMISSIVE_ALL_CUTOUT_MODEL.create(
                 createIdentifier("block/network_transmitter/" + color.getName()),
@@ -690,7 +694,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getAutocrafter().forEach((color, id, autocrafter) -> {
+        Blocks.INSTANCE.getAutocrafter().forEach((color, _, autocrafter) -> {
             final Identifier cutoutSideActive = createIdentifier("block/autocrafter/cutouts/side/" + color.getName());
             final Identifier cutoutTopActive = createIdentifier("block/autocrafter/cutouts/top/" + color.getName());
             final Identifier activeModel = EMISSIVE_SIDES_CUTOUT_MODEL.create(
@@ -750,7 +754,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getSecurityManager().forEach((color, id, securityManager) -> {
+        Blocks.INSTANCE.getSecurityManager().forEach((color, _, securityManager) -> {
             final Identifier cutoutBack = createIdentifier(
                 "block/security_manager/cutouts/back/" + color.getName()
             );
@@ -823,7 +827,7 @@ public class ModelProviders extends ModelProvider {
             blockModels.modelOutput
         );
 
-        Blocks.INSTANCE.getRelay().forEach((color, id, relay) -> {
+        Blocks.INSTANCE.getRelay().forEach((color, _, relay) -> {
             final Identifier cutoutIn = createIdentifier("block/relay/cutouts/in/" + color.getName());
             final Identifier cutoutOut = createIdentifier("block/relay/cutouts/out/" + color.getName());
 
@@ -961,7 +965,7 @@ public class ModelProviders extends ModelProvider {
                 .put(CUTOUT, texture(createIdentifier("block/" + name + "/cutouts/inactive"))),
             blockModels.modelOutput
         );
-        blocks.forEach((color, id, block) -> {
+        blocks.forEach((color, _, block) -> {
             final Identifier blockModel = EMISSIVE_NORTH_CUTOUT_MODEL.create(
                 createIdentifier("block/" + name + "/" + color.getName()),
                 new TextureMapping()
@@ -1046,7 +1050,7 @@ public class ModelProviders extends ModelProvider {
                 createIdentifier("item/pattern/" + type.getSerializedName()),
                 TextureMapping.layer0(texture(createIdentifier("item/pattern/" + type.getSerializedName()))),
                 itemModels.modelOutput
-            ), (a, b) -> a, LinkedHashMap::new));
+            ), (a, _) -> a, LinkedHashMap::new));
         itemModels.itemModelOutput.accept(Items.INSTANCE.getPattern(), ItemModelUtils.select(
             new PatternTypeItemModelProperty(),
             ItemModelUtils.plainModel(empty),

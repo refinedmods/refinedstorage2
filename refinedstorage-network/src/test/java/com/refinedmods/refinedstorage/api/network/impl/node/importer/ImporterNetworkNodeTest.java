@@ -95,7 +95,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B)
             .add(A, 100)
             .add(B, 100);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
         sut.setActive(false);
 
@@ -119,7 +119,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B, A)
             .add(A, 100)
             .add(B, 100);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -150,12 +150,12 @@ class ImporterNetworkNodeTest {
             .add(B, 100);
 
         sut.setTransferStrategy(new CompositeImporterTransferStrategy(List.of(
-            new ImporterTransferStrategyImpl(outdatedSource, resource -> 1)
+            new ImporterTransferStrategyImpl(outdatedSource, _ -> 1)
         )));
         sut.setTransferStrategy(new CompositeImporterTransferStrategy(List.of(
-            new ImporterTransferStrategyImpl(emptySource, resource -> 1),
-            new ImporterTransferStrategyImpl(source, resource -> 1),
-            new ImporterTransferStrategyImpl(source, resource -> 1)
+            new ImporterTransferStrategyImpl(emptySource, _ -> 1),
+            new ImporterTransferStrategyImpl(source, _ -> 1),
+            new ImporterTransferStrategyImpl(source, _ -> 1)
         )));
 
         // Act
@@ -183,7 +183,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B, A)
             .add(A, 100)
             .add(B, 100);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> amount);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> amount);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -208,7 +208,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B)
             .add(A, 100)
             .add(B, 100);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -234,7 +234,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B, A, B)
             .add(A, 11)
             .add(B, 6);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 10);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 10);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -261,7 +261,7 @@ class ImporterNetworkNodeTest {
             .add(A, 20)
             .add(B, 5);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 10);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 10);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -295,7 +295,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A, B, B, B)
             .add(A, 8)
             .add(B, 11);
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 10);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 10);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -319,7 +319,7 @@ class ImporterNetworkNodeTest {
         storage.addSource(new StorageImpl());
 
         final ImporterSourceImpl source = new ImporterSourceImpl();
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 10);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 10);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -342,7 +342,7 @@ class ImporterNetworkNodeTest {
             .add(B, 10)
             .add(A, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -379,7 +379,7 @@ class ImporterNetworkNodeTest {
             .add(A_ALTERNATIVE, 1)
             .add(A_ALTERNATIVE2, 1);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 10);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 10);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -409,7 +409,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(B)
             .add(B, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -434,7 +434,7 @@ class ImporterNetworkNodeTest {
             .add(B, 10)
             .add(A, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -460,7 +460,7 @@ class ImporterNetworkNodeTest {
             .add(A, 10)
             .add(B, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -489,7 +489,7 @@ class ImporterNetworkNodeTest {
         final ImporterSourceImpl source = new ImporterSourceImpl(A)
             .add(A, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act
@@ -514,7 +514,7 @@ class ImporterNetworkNodeTest {
             .add(A, 10)
             .add(B, 10);
 
-        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, resource -> 1);
+        final ImporterTransferStrategy strategy = new ImporterTransferStrategyImpl(source, _ -> 1);
         sut.setTransferStrategy(strategy);
 
         // Act

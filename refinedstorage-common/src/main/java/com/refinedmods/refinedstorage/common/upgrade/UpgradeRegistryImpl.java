@@ -22,9 +22,9 @@ public class UpgradeRegistryImpl implements UpgradeRegistry {
             @Override
             public DestinationBuilder add(final Item upgradeItem, final int maxAmount) {
                 final UpgradeMapping mapping = createMapping(destination, upgradeItem, maxAmount);
-                byDestination.computeIfAbsent(destination, key ->
+                byDestination.computeIfAbsent(destination, _ ->
                     Collections.synchronizedSet(new LinkedHashSet<>())).add(mapping);
-                byUpgradeItem.computeIfAbsent(upgradeItem, key ->
+                byUpgradeItem.computeIfAbsent(upgradeItem, _ ->
                     Collections.synchronizedSet(new LinkedHashSet<>())).add(mapping);
                 return this;
             }

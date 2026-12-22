@@ -23,7 +23,7 @@ class SynchronizationModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AbstractGridContainerMenu menu) {
-        return btn -> menu.toggleSynchronizer();
+        return _ -> menu.toggleSynchronizer();
     }
 
     @Override

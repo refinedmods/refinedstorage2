@@ -33,7 +33,7 @@ public class StorageMonitorContainerMenu extends AbstractResourceContainerMenu {
         registerProperty(new ClientProperty<>(PropertyTypes.FUZZY_MODE, false));
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
         addSlots(playerInventory, ResourceContainerImpl.createForFilter(resourceContainerData));
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     StorageMonitorContainerMenu(final int syncId,

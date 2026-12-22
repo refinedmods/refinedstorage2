@@ -28,7 +28,7 @@ public class SchedulingModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<SchedulingModeType> property) {
-        return btn -> property.setValue(toggle(property.getValue()));
+        return _ -> property.setValue(toggle(property.getValue()));
     }
 
     private static SchedulingModeType toggle(final SchedulingModeType modeSettings) {

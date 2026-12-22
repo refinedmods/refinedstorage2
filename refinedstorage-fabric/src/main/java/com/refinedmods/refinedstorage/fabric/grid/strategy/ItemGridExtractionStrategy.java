@@ -37,7 +37,7 @@ public class ItemGridExtractionStrategy implements GridExtractionStrategy {
                              final GridExtractMode extractMode,
                              final boolean cursor) {
         if (resource instanceof ItemResource itemResource) {
-            gridOperations.extract(itemResource, extractMode, (r, amount, action, source) -> {
+            gridOperations.extract(itemResource, extractMode, (r, amount, action, _) -> {
                 if (!(r instanceof ItemResource itemResource2)) {
                     return 0;
                 }

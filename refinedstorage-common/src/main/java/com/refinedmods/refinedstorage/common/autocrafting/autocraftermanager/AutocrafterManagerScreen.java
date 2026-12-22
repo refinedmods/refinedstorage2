@@ -60,9 +60,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
     }
 
     @Override
-    protected void init(final int rows) {
-        super.init(rows);
-
+    protected void initStretching(final int rows, final int topHeight) {
         getMenu().setListener(() -> {
             resize();
             updateScrollbar();
@@ -113,7 +111,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
             .stream()
             .map(group -> group.isVisible() ? group.getVisibleRows() + 1 : 0)
             .reduce(0, Integer::sum);
-        updateScrollbar(totalRows);
+        updateScrollbarRows(totalRows);
     }
 
     @Override
@@ -158,7 +156,8 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
                               final int topHeight,
                               final int rows,
                               final int mouseX,
-                              final int mouseY) {
+                              final int mouseY,
+                              final float partialTicks) {
         if (!menu.isActive()) {
             graphics.fill(
                 x + 7 + 1,

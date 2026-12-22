@@ -31,7 +31,7 @@ public class FuzzyResourceListImpl extends AbstractProxyMutableResourceList impl
 
     private void addToIndex(final ResourceKey resource, final OperationResult result) {
         if (resource instanceof FuzzyModeNormalizer normalizer) {
-            normalizedFuzzyMap.computeIfAbsent(normalizer.normalize(), k -> new HashSet<>()).add(result.resource());
+            normalizedFuzzyMap.computeIfAbsent(normalizer.normalize(), _ -> new HashSet<>()).add(result.resource());
         }
     }
 

@@ -45,7 +45,7 @@ public final class RelayTest {
 
     @MinecraftIntegrationTest
     public static void shouldPassThroughAll(final GameTestHelper helper) {
-        preparePlot(helper, (relay, pos, subnetworkPos, sequence) -> {
+        preparePlot(helper, (_, pos, subnetworkPos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
                 insert(helper, network, OAK_LOG, 10);
@@ -132,7 +132,7 @@ public final class RelayTest {
             // Assert
             sequence
                 .thenWaitUntil(() -> checkBlockEntityActiveness(helper, subnetworkPos, false))
-                .thenWaitUntil(checkEnergyInNetwork(helper, subnetworkPos, stored -> 0L))
+                .thenWaitUntil(checkEnergyInNetwork(helper, subnetworkPos, _ -> 0L))
                 .thenWaitUntil(storageContainsExactly(helper, subnetworkPos))
                 .thenWaitUntil(storageContainsExactly(
                     helper,

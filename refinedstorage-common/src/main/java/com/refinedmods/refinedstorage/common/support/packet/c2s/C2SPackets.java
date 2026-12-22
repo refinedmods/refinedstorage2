@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.api.network.node.grid.GridInsertMode;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.grid.GridScrollMode;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlotReference;
@@ -14,12 +15,14 @@ import com.refinedmods.refinedstorage.common.support.containermenu.PropertyType;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.apiguardian.api.API;
+import org.jspecify.annotations.Nullable;
 
 public final class C2SPackets {
     private C2SPackets() {
@@ -166,5 +169,12 @@ public final class C2SPackets {
 
     public static void sendGridAutocraftingTasksSubscription(final Set<TaskId> taskIds) {
         Platform.INSTANCE.sendPacketToServer(new GridAutocraftingTasksSubscriptionPacket(taskIds));
+    }
+
+    public static void sendNetworkMonitorSelectionUpdate(@Nullable final UUID deviceId,
+                                                         @Nullable final UUID deviceGroupId,
+                                                         @Nullable final NetworkMonitorDeviceCategory deviceCategory) {
+        Platform.INSTANCE.sendPacketToServer(new NetworkMonitorSelectionUpdatePacket(Optional.ofNullable(deviceId),
+            Optional.ofNullable(deviceGroupId), Optional.ofNullable(deviceCategory)));
     }
 }

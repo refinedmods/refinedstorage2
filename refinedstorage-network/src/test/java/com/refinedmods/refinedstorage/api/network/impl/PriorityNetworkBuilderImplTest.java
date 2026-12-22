@@ -12,6 +12,8 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.StorageImpl;
 import com.refinedmods.refinedstorage.network.test.fixtures.ActorFixture;
+import com.refinedmods.refinedstorage.network.test.nodefactory.GridNetworkNodeFactory;
+import com.refinedmods.refinedstorage.network.test.nodefactory.StorageNetworkNodeFactory;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -36,7 +38,7 @@ class PriorityNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
         // Arrange
         final Network originalNetwork = new NetworkImpl(componentMapFactory);
         final NetworkSide master = createNetworkSide(MASTER, () -> originalNetwork);
-        final NetworkNodeContainer connector = createContainerWithNetwork(container -> originalNetwork);
+        final NetworkNodeContainer connector = createContainerWithNetwork(_ -> originalNetwork);
         final NetworkSide slave = createNetworkSide(SLAVE, () -> originalNetwork);
         clearInvocations(master.watcher);
 
@@ -123,20 +125,21 @@ class PriorityNetworkBuilderImplTest extends AbstractNetworkBuilderImplTest {
 
     private NetworkSide createNetworkSide(final MasterSlave side,
                                           final Supplier<Network> networkFactory) {
-        final StorageNetworkNode nodeA = new StorageNetworkNode(0, 0, 1);
+        final StorageNetworkNode nodeA = new StorageNetworkNode(StorageNetworkNodeFactory.TYPE,
+            0, 0, 1);
         final StorageImpl storage = new StorageImpl();
         storage.insert(side, 10, Action.EXECUTE, ActorFixture.INSTANCE);
-        nodeA.setProvider(index -> Optional.of(storage));
+        nodeA.setProvider(_ -> Optional.of(storage));
         final NetworkNodeContainer a = createContainerWithNetwork(
             nodeA,
-            container -> networkFactory.get(),
+            _ -> networkFactory.get(),
             0
         );
         nodeA.setActive(true);
-        final GridNetworkNode nodeB = new GridNetworkNode(0);
+        final GridNetworkNode nodeB = new GridNetworkNode(GridNetworkNodeFactory.TYPE, 0);
         final NetworkNodeContainer b = createContainerWithNetwork(
             nodeB,
-            container -> a.getNode().getNetwork(),
+            _ -> a.getNode().getNetwork(),
             NetworkNodeContainerPriorities.GRID
         );
         final GridWatcher watcher = mock(GridWatcher.class, "watcher for " + side.name());

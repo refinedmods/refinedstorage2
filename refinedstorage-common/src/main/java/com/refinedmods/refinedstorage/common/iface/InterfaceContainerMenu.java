@@ -74,7 +74,7 @@ public class InterfaceContainerMenu extends AbstractResourceContainerMenu implem
         registerProperty(new ClientProperty<>(PropertyTypes.FUZZY_MODE, false));
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
         this.indicators = new ExportingIndicators(interfaceData.exportingIndicators());
-        this.stillValid = p -> true;
+        this.stillValid = _ -> true;
     }
 
     private void addSlots(final Player player,

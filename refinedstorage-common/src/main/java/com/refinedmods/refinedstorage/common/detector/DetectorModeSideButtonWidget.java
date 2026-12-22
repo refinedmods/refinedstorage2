@@ -36,7 +36,7 @@ class DetectorModeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final ClientProperty<DetectorMode> property) {
-        return btn -> property.setValue(toggle(property.getValue()));
+        return _ -> property.setValue(toggle(property.getValue()));
     }
 
     private static DetectorMode toggle(final DetectorMode detectorMode) {

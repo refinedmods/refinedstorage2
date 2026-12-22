@@ -40,6 +40,14 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocrafting
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceAddedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -111,13 +119,14 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         registerKeyMappings();
         registerResourceRendering();
         registerAlternativeGridHints();
+        registerNetworkMonitorPages();
         registerItemProperties();
     }
 
     private void registerPacketHandlers() {
         ClientPlayNetworking.registerGlobalReceiver(
             StorageInfoResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> StorageInfoResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> StorageInfoResponsePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             GridUpdatePacket.PACKET_TYPE,
@@ -125,7 +134,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         );
         ClientPlayNetworking.registerGlobalReceiver(
             GridClearPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> GridClearPacket.handle(ctx))
+            wrapHandler((_, ctx) -> GridClearPacket.handle(ctx))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             GridActivePacket.PACKET_TYPE,
@@ -153,7 +162,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         );
         ClientPlayNetworking.registerGlobalReceiver(
             MessagePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> MessagePacket.handle(packet))
+            wrapHandler((packet, _) -> MessagePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             PatternGridAllowedAlternativesUpdatePacket.PACKET_TYPE,
@@ -169,23 +178,23 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingPreviewResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewResponsePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingTreePreviewResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingTreePreviewResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTreePreviewResponsePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingPreviewCancelResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewCancelResponsePacket.handle())
+            wrapHandler((_, _) -> AutocraftingPreviewCancelResponsePacket.handle())
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingPreviewMaxAmountResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingPreviewMaxAmountResponsePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingResponsePacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingResponsePacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingResponsePacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingMonitorTaskAddedPacket.PACKET_TYPE,
@@ -205,7 +214,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
-            wrapHandler((packet, ctx) -> AutocraftingTaskCompletedPacket.handle(packet))
+            wrapHandler((packet, _) -> AutocraftingTaskCompletedPacket.handle(packet))
         );
         ClientPlayNetworking.registerGlobalReceiver(
             ExportingIndicatorUpdatePacket.PACKET_TYPE,
@@ -223,6 +232,38 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             GridAutocraftingTasksUpdatePacket.PACKET_TYPE,
             wrapHandler(GridAutocraftingTasksUpdatePacket::handle)
         );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceAddedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceAddedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceRemovedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceRemovedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDeviceUpdatedPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDeviceUpdatedPacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsResourceUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsResourceUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorDetailsEnergyUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorDetailsEnergyUpdatePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorActivePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorActivePacket::handle)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            NetworkMonitorNetworkStatisticsUpdatePacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorNetworkStatisticsUpdatePacket::handle)
+        );
     }
 
     private static <T extends CustomPacketPayload> ClientPlayNetworking.PlayPayloadHandler<T> wrapHandler(
@@ -234,23 +275,23 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
     private void registerBlockEntityRenderers() {
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskDrive(),
-            ctx -> new FabricDiskDriveBlockEntityRenderer<>()
+            _ -> new FabricDiskDriveBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getStorageMonitor(),
-            ctx -> new StorageMonitorBlockEntityRenderer()
+            _ -> new StorageMonitorBlockEntityRenderer()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getPortableGrid(),
-            ctx -> new FabricPortableGridBlockEntityRenderer<>()
+            _ -> new FabricPortableGridBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getCreativePortableGrid(),
-            ctx -> new FabricPortableGridBlockEntityRenderer<>()
+            _ -> new FabricPortableGridBlockEntityRenderer<>()
         );
         BlockEntityRenderers.register(
             BlockEntities.INSTANCE.getDiskInterface(),
-            ctx -> new FabricDiskInterfaceBlockEntityRenderer<>()
+            _ -> new FabricDiskInterfaceBlockEntityRenderer<>()
         );
     }
 
@@ -335,7 +376,13 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             InputConstants.UNKNOWN.getValue(),
             category
         )));
-        ClientTickEvents.END_CLIENT_TICK.register(client -> handleInputEvents());
+        KeyMappings.INSTANCE.setOpenWirelessNetworkMonitor(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            ContentNames.OPEN_WIRELESS_NETWORK_MONITOR_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            category
+        )));
+        ClientTickEvents.END_CLIENT_TICK.register(_ -> handleInputEvents());
     }
 
     private void registerItemProperties() {
@@ -366,7 +413,7 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
     }
 
     private void registerRecipeSync() {
-        ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) ->
+        ClientRecipeSynchronizedEvent.EVENT.register((_, recipes) ->
             Platform.INSTANCE.setClientRecipeProvider(new SynchronizedRecipesRecipeProvider(recipes)));
     }
 }

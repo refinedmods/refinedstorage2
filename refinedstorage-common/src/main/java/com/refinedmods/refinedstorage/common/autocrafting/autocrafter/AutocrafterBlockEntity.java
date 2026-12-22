@@ -14,25 +14,33 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProviderExternalPatternSink;
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderNetworkNode;
+import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
+import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PlatformPatternProviderExternalPatternSink;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformMergedNetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.autocrafting.PatternInventory;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.FilteredContainer;
 import com.refinedmods.refinedstorage.common.support.containermenu.ExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
+import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
@@ -59,12 +67,30 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
 import static com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock.tryExtractDirection;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<PatternProviderNetworkNode>
     implements ExtendedMenuProvider<AutocrafterData>, StepBehavior, PatternProviderExternalPatternSink,
-    PatternProviderListener {
+    PatternProviderListener, PlatformNetworkNodeDetailsProvider {
     static final int PATTERNS = 9;
+
+    private static final Component PATTERNS_TITLE = createDetailsTranslation("autocrafter.patterns");
+    private static final PlatformMergedNetworkNodeDetailsElement<List<ItemStack>> MERGED_PATTERNS =
+        new PlatformMergedNetworkNodeDetailsElement<>() {
+            @Override
+            public List<ItemStack> create() {
+                return new ArrayList<>();
+            }
+
+            @Override
+            public void build(final List<ItemStack> patterns,
+                              final MergedNetworkNodeDetails merged,
+                              final NetworkNodeDetailsBuilder builder) {
+                builder.patterns(PATTERNS_TITLE, patterns);
+            }
+        };
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AutocrafterBlockEntity.class);
 
@@ -110,7 +136,11 @@ public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBloc
             BlockEntities.INSTANCE.getAutocrafter(),
             pos,
             state,
-            new PatternProviderNetworkNode(Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage(), PATTERNS)
+            new PatternProviderNetworkNode(
+                PlatformNetworkNodeTypes.AUTOCRAFTER,
+                Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage(),
+                PATTERNS
+            )
         );
         this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.AUTOCRAFTER, (c, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage();
@@ -229,6 +259,42 @@ public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBloc
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
         return new AutocrafterContainerMenu(syncId, inventory, this);
+    }
+
+    @Override
+    public NetworkNodeDetails wrap(final NetworkNodeDetails details) {
+        return new NetworkNodeDetailsBuilderImpl()
+            .patterns(PATTERNS_TITLE, patternContainer.getItems())
+            .property("autocrafter.lock_mode", createTranslation(
+                "gui",
+                "autocrafter.lock_mode." + lockMode.name().toLowerCase(Locale.ROOT)
+            ))
+            .property("priority", getPriority())
+            .property("autocrafter.visible_to_the_autocrafter_manager", visibleToTheAutocrafterManager)
+            .property("autocrafter.chaining", getChainingText())
+            .upgrades(upgradeContainer)
+            .build(details);
+    }
+
+    @Override
+    public void mergeDetails(final MergedNetworkNodeDetails details) {
+        final List<ItemStack> patterns = details.getOrCreate(MERGED_PATTERNS);
+        for (int i = 0; i < patternContainer.getContainerSize(); ++i) {
+            final ItemStack pattern = patternContainer.getItem(i);
+            if (!pattern.isEmpty()) {
+                patterns.add(pattern);
+            }
+        }
+    }
+
+    private Component getChainingText() {
+        if (isPartOfChain()) {
+            return createTranslation("gui", "autocrafter.chained");
+        }
+        if (isHeadOfChain()) {
+            return createDetailsTranslation("autocrafter.chaining.head");
+        }
+        return createTranslation("gui", "autocrafter.not_chained");
     }
 
     @Override

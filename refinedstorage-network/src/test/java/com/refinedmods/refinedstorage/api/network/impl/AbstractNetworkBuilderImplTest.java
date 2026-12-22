@@ -4,10 +4,11 @@ import com.refinedmods.refinedstorage.api.core.component.ComponentMapFactory;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.NetworkBuilder;
 import com.refinedmods.refinedstorage.api.network.NetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
+import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
 import com.refinedmods.refinedstorage.network.test.fixtures.NetworkTestFixtures;
+import com.refinedmods.refinedstorage.network.test.nodefactory.ConfigurableEnergyNetworkNodeFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +29,7 @@ abstract class AbstractNetworkBuilderImplTest {
         componentMapFactory = NetworkTestFixtures.NETWORK_COMPONENT_MAP_FACTORY.copy();
         componentMapFactory.addFactory(
             InterceptingNetworkComponent.class,
-            network -> new InterceptingNetworkComponent()
+            _ -> new InterceptingNetworkComponent()
         );
         sut = new NetworkBuilderImpl(new NetworkFactory(componentMapFactory));
     }
@@ -38,7 +39,7 @@ abstract class AbstractNetworkBuilderImplTest {
     }
 
     protected NetworkNodeContainer createContainerWithNetwork() {
-        return createContainerWithNetwork(container -> new NetworkImpl(componentMapFactory));
+        return createContainerWithNetwork(_ -> new NetworkImpl(componentMapFactory));
     }
 
     protected static NetworkNodeContainer createContainerWithNetwork(
@@ -75,7 +76,7 @@ abstract class AbstractNetworkBuilderImplTest {
     }
 
     private static NetworkNode createNode() {
-        return new SimpleNetworkNode(0);
+        return new ConfigurableEnergyNetworkNode(ConfigurableEnergyNetworkNodeFactory.TYPE, 0);
     }
 
     protected static List<NetworkNodeContainer> getAddedContainers(final Network network) {

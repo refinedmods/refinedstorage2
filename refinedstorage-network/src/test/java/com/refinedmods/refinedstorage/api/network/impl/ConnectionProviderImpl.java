@@ -51,7 +51,7 @@ public class ConnectionProviderImpl implements ConnectionProvider {
     }
 
     private void doConnect(final NetworkNodeContainer from, final NetworkNodeContainer to) {
-        connections.computeIfAbsent(from, k -> new ArrayList<>()).add(to);
+        connections.computeIfAbsent(from, _ -> new ArrayList<>()).add(to);
     }
 
     @Override

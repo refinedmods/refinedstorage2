@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 
 import java.util.List;
@@ -69,6 +70,16 @@ public class RefinedStorageClientApiProxy implements RefinedStorageClientApi {
     @Override
     public void registerDiskModel(final Item item, final Identifier model) {
         ensureLoaded().registerDiskModel(item, model);
+    }
+
+    @Override
+    public void registerNetworkMonitorPage(final NetworkMonitorPageFactory factory) {
+        ensureLoaded().registerNetworkMonitorPage(factory);
+    }
+
+    @Override
+    public List<NetworkMonitorPageFactory> getNetworkMonitorPages() {
+        return ensureLoaded().getNetworkMonitorPages();
     }
 
     @Override

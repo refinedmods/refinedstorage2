@@ -86,7 +86,7 @@ public class MutableTaskPlan {
             .collect(Collectors.toMap(
                 Map.Entry::getKey,
                 e -> e.getValue().getPlan(),
-                (a, b) -> a,
+                (a, _) -> a,
                 LinkedHashMap::new
             )));
         return Optional.of(new TaskPlan(resource, amount, rootPattern, finalPatterns, initialRequirements.copyState()));

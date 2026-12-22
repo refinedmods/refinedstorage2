@@ -41,7 +41,7 @@ class SortingTypeSideButtonWidget extends AbstractSideButtonWidget {
     }
 
     private static OnPress createPressAction(final AbstractGridContainerMenu menu) {
-        return btn -> menu.setSortingType(toggle(menu.getSortingType()));
+        return _ -> menu.setSortingType(toggle(menu.getSortingType()));
     }
 
     private static GridSortingTypes toggle(final GridSortingTypes sortingType) {

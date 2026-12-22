@@ -76,7 +76,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
             if (dest == null) {
                 return;
             }
-            gridOperations.extract(fluidResource, mode, (resource2, amount, action, source) -> {
+            gridOperations.extract(fluidResource, mode, (resource2, amount, action, _) -> {
                 if (!(resource2 instanceof FluidResource fluidResource2)) {
                     return 0;
                 }
@@ -152,7 +152,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
             if (dest == null) {
                 return;
             }
-            gridOperations.extract(fluidResource, mode, (resource, amount, action, source) -> {
+            gridOperations.extract(fluidResource, mode, (resource, amount, action, _) -> {
                 if (!(resource instanceof FluidResource fluidResource2)) {
                     return 0;
                 }

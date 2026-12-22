@@ -81,8 +81,12 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         LexerTokenMappings.DEFAULT_MAPPINGS,
         ParserOperatorMappings.DEFAULT_MAPPINGS
     );
-    private static final PinManager PINS = new PinManager(FilePinRepository.create(),
-        RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper());
+    private static final PinManager PINS = new PinManager(
+        FilePinRepository.create(),
+        RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper(),
+        () -> Platform.INSTANCE.getConfig().getGrid().isManualPinsEnabled(),
+        () -> Platform.INSTANCE.getConfig().getGrid().isAutomaticAutocraftingPinsEnabled()
+    );
 
     private static String lastSearchQuery = "";
 
@@ -106,7 +110,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     private final PendingAutocraftingRequests pendingAutocraftingRequests = new PendingAutocraftingRequests();
     private Set<TaskId> subscribedAutocraftingTaskIds = Set.of();
     private final AutocraftingTasks autocraftingTasks = new AutocraftingTasks();
-    private boolean resourceTypeWarningVisible;
+    private boolean emptyResourceTypeWarningVisible;
     @Nullable
     private PendingGridUpdates pendingUpdates;
 
@@ -146,7 +150,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         this.insertionStrategy = new ClientGridInsertionStrategy();
         this.extractionStrategy = new ClientGridExtractionStrategy();
         this.scrollingStrategy = new ClientGridScrollingStrategy();
-        updateResourceTypeWarning();
+        updateEmptyResourceTypeWarning();
     }
 
     protected AbstractGridContainerMenu(
@@ -186,7 +190,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         LOGGER.debug("{} got updated with {}", resource, amount);
         repository.update(resource, amount);
         updateOrRemoveTrackedResource(resource, trackedResource);
-        updateResourceTypeWarning();
+        updateEmptyResourceTypeWarning();
     }
 
     @Override
@@ -244,14 +248,14 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         repository.sort();
     }
 
-    public void setSearchBox(final GridSearchBox searchBox) {
-        searchBox.addListener(text -> {
+    public void setSearchField(final GridSearchField searchField) {
+        searchField.addListener(text -> {
             final boolean valid = onSearchTextChanged(text);
-            searchBox.setValid(valid);
+            searchField.setValid(valid);
         });
         if (Platform.INSTANCE.getConfig().getGrid().isRememberSearchQuery()) {
-            searchBox.setValue(lastSearchQuery);
-            searchBox.addListener(AbstractGridContainerMenu::updateLastSearchQuery);
+            searchField.setValue(lastSearchQuery);
+            searchField.addListener(AbstractGridContainerMenu::updateLastSearchQuery);
         }
     }
 
@@ -260,17 +264,17 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
             repository.setFilterAndSort(andFilter(QUERY_PARSER.parse(text), createBaseFilter()));
             return true;
         } catch (GridQueryParserException e) {
-            repository.setFilterAndSort((v, resource) -> false);
+            repository.setFilterAndSort((_, _) -> false);
             return false;
         }
     }
 
-    private ResourceRepositoryFilter<GridResource> createBaseFilter() {
+    private static ResourceRepositoryFilter<GridResource> createBaseFilter() {
         return andFilter(createResourceTypeFilter(), createViewTypeFilter());
     }
 
-    private ResourceRepositoryFilter<GridResource> createResourceTypeFilter() {
-        return (v, resource) -> Platform.INSTANCE.getConfig().getGrid().getResourceType().flatMap(resourceTypeId ->
+    private static ResourceRepositoryFilter<GridResource> createResourceTypeFilter() {
+        return (_, resource) -> Platform.INSTANCE.getConfig().getGrid().getResourceType().flatMap(resourceTypeId ->
             RefinedStorageApi.INSTANCE
                 .getGridResourceTypeRegistry()
                 .get(resourceTypeId)
@@ -278,7 +282,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         ).orElse(true);
     }
 
-    private ResourceRepositoryFilter<GridResource> createViewTypeFilter() {
+    private static ResourceRepositoryFilter<GridResource> createViewTypeFilter() {
         return (v, resource) -> Platform.INSTANCE.getConfig().getGrid().getViewType()
             .accepts(resource.isAutocraftable(v));
     }
@@ -323,6 +327,10 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
 
     public List<Pin> getPins() {
         return PINS.getAll();
+    }
+
+    public boolean isManualPinsEnabled() {
+        return PINS.isManualPinsEnabled();
     }
 
     public boolean hasPins() {
@@ -451,7 +459,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         }
         this.resourceTypeFilter = newResourceType;
         this.repository.sort();
-        updateResourceTypeWarning();
+        updateEmptyResourceTypeWarning();
     }
 
     @Override
@@ -664,17 +672,17 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         return false;
     }
 
-    public boolean isResourceTypeWarningVisible() {
-        return resourceTypeWarningVisible;
+    public boolean isEmptyResourceTypeWarningVisible() {
+        return emptyResourceTypeWarningVisible;
     }
 
-    private void updateResourceTypeWarning() {
+    private void updateEmptyResourceTypeWarning() {
         final GridResourceType resourceType = getResourceType();
         if (resourceType == null) {
-            resourceTypeWarningVisible = false;
+            emptyResourceTypeWarningVisible = false;
             return;
         }
-        resourceTypeWarningVisible = repository.copyBackingList()
+        emptyResourceTypeWarningVisible = repository.copyBackingList()
             .getAll()
             .stream()
             .noneMatch(resource -> resourceType.getResourceType().equals(resource.getClass()));

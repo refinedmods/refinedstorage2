@@ -29,7 +29,7 @@ public final class FluidExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldExpose(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -127,7 +127,7 @@ public final class FluidExternalStorageTest {
     public static void shouldInsertBlocklist(final GameTestHelper helper) {
         preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
             // Arrange
-            sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> {
+            sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
             }));
 
             // Act
@@ -191,7 +191,7 @@ public final class FluidExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagateExternalExtractions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -240,7 +240,7 @@ public final class FluidExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagatePartialExternalExtractions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
@@ -291,7 +291,7 @@ public final class FluidExternalStorageTest {
 
     @MinecraftIntegrationTest
     public static void shouldPropagateExternalInsertions(final GameTestHelper helper) {
-        preparePlot(helper, Direction.EAST, (externalStorage, pos, sequence) -> {
+        preparePlot(helper, Direction.EAST, (_, pos, sequence) -> {
             // Arrange
             sequence.thenWaitUntil(networkIsAvailable(helper, pos, network -> insert(helper, network, STONE, 2)));
 
