@@ -142,9 +142,12 @@ After the task completes, the resource remains visible in the pinned row until t
 
 ==== Turning pins off
 
-If you don't want to use pins, turn off the `pins` config option. The pinned resources row is then hidden, you can't pin resources anymore, and autocrafting tasks aren't pinned automatically.
+Two config options control pins:
 
-Your pins aren't lost: they come back when you turn the option on again.
+* `manualPins`: whether you can pin resources by dragging them. When it's off, you can't pin or reorder resources, but you can still drag existing pins out of the pinned area to unpin them.
+* `automaticAutocraftingPins`: whether an autocrafting task pins its resource automatically. When it's off, a resource that you pinned yourself still shows the crafting progress.
+
+Turn both off to stop pinning altogether. Pins you already have stay until you unpin them.
 
 == Other configuration
 
