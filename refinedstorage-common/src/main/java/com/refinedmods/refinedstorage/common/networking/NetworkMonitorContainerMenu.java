@@ -110,8 +110,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
     @Override
     public void removed(final Player playerEntity) {
         super.removed(playerEntity);
-        if (session != null) {
-            session.close();
+        if (networkMonitor != null && session != null) {
+            networkMonitor.close(session);
             session = null;
         }
     }

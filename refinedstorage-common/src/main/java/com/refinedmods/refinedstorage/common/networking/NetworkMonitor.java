@@ -10,4 +10,6 @@ interface NetworkMonitor {
     NetworkMonitorNetworkStatistics getNetworkStatistics();
 
     NetworkMonitorSession open(NetworkMonitorSessionListener listener);
+
+    void close(NetworkMonitorSession session);
 }

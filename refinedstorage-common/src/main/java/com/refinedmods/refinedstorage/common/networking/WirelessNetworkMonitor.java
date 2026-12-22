@@ -42,6 +42,12 @@ class WirelessNetworkMonitor implements NetworkMonitor {
 
     @Override
     public NetworkMonitorSession open(final NetworkMonitorSessionListener listener) {
-        return NetworkMonitorSession.open(state, deviceMapper, listener, () -> state.setNetwork(null));
+        return NetworkMonitorSession.open(state, deviceMapper, listener);
+    }
+
+    @Override
+    public void close(final NetworkMonitorSession session) {
+        session.close();
+        state.setNetwork(null);
     }
 }

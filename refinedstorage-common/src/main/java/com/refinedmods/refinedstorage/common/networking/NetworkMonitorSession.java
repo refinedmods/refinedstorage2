@@ -32,25 +32,21 @@ public class NetworkMonitorSession implements MonitorStateListener {
     private final MonitorState state;
     private final NetworkMonitorDeviceMapper deviceMapper;
     private final NetworkMonitorSessionListener listener;
-    private final Runnable onClose;
     @Nullable
     private Selection selection;
 
     private NetworkMonitorSession(final MonitorState state,
                                   final NetworkMonitorDeviceMapper deviceMapper,
-                                  final NetworkMonitorSessionListener listener,
-                                  final Runnable onClose) {
+                                  final NetworkMonitorSessionListener listener) {
         this.state = state;
         this.deviceMapper = deviceMapper;
         this.listener = listener;
-        this.onClose = onClose;
     }
 
     static NetworkMonitorSession open(final MonitorState state,
                                       final NetworkMonitorDeviceMapper deviceMapper,
-                                      final NetworkMonitorSessionListener listener,
-                                      final Runnable onClose) {
-        final NetworkMonitorSession session = new NetworkMonitorSession(state, deviceMapper, listener, onClose);
+                                      final NetworkMonitorSessionListener listener) {
+        final NetworkMonitorSession session = new NetworkMonitorSession(state, deviceMapper, listener);
         state.addListener(session);
         return session;
     }
@@ -122,7 +118,6 @@ public class NetworkMonitorSession implements MonitorStateListener {
     void close() {
         clearSelection();
         state.removeListener(this);
-        onClose.run();
     }
 
     private void clearSelection() {

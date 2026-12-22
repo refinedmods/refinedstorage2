@@ -73,7 +73,11 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     @Override
     public NetworkMonitorSession open(final NetworkMonitorSessionListener listener) {
-        return NetworkMonitorSession.open(mainNetworkNode.getState(), deviceMapper, listener, () -> {
-        });
+        return NetworkMonitorSession.open(mainNetworkNode.getState(), deviceMapper, listener);
+    }
+
+    @Override
+    public void close(final NetworkMonitorSession session) {
+        session.close();
     }
 }
