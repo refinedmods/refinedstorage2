@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
 
-class NetworkMonitorSession implements MonitorStateListener {
+public class NetworkMonitorSession implements MonitorStateListener {
     private final MonitorState state;
     private final NetworkMonitorDeviceMapper deviceMapper;
     private final NetworkMonitorSessionListener listener;

@@ -1,6 +1,8 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorState;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 
 import java.util.ArrayList;
@@ -23,6 +25,25 @@ public record NetworkMonitorNetworkStatistics(long energyUsage, long energyStore
                 StorageStatistics.STREAM_CODEC), NetworkMonitorNetworkStatistics::storageStatistics,
             NetworkMonitorNetworkStatistics::new
         );
+
+    static NetworkMonitorNetworkStatistics of(final MonitorState state) {
+        final List<StorageStatistics> storageStatistics = RefinedStorageApi.INSTANCE.getStorageTypeRegistry()
+            .getAll()
+            .stream()
+            .map(type -> new StorageStatistics(
+                type,
+                state.getStored(storage -> storage instanceof SerializableStorage s && s.getType() == type),
+                state.getCapacity(storage -> storage instanceof SerializableStorage s && s.getType() == type)
+            ))
+            .toList();
+        return new NetworkMonitorNetworkStatistics(
+            state.getTotalEnergyUsage(),
+            state.getEnergyStored(),
+            state.getEnergyCapacity(),
+            state.getNodeCount(),
+            storageStatistics
+        );
+    }
 
     double energyPct() {
         if (energyCapacity == 0) {

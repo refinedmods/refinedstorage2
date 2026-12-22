@@ -8,7 +8,7 @@ import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResour
 
 import org.jspecify.annotations.Nullable;
 
-interface NetworkMonitorSessionListener {
+public interface NetworkMonitorSessionListener {
     void onDeviceAdded(MonitorNodeTypeId groupId, NetworkMonitorDeviceType type, NetworkMonitorDevice device);
 
     void onDeviceRemoved(MonitorNodeId id);

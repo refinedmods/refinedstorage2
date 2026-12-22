@@ -64,9 +64,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
 
     NetworkMonitorContainerMenu(final int syncId,
                                 final Player player,
-                                final NetworkMonitorBlockEntity blockEntity,
-                                final NetworkMonitor networkMonitor) {
-        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, networkMonitor,
+                                final NetworkMonitorBlockEntity blockEntity) {
+        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, blockEntity,
             p -> Container.stillValidBlockEntity(blockEntity, p));
         registerProperty(new ServerProperty<>(
             PropertyTypes.REDSTONE_MODE,
