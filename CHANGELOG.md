@@ -179,6 +179,29 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 -   Correct the torch model for detectors.
 
+## [2.0.10] - 2026-12-22
+
+### Fixed
+
+-   Crash when another mod tries to extract zero amount out of an Interface, on Fabric.
+-   Detector emitting an incorrect redstone signal for a brief moment on chunk load, because network storages weren't fully initialized yet. The Detector now only changes its redstone signal after the change has been stable for 1 second.
+-   Action buttons in amount screens going out of bounds in certain languages.
+-   "Craft" text in Grid going out of bounds in certain languages.
+-   Slow Grid searching on networks with many different resources.
+-   Autocrafting preview being slow or timing out after reloading the world in some cases.
+-   Slow Grid opening on networks with many different resources.
+
+## [2.0.9] - 2026-06-07
+
+### Added
+
+-   You can now clear the configuration of a Regulator Upgrade by using the item while crouching.
+
+### Fixed
+
+-   Search box highlight marking text as invalid when the cursor is positioned within the text.
+-   Autocrafting tasks started from a subnetwork not completing when the processing output is imported into the main network, through a Relay that shares both autocrafting and storage.
+
 ## [2.0.8] - 2026-05-17
 
 ### Fixed
@@ -1379,6 +1402,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
 
+[2.0.10]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.9...v2.0.10
+
+[2.0.9]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.8...v2.0.9
+
 [2.0.8]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.7...v2.0.8
 
 [2.0.7]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.6...v2.0.7
@@ -1527,6 +1554,6 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 [2.0.0-milestone.1.2]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.0-milestone.1.1...v2.0.0-milestone.1.2
 
-[2.0.0-milestone.1.1]: https://github.com/refinedmods/refinedstorage2/compare/2.0.0-milestone.1.0...v2.0.0-milestone.1.1
+[2.0.0-milestone.1.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.0-milestone.1.0...v2.0.0-milestone.1.1
 
-[2.0.0-milestone.1.0]: https://github.com/raoulvdberge/refinedstorage2/releases/tag/v2.0.0-milestone.1.0
+[2.0.0-milestone.1.0]: https://github.com/refinedmods/refinedstorage2/releases/tag/v2.0.0-milestone.1.0
