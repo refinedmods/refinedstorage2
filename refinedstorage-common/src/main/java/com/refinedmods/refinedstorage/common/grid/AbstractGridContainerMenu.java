@@ -81,8 +81,11 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         LexerTokenMappings.DEFAULT_MAPPINGS,
         ParserOperatorMappings.DEFAULT_MAPPINGS
     );
-    private static final PinManager PINS = new PinManager(FilePinRepository.create(),
-        RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper());
+    private static final PinManager PINS = new PinManager(
+        FilePinRepository.create(),
+        RefinedStorageApi.INSTANCE.getGridResourceRepositoryMapper(),
+        () -> Platform.INSTANCE.getConfig().getGrid().isPinsEnabled()
+    );
 
     private static String lastSearchQuery = "";
 
@@ -323,6 +326,10 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
 
     public List<Pin> getPins() {
         return PINS.getAll();
+    }
+
+    public boolean isPinsEnabled() {
+        return PINS.isEnabled();
     }
 
     public boolean hasPins() {

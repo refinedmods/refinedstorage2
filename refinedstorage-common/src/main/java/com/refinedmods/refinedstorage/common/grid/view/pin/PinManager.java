@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 public class PinManager {
     private final PinRepository repository;
@@ -22,15 +23,23 @@ public class PinManager {
     private final List<Pin> pinsView = Collections.unmodifiableList(pins);
     private final Map<ResourceKey, Set<TaskId>> currentlyAutocrafting = new HashMap<>();
     private final Set<ResourceKey> resourcesToPurge = new HashSet<>();
+    private final BooleanSupplier enabled;
 
-    public PinManager(final PinRepository repository, final ResourceRepositoryMapper<GridResource> mapper) {
+    public PinManager(final PinRepository repository,
+                      final ResourceRepositoryMapper<GridResource> mapper,
+                      final BooleanSupplier enabled) {
         this.repository = repository;
         pins.addAll(repository.loadAll());
         this.mapper = mapper;
+        this.enabled = enabled;
+    }
+
+    public boolean isEnabled() {
+        return enabled.getAsBoolean();
     }
 
     public void add(final int index, final GridResource gridResource) {
-        if (contains(gridResource)) {
+        if (!isEnabled() || contains(gridResource)) {
             return;
         }
         pins.add(index, new Pin(gridResource, true));
@@ -64,7 +73,7 @@ public class PinManager {
     }
 
     private void tryAddAutocraftingPin(final ResourceKey resource) {
-        if (contains(resource)) {
+        if (!isEnabled() || contains(resource)) {
             return;
         }
         final GridResource gridResource = mapper.apply(resource);
@@ -78,6 +87,9 @@ public class PinManager {
     }
 
     public List<Pin> getAll() {
+        if (!isEnabled()) {
+            return Collections.emptyList();
+        }
         return pinsView;
     }
 

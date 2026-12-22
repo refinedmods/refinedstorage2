@@ -400,6 +400,8 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
 
         private boolean rememberSearchQuery = false;
 
+        private boolean pins = true;
+
         private String synchronizer = "";
 
         private String resourceType = "";
@@ -428,6 +430,11 @@ public class ConfigImpl implements ConfigData, com.refinedmods.refinedstorage.co
         @Override
         public boolean isRememberSearchQuery() {
             return rememberSearchQuery;
+        }
+
+        @Override
+        public boolean isPinsEnabled() {
+            return pins;
         }
 
         @Override

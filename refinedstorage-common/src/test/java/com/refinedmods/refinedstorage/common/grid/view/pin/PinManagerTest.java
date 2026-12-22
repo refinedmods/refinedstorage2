@@ -43,6 +43,7 @@ class PinManagerTest {
 
     private InMemoryPinRepository repository;
     private PinManager sut;
+    private boolean enabled;
 
     private ItemResource dirt;
     private ItemResource stone;
@@ -55,7 +56,8 @@ class PinManagerTest {
     @BeforeEach
     void setUp() {
         repository = new InMemoryPinRepository();
-        sut = new PinManager(repository, MAPPER);
+        enabled = true;
+        sut = new PinManager(repository, MAPPER, () -> enabled);
         dirt = new ItemResource(Items.DIRT);
         stone = new ItemResource(Items.STONE);
         gold = new ItemResource(Items.GOLD_INGOT);
@@ -71,7 +73,7 @@ class PinManagerTest {
         repository.pins.add(manualPin(stoneResource));
 
         // Act
-        final PinManager pinManager = new PinManager(repository, MAPPER);
+        final PinManager pinManager = new PinManager(repository, MAPPER, () -> true);
 
         // Assert
         assertThat(pinManager.getAll()).containsExactly(
@@ -142,6 +144,69 @@ class PinManagerTest {
         // Act & Assert
         assertThat(sut.contains(dirtResource)).isTrue();
         assertThat(sut.contains(stoneResource)).isFalse();
+    }
+
+    @Test
+    void shouldBeEnabled() {
+        // Act & Assert
+        assertThat(sut.isEnabled()).isTrue();
+    }
+
+    @Test
+    void shouldNotBeEnabledWhenDisabled() {
+        // Arrange
+        enabled = false;
+
+        // Act & Assert
+        assertThat(sut.isEnabled()).isFalse();
+    }
+
+    @Test
+    void shouldNotAddManualPinWhenDisabled() {
+        // Arrange
+        enabled = false;
+
+        // Act
+        sut.add(0, dirtResource);
+
+        // Assert
+        enabled = true;
+        assertThat(sut.getAll()).isEmpty();
+        assertThat(repository.lastSaved).isNull();
+    }
+
+    @Test
+    void shouldHideExistingPinsWithoutRemovingThemWhenDisabled() {
+        // Arrange
+        sut.add(0, dirtResource);
+        repository.lastSaved = null;
+
+        // Act
+        enabled = false;
+
+        // Assert
+        assertThat(sut.getAll()).isEmpty();
+        assertThat(repository.lastSaved).isNull();
+        enabled = true;
+        assertThat(sut.getAll()).containsExactly(manualPin(dirtResource));
+    }
+
+    @Test
+    void shouldNotAddAutocraftingPinWhenDisabled() {
+        // Arrange
+        enabled = false;
+        final TaskId task = TaskId.create();
+        final TaskId otherTask = TaskId.create();
+
+        // Act
+        sut.loadAutocrafting(Map.of(dirt, Set.of(task)));
+        sut.addAutocraftingTask(stone, otherTask);
+
+        // Assert
+        enabled = true;
+        assertThat(sut.getAll()).isEmpty();
+        assertThat(sut.getAutocraftingTasks(dirt)).containsExactly(task);
+        assertThat(sut.getAutocraftingTasks(stone)).containsExactly(otherTask);
     }
 
     @Test

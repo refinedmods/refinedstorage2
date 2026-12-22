@@ -140,6 +140,12 @@ While the task is running, hovering over the resource displays its crafting prog
 
 After the task completes, the resource remains visible in the pinned row until the {doctitle} is reopened. Temporary autocrafting pins are removed when the {doctitle} is reopened, while manually pinned resources remain pinned.
 
+==== Turning pins off
+
+If you don't want to use pins, turn off the `pins` config option. The pinned resources row is then hidden, you can't pin resources anymore, and autocrafting tasks aren't pinned automatically.
+
+Your pins aren't lost: they come back when you turn the option on again.
+
 == Other configuration
 
 By default, the {doctitle} uses a small font size to display resource amounts.

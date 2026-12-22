@@ -615,6 +615,8 @@
   "text.autoconfig.refinedstorage.option.grid.detailedTooltip.tooltip": "Whether the Grid should show a detailed tooltip.",
   "text.autoconfig.refinedstorage.option.grid.rememberSearchQuery": "Remember search query",
   "text.autoconfig.refinedstorage.option.grid.rememberSearchQuery.tooltip": "Whether the search query should persist when closing and re-opening the Grid.",
+  "text.autoconfig.refinedstorage.option.grid.pins": "Pins",
+  "text.autoconfig.refinedstorage.option.grid.pins.tooltip": "Whether resources can be pinned to the top of the Grid, and whether autocrafting tasks are pinned automatically.",
   "text.autoconfig.refinedstorage.option.grid.energyUsage": "Energy usage",
   "text.autoconfig.refinedstorage.option.grid.energyUsage.tooltip": "The energy used by the Grid.",
   "text.autoconfig.refinedstorage.option.grid.synchronizer": "Synchronizer",
