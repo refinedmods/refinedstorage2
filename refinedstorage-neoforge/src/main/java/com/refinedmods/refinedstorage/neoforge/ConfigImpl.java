@@ -482,6 +482,7 @@ public class ConfigImpl implements Config {
         private final ModConfigSpec.BooleanValue preventSortingWhileShiftIsDown;
         private final ModConfigSpec.BooleanValue detailedTooltip;
         private final ModConfigSpec.BooleanValue rememberSearchQuery;
+        private final ModConfigSpec.BooleanValue pins;
         private final ModConfigSpec.LongValue energyUsage;
         private final ModConfigSpec.ConfigValue<String> synchronizer;
         private final ModConfigSpec.ConfigValue<String> resourceType;
@@ -503,6 +504,9 @@ public class ConfigImpl implements Config {
             rememberSearchQuery = builder
                 .translation(translationKey("grid.rememberSearchQuery"))
                 .define("rememberSearchQuery", false);
+            pins = builder
+                .translation(translationKey("grid.pins"))
+                .define("pins", true);
             energyUsage = builder
                 .translation(translationKey("grid." + ENERGY_USAGE))
                 .defineInRange(ENERGY_USAGE, DefaultEnergyUsage.GRID, 0, Long.MAX_VALUE);
@@ -542,6 +546,11 @@ public class ConfigImpl implements Config {
         @Override
         public boolean isRememberSearchQuery() {
             return rememberSearchQuery.get();
+        }
+
+        @Override
+        public boolean isPinsEnabled() {
+            return pins.get();
         }
 
         @Override

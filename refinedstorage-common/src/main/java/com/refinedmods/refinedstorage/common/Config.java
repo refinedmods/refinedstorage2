@@ -121,6 +121,8 @@ public interface Config {
 
         boolean isRememberSearchQuery();
 
+        boolean isPinsEnabled();
+
         Optional<Identifier> getSynchronizer();
 
         void setSynchronizer(Identifier synchronizerId);

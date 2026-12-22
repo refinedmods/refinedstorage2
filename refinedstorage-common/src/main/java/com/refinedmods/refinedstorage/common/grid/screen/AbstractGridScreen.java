@@ -666,7 +666,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         if (amount > 0) {
             processedLines.addAll(resource.getExtractionHints(getMenu().getCarried(), getMenu().getRepository()));
         }
-        if (!getMenu().hasPin(resource)) {
+        if (getMenu().isPinsEnabled() && !getMenu().hasPin(resource)) {
             processedLines.add(PinClientTooltipComponent.INSTANCE);
         }
         graphics.tooltip(font, processedLines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
@@ -776,6 +776,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private boolean startDraggingPinnedResource() {
+        if (!getMenu().isPinsEnabled()) {
+            return false;
+        }
         final GridResource inGrid = getCurrentGridResource();
         if (inGrid != null) {
             draggedPin = inGrid;

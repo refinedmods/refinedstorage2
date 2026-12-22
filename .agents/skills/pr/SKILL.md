@@ -86,6 +86,8 @@ and CI changes, internal API changes and developer docs don't.
 - Start with what changes and why, in one or two sentences. No heading, and no "This PR…".
 - With several distinct changes, list them as short bullets. Name classes and methods in backticks where it helps.
 - Mention testing only when it adds information, such as a manual test in game, or a test that wasn't run.
+  Only state what you know: you don't know whether the user tested in game unless they said so. Don't write "Not
+  tested in game" or similar because *you* didn't; leave it out, or ask the user.
 - End with the issue reference: `Fixes #{n}` when the PR resolves an open issue, otherwise `Refs #{n}`. Leave it
   out for `NO-ISSUE`.
 
@@ -115,3 +117,14 @@ missing label with `gh pr edit --add-label skip-changelog`.
 
 Check the label landed with `gh pr view --json labels`. Give the user the PR URL and say whether the
 `skip-changelog` label was added and why. Don't merge the PR.
+
+## 8. Auto-merge (only when asked)
+
+Turn on auto-merge only when the user asks for it. Pull requests are merged into `develop` with a merge commit (see
+`.github/CONTRIBUTING.md`); squash and rebase merging are disabled on the repository, so always use `--merge`:
+
+```shell
+gh pr merge {n} --auto --merge
+```
+
+Check it with `gh pr view {n} --json autoMergeRequest`.
