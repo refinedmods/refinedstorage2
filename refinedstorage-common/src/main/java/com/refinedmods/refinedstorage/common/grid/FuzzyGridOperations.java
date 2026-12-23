@@ -66,10 +66,16 @@ public class FuzzyGridOperations implements GridOperations {
                 });
             }
         }
-        if (!success && tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(resource, extractMode, destination)) {
+        if (!success
+            && isUnknownToNetwork(resource)
+            && tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(resource, extractMode, destination)) {
             return true;
         }
         return success;
+    }
+
+    private boolean isUnknownToNetwork(final ResourceKey resource) {
+        return fuzzyRootStorage.get(resource) == 0;
     }
 
     private boolean tryFuzzyExtractBecauseModHasUnstableDataComponentEquality(final ResourceKey resource,
