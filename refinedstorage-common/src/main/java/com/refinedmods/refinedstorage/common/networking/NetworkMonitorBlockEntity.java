@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<MonitorNetworkNode>
     implements NetworkNodeExtendedMenuProvider<NetworkMonitorData>, NetworkMonitor {
@@ -59,6 +61,12 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     @Override
     public boolean isActive() {
         return mainNetworkNode.isActive();
+    }
+
+    @Override
+    @Nullable
+    public Network getNetwork() {
+        return mainNetworkNode.getNetwork();
     }
 
     @Override

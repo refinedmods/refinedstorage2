@@ -7,7 +7,7 @@ import org.apiguardian.api.API;
 /**
  * A page of the Network Monitor, opened with a button above the devices.
  * A page only exists on the client. To show data of the server, send it with your own packets, for example
- * from {@link #onOpened()} until {@link #onClosed()}.
+ * from {@link #onOpened()} until {@link #onClosed()}. On the server, {@link NetworkMonitorMenu} gives the network.
  * Register a {@link NetworkMonitorPageFactory} in
  * {@link com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi#registerNetworkMonitorPage}.
  */

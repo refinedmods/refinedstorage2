@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeId;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNodeTypeId;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
@@ -9,6 +10,7 @@ import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorMenu;
 import com.refinedmods.refinedstorage.common.content.Menus;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
@@ -21,6 +23,7 @@ import com.refinedmods.refinedstorage.common.support.stretching.ScreenSizeListen
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import com.google.common.util.concurrent.RateLimiter;
@@ -30,7 +33,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jspecify.annotations.Nullable;
 
-public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener {
+public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
+    implements ScreenSizeListener, NetworkMonitorMenu {
     private final RateLimiter networkStatisticsUpdateRateLimiter = RateLimiter.create(2);
     private final Predicate<Player> stillValid;
     private final NetworkMonitorDevices devices;
@@ -105,6 +109,11 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu imple
         if (player instanceof ServerPlayer serverPlayer) {
             this.session = networkMonitor.open(new ServerNetworkMonitorSessionListener(serverPlayer));
         }
+    }
+
+    @Override
+    public Optional<Network> getNetwork() {
+        return Optional.ofNullable(networkMonitor).map(NetworkMonitor::getNetwork);
     }
 
     @Override
