@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
@@ -24,6 +25,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Stream;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -648,10 +650,10 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (newOpenedPageWidgets.equals(openedPageWidgets)) {
             return;
         }
-        if (isOpenedPageWidgetFocused()) {
-            setFocused(null);
-        }
-        openedPageWidgets.forEach(this::removeWidget);
+        openedPageWidgets.forEach(widget -> {
+            widget.setFocused(false);
+            removeWidget(widget);
+        });
         openedPageWidgets.clear();
         openedPageWidgets.addAll(newOpenedPageWidgets);
         openedPageWidgets.forEach(this::addWidget);
@@ -1066,9 +1068,35 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public boolean mouseClicked(final MouseButtonEvent e, final boolean doubleClick) {
-        if (isOpenedPageWidgetFocused() && getFocused() != null && !getFocused().isMouseOver(e.x(), e.y())) {
-            setFocused(null);
+        unfocusWidgetsNotClicked(e);
+        final boolean result = handleMouseClicked(e, doubleClick);
+        updateSearchFieldFocus();
+        return result;
+    }
+
+    private void unfocusWidgetsNotClicked(final MouseButtonEvent e) {
+        getDetailsAndPageWidgets()
+            .filter(widget -> widget.isFocused() && !widget.isMouseOver(e.x(), e.y()))
+            .forEach(widget -> widget.setFocused(false));
+    }
+
+    private Stream<AbstractWidget> getDetailsAndPageWidgets() {
+        return Stream.concat(detailsWidgets.stream(), openedPageWidgets.stream());
+    }
+
+    private void updateSearchFieldFocus() {
+        if (searchField == null) {
+            return;
         }
+        final boolean otherWidgetFocused = getDetailsAndPageWidgets().anyMatch(AbstractWidget::isFocused);
+        if (Platform.INSTANCE.getConfig().isSearchFieldAutoSelected()) {
+            searchField.setAutoSelected(!otherWidgetFocused);
+        } else if (otherWidgetFocused) {
+            searchField.setFocused(false);
+        }
+    }
+
+    private boolean handleMouseClicked(final MouseButtonEvent e, final boolean doubleClick) {
         if (devicesScrollbar != null && devicesScrollbar.mouseClicked(e, doubleClick)) {
             return true;
         }
@@ -1096,7 +1124,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         }
         for (final AbstractWidget openedPageWidget : openedPageWidgets) {
             if (openedPageWidget.mouseClicked(e, doubleClick)) {
-                setFocused(openedPageWidget);
+                openedPageWidget.setFocused(true);
                 return true;
             }
         }
@@ -1141,6 +1169,12 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public boolean keyPressed(final KeyEvent event) {
+        final boolean result = handleKeyPressed(event);
+        updateSearchFieldFocus();
+        return result;
+    }
+
+    private boolean handleKeyPressed(final KeyEvent event) {
         if (searchField != null && searchField.keyPressed(event)) {
             return true;
         }
@@ -1165,10 +1199,6 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             }
         }
         return openedPage.keyPressed(event);
-    }
-
-    private boolean isOpenedPageWidgetFocused() {
-        return getFocused() instanceof AbstractWidget focused && openedPageWidgets.contains(focused);
     }
 
     @Override

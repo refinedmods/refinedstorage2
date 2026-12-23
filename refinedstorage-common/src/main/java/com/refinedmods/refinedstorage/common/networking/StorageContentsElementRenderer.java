@@ -79,6 +79,7 @@ public class StorageContentsElementRenderer
             new History(SEARCH_FIELD_HISTORY)
         );
         searchField.addListener(this::onSearchTextChanged);
+        searchField.setAutoSelected(false);
         return searchField;
     }
 

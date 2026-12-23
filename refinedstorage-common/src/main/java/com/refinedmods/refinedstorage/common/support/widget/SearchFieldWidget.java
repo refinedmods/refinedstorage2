@@ -95,6 +95,7 @@ public class SearchFieldWidget extends EditBox {
     }
 
     public void setAutoSelected(final boolean autoSelected) {
+        setCanLoseFocus(true);
         setFocused(autoSelected);
         setCanLoseFocus(!autoSelected);
     }
