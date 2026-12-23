@@ -21,6 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +35,7 @@ import org.jspecify.annotations.Nullable;
 
 public class WirelessTransmitterBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<WirelessTransmitterData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<WirelessTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_UPGRADES = "upgr";
 
     private final UpgradeContainer upgradeContainer;
@@ -126,6 +127,11 @@ public class WirelessTransmitterBlockEntity
         if (level != null) {
             Containers.dropContents(level, pos, upgradeContainer.getDrops());
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        upgradeContainer.clearContent();
     }
 
     @Override

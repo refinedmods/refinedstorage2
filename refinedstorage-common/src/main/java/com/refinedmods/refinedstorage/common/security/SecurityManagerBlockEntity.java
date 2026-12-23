@@ -33,6 +33,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -48,7 +49,7 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 
 public class SecurityManagerBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<SecurityDecisionProviderProxyNetworkNode>
-    implements NetworkNodeMenuProvider, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeMenuProvider, PlatformNetworkNodeDetailsProvider {
     static final int CARD_AMOUNT = 18;
 
     private static final PlatformMergedNetworkNodeDetailsElement<SortedSet<String>> MERGED_PLAYER_NAMES =
@@ -194,6 +195,12 @@ public class SecurityManagerBlockEntity
             drops.add(fallbackSecurityCard.getItem(0));
             Containers.dropContents(level, pos, drops);
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        securityCards.clearContent();
+        fallbackSecurityCard.clearContent();
     }
 
     @Override

@@ -21,6 +21,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,7 +37,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class CraftingGridBlockEntity extends AbstractGridBlockEntity
-    implements NetworkNodeExtendedMenuProvider<GridData>, CraftingGrid {
+    implements Clearable, NetworkNodeExtendedMenuProvider<GridData>, CraftingGrid {
     private static final String TAG_MATRIX = "matrix";
 
     private final RecipeMatrix<CraftingRecipe, CraftingInput> craftingRecipe = RecipeMatrix.crafting(
@@ -173,6 +174,11 @@ public class CraftingGridBlockEntity extends AbstractGridBlockEntity
             }
             Containers.dropContents(level, pos, drops);
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        craftingRecipe.getMatrix().clearContent();
     }
 
     private Optional<Network> getNetwork() {

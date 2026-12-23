@@ -29,6 +29,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -41,7 +42,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlockEntity<DestructorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_FILTER_MODE = "fim";
     private static final String TAG_PICKUP_ITEMS = "pi";
     private static final String TAG_UPGRADES = "upgr";
@@ -143,6 +144,11 @@ public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlo
         if (level != null) {
             Containers.dropContents(level, pos, upgradeContainer.getDrops());
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        upgradeContainer.clearContent();
     }
 
     @Override

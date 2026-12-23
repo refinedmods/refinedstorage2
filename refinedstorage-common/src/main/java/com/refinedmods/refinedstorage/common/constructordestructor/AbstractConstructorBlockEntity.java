@@ -33,6 +33,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -45,7 +46,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBlockEntity<ConstructorNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<ConstructorData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<ConstructorData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DROP_ITEMS = "di";
     private static final String TAG_UPGRADES = "upgr";
 
@@ -157,6 +158,11 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
         if (level != null) {
             Containers.dropContents(level, pos, upgradeContainer.getDrops());
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        upgradeContainer.clearContent();
     }
 
     void setSchedulingModeType(final SchedulingModeType type) {

@@ -11,6 +11,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Game crashing when a device was added to or removed from the network while the Network Monitor was open, for example when the last device of a type was broken.
 - Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
+- Items in Refined Storage blocks, such as disks and upgrades, being duplicated when the blocks were moved by other mods, such as Sable.
 
 ## [3.3.1] - 2026-12-23
 
