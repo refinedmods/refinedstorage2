@@ -36,6 +36,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class AbstractConstructorBlockEntity
     extends AbstractCableLikeBlockEntity<ConstructorNetworkNode>
-    implements BlockEntityWithDrops, NetworkNodeExtendedMenuProvider<ConstructorData> {
+    implements Clearable, BlockEntityWithDrops, NetworkNodeExtendedMenuProvider<ConstructorData> {
     private static final String TAG_DROP_ITEMS = "di";
     private static final String TAG_UPGRADES = "upgr";
 
@@ -176,6 +177,11 @@ public abstract class AbstractConstructorBlockEntity
     @Override
     public final NonNullList<ItemStack> getDrops() {
         return upgradeContainer.getDrops();
+    }
+
+    @Override
+    public final void clearContent() {
+        upgradeContainer.clearContent();
     }
 
     boolean isDropItems() {

@@ -143,6 +143,12 @@ public abstract class AbstractDiskInterfaceBlockEntity
         return drops;
     }
 
+    @Override
+    public final void clearContent() {
+        super.clearContent();
+        upgradeContainer.clearContent();
+    }
+
     boolean isFuzzyMode() {
         return filter.isFuzzyMode();
     }

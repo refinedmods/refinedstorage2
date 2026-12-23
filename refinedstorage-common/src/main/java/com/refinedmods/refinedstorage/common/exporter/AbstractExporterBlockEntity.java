@@ -39,6 +39,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -49,7 +50,7 @@ import org.slf4j.LoggerFactory;
 
 public abstract class AbstractExporterBlockEntity
     extends AbstractCableLikeBlockEntity<ExporterNetworkNode>
-    implements BlockEntityWithDrops, NetworkNodeExtendedMenuProvider<ExporterData> {
+    implements Clearable, BlockEntityWithDrops, NetworkNodeExtendedMenuProvider<ExporterData> {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractExporterBlockEntity.class);
     private static final String TAG_UPGRADES = "upgr";
 
@@ -173,6 +174,11 @@ public abstract class AbstractExporterBlockEntity
     @Override
     public final NonNullList<ItemStack> getDrops() {
         return upgradeContainer.getDrops();
+    }
+
+    @Override
+    public final void clearContent() {
+        upgradeContainer.clearContent();
     }
 
     @Override

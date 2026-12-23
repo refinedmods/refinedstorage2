@@ -48,6 +48,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -64,8 +65,8 @@ import static com.refinedmods.refinedstorage.common.autocrafting.autocrafter.Tas
 import static com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock.tryExtractDirection;
 
 public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<PatternProviderNetworkNode>
-    implements ExtendedMenuProvider<AutocrafterData>, BlockEntityWithDrops, PatternInventory.Listener, StepBehavior,
-    ExternalPatternSinkKeyProvider, PatternProviderExternalPatternSink, PatternProviderListener {
+    implements Clearable, ExtendedMenuProvider<AutocrafterData>, BlockEntityWithDrops, PatternInventory.Listener,
+    StepBehavior, ExternalPatternSinkKeyProvider, PatternProviderExternalPatternSink, PatternProviderListener {
     static final int PATTERNS = 9;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AutocrafterBlockEntity.class);
@@ -332,6 +333,12 @@ public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBloc
             drops.add(patternContainer.getItem(i));
         }
         return drops;
+    }
+
+    @Override
+    public void clearContent() {
+        upgradeContainer.clearContent();
+        patternContainer.clearContent();
     }
 
     void setCustomName(final String name) {
