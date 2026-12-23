@@ -17,6 +17,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Recipes for the Fortune and Silk Touch Upgrades, and for upgrading Storage Disks and Storage Blocks, not showing up in JEI on Fabric.
 -   Fortune and Silk Touch Upgrade recipes showing any Enchanted Book as an ingredient, instead of the one with the right enchantment.
 -   Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
+-   Grid taking half of a stack onto the cursor when it was opened by right-clicking it and the right mouse button was released over an item.
 
 ## [3.3.0] - 2026-12-22
 
