@@ -9,13 +9,18 @@ import java.util.List;
 
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.assertInterfaceEmpty;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.interfaceContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.iface.InterfaceTestPlots.preparePlot;
 import static net.minecraft.world.item.Items.DIAMOND_CHESTPLATE;
@@ -269,6 +274,32 @@ public final class InterfaceTest {
                     new ResourceAmount(asResource(STONE), 15)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getInterface().defaultBlockState();
+        prepareEnergyPlot(helper, state, InterfaceBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getInterface().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithAutocraftingUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getInterface().defaultBlockState();
+        prepareEnergyPlot(helper, state, InterfaceBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getAutocraftingUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getInterface().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getAutocraftingUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

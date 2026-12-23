@@ -10,14 +10,18 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.assertFluidPresent;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.assertItemEntityPresentExactly;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.constructordestructor.ConstructorTestPlots.preparePlot;
 import static net.minecraft.world.item.Items.DIRT;
@@ -176,6 +180,66 @@ public final class ConstructorTest {
                     new ResourceAmount(asResource(FIREWORK_ROCKET), 14)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getConstructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractConstructorBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSpeedUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getConstructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractConstructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithMaximumSpeedUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getConstructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractConstructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            for (int i = 0; i < 4; ++i) {
+                blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+            }
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage()
+                + 4 * Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithOtherUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getConstructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractConstructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getStackUpgrade().getDefaultInstance());
+            blockEntity.addUpgrade(MOD_ITEMS.getAutocraftingUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getStackUpgradeEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getAutocraftingUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

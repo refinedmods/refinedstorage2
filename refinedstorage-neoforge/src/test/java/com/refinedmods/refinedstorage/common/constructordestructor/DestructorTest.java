@@ -10,11 +10,15 @@ import java.util.Set;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.constructordestructor.DestructorTestPlots.preparePlot;
 import static net.minecraft.world.item.Items.DIAMOND;
@@ -278,6 +282,109 @@ public final class DestructorTest {
                     new ResourceAmount(asResource(WATER), Platform.INSTANCE.getBucketAmount())
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSpeedUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithMaximumSpeedUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            for (int i = 0; i < 4; ++i) {
+                blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+            }
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + 4 * Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithFortune1Upgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getFortune1Upgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getFortune1UpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithFortune2Upgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getFortune2Upgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getFortune2UpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithFortune3Upgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getFortune3Upgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getFortune3UpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSilkTouchUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDestructor().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractDestructorBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSilkTouchUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDestructor().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSilkTouchUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

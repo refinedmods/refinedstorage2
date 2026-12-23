@@ -8,13 +8,17 @@ import com.refinedmods.refinedstorage.common.content.DataComponents;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.checkBlockEntityActiveness;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.extract;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.networking.NetworkTransmitterReceiverTestPlots.checkNetworkTransmitterState;
 import static com.refinedmods.refinedstorage.common.networking.NetworkTransmitterReceiverTestPlots.preparePlot;
@@ -90,6 +94,28 @@ public final class NetworkTransmitterReceiverTest {
                     new ResourceAmount(asResource(STONE), 10)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickForTransmitter(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getNetworkTransmitter().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, NetworkTransmitterBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getNetworkTransmitter().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickForReceiver(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getNetworkReceiver().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, NetworkReceiverBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getNetworkReceiver().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

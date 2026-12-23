@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.MinecraftIntegrationTest;
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 
 import java.util.Set;
@@ -13,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.addItemToChest;
@@ -20,12 +22,14 @@ import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.containerContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.containerIsEmpty;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.createStacks;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.extract;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.interfaceContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareChest;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareInterface;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.removeItemFromChest;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
@@ -1051,6 +1055,17 @@ public final class ItemExternalStorageTest {
                     new ResourceAmount(asResource(STONE), 54)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getExternalStorage().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractExternalStorageBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getExternalStorage().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

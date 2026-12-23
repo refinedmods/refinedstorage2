@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.MinecraftIntegrationTest;
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 
 import java.util.Set;
@@ -11,13 +12,16 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.extract;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageIsEmpty;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
@@ -549,6 +553,61 @@ public final class ItemStorageBlockTest {
                     new ResourceAmount(asResource(STONE), 32)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor1KStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.ONE_K).defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getStorageBlock().get1kEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor4KStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.FOUR_K).defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getStorageBlock().get4kEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor16KStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.SIXTEEN_K).defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getStorageBlock().get16kEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor64KStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.SIXTY_FOUR_K).defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getStorageBlock().get64kEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickForCreativeStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.CREATIVE).defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getStorageBlock().getCreativeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

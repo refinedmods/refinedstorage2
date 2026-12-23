@@ -1,17 +1,25 @@
 package com.refinedmods.refinedstorage.common;
 
 import com.refinedmods.refinedstorage.common.autocrafting.autocrafter.AutocrafterTest;
+import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerTest;
+import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorTest;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridTest;
 import com.refinedmods.refinedstorage.common.constructordestructor.ConstructorTest;
 import com.refinedmods.refinedstorage.common.constructordestructor.DestructorTest;
 import com.refinedmods.refinedstorage.common.controller.ControllerTest;
 import com.refinedmods.refinedstorage.common.detector.DetectorTest;
 import com.refinedmods.refinedstorage.common.exporter.ExporterTest;
+import com.refinedmods.refinedstorage.common.grid.GridTest;
 import com.refinedmods.refinedstorage.common.iface.InterfaceTest;
 import com.refinedmods.refinedstorage.common.importer.ImporterTest;
 import com.refinedmods.refinedstorage.common.networking.CableLikePartsConnectionTest;
+import com.refinedmods.refinedstorage.common.networking.CableTest;
 import com.refinedmods.refinedstorage.common.networking.FullBlocksConnectionTest;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorTest;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterReceiverTest;
 import com.refinedmods.refinedstorage.common.networking.RelayTest;
+import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterTest;
+import com.refinedmods.refinedstorage.common.security.SecurityManagerTest;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.FluidDiskDriveTest;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.ItemDiskDriveTest;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.DiskInterfaceTest;
@@ -19,6 +27,7 @@ import com.refinedmods.refinedstorage.common.storage.externalstorage.FluidExtern
 import com.refinedmods.refinedstorage.common.storage.externalstorage.ItemExternalStorageTest;
 import com.refinedmods.refinedstorage.common.storage.storageblock.FluidStorageBlockTest;
 import com.refinedmods.refinedstorage.common.storage.storageblock.ItemStorageBlockTest;
+import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorTest;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
@@ -63,7 +72,16 @@ public class RegisterTests {
         FluidExternalStorageTest.class,
         ItemExternalStorageTest.class,
         FluidStorageBlockTest.class,
-        ItemStorageBlockTest.class
+        ItemStorageBlockTest.class,
+        AutocrafterManagerTest.class,
+        AutocraftingMonitorTest.class,
+        PatternGridTest.class,
+        GridTest.class,
+        CableTest.class,
+        NetworkMonitorTest.class,
+        WirelessTransmitterTest.class,
+        SecurityManagerTest.class,
+        StorageMonitorTest.class
     );
 
     private RegisterTests() {

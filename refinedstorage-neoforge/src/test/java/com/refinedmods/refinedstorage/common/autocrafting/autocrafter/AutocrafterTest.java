@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.common.autocrafting.autocrafter;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.MinecraftIntegrationTest;
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.autocrafting.ProcessingPatternState;
 
 import java.util.List;
@@ -9,13 +10,17 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.containerContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.createCraftingPattern;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.startAutocraftingTask;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.tickFurnace;
@@ -249,6 +254,70 @@ public final class AutocrafterTest {
                     new ResourceAmount(asResource(NETHERITE_CHESTPLATE), 1)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getAutocrafter().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AutocrafterBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithPatterns(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getAutocrafter().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AutocrafterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.getPatternContainer().setItem(0, createCraftingPattern(List.of(OAK_LOG), List.of(0)));
+            blockEntity.getPatternContainer().setItem(1,
+                createCraftingPattern(List.of(OAK_PLANKS, OAK_PLANKS, OAK_PLANKS, OAK_PLANKS), List.of(0, 1, 3, 4)));
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage()
+                + 2 * Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsagePerPattern();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSpeedUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getAutocrafter().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AutocrafterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithPatternsAndSpeedUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getAutocrafter().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AutocrafterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.getPatternContainer().setItem(0, createCraftingPattern(List.of(OAK_LOG), List.of(0)));
+            blockEntity.getPatternContainer().setItem(1,
+                createCraftingPattern(List.of(OAK_PLANKS, OAK_PLANKS, OAK_PLANKS, OAK_PLANKS), List.of(0, 1, 3, 4)));
+            for (int i = 0; i < 4; ++i) {
+                blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+            }
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsage()
+                + 2 * Platform.INSTANCE.getConfig().getAutocrafter().getEnergyUsagePerPattern()
+                + 4 * Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

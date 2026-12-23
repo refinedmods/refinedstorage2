@@ -13,16 +13,20 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.assertInterfaceEmpty;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.containerContainsExactly;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.interfaceContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareChest;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareInterface;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.importer.ImporterTestPlots.preparePlot;
@@ -393,6 +397,66 @@ public final class ImporterTest {
                     new ResourceAmount(asResource(LAVA), Platform.INSTANCE.getBucketAmount())
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getImporter().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractImporterBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getImporter().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSpeedUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getImporter().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractImporterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getImporter().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithMaximumSpeedUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getImporter().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractImporterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            for (int i = 0; i < 4; ++i) {
+                blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+            }
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getImporter().getEnergyUsage()
+                + 4 * Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithOtherUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getImporter().getDefault().rotated(Direction.EAST);
+        prepareEnergyPlot(helper, state, AbstractImporterBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getStackUpgrade().getDefaultInstance());
+            blockEntity.addUpgrade(MOD_ITEMS.getRegulatorUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getImporter().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getStackUpgradeEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getRegulatorUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

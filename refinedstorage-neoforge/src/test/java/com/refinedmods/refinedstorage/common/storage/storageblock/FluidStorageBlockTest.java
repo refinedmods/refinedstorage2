@@ -11,12 +11,15 @@ import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.extract;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageIsEmpty;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
@@ -487,6 +490,66 @@ public final class FluidStorageBlockTest {
                     new ResourceAmount(asResource(WATER), Platform.INSTANCE.getBucketAmount() * 8)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor64BStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getFluidStorageBlock(FluidStorageVariant.SIXTY_FOUR_B)
+            .defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getFluidStorageBlock().get64bEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor256BStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getFluidStorageBlock(FluidStorageVariant.TWO_HUNDRED_FIFTY_SIX_B)
+            .defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getFluidStorageBlock().get256bEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor1024BStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getFluidStorageBlock(FluidStorageVariant.THOUSAND_TWENTY_FOUR_B)
+            .defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getFluidStorageBlock().get1024bEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickFor4096BStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getFluidStorageBlock(FluidStorageVariant.FOUR_THOUSAND_NINETY_SIX_B)
+            .defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getFluidStorageBlock().get4096bEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickForCreativeStorageBlock(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getFluidStorageBlock(FluidStorageVariant.CREATIVE)
+            .defaultBlockState();
+        prepareEnergyPlot(helper, state, StorageBlockBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getFluidStorageBlock().getCreativeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }
