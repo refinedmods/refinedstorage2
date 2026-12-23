@@ -37,6 +37,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Supplier;
@@ -59,7 +60,7 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
     private final Map<PatternLayout, List<ExternalPatternSink>> sinksByPatternLayout = new HashMap<>();
     private final Map<TaskId, PatternProvider> providerByTaskId = new HashMap<>();
     private final Set<PatternListener> patternListeners = new HashSet<>();
-    private final Set<TaskStatusListener> statusListeners = new HashSet<>();
+    private final Set<TaskStatusListener> statusListeners = new CopyOnWriteArraySet<>();
     private final PatternRepositoryImpl patternRepository = new PatternRepositoryImpl();
 
     public AutocraftingNetworkComponentImpl(final Supplier<RootStorage> rootStorageProvider,

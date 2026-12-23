@@ -63,6 +63,65 @@ abstract class AbstractExporterNetworkNodeTest {
     }
 
     @Test
+    void shouldNotExtractEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.doWork();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldOnlyExtractIdleEnergyWithoutTransferring(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(A, 100, Action.EXECUTE, Actor.EMPTY);
+
+        final Storage destination = new StorageImpl();
+
+        sut.setFilters(List.of(A));
+        sut.setTransferStrategy(createTransferStrategy(destination, 1));
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 100)
+        );
+        assertThat(destination.getAll()).isEmpty();
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Act & assert
+        assertDoesNotThrow(sutWithoutNetwork::extractIdleEnergy);
+    }
+
+    @Test
     void shouldNotTransferWithoutNetwork() {
         // Act & assert
         assertDoesNotThrow(sutWithoutNetwork::doWork);

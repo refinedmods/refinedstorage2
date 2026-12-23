@@ -18,12 +18,16 @@ import org.junit.jupiter.api.Test;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.A;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.B;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 @NetworkTest
 @SetupNetwork(energyStored = 1000, energyCapacity = 1000)
 class InterfaceNetworkNodeTest {
     @AddNetworkNode
     InterfaceNetworkNode sut;
+
+    @AddNetworkNode(networkId = "nonexistent")
+    InterfaceNetworkNode sutWithoutNetwork;
 
     private InterfaceExportStateImpl exportState;
 
@@ -54,6 +58,48 @@ class InterfaceNetworkNodeTest {
         assertThat(energy.getStored()).isEqualTo(1000 - 5);
         assertThat(sut.getLastResult(0)).isNull();
         assertThat(sut.getLastResult(1)).isNull();
+    }
+
+    @Test
+    void shouldOnlyExtractIdleEnergyWithoutExporting(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
+
+        exportState.setRequestedResource(1, A, 10);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(exportState.getExportedResource(1)).isNull();
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 10)
+        );
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Act & assert
+        assertDoesNotThrow(sutWithoutNetwork::extractIdleEnergy);
     }
 
     @Test

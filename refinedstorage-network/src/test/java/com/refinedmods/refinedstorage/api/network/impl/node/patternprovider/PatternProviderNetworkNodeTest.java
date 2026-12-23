@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.task.TaskState;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -23,13 +24,17 @@ import com.refinedmods.refinedstorage.api.storage.StorageImpl;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkAutocraftingComponent;
+import com.refinedmods.refinedstorage.network.test.InjectNetworkEnergyComponent;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 import com.refinedmods.refinedstorage.network.test.nodefactory.PatternProviderNetworkNodeFactory;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -39,7 +44,9 @@ import static com.refinedmods.refinedstorage.api.autocrafting.PatternBuilder.pat
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.A;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.B;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.C;
+import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ENERGY_USAGE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
@@ -49,13 +56,14 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @NetworkTest
-@SetupNetwork
+@SetupNetwork(energyStored = 1000, energyCapacity = 1000)
 class PatternProviderNetworkNodeTest {
     private static final Pattern PATTERN_A = pattern().output(A, 1).ingredient(C, 1).build();
     private static final Pattern PATTERN_B = pattern().output(B, 1).ingredient(C, 1).build();
 
     @AddNetworkNode(properties = {
-        @AddNetworkNode.Property(key = PatternProviderNetworkNodeFactory.PROPERTY_SIZE, intValue = 3)
+        @AddNetworkNode.Property(key = PatternProviderNetworkNodeFactory.PROPERTY_SIZE, intValue = 3),
+        @AddNetworkNode.Property(key = PROPERTY_ENERGY_USAGE, longValue = 5)
     })
     private PatternProviderNetworkNode sut;
 
@@ -65,6 +73,65 @@ class PatternProviderNetworkNodeTest {
     ) {
         // Assert
         assertThat(autocrafting.getOutputs()).isEmpty();
+    }
+
+    @Test
+    void shouldExtractEnergy(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Act
+        sut.doWork();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.doWork();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldExtractIdleEnergy(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Arrange
+        sut.setNetwork(null);
+
+        // Act & assert
+        assertDoesNotThrow(sut::extractIdleEnergy);
     }
 
     @Test
@@ -816,6 +883,71 @@ class PatternProviderNetworkNodeTest {
         assertThat(sut.getTasks()).isEmpty();
     }
 
+    @Test
+    void shouldStartTaskOnSameProviderWhenStatusListenerStartsTaskWhenTaskIsCompleted(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 10, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, PATTERN_A);
+
+        final List<TaskId> startedFromListener = new ArrayList<>();
+        autocrafting.addListener(new TaskRemovedListener(id -> {
+            if (startedFromListener.isEmpty()) {
+                autocrafting.startTask(A, 1, Actor.EMPTY, false, CancellationToken.NONE)
+                    .ifPresent(startedFromListener::add);
+            }
+        }));
+
+        final Optional<TaskId> firstTaskId = autocrafting.startTask(A, 1, Actor.EMPTY, false,
+            CancellationToken.NONE);
+        assertThat(firstTaskId).isPresent();
+
+        // Act
+        sut.doWork();
+        sut.doWork();
+
+        // Assert
+        assertThat(startedFromListener).hasSize(1);
+        assertThat(sut.getTasks()).extracting(Task::getId).containsExactly(startedFromListener.getFirst());
+    }
+
+    @Test
+    void shouldNotifyAllStatusListenersWhenStatusListenersRemoveThemselvesWhenTaskIsCompleted(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 10, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, PATTERN_A);
+
+        final List<TaskId> removedIds = new ArrayList<>();
+        for (int i = 0; i < 2; ++i) {
+            final TaskRemovedListener[] self = new TaskRemovedListener[1];
+            self[0] = new TaskRemovedListener(id -> {
+                removedIds.add(id);
+                autocrafting.removeListener(self[0]);
+            });
+            autocrafting.addListener(self[0]);
+        }
+
+        final Optional<TaskId> taskId = autocrafting.startTask(A, 1, Actor.EMPTY, false, CancellationToken.NONE);
+        assertThat(taskId).isPresent();
+
+        // Act
+        sut.doWork();
+        sut.doWork();
+
+        // Assert
+        assertThat(removedIds).containsExactly(taskId.get(), taskId.get());
+        assertThat(sut.getTasks()).isEmpty();
+    }
+
     private static void taskShouldBeMarkedAsChangedOnce(final TaskStatusListener listener) {
         verify(listener, times(1)).taskStatusChanged(any());
         reset(listener);
@@ -1518,6 +1650,21 @@ class PatternProviderNetworkNodeTest {
             assertThat(autocrafting.getOutputs()).containsExactlyInAnyOrder(A, B);
             assertThat(autocrafting.getPatternsByOutput(A))
                 .containsExactly(patternWithLowestPriority, patternWithHighestPriority);
+        }
+    }
+
+    private record TaskRemovedListener(Consumer<TaskId> onRemoved) implements TaskStatusListener {
+        @Override
+        public void taskStatusChanged(final TaskStatus status) {
+        }
+
+        @Override
+        public void taskRemoved(final TaskId id) {
+            onRemoved.accept(id);
+        }
+
+        @Override
+        public void taskAdded(final TaskStatus status) {
         }
     }
 }

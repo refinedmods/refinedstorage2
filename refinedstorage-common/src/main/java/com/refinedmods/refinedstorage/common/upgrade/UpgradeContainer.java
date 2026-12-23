@@ -203,6 +203,8 @@ public class UpgradeContainer extends SimpleContainer implements UpgradeState {
         public void tick(final AbstractNetworkNode networkNode) {
             if (workTicks++ % workTickRate == 0) {
                 networkNode.doWork();
+            } else {
+                networkNode.extractIdleEnergy();
             }
         }
     }

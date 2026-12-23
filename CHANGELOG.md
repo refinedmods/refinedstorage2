@@ -7,6 +7,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.11] - 2026-12-23
+
+### Fixed
+
+-   The Controller now stores 4000 energy instead of 1000, so large networks need fewer Controllers. Existing configs keep their current value.
+-   Grid extracting a different variant of an item, with an "inaccurate extraction" warning, when the clicked item couldn't be extracted from its storage, for example from an External Storage set to "Insert only".
+-   Grid extracting a different variant of an item as well, with an "inaccurate extraction" warning, when clicking an item quickly several times while holding Shift.
+-   Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
+-   Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
+-   Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
+-   Grid showing a resource with an amount of 0 instead of removing it, after scrolling over the Grid with the mouse wheel.
+
 ## [2.0.10] - 2026-12-22
 
 ### Fixed
