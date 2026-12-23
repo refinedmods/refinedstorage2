@@ -3,6 +3,11 @@
 The contributor guide is [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md). The rules below are the ones that
 matter most when writing code here.
 
+## Memory
+
+Don't save memories. They aren't shared with other people working on this project. Put anything that should be
+remembered in this file, the contributor guide or a skill instead.
+
 ## Pull requests: collaborators only
 
 This project does not accept pull requests from anyone but its collaborators. Do not open a pull request, and do not
@@ -39,7 +44,8 @@ this repository.
 - Add tests for new behavior and bug fixes.
 - Test behavior, not internal structure. Don't use mocking, not even in unit tests.
 - Tests in `refinedstorage-network` set up networks with the `refinedstorage-network-test` JUnit extension.
-- Integration tests are Minecraft gametests in `refinedstorage-neoforge`.
+- Integration tests are Minecraft gametests in `refinedstorage-neoforge`. Only write or run gametests when explicitly
+  asked to.
 - The API modules need at least 80% line coverage and 90% mutation coverage. Use the `mutation-testing` skill
   (`.agents/skills/mutation-testing/SKILL.md`) to check this.
 
@@ -73,6 +79,8 @@ Changes that players don't notice get no changelog entry and no docs.
   [Commit messages](.github/CONTRIBUTING.md#commit-messages) for the types and rules.
 - Commit message bodies and footers are hard-wrapped at 100 characters per line. Commitlint rejects a longer line, so
   never write a body paragraph on a single line.
+- Reference issues and pull requests with the `GH-` prefix in commit messages and pull request descriptions, never
+  with `#`. For example: `Closes GH-123`.
 - Branch names are `{type}/GH-{issue number}/{lowercase-description}`, at most 50 characters, with `NO-ISSUE` when
   there is no issue. For example: `fix/GH-123/add-branch-linting`.
 - Branch off `develop`, and keep branches up to date by rebasing, never by merging.
