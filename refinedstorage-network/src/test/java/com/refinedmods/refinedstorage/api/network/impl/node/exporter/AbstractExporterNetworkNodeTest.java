@@ -63,6 +63,20 @@ abstract class AbstractExporterNetworkNodeTest {
     }
 
     @Test
+    void shouldNotExtractEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.doWork();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
     void shouldOnlyExtractIdleEnergyWithoutTransferring(
         @InjectNetworkStorageComponent final StorageNetworkComponent storage,
         @InjectNetworkEnergyComponent final EnergyNetworkComponent energy

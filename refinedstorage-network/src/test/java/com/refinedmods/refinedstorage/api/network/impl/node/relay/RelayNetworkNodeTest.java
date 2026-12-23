@@ -449,6 +449,71 @@ class RelayNetworkNodeTest {
     }
 
     @Test
+    void inputShouldExtractEnergy(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        input.doWork();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored - INPUT_ENERGY_USAGE);
+    }
+
+    @Test
+    void outputShouldExtractEnergyFromInputNetwork(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        input.setComponentTypes(Set.of(RelayComponentType.ENERGY));
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        output.doWork();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored - OUTPUT_ENERGY_USAGE);
+    }
+
+    @Test
+    void inputShouldNotExtractEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(false);
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        input.doWork();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored);
+    }
+
+    @Test
+    void outputShouldNotExtractEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        input.setComponentTypes(Set.of(RelayComponentType.ENERGY));
+        output.setActive(false);
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        output.doWork();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored);
+    }
+
+    @Test
     void inputShouldExtractIdleEnergy(
         @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
     ) {
