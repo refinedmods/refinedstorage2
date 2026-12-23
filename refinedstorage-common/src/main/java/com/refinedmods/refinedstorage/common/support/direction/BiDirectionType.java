@@ -1,6 +1,8 @@
 package com.refinedmods.refinedstorage.common.support.direction;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public class BiDirectionType implements DirectionType<BiDirection> {
@@ -47,7 +49,17 @@ public class BiDirectionType implements DirectionType<BiDirection> {
     }
 
     @Override
-    public BiDirection rotate(final BiDirection direction) {
-        return direction.rotate();
+    public BiDirection cycle(final BiDirection direction) {
+        return direction.cycle();
+    }
+
+    @Override
+    public BiDirection rotate(final BiDirection direction, final Rotation rotation) {
+        return direction.rotate(rotation);
+    }
+
+    @Override
+    public BiDirection mirror(final BiDirection direction, final Mirror mirror) {
+        return direction.mirror(mirror);
     }
 }

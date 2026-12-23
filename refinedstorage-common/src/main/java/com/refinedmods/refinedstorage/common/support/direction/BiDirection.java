@@ -5,6 +5,8 @@ import java.util.Locale;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -79,7 +81,7 @@ public enum BiDirection implements StringRepresentable {
         };
     }
 
-    public BiDirection rotate() {
+    public BiDirection cycle() {
         return switch (this) {
             case NORTH -> EAST;
             case EAST -> SOUTH;
@@ -93,6 +95,31 @@ public enum BiDirection implements StringRepresentable {
             case DOWN_EAST -> DOWN_SOUTH;
             case DOWN_SOUTH -> DOWN_WEST;
             case DOWN_WEST -> NORTH;
+        };
+    }
+
+    public BiDirection rotate(final Rotation rotation) {
+        return withHorizontal(rotation.rotate(getHorizontal()));
+    }
+
+    public BiDirection mirror(final Mirror mirror) {
+        return withHorizontal(mirror.mirror(getHorizontal()));
+    }
+
+    private Direction getHorizontal() {
+        return switch (this) {
+            case NORTH, UP_NORTH, DOWN_NORTH -> Direction.NORTH;
+            case EAST, UP_EAST, DOWN_EAST -> Direction.EAST;
+            case SOUTH, UP_SOUTH, DOWN_SOUTH -> Direction.SOUTH;
+            case WEST, UP_WEST, DOWN_WEST -> Direction.WEST;
+        };
+    }
+
+    private BiDirection withHorizontal(final Direction horizontal) {
+        return switch (direction) {
+            case UP -> forUp(horizontal);
+            case DOWN -> forDown(horizontal);
+            default -> forHorizontal(horizontal);
         };
     }
 

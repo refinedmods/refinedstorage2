@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+-   Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
+
 ## [2.0.11] - 2026-12-23
 
 ### Fixed
