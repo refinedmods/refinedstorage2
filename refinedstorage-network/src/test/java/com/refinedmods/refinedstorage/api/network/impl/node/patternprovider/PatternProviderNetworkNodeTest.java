@@ -28,8 +28,11 @@ import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 import com.refinedmods.refinedstorage.network.test.nodefactory.PatternProviderNetworkNodeFactory;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -816,6 +819,71 @@ class PatternProviderNetworkNodeTest {
         assertThat(sut.getTasks()).isEmpty();
     }
 
+    @Test
+    void shouldStartTaskOnSameProviderWhenStatusListenerStartsTaskWhenTaskIsCompleted(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 10, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, PATTERN_A);
+
+        final List<TaskId> startedFromListener = new ArrayList<>();
+        autocrafting.addListener(new TaskRemovedListener(id -> {
+            if (startedFromListener.isEmpty()) {
+                autocrafting.startTask(A, 1, Actor.EMPTY, false, CancellationToken.NONE)
+                    .ifPresent(startedFromListener::add);
+            }
+        }));
+
+        final Optional<TaskId> firstTaskId = autocrafting.startTask(A, 1, Actor.EMPTY, false,
+            CancellationToken.NONE);
+        assertThat(firstTaskId).isPresent();
+
+        // Act
+        sut.doWork();
+        sut.doWork();
+
+        // Assert
+        assertThat(startedFromListener).hasSize(1);
+        assertThat(sut.getTasks()).extracting(Task::getId).containsExactly(startedFromListener.getFirst());
+    }
+
+    @Test
+    void shouldNotifyAllStatusListenersWhenStatusListenersRemoveThemselvesWhenTaskIsCompleted(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 10, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, PATTERN_A);
+
+        final List<TaskId> removedIds = new ArrayList<>();
+        for (int i = 0; i < 2; ++i) {
+            final TaskRemovedListener[] self = new TaskRemovedListener[1];
+            self[0] = new TaskRemovedListener(id -> {
+                removedIds.add(id);
+                autocrafting.removeListener(self[0]);
+            });
+            autocrafting.addListener(self[0]);
+        }
+
+        final Optional<TaskId> taskId = autocrafting.startTask(A, 1, Actor.EMPTY, false, CancellationToken.NONE);
+        assertThat(taskId).isPresent();
+
+        // Act
+        sut.doWork();
+        sut.doWork();
+
+        // Assert
+        assertThat(removedIds).containsExactly(taskId.get(), taskId.get());
+        assertThat(sut.getTasks()).isEmpty();
+    }
+
     private static void taskShouldBeMarkedAsChangedOnce(final TaskStatusListener listener) {
         verify(listener, times(1)).taskStatusChanged(any());
         reset(listener);
@@ -1518,6 +1586,21 @@ class PatternProviderNetworkNodeTest {
             assertThat(autocrafting.getOutputs()).containsExactlyInAnyOrder(A, B);
             assertThat(autocrafting.getPatternsByOutput(A))
                 .containsExactly(patternWithLowestPriority, patternWithHighestPriority);
+        }
+    }
+
+    private record TaskRemovedListener(Consumer<TaskId> onRemoved) implements TaskStatusListener {
+        @Override
+        public void taskStatusChanged(final TaskStatus status) {
+        }
+
+        @Override
+        public void taskRemoved(final TaskId id) {
+            onRemoved.accept(id);
+        }
+
+        @Override
+        public void taskAdded(final TaskStatus status) {
         }
     }
 }
