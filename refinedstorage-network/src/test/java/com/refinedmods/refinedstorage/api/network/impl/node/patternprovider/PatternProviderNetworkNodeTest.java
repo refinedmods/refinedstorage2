@@ -16,6 +16,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.task.TaskState;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -24,6 +25,7 @@ import com.refinedmods.refinedstorage.api.storage.StorageImpl;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkAutocraftingComponent;
+import com.refinedmods.refinedstorage.network.test.InjectNetworkEnergyComponent;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
@@ -44,7 +46,9 @@ import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtu
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.B;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.C;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.D;
+import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ENERGY_USAGE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
@@ -54,14 +58,15 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @NetworkTest
-@SetupNetwork
+@SetupNetwork(energyStored = 1000, energyCapacity = 1000)
 class PatternProviderNetworkNodeTest {
     private static final Pattern PATTERN_A = pattern().output(A, 1).ingredient(C, 1).build();
     private static final Pattern PATTERN_B = pattern().output(B, 1).ingredient(C, 1).build();
     private static final Pattern PATTERN_D = pattern().output(D, 1).ingredient(C, 1).build();
 
     @AddNetworkNode(properties = {
-        @AddNetworkNode.Property(key = PatternProviderNetworkNodeFactory.PROPERTY_SIZE, intValue = 3)
+        @AddNetworkNode.Property(key = PatternProviderNetworkNodeFactory.PROPERTY_SIZE, intValue = 3),
+        @AddNetworkNode.Property(key = PROPERTY_ENERGY_USAGE, longValue = 5)
     })
     private PatternProviderNetworkNode sut;
 
@@ -71,6 +76,40 @@ class PatternProviderNetworkNodeTest {
     ) {
         // Assert
         assertThat(autocrafting.getOutputs()).isEmpty();
+    }
+
+    @Test
+    void shouldExtractIdleEnergy(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Arrange
+        sut.setNetwork(null);
+
+        // Act & assert
+        assertDoesNotThrow(sut::extractIdleEnergy);
     }
 
     @Test
