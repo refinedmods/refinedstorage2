@@ -195,6 +195,7 @@ import static com.refinedmods.refinedstorage.common.content.ContentIds.SECURITY_
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_AUTOCRAFTING_MONITOR;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_GRID;
 import static com.refinedmods.refinedstorage.common.content.ContentIds.WIRELESS_NETWORK_MONITOR;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.MOD_ID;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.fabric.support.resource.VariantUtil.toFluidVariant;
 import static com.refinedmods.refinedstorage.fabric.support.resource.VariantUtil.toItemVariant;
@@ -234,9 +235,9 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         registerContent();
         registerPackets();
         registerPacketHandlers();
-        registerRecipeSync();
         registerSounds(new DirectRegistryCallback<>(BuiltInRegistries.SOUND_EVENT));
         registerRecipeSerializers(new DirectRegistryCallback<>(BuiltInRegistries.RECIPE_SERIALIZER));
+        registerRecipeSync();
         registerCapabilities();
         registerTickHandler();
         registerWrenchingEvent();
@@ -934,7 +935,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
     private void registerRecipeSync() {
         for (final var entry : BuiltInRegistries.RECIPE_SERIALIZER.entrySet()) {
             final ResourceKey<RecipeSerializer<?>> resourceKey = entry.getKey();
-            if (resourceKey.identifier().getNamespace().equals("minecraft")) {
+            if (isSynchronizedNamespace(resourceKey.identifier().getNamespace())) {
                 final RecipeSerializer<?> serializer = entry.getValue();
                 try {
                     RecipeSynchronization.synchronizeRecipeSerializer(serializer);
@@ -943,6 +944,10 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
                 }
             }
         }
+    }
+
+    private static boolean isSynchronizedNamespace(final String namespace) {
+        return "minecraft".equals(namespace) || MOD_ID.equals(namespace);
     }
 
     private void registerCapabilities() {

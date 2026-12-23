@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
 -   Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
 -   Silk Touch Upgrade not being craftable.
+-   Recipes for the Fortune and Silk Touch Upgrades, and for upgrading Storage Disks and Storage Blocks, not showing up in JEI on Fabric.
 
 ## [3.3.0] - 2026-12-22
 
