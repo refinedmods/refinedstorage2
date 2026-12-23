@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Fortune and Silk Touch Upgrade recipes showing any Enchanted Book as an ingredient, instead of the one with the right enchantment.
 -   Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
 -   Grid taking half of a stack onto the cursor when it was opened by right-clicking it and the right mouse button was released over an item.
+-   External Storage not showing some resources of a storage with multiple slots, such as a locked Functional Storage drawer, when a slot before them was empty.
 
 ## [3.3.0] - 2026-12-22
 
