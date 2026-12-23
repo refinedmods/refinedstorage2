@@ -45,7 +45,8 @@ this repository.
 - Test behavior, not internal structure. Don't use mocking, not even in unit tests.
 - Tests in `refinedstorage-network` set up networks with the `refinedstorage-network-test` JUnit extension.
 - Integration tests are Minecraft gametests in `refinedstorage-neoforge`. Only write or run gametests when explicitly
-  asked to.
+  asked to. Use the `gametests` skill (`.agents/skills/gametests/SKILL.md`): it covers running a selection of them
+  in seconds and how they are written.
 - The API modules need at least 80% line coverage and 90% mutation coverage. Use the `mutation-testing` skill
   (`.agents/skills/mutation-testing/SKILL.md`) to check this.
 
