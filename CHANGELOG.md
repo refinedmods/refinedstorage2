@@ -10,6 +10,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 -   Grid extracting a different variant of an item, with an "inaccurate extraction" warning, when the clicked item couldn't be extracted from its storage, for example from an External Storage set to "Insert only".
+-   Grid extracting a different variant of an item as well, with an "inaccurate extraction" warning, when clicking an item quickly several times while holding Shift.
 -   Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
 -   Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
 -   Silk Touch Upgrade not being craftable.
