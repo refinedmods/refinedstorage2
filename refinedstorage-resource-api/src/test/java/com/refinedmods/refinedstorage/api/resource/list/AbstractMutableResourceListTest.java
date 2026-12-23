@@ -92,6 +92,26 @@ abstract class AbstractMutableResourceListTest {
     }
 
     @Test
+    void shouldCapAmountAtMaximumWhenAddingWouldOverflow(final MutableResourceList sut) {
+        // Arrange
+        sut.add(TestResource.A, Long.MAX_VALUE);
+
+        // Act
+        final MutableResourceList.OperationResult result = sut.add(TestResource.A, 1);
+
+        // Assert
+        assertThat(result.change()).isEqualTo(1);
+        assertThat(result.amount()).isEqualTo(Long.MAX_VALUE);
+        assertThat(result.resource()).isEqualTo(TestResource.A);
+        assertThat(result.available()).isTrue();
+
+        assertThat(sut.copyState()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(TestResource.A, Long.MAX_VALUE)
+        );
+        assertThat(sut.get(TestResource.A)).isEqualTo(Long.MAX_VALUE);
+    }
+
+    @Test
     void shouldAddMultipleOfDifferentResources(final MutableResourceList sut) {
         // Act
         final MutableResourceList.OperationResult result1 = sut.add(TestResource.A, 10);

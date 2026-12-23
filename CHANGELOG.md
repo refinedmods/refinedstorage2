@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Grid extracting a different variant of an item as well, with an "inaccurate extraction" warning, when clicking an item quickly several times while holding Shift.
 -   Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
 -   Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
+-   Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
 
 ## [2.0.10] - 2026-12-22
 
