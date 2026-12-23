@@ -85,3 +85,13 @@ missing again. Match on the commit hash.
 | `86205d29a` | feat: config option to turn grid pins off | GH-1395 | v3.0.x | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `f33a0cb3e` | feat: split grid pins config option into manual and autocrafting pins | – | – | Part of grid pinning (GH-1203, GH-954), which is v3 only: it breaks backward compatibility, because grid resources suddenly have to be persisted. |
 | `38192b53f` | fix: restore grid screen methods for Step Crafter compatibility | – | – | Forward-port direction: v3 doesn't keep compatibility with addons that rely on internal code. |
+| `9b1b9963d` | fix: multiple search fields focused in the network monitor | – | – | Part of the network monitor (GH-81), which is v3 only: too intrusive to backport. |
+| `03e55c187` | feat: network monitor page input, tick and widgets api | – | – | Part of the network monitor (GH-81), which is v3 only: too intrusive to backport. |
+| `d41eb9a2c` | feat: network monitor menu api to get the network | – | – | Part of the network monitor (GH-81), which is v3 only: too intrusive to backport. |
+| `8ded25543` | feat: add api for custom network monitor details elements | – | – | Part of the network monitor (GH-81), which is v3 only: too intrusive to backport. |
+| `d6cfe64b7` | fix: external storage skipping slots after an empty slot | GH-1428 | v3.0.x | Bug specific to 26.1.2: it is in the NeoForge transfer API code. |
+| `1b5dd2297` | fix: grid taking items when opened with right-click | GH-1421 | v3.0.x | Bug specific to 26.1.2: v2 extracts on click, not on release. |
+| `0f3428879` | fix: enchanted book upgrade recipes showing any enchanted book as ingredient | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
+| `2bbec8cb0` | fix: enchanted book upgrade recipes not showing in jei on fabric | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
+| `15f5e89c4` | fix: silk touch upgrade not being craftable | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
+| `45405b379` | fix: restore SimpleNetworkNode for addon compatibility | – | – | Not needed on v2: `SimpleNetworkNode` was never renamed there. |
