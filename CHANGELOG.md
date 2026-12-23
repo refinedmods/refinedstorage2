@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
+
 ## [3.3.2] - 2026-12-23
 
 ### Fixed

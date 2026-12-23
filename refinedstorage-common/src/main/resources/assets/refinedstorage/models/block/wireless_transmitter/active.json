@@ -8,9 +8,71 @@
   },
   "elements": [
     {
+      "name": "Stick",
       "from": [
         7,
         0,
+        7
+      ],
+      "to": [
+        9,
+        7,
+        9
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            9,
+            9,
+            16
+          ],
+          "texture": "#torch"
+        },
+        "east": {
+          "uv": [
+            7,
+            9,
+            9,
+            16
+          ],
+          "texture": "#torch"
+        },
+        "south": {
+          "uv": [
+            7,
+            9,
+            9,
+            16
+          ],
+          "texture": "#torch"
+        },
+        "west": {
+          "uv": [
+            7,
+            9,
+            9,
+            16
+          ],
+          "texture": "#torch"
+        },
+        "down": {
+          "uv": [
+            7,
+            13,
+            9,
+            15
+          ],
+          "texture": "#torch"
+        }
+      }
+    },
+    {
+      "name": "Torch",
+      "from": [
+        7,
+        7,
         7
       ],
       "to": [
@@ -20,119 +82,125 @@
       ],
       "shade": false,
       "faces": {
-        "down": {
+        "north": {
           "uv": [
             7,
-            13,
-            9,
-            15
-          ],
-          "texture": "#torch"
-        },
-        "up": {
-          "uv": [
             7,
-            6,
             9,
-            8
+            10
           ],
-          "texture": "#torch"
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        0,
-        0
-      ],
-      "to": [
-        9,
-        16,
-        16
-      ],
-      "shade": false,
-      "faces": {
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#torch"
+          "texture": "#cutout"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7,
+            7,
+            9,
+            10
           ],
-          "texture": "#torch"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        7
-      ],
-      "to": [
-        16,
-        16,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#torch"
+          "texture": "#cutout"
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7,
+            7,
+            9,
+            10
           ],
-          "texture": "#torch"
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        0,
-        7
-      ],
-      "to": [
-        9,
-        10,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "down": {
+          "texture": "#cutout"
+        },
+        "west": {
           "uv": [
             7,
-            13,
+            7,
             9,
-            15
+            10
           ],
           "texture": "#cutout"
         },
         "up": {
           "uv": [
             7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#cutout"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "Glow",
+      "from": [
+        6.5,
+        7.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        7.5,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            8,
             6,
             9,
+            7
+          ],
+          "texture": "#cutout"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "Glow",
+      "from": [
+        6.5,
+        10.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        10.5,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            6,
+            8,
+            7
+          ],
+          "texture": "#cutout"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "Glow",
+      "from": [
+        6.5,
+        7.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        10.5,
+        6.5
+      ],
+      "shade": false,
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            7,
+            10,
             8
           ],
           "texture": "#cutout"
@@ -141,33 +209,25 @@
       "light_emission": 15
     },
     {
+      "name": "Glow",
       "from": [
-        7,
-        0,
-        0
+        9.5,
+        7.5,
+        6.5
       ],
       "to": [
-        9,
-        16,
-        16
+        9.5,
+        10.5,
+        9.5
       ],
       "shade": false,
       "faces": {
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cutout"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
+            6,
+            8,
+            7,
+            9
           ],
           "texture": "#cutout"
         }
@@ -175,33 +235,51 @@
       "light_emission": 15
     },
     {
+      "name": "Glow",
       "from": [
-        0,
-        0,
-        7
+        6.5,
+        7.5,
+        9.5
       ],
       "to": [
-        16,
-        16,
-        9
+        9.5,
+        10.5,
+        9.5
       ],
       "shade": false,
       "faces": {
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6,
+            7,
+            7,
+            8
           ],
           "texture": "#cutout"
-        },
-        "south": {
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "Glow",
+      "from": [
+        6.5,
+        7.5,
+        6.5
+      ],
+      "to": [
+        6.5,
+        10.5,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            9,
+            8,
+            10,
+            9
           ],
           "texture": "#cutout"
         }
