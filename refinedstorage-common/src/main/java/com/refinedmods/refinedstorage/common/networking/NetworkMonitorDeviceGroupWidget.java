@@ -381,7 +381,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
                 TextMarquee.Style.SMALL
             );
             this.selected = selected;
-            this.stacks = createStacks(deviceGroup);
+            this.stacks = new ArrayList<>(createStacks(deviceGroup));
         }
 
         private static List<ItemStack> createStacks(final NetworkMonitorDeviceGroup deviceGroup) {

@@ -379,7 +379,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
                 TextMarquee.Style.SMALL
             );
             this.selected = selected;
-            this.stacks = createStacks(devices);
+            this.stacks = new ArrayList<>(createStacks(devices));
         }
 
         private static List<ItemStack> createStacks(final List<NetworkMonitorDevice> devices) {
