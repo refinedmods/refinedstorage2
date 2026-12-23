@@ -84,6 +84,8 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private final List<AbstractWidget> detailsWidgets = new ArrayList<>();
     private final List<AbstractWidget> openedPageWidgets = new ArrayList<>();
     @Nullable
+    private AbstractWidget clickedWidget;
+    @Nullable
     private NetworkNodeDetailsViewport detailsViewport;
     private final NetworkNodeDetailsElementRenderers elementRenderers;
     private final List<NetworkMonitorDeviceGroupWidget> deviceGroupWidgets = new ArrayList<>();
@@ -650,6 +652,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (newOpenedPageWidgets.equals(openedPageWidgets)) {
             return;
         }
+        clickedWidget = null;
         openedPageWidgets.forEach(widget -> {
             widget.setFocused(false);
             removeWidget(widget);
@@ -1112,6 +1115,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private boolean mouseClickedOnDetailsWidgets(final MouseButtonEvent e, final boolean doubleClick) {
         for (final AbstractWidget detailsWidget : detailsWidgets) {
             if (detailsWidget.mouseClicked(e, doubleClick)) {
+                clickedWidget = detailsWidget;
                 return true;
             }
         }
@@ -1125,6 +1129,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         for (final AbstractWidget openedPageWidget : openedPageWidgets) {
             if (openedPageWidget.mouseClicked(e, doubleClick)) {
                 openedPageWidget.setFocused(true);
+                clickedWidget = openedPageWidget;
                 return true;
             }
         }
@@ -1144,27 +1149,16 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (searchField != null && searchField.charTyped(event)) {
             return true;
         }
-        if (charTypedOnOpenedPage(event)) {
+        if (charTypedOnFocused(openedPageWidgets, event)
+            || (openedPage != null && openedPage.charTyped(event))
+            || charTypedOnFocused(detailsWidgets, event)) {
             return true;
-        }
-        for (final AbstractWidget detailsWidget : detailsWidgets) {
-            if (detailsWidget.charTyped(event)) {
-                return true;
-            }
         }
         return super.charTyped(event);
     }
 
-    private boolean charTypedOnOpenedPage(final CharacterEvent event) {
-        if (openedPage == null) {
-            return false;
-        }
-        for (final AbstractWidget openedPageWidget : openedPageWidgets) {
-            if (openedPageWidget.charTyped(event)) {
-                return true;
-            }
-        }
-        return openedPage.charTyped(event);
+    private static boolean charTypedOnFocused(final List<AbstractWidget> widgets, final CharacterEvent event) {
+        return widgets.stream().filter(AbstractWidget::isFocused).anyMatch(widget -> widget.charTyped(event));
     }
 
     @Override
@@ -1178,27 +1172,16 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (searchField != null && searchField.keyPressed(event)) {
             return true;
         }
-        if (keyPressedOnOpenedPage(event)) {
+        if (keyPressedOnFocused(openedPageWidgets, event)
+            || (openedPage != null && openedPage.keyPressed(event))
+            || keyPressedOnFocused(detailsWidgets, event)) {
             return true;
-        }
-        for (final AbstractWidget detailsWidget : detailsWidgets) {
-            if (detailsWidget.keyPressed(event)) {
-                return true;
-            }
         }
         return super.keyPressed(event);
     }
 
-    private boolean keyPressedOnOpenedPage(final KeyEvent event) {
-        if (openedPage == null) {
-            return false;
-        }
-        for (final AbstractWidget openedPageWidget : openedPageWidgets) {
-            if (openedPageWidget.keyPressed(event)) {
-                return true;
-            }
-        }
-        return openedPage.keyPressed(event);
+    private static boolean keyPressedOnFocused(final List<AbstractWidget> widgets, final KeyEvent event) {
+        return widgets.stream().filter(AbstractWidget::isFocused).anyMatch(widget -> widget.keyPressed(event));
     }
 
     @Override
@@ -1211,6 +1194,11 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public boolean mouseReleased(final MouseButtonEvent event) {
+        final AbstractWidget releasedWidget = clickedWidget;
+        clickedWidget = null;
+        if (releasedWidget != null && releasedWidget.mouseReleased(event)) {
+            return true;
+        }
         if (devicesScrollbar != null && devicesScrollbar.mouseReleased(event)) {
             return true;
         }
@@ -1222,6 +1210,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public boolean mouseDragged(final MouseButtonEvent event, final double dx, final double dy) {
+        if (clickedWidget != null && clickedWidget.mouseDragged(event, dx, dy)) {
+            return true;
+        }
         if (openedPage != null && openedPage.mouseDragged(event, dx, dy)) {
             return true;
         }

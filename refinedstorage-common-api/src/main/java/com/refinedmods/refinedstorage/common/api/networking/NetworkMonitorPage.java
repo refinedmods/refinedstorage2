@@ -114,7 +114,7 @@ public interface NetworkMonitorPage {
     }
 
     /**
-     * Called after the widgets of the page didn't handle the key press.
+     * Called after the focused widget of the page didn't handle the key press.
      * Return true to stop the key from being used by the screen, for example to close it.
      *
      * @param event the event
@@ -136,6 +136,7 @@ public interface NetworkMonitorPage {
 
     /**
      * Returns the widgets of the page, which are added to the screen while the page is shown.
+     * A widget gets focus when it is clicked, and only the focused widget receives key presses.
      * Return the same instances on every call.
      *
      * @param width the available width
