@@ -7,10 +7,11 @@ on:
       - closed
 jobs:
   publish-release:
-    uses: refinedmods/refinedarchitect/.github/workflows/publish-release.yml@v1.8.1
+    uses: refinedmods/refinedarchitect/.github/workflows/publish-release.yml@v1.8.2
     secrets: inherit
     with:
       project-name: 'Refined Storage'
       gametests: true
       curseforge: true
       modrinth: true
+      mutation-testing: false

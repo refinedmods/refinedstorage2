@@ -1,6 +1,8 @@
 package com.refinedmods.refinedstorage.common.support.direction;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public class OrientedDirectionType implements DirectionType<OrientedDirection> {
@@ -48,7 +50,17 @@ public class OrientedDirectionType implements DirectionType<OrientedDirection> {
     }
 
     @Override
-    public OrientedDirection rotate(final OrientedDirection direction) {
-        return direction.rotate();
+    public OrientedDirection cycle(final OrientedDirection direction) {
+        return direction.cycle();
+    }
+
+    @Override
+    public OrientedDirection rotate(final OrientedDirection direction, final Rotation rotation) {
+        return direction.rotate(rotation);
+    }
+
+    @Override
+    public OrientedDirection mirror(final OrientedDirection direction, final Mirror mirror) {
+        return direction.mirror(mirror);
     }
 }

@@ -31,6 +31,7 @@ import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -45,7 +46,7 @@ import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorageContainerNetworkNode>
     extends AbstractBaseNetworkNodeContainerBlockEntity<T>
-    implements NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DISK_INVENTORY = "inv";
     private static final String TAG_DISKS = "disks";
 
@@ -195,6 +196,11 @@ public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorage
         if (level != null) {
             Containers.dropContents(level, pos, diskInventory.getItems());
         }
+    }
+
+    @Override
+    public void clearContent() {
+        diskInventory.clearContent();
     }
 
     @Override

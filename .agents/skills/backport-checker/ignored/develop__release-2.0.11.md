@@ -20,7 +20,7 @@ missing again. Match on the commit hash.
 | `ea8dae460` | fix: wrong autocrafter rotation for up/down direction | – | – | Specific to 26.1.2, due to rendering changes. |
 | `5c0d3dd10` | fix: make logging less verbose | – | – | Not backported. The log lines only exist on v3. |
 | `fc59547d6` | fix: search bar not being able to lose focus | – | – | Bug specific to 26.1.2. |
-| `67bf2fb4c` | fix: processing patterns not inserting interleaved ingredient types in the correct order | GH-952 | v2.0.0-beta | 26.1.2 only: the NeoForge API on 1.21.1 does not support it. |
+| `67bf2fb4c` | fix: processing patterns not inserting interleaved ingredient types in the correct order | GH-952 | v2.0.x and v3.0.x | 26.1.2 only: the NeoForge API on 1.21.1 does not support it. |
 | `c5b510183` | fix: not being able to extract resources from external storage in grid | – | – | Bug specific to 26.1.2. |
 | `872f90f99` | fix: not being able to charge energy items | – | – | Bug specific to 26.1.2. |
 | `71195b4ad` | fix: losing disk in portable grid after reopening | – | – | Bug specific to 26.1.2, caused by `872f90f99`. |

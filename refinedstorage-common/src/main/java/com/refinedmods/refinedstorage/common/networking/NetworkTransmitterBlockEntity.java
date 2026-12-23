@@ -24,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
@@ -42,7 +43,7 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTr
 
 public class NetworkTransmitterBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<NetworkTransmitterData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<NetworkTransmitterData>, PlatformNetworkNodeDetailsProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(NetworkTransmitterBlockEntity.class);
 
     private static final NetworkTransmitterData INACTIVE = NetworkTransmitterData.message(
@@ -229,6 +230,11 @@ public class NetworkTransmitterBlockEntity
         if (level != null) {
             Containers.dropContents(level, pos, networkCards.getItems());
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        networkCards.clearContent();
     }
 
     @Nullable

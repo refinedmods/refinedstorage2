@@ -36,6 +36,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,7 +54,7 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.getResourceAmounts;
 
 public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<InterfaceNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<InterfaceData>, PlatformNetworkNodeDetailsProvider {
+    implements Clearable, NetworkNodeExtendedMenuProvider<InterfaceData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_EXPORT_ITEMS = "ei";
     private static final int EXPORT_SLOTS = 9;
     private static final String TAG_UPGRADES = "upgr";
@@ -278,6 +279,12 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
             drops.addAll(upgradeContainer.getDrops());
             Containers.dropContents(level, pos, drops);
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        exportedResourcesAsContainer.clearContent();
+        upgradeContainer.clearContent();
     }
 
     InterfaceExternalStorageProvider getExternalStorageProvider() {

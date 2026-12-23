@@ -48,6 +48,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -71,7 +72,7 @@ import org.jspecify.annotations.Nullable;
 import static com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl.setResourceContainerData;
 
 public class PatternGridBlockEntity extends AbstractGridBlockEntity
-    implements NetworkNodeExtendedMenuProvider<PatternGridData> {
+    implements Clearable, NetworkNodeExtendedMenuProvider<PatternGridData> {
     private static final String TAG_CRAFTING_INPUT = "crafting_input";
     private static final String TAG_PATTERN_INPUT = "pattern_input";
     private static final String TAG_PATTERN_OUTPUT = "pattern_output";
@@ -291,6 +292,12 @@ public class PatternGridBlockEntity extends AbstractGridBlockEntity
             drops.add(patternOutput.getItem(0));
             Containers.dropContents(level, pos, drops);
         }
+    }
+
+    @Override
+    public final void clearContent() {
+        patternInput.clearContent();
+        patternOutput.clearContent();
     }
 
     void clear() {
