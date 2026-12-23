@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
@@ -22,9 +23,11 @@ import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternTyp
 import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.content.Items;
+import com.refinedmods.refinedstorage.common.controller.ControllerBlockEntity;
 import com.refinedmods.refinedstorage.common.iface.ExportedResourcesContainer;
 import com.refinedmods.refinedstorage.common.iface.InterfaceBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.DiskInventory;
+import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockBlockEntity;
 import com.refinedmods.refinedstorage.common.support.AbstractActiveColoredDirectionalBlock;
@@ -43,19 +46,25 @@ import java.util.function.Function;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
+import org.apache.commons.lang3.function.TriConsumer;
 import org.jspecify.annotations.Nullable;
 
 import static java.util.Objects.requireNonNull;
@@ -266,6 +275,56 @@ public final class GameTestUtil {
 
             energyStoredExactly(storedEnergy, energyComponent.getCapacity(), helper);
         });
+    }
+
+    public static ItemStack createItemStorageDisk(final GameTestHelper helper) {
+        final ItemStack disk = MOD_ITEMS.getItemStorageDisk(ItemStorageVariant.ONE_K).getDefaultInstance();
+        disk.inventoryTick(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL), EquipmentSlot.BODY);
+        return disk;
+    }
+
+    public static <T extends BlockEntity> void prepareEnergyPlot(
+        final GameTestHelper helper,
+        final BlockState state,
+        final Class<T> blockEntityClass,
+        final TriConsumer<T, BlockPos, GameTestSequence> consumer
+    ) {
+        final BlockPos controllerPos = BlockPos.ZERO.above();
+        helper.setBlock(controllerPos, MOD_BLOCKS.getController().getDefault());
+        final EnergyStorage energyStorage = helper.getBlockEntity(controllerPos, ControllerBlockEntity.class)
+            .getEnergyStorage();
+        energyStorage.receive(energyStorage.getCapacity(), Action.EXECUTE);
+        final BlockPos pos = controllerPos.above();
+        helper.setBlock(pos, state);
+        final GameTestSequence sequence = helper.startSequence();
+        sequence.thenWaitUntil(networkIsAvailable(helper, pos, _ -> {
+        }));
+        consumer.accept(helper.getBlockEntity(pos, blockEntityClass), pos, sequence);
+    }
+
+    public static void energyUsedPerTickExactly(final GameTestHelper helper,
+                                                final GameTestSequence sequence,
+                                                final BlockPos networkPos,
+                                                final int ticks,
+                                                final long expectedEnergyUsagePerTick) {
+        final long[] storedAtStart = new long[1];
+        sequence
+            .thenExecute(networkIsAvailable(helper, networkPos, network -> {
+                storedAtStart[0] = network.getComponent(EnergyNetworkComponent.class).getStored();
+                helper.assertTrue(
+                    storedAtStart[0] > expectedEnergyUsagePerTick * ticks,
+                    "Not enough energy stored to measure " + ticks + " ticks: " + storedAtStart[0]
+                );
+            }))
+            .thenIdle(ticks)
+            .thenExecute(networkIsAvailable(helper, networkPos, network -> {
+                final long used = storedAtStart[0] - network.getComponent(EnergyNetworkComponent.class).getStored();
+                final long expected = expectedEnergyUsagePerTick * ticks;
+                helper.assertTrue(
+                    used == expected,
+                    "Energy used over " + ticks + " ticks should be " + expected + " but is " + used
+                );
+            }));
     }
 
     public static void energyStoredExactly(final long storedEnergy,

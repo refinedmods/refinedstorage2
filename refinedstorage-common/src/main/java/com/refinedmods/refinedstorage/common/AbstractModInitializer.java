@@ -12,7 +12,9 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApiProxy;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.security.PlatformSecurityNetworkComponent;
+import com.refinedmods.refinedstorage.common.api.support.registry.PlatformRegistry;
 import com.refinedmods.refinedstorage.common.api.upgrade.AbstractUpgradeItem;
 import com.refinedmods.refinedstorage.common.autocrafting.CraftingPatternState;
 import com.refinedmods.refinedstorage.common.autocrafting.PatternItem;
@@ -91,6 +93,7 @@ import com.refinedmods.refinedstorage.common.networking.NetworkCardItem;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorData;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsElements;
 import com.refinedmods.refinedstorage.common.networking.NetworkReceiverBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterContainerMenu;
@@ -172,7 +175,9 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.inventory.MenuType;
@@ -1027,6 +1032,21 @@ public abstract class AbstractModInitializer {
             createIdentifier("inventory"),
             InventoryPlayerSlotReference.STREAM_CODEC
         );
+    }
+
+    protected final void registerNetworkNodeDetailsElements() {
+        final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetailsElement>> registry =
+            RefinedStorageApi.INSTANCE.getNetworkNodeDetailsElementStreamCodecRegistry();
+        registry.register(createIdentifier("text"), NetworkNodeDetailsElements.Text.STREAM_CODEC);
+        registry.register(createIdentifier("resources"), NetworkNodeDetailsElements.Resources.STREAM_CODEC);
+        registry.register(createIdentifier("resource_amounts"),
+            NetworkNodeDetailsElements.ResourceAmounts.STREAM_CODEC);
+        registry.register(createIdentifier("progress"), NetworkNodeDetailsElements.Progress.STREAM_CODEC);
+        registry.register(createIdentifier("energy"), NetworkNodeDetailsElements.Energy.STREAM_CODEC);
+        registry.register(createIdentifier("items"), NetworkNodeDetailsElements.Items.STREAM_CODEC);
+        registry.register(createIdentifier("patterns"), NetworkNodeDetailsElements.Patterns.STREAM_CODEC);
+        registry.register(createIdentifier("storage_contents"),
+            NetworkNodeDetailsElements.StorageContents.STREAM_CODEC);
     }
 
     protected final void registerNetworkMonitorDeviceTypes() {

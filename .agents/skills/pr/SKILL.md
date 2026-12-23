@@ -88,8 +88,8 @@ and CI changes, internal API changes and developer docs don't.
 - Mention testing only when it adds information, such as a manual test in game, or a test that wasn't run.
   Only state what you know: you don't know whether the user tested in game unless they said so. Don't write "Not
   tested in game" or similar because *you* didn't; leave it out, or ask the user.
-- End with the issue reference: `Fixes #{n}` when the PR resolves an open issue, otherwise `Refs #{n}`. Leave it
-  out for `NO-ISSUE`.
+- End with the issue reference: `Fixes GH-{n}` when the PR resolves an open issue, otherwise `Refs GH-{n}`. Leave
+  it out for `NO-ISSUE`.
 
 Leave out: file lists, empty template sections, summaries that repeat the bullets, marketing language, emojis and
 claims you haven't checked.
@@ -97,12 +97,12 @@ claims you haven't checked.
 Example:
 
 ```markdown
-Follow-up to #1449.
+Follow-up to GH-1449.
 
 - Remove `AbstractNetworkMonitor` and `NodeNetworkMonitor`. The block entity now implements `NetworkMonitor` itself.
 - Create network statistics with `NetworkMonitorNetworkStatistics#of`, shared by both monitors.
 
-Refs #81
+Refs GH-81
 ```
 
 ## 7. Push and open the PR

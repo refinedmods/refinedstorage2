@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.support.tooltip.SmallText;
 
 import java.util.Collections;
@@ -16,19 +18,19 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getTextScale;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderRightAlignedLine;
 
-class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Text> {
+public class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Text> {
     @Override
     public boolean isIndentable() {
         return true;
     }
 
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.Text element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.Text element, final int width) {
         return getLines(element, width).size() * getLineHeight();
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.Text element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.Text element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,
@@ -45,7 +47,7 @@ class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNo
         return Collections.emptyList();
     }
 
-    private static List<FormattedCharSequence> getLines(final NetworkNodeDetailsElement.Text element,
+    private static List<FormattedCharSequence> getLines(final NetworkNodeDetailsElements.Text element,
                                                         final int width) {
         if (element.rightText().isPresent()) {
             return List.of(element.text().getVisualOrderText());

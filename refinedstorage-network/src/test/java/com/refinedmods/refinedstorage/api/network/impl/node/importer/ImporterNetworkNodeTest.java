@@ -65,6 +65,46 @@ class ImporterNetworkNodeTest {
     }
 
     @Test
+    void shouldOnlyExtractIdleEnergyWithoutWorking(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+
+        final ImporterSourceImpl source = new ImporterSourceImpl(A)
+            .add(A, 100);
+        sut.setTransferStrategy(new ImporterTransferStrategyImpl(source, _ -> 1));
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(storage.getAll()).isEmpty();
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Act & assert
+        assertDoesNotThrow(sutWithoutNetwork::extractIdleEnergy);
+    }
+
+    @Test
     void shouldNotWorkWithoutTransferStrategy(
         @InjectNetworkStorageComponent final StorageNetworkComponent storage,
         @InjectNetworkEnergyComponent final EnergyNetworkComponent energy

@@ -255,6 +255,7 @@ public class ModInitializer extends AbstractModInitializer {
         registerRecipeSerializers(eventBus);
         registerTickHandler();
         registerNetworkMonitorDeviceTypes();
+        registerNetworkNodeDetailsElements();
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             AbstractClientModInitializer.initializeClientPlatformApi();

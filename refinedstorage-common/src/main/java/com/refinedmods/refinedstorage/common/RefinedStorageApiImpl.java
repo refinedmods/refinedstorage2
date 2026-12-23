@@ -31,6 +31,7 @@ import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrate
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -184,6 +185,8 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     private final NetworkItemHelper networkItemHelper = new NetworkItemHelperImpl();
     private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends PlayerSlotReference>>
         playerSlotReferenceFactories = new PlatformRegistryImpl<>();
+    private final PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetailsElement>>
+        networkNodeDetailsElementStreamCodecRegistry = new PlatformRegistryImpl<>();
     private final Map<NetworkNodeType, NetworkMonitorDeviceType> networkMonitorDeviceTypes = new HashMap<>();
     private final Map<NetworkMonitorDeviceType, NetworkMonitorDeviceCategory> networkMonitorDeviceCategories
         = new HashMap<>();
@@ -519,6 +522,12 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf,
         ? extends PlayerSlotReference>> getPlayerSlotReferenceFactories() {
         return playerSlotReferenceFactories;
+    }
+
+    @Override
+    public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetailsElement>>
+        getNetworkNodeDetailsElementStreamCodecRegistry() {
+        return networkNodeDetailsElementStreamCodecRegistry;
     }
 
     @Override

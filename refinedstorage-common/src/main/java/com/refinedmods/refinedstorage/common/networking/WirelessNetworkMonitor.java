@@ -31,6 +31,12 @@ class WirelessNetworkMonitor implements NetworkMonitor {
     }
 
     @Override
+    @Nullable
+    public Network getNetwork() {
+        return network;
+    }
+
+    @Override
     public List<NetworkMonitorDeviceGroup> getDeviceGroups() {
         return deviceMapper.getDeviceGroups();
     }

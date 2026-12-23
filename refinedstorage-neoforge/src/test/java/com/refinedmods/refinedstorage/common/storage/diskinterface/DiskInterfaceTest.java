@@ -4,18 +4,24 @@ import com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer.Stor
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.common.MinecraftIntegrationTest;
+import com.refinedmods.refinedstorage.common.Platform;
 
 import java.util.Set;
 
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
+import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_ITEMS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.createItemStorageDisk;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageIsEmpty;
 import static com.refinedmods.refinedstorage.common.storage.diskinterface.DiskInterfaceTestPlots.addDiskToDiskInterface;
@@ -297,6 +303,81 @@ public final class DiskInterfaceTest {
                 ))
                 .thenExecute(() -> isDiskInOutputWithAmount(helper, pos, 5))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDiskInterface().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AbstractDiskInterfaceBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithSpeedUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDiskInterface().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AbstractDiskInterfaceBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithMaximumSpeedUpgrades(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDiskInterface().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AbstractDiskInterfaceBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            for (int i = 0; i < 4; ++i) {
+                blockEntity.addUpgrade(MOD_ITEMS.getSpeedUpgrade().getDefaultInstance());
+            }
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage()
+                + 4 * Platform.INSTANCE.getConfig().getUpgrade().getSpeedUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithStackUpgrade(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDiskInterface().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AbstractDiskInterfaceBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.addUpgrade(MOD_ITEMS.getStackUpgrade().getDefaultInstance());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage()
+                + Platform.INSTANCE.getConfig().getUpgrade().getStackUpgradeEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWithDisks(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getDiskInterface().getDefault().defaultBlockState();
+        prepareEnergyPlot(helper, state, AbstractDiskInterfaceBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.getDiskInventory().setItem(0, createItemStorageDisk(helper));
+            blockEntity.getDiskInventory().setItem(1, createItemStorageDisk(helper));
+            blockEntity.getDiskInventory().setChanged();
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsage()
+                + 2 * Platform.INSTANCE.getConfig().getDiskInterface().getEnergyUsagePerDisk();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

@@ -101,6 +101,15 @@ public interface NetworkNodeDetailsBuilder {
     NetworkNodeDetailsBuilder filters(@Nullable FilterMode filterMode, boolean fuzzyMode, ResourceContainer filters);
 
     /**
+     * Adds a custom element. Its stream codec and renderer have to be registered.
+     *
+     * @param element the element
+     * @return this builder
+     * @see NetworkNodeDetailsElement
+     */
+    NetworkNodeDetailsBuilder element(NetworkNodeDetailsElement element);
+
+    /**
      * Builds the details.
      *
      * @param details the details of the network node, which provide the energy usage and the activeness

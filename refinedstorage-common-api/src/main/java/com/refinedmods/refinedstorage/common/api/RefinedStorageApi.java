@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrate
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -193,6 +194,15 @@ public interface RefinedStorageApi {
 
     PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf,
         ? extends PlayerSlotReference>> getPlayerSlotReferenceFactories();
+
+    /**
+     * The stream codecs of the {@link NetworkNodeDetailsElement}s, which send the details to the client.
+     * Register a stream codec on both the client and the server.
+     *
+     * @return the registry
+     */
+    PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetailsElement>>
+        getNetworkNodeDetailsElementStreamCodecRegistry();
 
     void addPlayerSlotReferenceProvider(PlayerSlotReferenceProvider playerSlotReferenceProvider);
 

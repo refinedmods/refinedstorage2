@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.upgrade;
 
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.content.Items;
 import com.refinedmods.refinedstorage.common.content.RecipeSerializers;
 import com.refinedmods.refinedstorage.common.content.Tags;
@@ -12,6 +13,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -72,7 +74,7 @@ public class UpgradeWithEnchantedBookRecipe extends ShapedRecipe {
         super(
             new Recipe.CommonInfo(false),
             new CraftingBookInfo(CraftingBookCategory.MISC, ""),
-            pattern(items),
+            pattern(items, enchantment, level),
             resultItem
         );
         this.enchantment = enchantment;
@@ -80,11 +82,13 @@ public class UpgradeWithEnchantedBookRecipe extends ShapedRecipe {
         this.resultItem = resultItem;
     }
 
-    private static ShapedRecipePattern pattern(final HolderGetter<Item> items) {
+    private static ShapedRecipePattern pattern(final HolderGetter<Item> items,
+                                               final Holder<Enchantment> enchantment,
+                                               final int level) {
         final Ingredient ingot = Ingredient.of(items.getOrThrow(Tags.QUARTZ_ENRICHED_IRON_INGOTS));
         return new ShapedRecipePattern(3, 3, List.of(
             Optional.of(ingot),
-            Optional.of(Ingredient.of(net.minecraft.world.item.Items.ENCHANTED_BOOK)),
+            Optional.of(enchantedBook(enchantment, level)),
             Optional.of(ingot),
             Optional.of(Ingredient.of(Blocks.BOOKSHELF)),
             Optional.of(Ingredient.of(Items.INSTANCE.getUpgrade())),
@@ -93,6 +97,16 @@ public class UpgradeWithEnchantedBookRecipe extends ShapedRecipe {
             Optional.of(ingot),
             Optional.of(ingot)
         ), Optional.empty());
+    }
+
+    private static Ingredient enchantedBook(final Holder<Enchantment> enchantment, final int level) {
+        final ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+        enchantments.set(enchantment, level);
+        return Platform.INSTANCE.createIngredientWithComponent(
+            net.minecraft.world.item.Items.ENCHANTED_BOOK,
+            DataComponents.STORED_ENCHANTMENTS,
+            enchantments.toImmutable()
+        );
     }
 
     ItemStackTemplate getResultItem() {

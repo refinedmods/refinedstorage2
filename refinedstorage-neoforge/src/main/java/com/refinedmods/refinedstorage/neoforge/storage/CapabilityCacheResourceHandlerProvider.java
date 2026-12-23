@@ -75,8 +75,9 @@ public final class CapabilityCacheResourceHandlerProvider<T extends Resource> im
                 for (; index < size; ++index) {
                     final T resourceAtIndex = handler.getResource(index);
                     if (!resourceAtIndex.isEmpty()) {
-                        final long amount = handler.getAmountAsLong(index++);
+                        final long amount = handler.getAmountAsLong(index);
                         if (amount > 0) {
+                            index++;
                             return new ResourceAmount(mapper.apply(resourceAtIndex), amount);
                         }
                     }

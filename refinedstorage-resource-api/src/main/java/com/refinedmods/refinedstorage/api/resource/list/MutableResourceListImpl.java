@@ -142,7 +142,8 @@ public class MutableResourceListImpl implements MutableResourceList {
 
         private void increment(final long amountToIncrement) {
             CoreValidations.validateLargerThanZero(amountToIncrement, "Amount to increment must be larger than 0");
-            this.amount += amountToIncrement;
+            final boolean wouldOverflow = amountToIncrement > Long.MAX_VALUE - amount;
+            this.amount = wouldOverflow ? Long.MAX_VALUE : amount + amountToIncrement;
         }
 
         private void decrement(final long amountToDecrement) {

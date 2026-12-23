@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.autocrafting.PatternSearch;
 import com.refinedmods.refinedstorage.common.support.widget.History;
 import com.refinedmods.refinedstorage.common.support.widget.SearchFieldWidget;
@@ -21,14 +23,14 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderItemSlots;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
-class PatternsElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Patterns> {
+public class PatternsElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Patterns> {
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
 
     private final NetworkNodeDetailsSearch<SearchFieldWidget> search = new NetworkNodeDetailsSearch<>(
         PatternsElementRenderer::createSearchField,
         createTranslation("gui", "network_monitor.details.patterns.search_help")
     );
-    private NetworkNodeDetailsElement.@Nullable Patterns filteredElement;
+    private NetworkNodeDetailsElements.@Nullable Patterns filteredElement;
     private String filteredQuery = "";
     private List<ItemStack> filteredPatterns = Collections.emptyList();
 
@@ -45,12 +47,12 @@ class PatternsElementRenderer implements NetworkNodeDetailsElementRenderer<Netwo
     }
 
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.Patterns element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.Patterns element, final int width) {
         return NetworkNodeDetailsSearch.HEIGHT + getSlotsHeight(getFilteredPatterns(element).size()) + PADDING;
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.Patterns element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.Patterns element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,
@@ -71,7 +73,7 @@ class PatternsElementRenderer implements NetworkNodeDetailsElementRenderer<Netwo
         search.position(viewport, y);
     }
 
-    private List<ItemStack> getFilteredPatterns(final NetworkNodeDetailsElement.Patterns element) {
+    private List<ItemStack> getFilteredPatterns(final NetworkNodeDetailsElements.Patterns element) {
         final String query = PatternSearch.normalizeQuery(search.getValue());
         final Level level = Minecraft.getInstance().level;
         if (query.isEmpty() || level == null) {

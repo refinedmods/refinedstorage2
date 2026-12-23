@@ -103,6 +103,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     @Nullable
     private GridResource draggedPin;
     private int draggedPinInsertionIndex = -1;
+    private boolean releaseOfOpeningClickPending = true;
 
     private final TextMarquee scrollingCraftText = createCraftTextMarquee();
     private final TextMarquee craftText = createCraftTextMarquee();
@@ -798,6 +799,14 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Override
     public boolean mouseReleased(final MouseButtonEvent e) {
+        if (releaseOfOpeningClickPending) {
+            releaseOfOpeningClickPending = false;
+            return super.mouseReleased(e);
+        }
+        return mouseReleasedInGrid(e) || super.mouseReleased(e);
+    }
+
+    private boolean mouseReleasedInGrid(final MouseButtonEvent e) {
         if (draggedPin != null) {
             if (draggedPinInsertionIndex >= 0) {
                 getMenu().addPin(draggedPinInsertionIndex, draggedPin);
@@ -808,19 +817,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         }
         final ItemStack carriedStack = getMenu().getCarried();
         final GridResource resource = getCurrentGridResource();
-        if (mouseReleased(e, resource, carriedStack)) {
+        if (mouseReleasedOnResource(e, resource, carriedStack)) {
             return true;
         }
         final Pin currentPin = getCurrentPinnedResource();
         final GridResource currentPinResource = currentPin != null ? currentPin.gridResource() : null;
-        if (mouseReleased(e, currentPinResource, carriedStack)) {
-            return true;
-        }
-        return super.mouseReleased(e);
+        return mouseReleasedOnResource(e, currentPinResource, carriedStack);
     }
 
-    private boolean mouseReleased(final MouseButtonEvent e, @Nullable final GridResource resource,
-                                  final ItemStack carriedStack) {
+    private boolean mouseReleasedOnResource(final MouseButtonEvent e, @Nullable final GridResource resource,
+                                            final ItemStack carriedStack) {
         if (canExtract(resource, carriedStack)) {
             mouseClickedInGrid(e.button(), resource);
             return true;
@@ -846,6 +852,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Override
     public boolean mouseClicked(final MouseButtonEvent e, final boolean doubleClick) {
+        releaseOfOpeningClickPending = false;
         if (searchField != null && searchField.mouseClicked(e, doubleClick)) {
             return true;
         }
@@ -919,7 +926,6 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private void mouseScrolledInInventory(final boolean up, final Slot slot) {
-        getMenu().getRepository().setPreventSorting(true);
         final int slotIndex = slot.getContainerSlot();
         mouseScrolledInInventory(up, slot.getItem(), slotIndex);
     }
@@ -929,15 +935,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         if (scrollMode == null) {
             return;
         }
+        getMenu().getRepository().setPreventSorting(true);
         getMenu().onScroll(ItemResource.ofItemStack(stack), scrollMode, slotIndex);
     }
 
     private void mouseScrolledInGrid(final boolean up, final GridResource resource) {
-        getMenu().getRepository().setPreventSorting(true);
         final GridScrollMode scrollMode = getScrollModeWhenScrollingOnGridArea(up);
         if (scrollMode == null) {
             return;
         }
+        getMenu().getRepository().setPreventSorting(true);
         resource.onScroll(scrollMode, getMenu());
     }
 

@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.MinecraftIntegrationTest;
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.autocrafting.autocrafter.AutocrafterBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockBlockEntity;
@@ -15,17 +16,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.GameTestUtil.MOD_BLOCKS;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.asResource;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.checkBlockEntityActiveness;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.checkEnergyInNetwork;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.createCraftingPattern;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.energyUsedPerTickExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.extract;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.getItemAsDamaged;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.hasAutocraftingPattern;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.insert;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.networkIsAvailable;
+import static com.refinedmods.refinedstorage.common.GameTestUtil.prepareEnergyPlot;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.startAutocraftingTask;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageContainsExactly;
 import static com.refinedmods.refinedstorage.common.GameTestUtil.storageBlockStorageIsEmpty;
@@ -771,6 +775,66 @@ public final class RelayTest {
                     new ResourceAmount(asResource(STONE), 15)
                 ))
                 .thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTick(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getRelay().getDefault().rotated(Direction.UP);
+        prepareEnergyPlot(helper, state, RelayBlockEntity.class, (_, pos, sequence) -> {
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getRelay().getInputNetworkEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWhenPassingThroughToOutputNetwork(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getRelay().getDefault().rotated(Direction.UP);
+        prepareEnergyPlot(helper, state, RelayBlockEntity.class, (_, pos, sequence) -> {
+            // Act
+            helper.setBlock(pos.above(), MOD_BLOCKS.getGrid().getDefault());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getRelay().getInputNetworkEnergyUsage()
+                + Platform.INSTANCE.getConfig().getGrid().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWhenPassingEnergyToOutputNetwork(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getRelay().getDefault().rotated(Direction.UP);
+        prepareEnergyPlot(helper, state, RelayBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.setPassThrough(false);
+            blockEntity.setPassEnergy(true);
+            helper.setBlock(pos.above(), MOD_BLOCKS.getGrid().getDefault());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getRelay().getInputNetworkEnergyUsage()
+                + Platform.INSTANCE.getConfig().getRelay().getOutputNetworkEnergyUsage()
+                + Platform.INSTANCE.getConfig().getGrid().getEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
+        });
+    }
+
+    @MinecraftIntegrationTest
+    public static void shouldUseEnergyEveryTickWhenNotPassingEnergyToOutputNetwork(final GameTestHelper helper) {
+        final BlockState state = MOD_BLOCKS.getRelay().getDefault().rotated(Direction.UP);
+        prepareEnergyPlot(helper, state, RelayBlockEntity.class, (blockEntity, pos, sequence) -> {
+            // Act
+            blockEntity.setPassThrough(false);
+            blockEntity.setPassStorage(true);
+            helper.setBlock(pos.above(), MOD_BLOCKS.getGrid().getDefault());
+
+            // Assert
+            final long expected = Platform.INSTANCE.getConfig().getRelay().getInputNetworkEnergyUsage();
+            energyUsedPerTickExactly(helper, sequence, pos, 20, expected);
+            sequence.thenSucceed();
         });
     }
 }

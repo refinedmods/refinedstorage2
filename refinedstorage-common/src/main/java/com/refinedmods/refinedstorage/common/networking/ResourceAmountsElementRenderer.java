@@ -2,6 +2,8 @@ package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
 
@@ -16,15 +18,15 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotsHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderResourceSlots;
 
-class ResourceAmountsElementRenderer
-    implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.ResourceAmounts> {
+public class ResourceAmountsElementRenderer
+    implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.ResourceAmounts> {
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.ResourceAmounts element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.ResourceAmounts element, final int width) {
         return getSlotsHeight(element.resources().size()) + PADDING;
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.ResourceAmounts element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.ResourceAmounts element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,

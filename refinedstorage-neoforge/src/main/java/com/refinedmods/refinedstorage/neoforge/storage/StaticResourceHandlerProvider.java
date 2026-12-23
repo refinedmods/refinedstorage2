@@ -65,8 +65,11 @@ public final class StaticResourceHandlerProvider<T extends Resource> implements 
                 for (; index < size; ++index) {
                     final T resourceAtIndex = handler.getResource(index);
                     if (!resourceAtIndex.isEmpty()) {
-                        index++;
-                        return new ResourceAmount(mapper.apply(resourceAtIndex), handler.getAmountAsLong(index));
+                        final long amount = handler.getAmountAsLong(index);
+                        if (amount > 0) {
+                            index++;
+                            return new ResourceAmount(mapper.apply(resourceAtIndex), amount);
+                        }
                     }
                 }
                 return endOfData();

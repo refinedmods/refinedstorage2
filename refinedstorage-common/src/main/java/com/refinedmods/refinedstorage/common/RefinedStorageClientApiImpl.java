@@ -6,6 +6,8 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRendererFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.GridInsertionHintsImpl;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.ItemGridInsertionHint;
@@ -40,6 +42,8 @@ public class RefinedStorageClientApiImpl implements RefinedStorageClientApi {
     private final Map<Item, Identifier> diskModelsByItem = new HashMap<>();
     private final Set<Identifier> diskModels = new HashSet<>();
     private final List<NetworkMonitorPageFactory> networkMonitorPages = new ArrayList<>();
+    private final Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRendererFactory<?>>
+        networkNodeDetailsElementRenderers = new HashMap<>();
     private final GridInsertionHintsImpl gridInsertionHints = new GridInsertionHintsImpl(
         new ItemGridInsertionHint(),
         new SingleItemGridInsertionHint()
@@ -87,6 +91,23 @@ public class RefinedStorageClientApiImpl implements RefinedStorageClientApi {
     @Override
     public List<NetworkMonitorPageFactory> getNetworkMonitorPages() {
         return Collections.unmodifiableList(networkMonitorPages);
+    }
+
+    @Override
+    public <T extends NetworkNodeDetailsElement> void registerNetworkNodeDetailsElementRenderer(
+        final Class<T> elementClass,
+        final NetworkNodeDetailsElementRendererFactory<T> factory
+    ) {
+        if (networkNodeDetailsElementRenderers.containsKey(elementClass)) {
+            throw new IllegalArgumentException("Renderer for " + elementClass + " is already registered");
+        }
+        networkNodeDetailsElementRenderers.put(elementClass, factory);
+    }
+
+    @Override
+    public Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRendererFactory<?>>
+        getNetworkNodeDetailsElementRenderers() {
+        return Collections.unmodifiableMap(networkNodeDetailsElementRenderers);
     }
 
     @Override

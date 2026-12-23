@@ -3,6 +3,8 @@ package com.refinedmods.refinedstorage.common.networking;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.grid.query.GridQueryParser;
 import com.refinedmods.refinedstorage.common.grid.query.GridQueryParserException;
 import com.refinedmods.refinedstorage.common.grid.screen.GridSearchFieldWidget;
@@ -19,6 +21,7 @@ import com.refinedmods.refinedstorage.query.parser.ParserOperatorMappings;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -39,8 +42,8 @@ import static com.refinedmods.refinedstorage.common.support.Sprites.SLOT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
 
-class StorageContentsElementRenderer
-    implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.StorageContents> {
+public class StorageContentsElementRenderer
+    implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.StorageContents> {
     private static final GridQueryParser QUERY_PARSER = new GridQueryParser(
         LexerTokenMappings.DEFAULT_MAPPINGS,
         ParserOperatorMappings.DEFAULT_MAPPINGS
@@ -56,8 +59,15 @@ class StorageContentsElementRenderer
 
     private final NetworkNodeDetailsSearch<GridSearchFieldWidget> search =
         new NetworkNodeDetailsSearch<>(this::createSearchField, SEARCH_HELP);
+    private final Supplier<@Nullable ResourceRepository<GridResource>> repositoryProvider;
     @Nullable
     private ResourceRepository<GridResource> repository;
+
+    public StorageContentsElementRenderer(
+        final Supplier<@Nullable ResourceRepository<GridResource>> repositoryProvider
+    ) {
+        this.repositoryProvider = repositoryProvider;
+    }
 
     private GridSearchFieldWidget createSearchField(final int width) {
         final GridSearchFieldWidget searchField = new GridSearchFieldWidget(
@@ -69,33 +79,41 @@ class StorageContentsElementRenderer
             new History(SEARCH_FIELD_HISTORY)
         );
         searchField.addListener(this::onSearchTextChanged);
+        searchField.setAutoSelected(false);
         return searchField;
     }
 
-    void setRepository(@Nullable final ResourceRepository<GridResource> newRepository) {
-        this.repository = newRepository;
-        onSearchTextChanged(search.getValue());
+    @Nullable
+    private ResourceRepository<GridResource> getRepository() {
+        final ResourceRepository<GridResource> currentRepository = repositoryProvider.get();
+        if (currentRepository != repository) {
+            repository = currentRepository;
+            onSearchTextChanged(search.getValue());
+        }
+        return repository;
     }
 
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.StorageContents element, final int width) {
-        final int size = repository == null ? 0 : repository.getViewList().size();
+    public int getHeight(final NetworkNodeDetailsElements.StorageContents element, final int width) {
+        final ResourceRepository<GridResource> currentRepository = getRepository();
+        final int size = currentRepository == null ? 0 : currentRepository.getViewList().size();
         return NetworkNodeDetailsSearch.HEIGHT + getSlotsHeight(size);
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.StorageContents element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.StorageContents element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,
                                                final int mouseX,
                                                final int mouseY) {
         search.renderBackground(graphics, viewport, y);
-        if (repository == null) {
+        final ResourceRepository<GridResource> currentRepository = getRepository();
+        if (currentRepository == null) {
             return Collections.emptyList();
         }
         return renderContents(graphics, viewport, y + NetworkNodeDetailsSearch.HEIGHT, mouseX, mouseY,
-            repository);
+            currentRepository);
     }
 
     @Override

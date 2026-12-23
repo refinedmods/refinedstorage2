@@ -1,5 +1,8 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
+
 import java.util.List;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -9,14 +12,15 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotsHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderResourceSlots;
 
-class ResourcesElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Resources> {
+public class ResourcesElementRenderer
+    implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Resources> {
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.Resources element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.Resources element, final int width) {
         return getSlotsHeight(element.resources().size()) + PADDING;
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.Resources element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.Resources element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,
