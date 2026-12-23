@@ -10,6 +10,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Game crashing when a device was added to or removed from the network while the Network Monitor was open, for example when the last device of a type was broken.
+- Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
 
 ## [3.3.1] - 2026-12-23
 

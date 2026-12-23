@@ -4,10 +4,13 @@ import com.refinedmods.refinedstorage.common.support.direction.DirectionType;
 
 import java.util.Objects;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -46,10 +49,30 @@ public abstract class AbstractDirectionalBlock<T extends Enum<T> & StringReprese
     }
 
     @Override
-    public BlockState rotate(final BlockState state, final Rotation rotation) {
+    protected BlockState getRotatedBlockState(final BlockState state, final Level level, final BlockPos pos) {
         final EnumProperty<T> directionProperty = getDirectionType().getProperty();
         final T currentDirection = state.getValue(directionProperty);
-        return state.setValue(directionProperty, getDirectionType().rotate(currentDirection));
+        return state.setValue(directionProperty, getDirectionType().cycle(currentDirection));
+    }
+
+    @Override
+    public BlockState rotate(final BlockState state, final Rotation rotation) {
+        if (rotation == Rotation.NONE) {
+            return state;
+        }
+        final EnumProperty<T> directionProperty = getDirectionType().getProperty();
+        final T currentDirection = state.getValue(directionProperty);
+        return state.setValue(directionProperty, getDirectionType().rotate(currentDirection, rotation));
+    }
+
+    @Override
+    public BlockState mirror(final BlockState state, final Mirror mirror) {
+        if (mirror == Mirror.NONE) {
+            return state;
+        }
+        final EnumProperty<T> directionProperty = getDirectionType().getProperty();
+        final T currentDirection = state.getValue(directionProperty);
+        return state.setValue(directionProperty, getDirectionType().mirror(currentDirection, mirror));
     }
 
     @Nullable
