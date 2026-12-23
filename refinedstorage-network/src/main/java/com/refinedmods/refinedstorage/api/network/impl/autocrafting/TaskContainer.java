@@ -14,6 +14,7 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -87,7 +88,13 @@ public class TaskContainer {
     public void step(final Network network, final StepBehavior stepBehavior, final TaskListener listener) {
         final StorageNetworkComponent storage = network.getComponent(StorageNetworkComponent.class);
         final ExternalPatternSinkProvider sinkProvider = network.getComponent(AutocraftingNetworkComponent.class);
-        tasks.removeIf(task -> step(task, storage, sinkProvider, stepBehavior, listener));
+        final List<Task> completedTasks = new ArrayList<>();
+        for (final Task task : tasks) {
+            if (step(task, storage, sinkProvider, stepBehavior, listener)) {
+                completedTasks.add(task);
+            }
+        }
+        tasks.removeAll(completedTasks);
     }
 
     private boolean step(final Task task,
