@@ -10,7 +10,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("libs") {
-            val refinedarchitectVersion: String by settings
+            val refinedarchitectVersion = settings.providers.gradleProperty("refinedarchitectVersion").get()
             from("com.refinedmods.refinedarchitect:refinedarchitect-versioning:${refinedarchitectVersion}")
         }
     }
@@ -32,7 +32,7 @@ pluginManagement {
             url = uri("https://maven.fabricmc.net/")
         }
     }
-    val refinedarchitectVersion: String by settings
+    val refinedarchitectVersion = settings.providers.gradleProperty("refinedarchitectVersion").get()
     plugins {
         id("com.refinedmods.refinedarchitect.root").version(refinedarchitectVersion)
         id("com.refinedmods.refinedarchitect.base").version(refinedarchitectVersion)
