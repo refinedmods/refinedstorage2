@@ -57,7 +57,8 @@ The format is `type(optional scope): subject`, optionally followed by a body and
   `style`, `test`.
 - The subject is required, doesn't end with a `.`, and isn't in sentence case, start case, Pascal case or upper case.
 - The header is at most 100 characters, with no leading or trailing whitespace.
-- Lines in the body and footer are at most 100 characters.
+- Lines in the body and footer are at most 100 characters. Wrap the body by hand: a paragraph on a single line
+  is rejected.
 
 For example: `fix: crash when removing a disk drive` or `feat(grid): add search history`.
 

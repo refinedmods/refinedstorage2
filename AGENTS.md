@@ -71,6 +71,8 @@ Changes that players don't notice get no changelog entry and no docs.
 
 - Commit messages follow Conventional Commits as checked by Commitlint. See
   [Commit messages](.github/CONTRIBUTING.md#commit-messages) for the types and rules.
+- Commit message bodies and footers are hard-wrapped at 100 characters per line. Commitlint rejects a longer line, so
+  never write a body paragraph on a single line.
 - Branch names are `{type}/GH-{issue number}/{lowercase-description}`, at most 50 characters, with `NO-ISSUE` when
   there is no issue. For example: `fix/GH-123/add-branch-linting`.
 - Branch off `develop`, and keep branches up to date by rebasing, never by merging.
