@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+-   The Controller now stores 4000 energy instead of 1000, so large networks need fewer Controllers. Existing configs keep their current value.
+
 ### Fixed
 
 -   Grid extracting a different variant of an item, with an "inaccurate extraction" warning, when the clicked item couldn't be extracted from its storage, for example from an External Storage set to "Insert only".

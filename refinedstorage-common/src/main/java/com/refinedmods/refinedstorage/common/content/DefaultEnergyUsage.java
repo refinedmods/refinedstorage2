@@ -28,7 +28,7 @@ public final class DefaultEnergyUsage {
     public static final long AUTOCRAFTING_MONITOR = 16;
     public static final long NETWORK_MONITOR = 10;
 
-    public static final long CONTROLLER_CAPACITY = 1000;
+    public static final long CONTROLLER_CAPACITY = 4000;
 
     public static final long ONE_K_STORAGE_BLOCK = 2;
     public static final long FOUR_K_STORAGE_BLOCK = 4;
