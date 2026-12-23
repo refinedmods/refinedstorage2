@@ -42,6 +42,7 @@ import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtu
 import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ACTIVE;
 import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ENERGY_USAGE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 @NetworkTest
 @SetupNetwork(id = "input")
@@ -443,6 +444,89 @@ class RelayNetworkNodeTest {
             .stream()
             .anyMatch(patternOutput -> patternOutput.resource().equals(A)));
         assertThat(output.getEnergyUsage()).isEqualTo(OUTPUT_ENERGY_USAGE);
+    }
+
+    @Test
+    void inputShouldExtractIdleEnergy(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        input.extractIdleEnergy();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored - INPUT_ENERGY_USAGE);
+    }
+
+    @Test
+    void inputShouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        input.extractIdleEnergy();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored);
+    }
+
+    @Test
+    void inputShouldNotExtractIdleEnergyWithoutNetwork() {
+        // Arrange
+        input.setActive(true);
+        input.setNetwork(null);
+
+        // Act & assert
+        assertDoesNotThrow(input::extractIdleEnergy);
+    }
+
+    @Test
+    void outputShouldExtractIdleEnergyFromInputNetwork(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        input.setComponentTypes(Set.of(RelayComponentType.ENERGY));
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        output.extractIdleEnergy();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored - OUTPUT_ENERGY_USAGE);
+    }
+
+    @Test
+    void outputShouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent(networkId = "input") final EnergyNetworkComponent inputEnergy
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        input.setComponentTypes(Set.of(RelayComponentType.ENERGY));
+        output.setActive(false);
+        final long originalStored = inputEnergy.getStored();
+
+        // Act
+        output.extractIdleEnergy();
+
+        // Assert
+        assertThat(inputEnergy.getStored()).isEqualTo(originalStored);
+    }
+
+    @Test
+    void outputShouldNotExtractIdleEnergyWithoutNetwork() {
+        // Arrange
+        output.setNetwork(null);
+
+        // Act & assert
+        assertDoesNotThrow(output::extractIdleEnergy);
     }
 
     private static Stream<RelayComponentType<?>> provideComponentTypes() {

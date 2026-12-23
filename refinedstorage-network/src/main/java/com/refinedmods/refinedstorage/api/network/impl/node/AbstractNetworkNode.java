@@ -35,6 +35,10 @@ public abstract class AbstractNetworkNode implements NetworkNode {
     }
 
     public void doWork() {
+        extractIdleEnergy();
+    }
+
+    public void extractIdleEnergy() {
         if (network == null || !active) {
             return;
         }

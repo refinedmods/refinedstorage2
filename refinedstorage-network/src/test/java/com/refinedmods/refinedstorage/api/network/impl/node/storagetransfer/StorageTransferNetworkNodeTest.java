@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.storagetransfer;
 
 import com.refinedmods.refinedstorage.api.core.Action;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.ProviderImpl;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
@@ -12,6 +13,7 @@ import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.api.storage.StorageImpl;
 import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorageImpl;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
+import com.refinedmods.refinedstorage.network.test.InjectNetworkEnergyComponent;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
@@ -28,7 +30,9 @@ import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtu
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.B;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.C;
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.D;
+import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ENERGY_USAGE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -36,9 +40,11 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 @NetworkTest
-@SetupNetwork
+@SetupNetwork(energyStored = 1000, energyCapacity = 1000)
 class StorageTransferNetworkNodeTest {
-    @AddNetworkNode
+    @AddNetworkNode(properties = {
+        @AddNetworkNode.Property(key = PROPERTY_ENERGY_USAGE, longValue = 5)
+    })
     StorageTransferNetworkNode sut;
     StorageTransferListener listener;
     ProviderImpl provider;
@@ -48,6 +54,55 @@ class StorageTransferNetworkNodeTest {
         provider = new ProviderImpl();
         listener = mock(StorageTransferListener.class);
         sut.setListener(listener);
+    }
+
+    @Test
+    void shouldOnlyExtractIdleEnergyWithoutTransferring(
+        @InjectNetworkStorageComponent final StorageNetworkComponent networkStorage,
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        networkStorage.addSource(new StorageImpl());
+
+        final Storage source = new StorageImpl(MutableResourceListImpl.orderPreserving());
+        source.insert(D, 5, Action.EXECUTE, Actor.EMPTY);
+        provider.set(0, source);
+
+        sut.setProvider(provider);
+        sut.setTransferQuotaProvider(resource -> 20L);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(networkStorage.getAll()).isEmpty();
+        assertThat(source.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(D, 5)
+        );
+        assertThat(energy.getStored()).isEqualTo(1000 - 5);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutBeingActive(
+        @InjectNetworkEnergyComponent final EnergyNetworkComponent energy
+    ) {
+        // Arrange
+        sut.setActive(false);
+
+        // Act
+        sut.extractIdleEnergy();
+
+        // Assert
+        assertThat(energy.getStored()).isEqualTo(1000);
+    }
+
+    @Test
+    void shouldNotExtractIdleEnergyWithoutNetwork() {
+        // Arrange
+        sut.setNetwork(null);
+
+        // Act & assert
+        assertDoesNotThrow(sut::extractIdleEnergy);
     }
 
     @Test
