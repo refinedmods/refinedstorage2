@@ -926,7 +926,6 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private void mouseScrolledInInventory(final boolean up, final Slot slot) {
-        getMenu().getRepository().setPreventSorting(true);
         final int slotIndex = slot.getContainerSlot();
         mouseScrolledInInventory(up, slot.getItem(), slotIndex);
     }
@@ -936,15 +935,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         if (scrollMode == null) {
             return;
         }
+        getMenu().getRepository().setPreventSorting(true);
         getMenu().onScroll(ItemResource.ofItemStack(stack), scrollMode, slotIndex);
     }
 
     private void mouseScrolledInGrid(final boolean up, final GridResource resource) {
-        getMenu().getRepository().setPreventSorting(true);
         final GridScrollMode scrollMode = getScrollModeWhenScrollingOnGridArea(up);
         if (scrollMode == null) {
             return;
         }
+        getMenu().getRepository().setPreventSorting(true);
         resource.onScroll(scrollMode, getMenu());
     }
 
