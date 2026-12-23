@@ -80,6 +80,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private NetworkMonitorPage openedPage;
 
     private final List<AbstractWidget> detailsWidgets = new ArrayList<>();
+    private final List<AbstractWidget> openedPageWidgets = new ArrayList<>();
+    @Nullable
+    private NetworkNodeDetailsViewport detailsViewport;
     private final NetworkNodeDetailsElementRenderers elementRenderers;
     private final List<NetworkMonitorDeviceGroupWidget> deviceGroupWidgets = new ArrayList<>();
     private final List<NetworkMonitorDeviceCategoryWidget> deviceCategoryWidgets = new ArrayList<>();
@@ -271,6 +274,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     private void loadCurrentDetails() {
         detailsWidgets.clear();
+        openedPageWidgets.clear();
         onDetailsChanged(isNothingSelected(), menu.getCurrentDetails());
     }
 
@@ -379,6 +383,9 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         }
         if (viewTypeSideButtonWidget != null) {
             viewTypeSideButtonWidget.setEmptyWarningVisible(getMenu().isEmptyDeviceCategoryWarningVisible());
+        }
+        if (openedPage != null) {
+            openedPage.tick();
         }
     }
 
@@ -610,6 +617,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     public void onDetailsChanged(final boolean nothingSelected, @Nullable final NetworkNodeDetails details) {
         updateDetailsWidgets(details);
         updateOpenedPage(nothingSelected && menu.isActive() ? selectedPage : null);
+        updateOpenedPageWidgets();
         if (details != null) {
             updateDetailsScrollbar(getDetailsHeight(details));
             return;
@@ -633,10 +641,27 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         }
     }
 
+    private void updateOpenedPageWidgets() {
+        final List<AbstractWidget> newOpenedPageWidgets = openedPage != null
+            ? openedPage.getWidgets(DETAILS_WIDTH)
+            : Collections.emptyList();
+        if (newOpenedPageWidgets.equals(openedPageWidgets)) {
+            return;
+        }
+        if (isOpenedPageWidgetFocused()) {
+            setFocused(null);
+        }
+        openedPageWidgets.forEach(this::removeWidget);
+        openedPageWidgets.clear();
+        openedPageWidgets.addAll(newOpenedPageWidgets);
+        openedPageWidgets.forEach(this::addWidget);
+    }
+
     @Override
     public void removed() {
         super.removed();
         updateOpenedPage(null);
+        updateOpenedPageWidgets();
     }
 
     private void updateDetailsWidgets(@Nullable final NetworkNodeDetails details) {
@@ -978,9 +1003,13 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int xx = x + 7;
         final NetworkNodeDetailsViewport viewport = new NetworkNodeDetailsViewport(xx, DETAILS_WIDTH, baseY,
             rows * ROW_SIZE);
+        this.detailsViewport = viewport;
         if (openedPage != null) {
             this.detailsTooltip = Collections.emptyList();
             renderPage(openedPage, graphics, viewport, scrollY, mouseX, mouseY);
+            for (final AbstractWidget openedPageWidget : openedPageWidgets) {
+                openedPageWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            }
             return;
         }
         final NetworkNodeDetails details = menu.getCurrentDetails();
@@ -1005,6 +1034,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             pageHeight = newPageHeight;
             updateScrollbarContentHeight(newPageHeight);
         }
+        page.positionWidgets(viewport, y);
         final boolean mouseInViewport = isMouseInViewport(viewport, mouseY);
         page.render(graphics, viewport, y, mouseInViewport ? mouseX : Integer.MIN_VALUE,
             mouseInViewport ? mouseY : Integer.MIN_VALUE);
@@ -1036,23 +1066,57 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public boolean mouseClicked(final MouseButtonEvent e, final boolean doubleClick) {
+        if (isOpenedPageWidgetFocused() && getFocused() != null && !getFocused().isMouseOver(e.x(), e.y())) {
+            setFocused(null);
+        }
         if (devicesScrollbar != null && devicesScrollbar.mouseClicked(e, doubleClick)) {
             return true;
         }
         if (searchField != null && searchField.mouseClicked(e, doubleClick)) {
             return true;
         }
+        if (mouseClickedOnOpenedPage(e, doubleClick) || mouseClickedOnDetailsWidgets(e, doubleClick)) {
+            return true;
+        }
+        return super.mouseClicked(e, doubleClick);
+    }
+
+    private boolean mouseClickedOnDetailsWidgets(final MouseButtonEvent e, final boolean doubleClick) {
         for (final AbstractWidget detailsWidget : detailsWidgets) {
             if (detailsWidget.mouseClicked(e, doubleClick)) {
                 return true;
             }
         }
-        return super.mouseClicked(e, doubleClick);
+        return false;
+    }
+
+    private boolean mouseClickedOnOpenedPage(final MouseButtonEvent e, final boolean doubleClick) {
+        if (openedPage == null) {
+            return false;
+        }
+        for (final AbstractWidget openedPageWidget : openedPageWidgets) {
+            if (openedPageWidget.mouseClicked(e, doubleClick)) {
+                setFocused(openedPageWidget);
+                return true;
+            }
+        }
+        return isMouseInDetailsViewport(e.x(), e.y()) && openedPage.mouseClicked(e, doubleClick);
+    }
+
+    private boolean isMouseInDetailsViewport(final double mouseX, final double mouseY) {
+        if (detailsViewport == null) {
+            return false;
+        }
+        final boolean inX = mouseX >= detailsViewport.x() && mouseX < detailsViewport.x() + detailsViewport.width();
+        return inX && mouseY >= detailsViewport.top() && mouseY < detailsViewport.bottom();
     }
 
     @Override
     public boolean charTyped(final CharacterEvent event) {
         if (searchField != null && searchField.charTyped(event)) {
+            return true;
+        }
+        if (charTypedOnOpenedPage(event)) {
             return true;
         }
         for (final AbstractWidget detailsWidget : detailsWidgets) {
@@ -1063,9 +1127,24 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         return super.charTyped(event);
     }
 
+    private boolean charTypedOnOpenedPage(final CharacterEvent event) {
+        if (openedPage == null) {
+            return false;
+        }
+        for (final AbstractWidget openedPageWidget : openedPageWidgets) {
+            if (openedPageWidget.charTyped(event)) {
+                return true;
+            }
+        }
+        return openedPage.charTyped(event);
+    }
+
     @Override
     public boolean keyPressed(final KeyEvent event) {
         if (searchField != null && searchField.keyPressed(event)) {
+            return true;
+        }
+        if (keyPressedOnOpenedPage(event)) {
             return true;
         }
         for (final AbstractWidget detailsWidget : detailsWidgets) {
@@ -1074,6 +1153,22 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             }
         }
         return super.keyPressed(event);
+    }
+
+    private boolean keyPressedOnOpenedPage(final KeyEvent event) {
+        if (openedPage == null) {
+            return false;
+        }
+        for (final AbstractWidget openedPageWidget : openedPageWidgets) {
+            if (openedPageWidget.keyPressed(event)) {
+                return true;
+            }
+        }
+        return openedPage.keyPressed(event);
+    }
+
+    private boolean isOpenedPageWidgetFocused() {
+        return getFocused() instanceof AbstractWidget focused && openedPageWidgets.contains(focused);
     }
 
     @Override
@@ -1089,13 +1184,29 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (devicesScrollbar != null && devicesScrollbar.mouseReleased(event)) {
             return true;
         }
+        if (openedPage != null && openedPage.mouseReleased(event)) {
+            return true;
+        }
         return super.mouseReleased(event);
+    }
+
+    @Override
+    public boolean mouseDragged(final MouseButtonEvent event, final double dx, final double dy) {
+        if (openedPage != null && openedPage.mouseDragged(event, dx, dy)) {
+            return true;
+        }
+        return super.mouseDragged(event, dx, dy);
     }
 
     @Override
     public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
         if (devicesScrollbar != null && isHoveringOverDevices(x, y)) {
             return devicesScrollbar.mouseScrolled(x, y, scrollX, scrollY);
+        }
+        if (openedPage != null
+            && isMouseInDetailsViewport(x, y)
+            && openedPage.mouseScrolled(x, y, scrollX, scrollY)) {
+            return true;
         }
         return super.mouseScrolled(x, y, scrollX, scrollY);
     }

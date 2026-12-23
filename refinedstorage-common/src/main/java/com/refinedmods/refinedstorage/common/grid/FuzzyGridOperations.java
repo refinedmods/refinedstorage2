@@ -149,6 +149,7 @@ public class FuzzyGridOperations implements GridOperations {
         }
     }
 
+    @SuppressWarnings("deprecation")
     private RegistryFriendlyByteBuf encode(final PlatformResourceKey resource) {
         final RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), player.registryAccess());
         ResourceCodecs.STREAM_CODEC.encode(buf, resource);
