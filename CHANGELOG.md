@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.2] - 2026-12-23
+
 ### Fixed
 
 - Game crashing when a device was added to or removed from the network while the Network Monitor was open, for example when the last device of a type was broken.
@@ -1391,7 +1393,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.1...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.2...HEAD
+[3.3.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.2.0...v3.2.1
