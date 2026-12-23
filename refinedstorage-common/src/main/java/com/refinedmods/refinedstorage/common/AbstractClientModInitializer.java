@@ -26,11 +26,20 @@ import com.refinedmods.refinedstorage.common.grid.screen.GridScreen;
 import com.refinedmods.refinedstorage.common.grid.screen.hint.FluidGridInsertionHint;
 import com.refinedmods.refinedstorage.common.iface.InterfaceScreen;
 import com.refinedmods.refinedstorage.common.importer.ImporterScreen;
+import com.refinedmods.refinedstorage.common.networking.EnergyElementRenderer;
+import com.refinedmods.refinedstorage.common.networking.ItemsElementRenderer;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorScreen;
+import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsElements;
 import com.refinedmods.refinedstorage.common.networking.NetworkStatisticsNetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterScreen;
+import com.refinedmods.refinedstorage.common.networking.PatternsElementRenderer;
+import com.refinedmods.refinedstorage.common.networking.ProgressElementRenderer;
 import com.refinedmods.refinedstorage.common.networking.RelayScreen;
+import com.refinedmods.refinedstorage.common.networking.ResourceAmountsElementRenderer;
+import com.refinedmods.refinedstorage.common.networking.ResourcesElementRenderer;
+import com.refinedmods.refinedstorage.common.networking.StorageContentsElementRenderer;
+import com.refinedmods.refinedstorage.common.networking.TextElementRenderer;
 import com.refinedmods.refinedstorage.common.networking.WirelessTransmitterScreen;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardScreen;
 import com.refinedmods.refinedstorage.common.security.SecurityCardScreen;
@@ -154,6 +163,30 @@ public abstract class AbstractClientModInitializer {
                     : null
             )
         );
+    }
+
+    protected static void registerNetworkNodeDetailsElementRenderers() {
+        final RefinedStorageClientApi api = RefinedStorageClientApi.INSTANCE;
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Text.class,
+            _ -> new TextElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Resources.class,
+            _ -> new ResourcesElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.ResourceAmounts.class,
+            _ -> new ResourceAmountsElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Progress.class,
+            _ -> new ProgressElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Energy.class,
+            _ -> new EnergyElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Items.class,
+            _ -> new ItemsElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.Patterns.class,
+            _ -> new PatternsElementRenderer());
+        api.registerNetworkNodeDetailsElementRenderer(NetworkNodeDetailsElements.StorageContents.class,
+            menu -> new StorageContentsElementRenderer(
+                () -> menu instanceof NetworkMonitorContainerMenu networkMonitor
+                    ? networkMonitor.getDetailsRepository()
+                    : null
+            ));
     }
 
     protected static void registerResourceRendering() {

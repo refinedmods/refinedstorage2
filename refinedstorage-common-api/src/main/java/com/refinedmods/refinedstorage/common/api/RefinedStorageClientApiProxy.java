@@ -5,6 +5,8 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRendererFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 
 import java.util.List;
@@ -80,6 +82,20 @@ public class RefinedStorageClientApiProxy implements RefinedStorageClientApi {
     @Override
     public List<NetworkMonitorPageFactory> getNetworkMonitorPages() {
         return ensureLoaded().getNetworkMonitorPages();
+    }
+
+    @Override
+    public <T extends NetworkNodeDetailsElement> void registerNetworkNodeDetailsElementRenderer(
+        final Class<T> elementClass,
+        final NetworkNodeDetailsElementRendererFactory<T> factory
+    ) {
+        ensureLoaded().registerNetworkNodeDetailsElementRenderer(elementClass, factory);
+    }
+
+    @Override
+    public Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRendererFactory<?>>
+        getNetworkNodeDetailsElementRenderers() {
+        return ensureLoaded().getNetworkNodeDetailsElementRenderers();
     }
 
     @Override

@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrate
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.security.PlatformPermission;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
@@ -354,6 +355,12 @@ public class RefinedStorageApiProxy implements RefinedStorageApi {
     public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf,
         ? extends PlayerSlotReference>> getPlayerSlotReferenceFactories() {
         return ensureLoaded().getPlayerSlotReferenceFactories();
+    }
+
+    @Override
+    public PlatformRegistry<StreamCodec<RegistryFriendlyByteBuf, ? extends NetworkNodeDetailsElement>>
+        getNetworkNodeDetailsElementStreamCodecRegistry() {
+        return ensureLoaded().getNetworkNodeDetailsElementStreamCodecRegistry();
     }
 
     @Override

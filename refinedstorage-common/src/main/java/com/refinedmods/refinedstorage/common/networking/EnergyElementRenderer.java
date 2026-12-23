@@ -1,16 +1,15 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
+
 import java.util.List;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 
-class EnergyElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Energy> {
-    private final ProgressElementRenderer progressRenderer;
-
-    EnergyElementRenderer(final ProgressElementRenderer progressRenderer) {
-        this.progressRenderer = progressRenderer;
-    }
+public class EnergyElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Energy> {
+    private final ProgressElementRenderer progressRenderer = new ProgressElementRenderer();
 
     @Override
     public boolean isIndentable() {
@@ -18,12 +17,12 @@ class EnergyElementRenderer implements NetworkNodeDetailsElementRenderer<Network
     }
 
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.Energy element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.Energy element, final int width) {
         return progressRenderer.getHeight(element.toProgress(), width);
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.Energy element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.Energy element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,

@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.support.widget.SearchIconWidget;
 
 import java.util.List;

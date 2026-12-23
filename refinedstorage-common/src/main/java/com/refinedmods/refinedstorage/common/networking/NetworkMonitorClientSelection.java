@@ -146,7 +146,7 @@ class NetworkMonitorClientSelection {
         if (!(details instanceof PlatformNetworkNodeDetails platformDetails)) {
             return null;
         }
-        final NetworkNodeDetailsElement.StorageContents storageContents = platformDetails.getStorageContents()
+        final NetworkNodeDetailsElements.StorageContents storageContents = platformDetails.getStorageContents()
             .orElse(null);
         if (storageContents == null) {
             return null;

@@ -5,6 +5,8 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHint;
 import com.refinedmods.refinedstorage.common.api.grid.GridInsertionHints;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPageFactory;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRendererFactory;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 
 import java.util.List;
@@ -62,4 +64,24 @@ public interface RefinedStorageClientApi {
      */
     @API(status = API.Status.STABLE, since = "3.3.0")
     List<NetworkMonitorPageFactory> getNetworkMonitorPages();
+
+    /**
+     * Registers the renderer of a {@link NetworkNodeDetailsElement} in the Network Monitor.
+     *
+     * @param elementClass the class of the element
+     * @param factory      creates the renderer for every Network Monitor screen that is opened
+     * @param <T>          the element
+     */
+    @API(status = API.Status.STABLE, since = "3.4.0")
+    <T extends NetworkNodeDetailsElement> void registerNetworkNodeDetailsElementRenderer(
+        Class<T> elementClass,
+        NetworkNodeDetailsElementRendererFactory<T> factory
+    );
+
+    /**
+     * @return the renderer factories of the {@link NetworkNodeDetailsElement}s, by element class
+     */
+    @API(status = API.Status.STABLE, since = "3.4.0")
+    Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRendererFactory<?>>
+        getNetworkNodeDetailsElementRenderers();
 }

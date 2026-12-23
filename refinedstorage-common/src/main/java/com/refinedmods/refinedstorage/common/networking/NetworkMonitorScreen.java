@@ -6,6 +6,9 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPage;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.stretching.AbstractStretchingScreen;
 import com.refinedmods.refinedstorage.common.support.widget.AutoSelectedSideButtonWidget;
@@ -77,8 +80,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     private NetworkMonitorPage openedPage;
 
     private final List<AbstractWidget> detailsWidgets = new ArrayList<>();
-    private final NetworkNodeDetailsElementRenderers elementRenderers = new NetworkNodeDetailsElementRenderers();
-    private final StorageContentsElementRenderer storageContentsRenderer = new StorageContentsElementRenderer();
+    private final NetworkNodeDetailsElementRenderers elementRenderers;
     private final List<NetworkMonitorDeviceGroupWidget> deviceGroupWidgets = new ArrayList<>();
     private final List<NetworkMonitorDeviceCategoryWidget> deviceCategoryWidgets = new ArrayList<>();
     private final List<NetworkMonitorDeviceWidget> deviceWidgets = new ArrayList<>();
@@ -86,16 +88,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
     public NetworkMonitorScreen(final NetworkMonitorContainerMenu menu, final Inventory playerInventory,
                                 final Component title) {
         super(menu, playerInventory, title, 193, 80);
-        elementRenderers.register(NetworkNodeDetailsElement.Text.class, new TextElementRenderer());
-        elementRenderers.register(NetworkNodeDetailsElement.Resources.class, new ResourcesElementRenderer());
-        elementRenderers.register(NetworkNodeDetailsElement.ResourceAmounts.class,
-            new ResourceAmountsElementRenderer());
-        final ProgressElementRenderer progressRenderer = new ProgressElementRenderer();
-        elementRenderers.register(NetworkNodeDetailsElement.Progress.class, progressRenderer);
-        elementRenderers.register(NetworkNodeDetailsElement.Energy.class, new EnergyElementRenderer(progressRenderer));
-        elementRenderers.register(NetworkNodeDetailsElement.Items.class, new ItemsElementRenderer());
-        elementRenderers.register(NetworkNodeDetailsElement.Patterns.class, new PatternsElementRenderer());
-        elementRenderers.register(NetworkNodeDetailsElement.StorageContents.class, storageContentsRenderer);
+        this.elementRenderers = new NetworkNodeDetailsElementRenderers(menu);
         this.pages = RefinedStorageClientApi.INSTANCE.getNetworkMonitorPages().stream()
             .map(factory -> factory.create(menu))
             .toList();
@@ -615,7 +608,6 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void onDetailsChanged(final boolean nothingSelected, @Nullable final NetworkNodeDetails details) {
-        storageContentsRenderer.setRepository(menu.getDetailsRepository());
         updateDetailsWidgets(details);
         updateOpenedPage(nothingSelected && menu.isActive() ? selectedPage : null);
         if (details != null) {
@@ -704,7 +696,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
                                                        final int mouseX,
                                                        final int mouseY) {
         renderDetailsHeader(graphics, viewport, scrollY + DETAILS_TOP_PADDING, details);
-        final boolean mouseInViewport = mouseY >= viewport.top() && mouseY < viewport.bottom();
+        final boolean mouseInViewport = isMouseInViewport(viewport, mouseY);
         final int elementMouseX = mouseInViewport ? mouseX : Integer.MIN_VALUE;
         final int elementMouseY = mouseInViewport ? mouseY : Integer.MIN_VALUE;
         List<ClientTooltipComponent> tooltip = Collections.emptyList();
@@ -726,6 +718,10 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
             y += elementHeight;
         }
         return tooltip;
+    }
+
+    private static boolean isMouseInViewport(final NetworkNodeDetailsViewport viewport, final int mouseY) {
+        return mouseY >= viewport.top() && mouseY < viewport.bottom();
     }
 
     private static void renderDetailsHeader(final GuiGraphicsExtractor graphics,
@@ -980,9 +976,11 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int baseY = y + topHeight;
         final int scrollY = baseY - getScrollbarOffset();
         final int xx = x + 7;
+        final NetworkNodeDetailsViewport viewport = new NetworkNodeDetailsViewport(xx, DETAILS_WIDTH, baseY,
+            rows * ROW_SIZE);
         if (openedPage != null) {
             this.detailsTooltip = Collections.emptyList();
-            renderPage(openedPage, graphics, xx, scrollY, mouseX, mouseY);
+            renderPage(openedPage, graphics, viewport, scrollY, mouseX, mouseY);
             return;
         }
         final NetworkNodeDetails details = menu.getCurrentDetails();
@@ -993,22 +991,23 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         if (newDetailsHeight != detailsHeight) {
             updateDetailsScrollbar(newDetailsHeight);
         }
-        final NetworkNodeDetailsViewport viewport = new NetworkNodeDetailsViewport(xx, DETAILS_WIDTH, baseY,
-            rows * ROW_SIZE);
         this.detailsTooltip = renderDetails(details, graphics, viewport, scrollY, mouseX, mouseY);
         for (final AbstractWidget detailsWidget : detailsWidgets) {
             detailsWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
     }
 
-    private void renderPage(final NetworkMonitorPage page, final GuiGraphicsExtractor graphics, final int x,
-                            final int y, final int mouseX, final int mouseY) {
+    private void renderPage(final NetworkMonitorPage page, final GuiGraphicsExtractor graphics,
+                            final NetworkNodeDetailsViewport viewport, final int y, final int mouseX,
+                            final int mouseY) {
         final int newPageHeight = page.getHeight(DETAILS_WIDTH);
         if (newPageHeight != pageHeight) {
             pageHeight = newPageHeight;
             updateScrollbarContentHeight(newPageHeight);
         }
-        page.render(graphics, x, y, DETAILS_WIDTH, mouseX, mouseY);
+        final boolean mouseInViewport = isMouseInViewport(viewport, mouseY);
+        page.render(graphics, viewport, y, mouseInViewport ? mouseX : Integer.MIN_VALUE,
+            mouseInViewport ? mouseY : Integer.MIN_VALUE);
     }
 
     @Override

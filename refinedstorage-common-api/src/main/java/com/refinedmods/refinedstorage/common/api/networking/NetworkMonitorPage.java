@@ -41,14 +41,14 @@ public interface NetworkMonitorPage {
     int getHeight(int width);
 
     /**
-     * Renders the contents of the page. The contents are clipped to the visible area.
+     * Renders the contents of the page. The contents are clipped to the visible area,
+     * use the viewport to skip rendering what isn't visible.
      *
      * @param graphics the graphics
-     * @param x        the x position
-     * @param y        the y position, which already takes the scroll offset into account
-     * @param width    the available width
-     * @param mouseX   the mouse x position
-     * @param mouseY   the mouse y position
+     * @param viewport the visible area of the page
+     * @param y        the y position of the contents, which already takes the scroll offset into account
+     * @param mouseX   the mouse x position, or {@link Integer#MIN_VALUE} if the mouse isn't in the viewport
+     * @param mouseY   the mouse y position, or {@link Integer#MIN_VALUE} if the mouse isn't in the viewport
      */
-    void render(GuiGraphicsExtractor graphics, int x, int y, int width, int mouseX, int mouseY);
+    void render(GuiGraphicsExtractor graphics, NetworkNodeDetailsViewport viewport, int y, int mouseX, int mouseY);
 }

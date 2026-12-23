@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
 import com.refinedmods.refinedstorage.common.support.widget.ProgressBarWidget;
 
 import java.util.Collections;
@@ -17,7 +19,7 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createSt
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
-class ProgressElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElement.Progress> {
+public class ProgressElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Progress> {
     private static final int BAR_HEIGHT = 16;
 
     @Override
@@ -26,12 +28,12 @@ class ProgressElementRenderer implements NetworkNodeDetailsElementRenderer<Netwo
     }
 
     @Override
-    public int getHeight(final NetworkNodeDetailsElement.Progress element, final int width) {
+    public int getHeight(final NetworkNodeDetailsElements.Progress element, final int width) {
         return getLineHeight() + BAR_HEIGHT + PADDING;
     }
 
     @Override
-    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElement.Progress element,
+    public List<ClientTooltipComponent> render(final NetworkNodeDetailsElements.Progress element,
                                                final GuiGraphicsExtractor graphics,
                                                final NetworkNodeDetailsViewport viewport,
                                                final int y,
@@ -43,7 +45,7 @@ class ProgressElementRenderer implements NetworkNodeDetailsElementRenderer<Netwo
         return Collections.emptyList();
     }
 
-    private static MutableComponent getStoredText(final NetworkNodeDetailsElement.Progress element) {
+    private static MutableComponent getStoredText(final NetworkNodeDetailsElements.Progress element) {
         if (!element.hasCapacity()) {
             return createTranslation("misc", "stored", format(element.stored()));
         }

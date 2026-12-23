@@ -1,7 +1,13 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
+import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
+
 import java.util.HashMap;
 import java.util.Map;
+
+import net.minecraft.world.inventory.AbstractContainerMenu;
 
 import static java.util.Objects.requireNonNull;
 
@@ -9,9 +15,10 @@ class NetworkNodeDetailsElementRenderers {
     private final Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRenderer<?>> renderers =
         new HashMap<>();
 
-    <T extends NetworkNodeDetailsElement> void register(final Class<T> elementClass,
-                                                        final NetworkNodeDetailsElementRenderer<T> renderer) {
-        renderers.put(elementClass, renderer);
+    NetworkNodeDetailsElementRenderers(final AbstractContainerMenu menu) {
+        RefinedStorageClientApi.INSTANCE.getNetworkNodeDetailsElementRenderers().forEach(
+            (elementClass, factory) -> renderers.put(elementClass, factory.create(menu))
+        );
     }
 
     @SuppressWarnings("unchecked")

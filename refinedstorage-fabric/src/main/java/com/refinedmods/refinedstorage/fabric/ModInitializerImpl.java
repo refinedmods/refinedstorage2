@@ -243,6 +243,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         registerWrenchingEvent();
         registerSecurityBlockBreakEvent();
         registerNetworkMonitorDeviceTypes();
+        registerNetworkNodeDetailsElements();
 
         final List<RefinedStoragePlugin> pluginEntrypoints = FabricLoader.getInstance()
             .getEntrypoints(PLUGIN_ENTRYPOINT_KEY, RefinedStoragePlugin.class);
