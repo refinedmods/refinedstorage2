@@ -72,7 +72,7 @@ public interface RefinedStorageClientApi {
      * @param factory      creates the renderer for every Network Monitor screen that is opened
      * @param <T>          the element
      */
-    @API(status = API.Status.STABLE, since = "3.4.0")
+    @API(status = API.Status.STABLE, since = "3.3.1")
     <T extends NetworkNodeDetailsElement> void registerNetworkNodeDetailsElementRenderer(
         Class<T> elementClass,
         NetworkNodeDetailsElementRendererFactory<T> factory
@@ -81,7 +81,7 @@ public interface RefinedStorageClientApi {
     /**
      * @return the renderer factories of the {@link NetworkNodeDetailsElement}s, by element class
      */
-    @API(status = API.Status.STABLE, since = "3.4.0")
+    @API(status = API.Status.STABLE, since = "3.3.1")
     Map<Class<? extends NetworkNodeDetailsElement>, NetworkNodeDetailsElementRendererFactory<?>>
         getNetworkNodeDetailsElementRenderers();
 }

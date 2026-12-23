@@ -8,7 +8,7 @@ import org.apiguardian.api.API;
  *
  * @param <T> the element
  */
-@API(status = API.Status.STABLE, since = "3.4.0")
+@API(status = API.Status.STABLE, since = "3.3.1")
 @FunctionalInterface
 public interface NetworkNodeDetailsElementRendererFactory<T extends NetworkNodeDetailsElement> {
     /**

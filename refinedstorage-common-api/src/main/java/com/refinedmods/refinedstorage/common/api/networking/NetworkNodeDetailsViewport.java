@@ -10,7 +10,7 @@ import org.apiguardian.api.API;
  * @param top    the y position of the top of the visible area
  * @param height the height of the visible area
  */
-@API(status = API.Status.STABLE, since = "3.4.0")
+@API(status = API.Status.STABLE, since = "3.3.1")
 public record NetworkNodeDetailsViewport(int x, int width, int top, int height) {
     /**
      * @return the y position of the bottom of the visible area

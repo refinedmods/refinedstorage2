@@ -16,7 +16,7 @@ import org.apiguardian.api.API;
  * {@link RefinedStorageClientApi#registerNetworkNodeDetailsElementRenderer(Class,
  * NetworkNodeDetailsElementRendererFactory)}.
  */
-@API(status = API.Status.STABLE, since = "3.4.0")
+@API(status = API.Status.STABLE, since = "3.3.1")
 public interface NetworkNodeDetailsElement {
     /**
      * @return the stream codec that sends this element to the client, as registered in the registry
