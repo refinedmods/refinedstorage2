@@ -523,7 +523,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CYCLE_DETECTED.getVisualOrderText(),
             x + 4,
             yy,
-            0xFF5555,
+            0xFFFF5555,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -534,7 +534,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CYCLE_OUTPUTS.getVisualOrderText(),
             x + 4,
             yy,
-            0x404040,
+            0xFF404040,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -551,7 +551,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                     .getVisualOrderText(),
                 x + 4 + 16 + 3,
                 yy + 5,
-                0x404040,
+                0xFF404040,
                 false,
                 SmallText.DEFAULT_SCALE
             );
@@ -564,7 +564,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             BREAK_THE_CYCLE_AND_TRY_AGAIN.getVisualOrderText(),
             x + 4,
             yy,
-            0x404040,
+            0xFF404040,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -577,7 +577,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             REQUEST_TOO_LARGE_TO_HANDLE.getVisualOrderText(),
             x + 4,
             y + 4,
-            0xFF5555,
+            0xFFFF5555,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -587,7 +587,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             TRY_SMALLER_AMOUNT.getVisualOrderText(),
             x + 4,
             y + 4 + 10,
-            0x404040,
+            0xFF404040,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -600,7 +600,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             REQUEST_CANCELLED.getVisualOrderText(),
             x + 4,
             y + 4,
-            0xFF5555,
+            0xFFFF5555,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -610,7 +610,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             TOO_MANY_SUBCOMPONENTS.getVisualOrderText(),
             x + 4,
             y + 4 + 10,
-            0x404040,
+            0xFF404040,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -620,7 +620,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CRAFT_SUBCOMPONENTS_AND_TRY_AGAIN.getVisualOrderText(),
             x + 4,
             y + 4 + 10 + 10,
-            0x404040,
+            0xFF404040,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -633,7 +633,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             NOT_AVAILABLE.getVisualOrderText(),
             x + 4,
             y + 4,
-            0xFF5555,
+            0xFFFF5555,
             false,
             SmallText.DEFAULT_SCALE
         );
