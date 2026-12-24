@@ -131,6 +131,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
 
     private static final int ITEM_COLOR = 0xFFDBDBDB;
     private static final int MISSING_COLOR = 0xFFA32626;
+    private static final int CRAFTING_COLOR = 0x80FFA500;
     private static final int ITEM_TEXT_COLOR = 0xFF404040;
     private static final int MISSING_TEXT_COLOR = 0xFFFFFFFF;
 
@@ -724,11 +725,21 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                                       final PreviewItem item, final double mouseX, final double mouseY) {
         final boolean hovering =
             isHovering(x + 1 - leftPos, y + 1 - topPos, CELL_WIDTH - 1, CELL_HEIGHT - 1, mouseX, mouseY);
-        if (item.missing() > 0 || hovering) {
-            final int backgroundColor = item.missing() > 0 ? MISSING_COLOR : ITEM_COLOR;
+        final int backgroundColor = getCellBackgroundColor(item);
+        if (backgroundColor != ITEM_COLOR || hovering) {
             graphics.fill(x, y, x + CELL_WIDTH, y + CELL_HEIGHT,
                 hovering ? darkenARGB(backgroundColor, 0.1) : backgroundColor);
         }
+    }
+
+    private static int getCellBackgroundColor(final PreviewItem item) {
+        if (item.missing() > 0) {
+            return MISSING_COLOR;
+        }
+        if (item.toCraft() > 0) {
+            return CRAFTING_COLOR;
+        }
+        return ITEM_COLOR;
     }
 
     private void renderCellText(final GuiGraphicsExtractor graphics,

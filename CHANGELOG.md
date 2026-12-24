@@ -9,6 +9,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Resources that will be crafted being hard to spot in the autocrafting preview. They are now highlighted in orange in
+  both the list and the tree view, matching how the Grid shows autocraftable resources.
 - Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
   in a darker red.
 - The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
