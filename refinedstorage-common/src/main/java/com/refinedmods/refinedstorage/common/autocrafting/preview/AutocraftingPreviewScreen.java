@@ -38,15 +38,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.joml.Vector2i;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_ITEM;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_ITEM_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_MISSING;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_MISSING_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TO_CRAFT;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TO_CRAFT_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_ERROR;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewItem;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewItemHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewMissing;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewMissingHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewToCraft;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewToCraftHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
+import static com.refinedmods.refinedstorage.common.support.Colors.textError;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -515,7 +515,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CYCLE_DETECTED.getVisualOrderText(),
             x + 4,
             yy,
-            TEXT_ERROR,
+            textError,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -526,7 +526,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CYCLE_OUTPUTS.getVisualOrderText(),
             x + 4,
             yy,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -543,7 +543,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                     .getVisualOrderText(),
                 x + 4 + 16 + 3,
                 yy + 5,
-                TEXT_DARK,
+                textDark,
                 false,
                 SmallText.DEFAULT_SCALE
             );
@@ -556,7 +556,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             BREAK_THE_CYCLE_AND_TRY_AGAIN.getVisualOrderText(),
             x + 4,
             yy,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -569,7 +569,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             REQUEST_TOO_LARGE_TO_HANDLE.getVisualOrderText(),
             x + 4,
             y + 4,
-            TEXT_ERROR,
+            textError,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -579,7 +579,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             TRY_SMALLER_AMOUNT.getVisualOrderText(),
             x + 4,
             y + 4 + 10,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -592,7 +592,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             REQUEST_CANCELLED.getVisualOrderText(),
             x + 4,
             y + 4,
-            TEXT_ERROR,
+            textError,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -602,7 +602,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             TOO_MANY_SUBCOMPONENTS.getVisualOrderText(),
             x + 4,
             y + 4 + 10,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -612,7 +612,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             CRAFT_SUBCOMPONENTS_AND_TRY_AGAIN.getVisualOrderText(),
             x + 4,
             y + 4 + 10 + 10,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -625,7 +625,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             NOT_AVAILABLE.getVisualOrderText(),
             x + 4,
             y + 4,
-            TEXT_ERROR,
+            textError,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -672,7 +672,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
         for (int column = i * COLUMNS; column < i * COLUMNS + COLUMNS; ++column) {
             final int xx = x + (column % COLUMNS) * 74;
             if (column >= items.size()) {
-                graphics.fill(xx, y, xx + CELL_WIDTH, y + CELL_HEIGHT, AUTOCRAFTING_PREVIEW_ITEM);
+                graphics.fill(xx, y, xx + CELL_WIDTH, y + CELL_HEIGHT, autocraftingPreviewItem);
                 continue;
             }
             final PreviewItem item = items.get(column);
@@ -703,7 +703,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             yy -= 2;
         }
         xx += 16 + 3;
-        final int textColor = item.missing() > 0 ? TEXT_LIGHT : TEXT_DARK;
+        final int textColor = item.missing() > 0 ? textLight : textDark;
         if (item.missing() > 0) {
             renderCellText(graphics, "missing", rendering, xx, yy, item.missing(), textColor);
             yy += 7;
@@ -721,18 +721,18 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                                       final double mouseX, final double mouseY) {
         final boolean hovering =
             isHovering(x + 1 - leftPos, y + 1 - topPos, CELL_WIDTH - 1, CELL_HEIGHT - 1, mouseX, mouseY);
-        graphics.fill(x, y, x + CELL_WIDTH, y + CELL_HEIGHT, AUTOCRAFTING_PREVIEW_ITEM);
+        graphics.fill(x, y, x + CELL_WIDTH, y + CELL_HEIGHT, autocraftingPreviewItem);
         graphics.fill(x, y, x + CELL_WIDTH, y + CELL_HEIGHT, getCellBackgroundColor(item, hovering));
     }
 
     private static int getCellBackgroundColor(final PreviewItem item, final boolean hovering) {
         if (item.missing() > 0) {
-            return hovering ? AUTOCRAFTING_PREVIEW_MISSING_HOVER : AUTOCRAFTING_PREVIEW_MISSING;
+            return hovering ? autocraftingPreviewMissingHover : autocraftingPreviewMissing;
         }
         if (item.toCraft() > 0) {
-            return hovering ? AUTOCRAFTING_PREVIEW_TO_CRAFT_HOVER : AUTOCRAFTING_PREVIEW_TO_CRAFT;
+            return hovering ? autocraftingPreviewToCraftHover : autocraftingPreviewToCraft;
         }
-        return hovering ? AUTOCRAFTING_PREVIEW_ITEM_HOVER : AUTOCRAFTING_PREVIEW_ITEM;
+        return hovering ? autocraftingPreviewItemHover : autocraftingPreviewItem;
     }
 
     private void renderCellText(final GuiGraphics graphics,
@@ -892,10 +892,10 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
         getAndValidateAmount().ifPresentOrElse(amount -> {
             confirmButton.setMessage(PENDING);
             changedAmount = amount;
-            amountField.setTextColor(TEXT_LIGHT);
+            amountField.setTextColor(textLight);
         }, () -> {
             confirmButton.setMessage(START);
-            amountField.setTextColor(TEXT_ERROR);
+            amountField.setTextColor(textError);
         });
     }
 

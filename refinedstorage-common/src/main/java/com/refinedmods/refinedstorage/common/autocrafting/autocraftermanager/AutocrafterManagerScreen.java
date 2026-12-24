@@ -26,8 +26,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTER_MANAGER_INACTIVE_BACKGROUND;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocrafterManagerInactiveBackground;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -164,7 +164,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
                 y + TOP_HEIGHT + 1,
                 x + 7 + (ROW_SIZE * COLUMNS) - 1,
                 y + TOP_HEIGHT + 1 + (ROW_SIZE * rows) - 2,
-                AUTOCRAFTER_MANAGER_INACTIVE_BACKGROUND
+                autocrafterManagerInactiveBackground
             );
             return;
         }
@@ -185,7 +185,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
             }
             if (!isOutOfFrame(y, topHeight, rows, rowY)) {
                 graphics.blitSprite(AUTOCRAFTER_NAME, rowX, rowY, 162, ROW_SIZE);
-                graphics.drawString(font, group.getName(), rowX + 4, rowY + 6, TEXT_DARK, false);
+                graphics.drawString(font, group.getName(), rowX + 4, rowY + 6, textDark, false);
             }
             renderGroup(graphics, y, topHeight, rows, group, rowX, rowY);
             rowY += (group.getVisibleRows() + 1) * ROW_SIZE;

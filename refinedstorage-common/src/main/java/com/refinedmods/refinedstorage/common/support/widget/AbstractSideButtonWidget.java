@@ -21,7 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import org.lwjgl.opengl.GL11;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.SIDE_BUTTON_HOVER_OVERLAY;
+import static com.refinedmods.refinedstorage.common.support.Colors.sideButtonHoverOverlay;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -66,10 +66,10 @@ public abstract class AbstractSideButtonWidget extends Button {
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             RenderSystem.setShaderColor(
-                FastColor.ARGB32.red(SIDE_BUTTON_HOVER_OVERLAY) / 255F,
-                FastColor.ARGB32.green(SIDE_BUTTON_HOVER_OVERLAY) / 255F,
-                FastColor.ARGB32.blue(SIDE_BUTTON_HOVER_OVERLAY) / 255F,
-                FastColor.ARGB32.alpha(SIDE_BUTTON_HOVER_OVERLAY) / 255F
+                FastColor.ARGB32.red(sideButtonHoverOverlay) / 255F,
+                FastColor.ARGB32.green(sideButtonHoverOverlay) / 255F,
+                FastColor.ARGB32.blue(sideButtonHoverOverlay) / 255F,
+                FastColor.ARGB32.alpha(sideButtonHoverOverlay) / 255F
             );
             graphics.blitSprite(HOVER_OVERLAY_SPRITE, getX(), getY(), SIZE, SIZE);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);

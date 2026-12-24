@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.common.controller.ControllerItemPropertyFu
 import com.refinedmods.refinedstorage.common.networking.NetworkCardItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntityRenderer;
+import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.SetTenthAnniversaryCapePacket;
 import com.refinedmods.refinedstorage.common.support.tooltip.CompositeClientTooltipComponent;
@@ -48,6 +49,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -65,6 +67,11 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createId
 
 public final class ClientModInitializer extends AbstractClientModInitializer {
     private ClientModInitializer() {
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientReloadListeners(final RegisterClientReloadListenersEvent e) {
+        e.registerReloadListener(new ColorsReloadListener());
     }
 
     @SubscribeEvent

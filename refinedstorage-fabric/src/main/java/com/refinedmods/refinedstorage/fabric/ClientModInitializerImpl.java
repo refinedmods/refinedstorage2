@@ -18,6 +18,7 @@ import com.refinedmods.refinedstorage.common.controller.ControllerItemPropertyFu
 import com.refinedmods.refinedstorage.common.networking.NetworkCardItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntityRenderer;
+import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkItemPropertyFunction;
 import com.refinedmods.refinedstorage.common.support.packet.PacketHandler;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.SetTenthAnniversaryCapePacket;
@@ -74,6 +75,8 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -84,6 +87,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -120,7 +124,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         registerResourceRendering();
         registerAlternativeGridHints();
         registerItemProperties();
+        registerColors();
         // broken on Fabric: registerTenthAnniversaryCapeEvents();
+    }
+
+    private void registerColors() {
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new FabricColorsReloadListener());
     }
 
     private void setRenderLayers() {
@@ -617,5 +626,13 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
 
     private static void sendTenthAnniversaryCapeUpdate(final Config config) {
         PlatformImpl.INSTANCE.sendPacketToServer(new SetTenthAnniversaryCapePacket(config.isTenthAnniversaryCape()));
+    }
+
+    private static class FabricColorsReloadListener extends ColorsReloadListener
+        implements IdentifiableResourceReloadListener {
+        @Override
+        public ResourceLocation getFabricId() {
+            return ID;
+        }
     }
 }

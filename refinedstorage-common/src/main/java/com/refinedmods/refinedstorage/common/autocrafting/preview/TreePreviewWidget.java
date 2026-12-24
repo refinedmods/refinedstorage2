@@ -27,16 +27,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_LINE;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_LINE_INACTIVE;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_INACTIVE_OVERLAY;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeLine;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeLineInactive;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNode;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeInactiveOverlay;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeMissing;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeMissingHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeToCraft;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingPreviewTreeNodeToCraftHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -206,14 +206,14 @@ class TreePreviewWidget extends AbstractWidget {
             (int) bounds.x + 5,
             (int) bounds.y + 5,
             rendering.formatAmount(node.getAmount(), true),
-            TEXT_LIGHT,
+            textLight,
             large
         );
         final boolean inactive = !activeNodes.isEmpty() && !activeNodes.contains(node);
         if (inactive) {
             graphics.fill((int) bounds.x + 2, (int) bounds.y + 2,
                 (int) bounds.x + (int) bounds.width - 2, (int) bounds.y + (int) bounds.height - 2, 400,
-                AUTOCRAFTING_PREVIEW_TREE_NODE_INACTIVE_OVERLAY);
+                autocraftingPreviewTreeNodeInactiveOverlay);
         }
         return hovering;
     }
@@ -225,12 +225,12 @@ class TreePreviewWidget extends AbstractWidget {
 
     private static int getNodeColor(final TreePreviewNode node, final boolean hovering) {
         if (node.getMissing() > 0) {
-            return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING;
+            return hovering ? autocraftingPreviewTreeNodeMissingHover : autocraftingPreviewTreeNodeMissing;
         }
         if (node.getToCraft() > 0) {
-            return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT;
+            return hovering ? autocraftingPreviewTreeNodeToCraftHover : autocraftingPreviewTreeNodeToCraft;
         }
-        return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE;
+        return hovering ? autocraftingPreviewTreeNodeHover : autocraftingPreviewTreeNode;
     }
 
     private List<FormattedCharSequence> getTooltip(final TreePreviewNode node,
@@ -270,8 +270,8 @@ class TreePreviewWidget extends AbstractWidget {
                 final boolean inactive = !activeNodes.isEmpty()
                     && (!activeNodes.contains(child) || !activeNodes.contains(node));
                 final int lineColor = inactive
-                    ? AUTOCRAFTING_PREVIEW_TREE_LINE_INACTIVE
-                    : AUTOCRAFTING_PREVIEW_TREE_LINE;
+                    ? autocraftingPreviewTreeLineInactive
+                    : autocraftingPreviewTreeLine;
                 drawLine(graphics, x1, y1, x2, y2, lineColor);
             }
             renderEdges(graphics, child);

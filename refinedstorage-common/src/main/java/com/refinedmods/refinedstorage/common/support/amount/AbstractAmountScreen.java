@@ -20,9 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import org.joml.Vector2i;
 import org.lwjgl.glfw.GLFW;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_ERROR;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
+import static com.refinedmods.refinedstorage.common.support.Colors.textError;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N extends Number>
@@ -128,7 +128,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             Component.empty()
         );
         amountField.setBordered(false);
-        amountField.setTextColor(TEXT_LIGHT);
+        amountField.setTextColor(textLight);
         if (originalValue != null) {
             amountField.setValue(originalValue);
             onAmountFieldChanged();
@@ -162,7 +162,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         } else {
             tryConfirm();
         }
-        amountField.setTextColor(valid ? TEXT_LIGHT : TEXT_ERROR);
+        amountField.setTextColor(valid ? textLight : textError);
     }
 
     private void addIncrementButtons() {
@@ -240,7 +240,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
 
     @Override
     protected void renderLabels(final GuiGraphics graphics, final int mouseX, final int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT_DARK, false);
+        graphics.drawString(font, title, titleLabelX, titleLabelY, textDark, false);
     }
 
     @Override

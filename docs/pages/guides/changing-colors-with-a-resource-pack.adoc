@@ -1,0 +1,205 @@
+= Changing colors with a resource pack
+
+A resource pack can change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks.
+
+Add a `colors.json` file to your resource pack at `assets/refinedstorage/colors.json`. List only the colors you want to change. Every other color keeps its default.
+
+[source,json]
+----
+{
+  "grid_slot_autocraftable": "#8000A0FF",
+  "autocrafting_preview_missing": "#FF7A1F1F",
+  "disk_led_normal": "#FF00FF00"
+}
+----
+
+Colors are written as `#AARRGGBB`: the first two digits are the opacity, from `00` (invisible) to `FF` (solid), followed by red, green and blue.
+
+When several resource packs change the same color, the pack highest in the list wins.
+
+== All colors
+
+[cols="3,2,5"]
+|===
+|Name |Default |Used for
+
+|`text_dark`
+|`#FF404040`
+|Labels and titles in screens
+
+|`text_light`
+|`#FFFFFFFF`
+|Amounts on slots, and light text in tooltips, buttons and toasts
+
+|`text_secondary`
+|`#FFAAAAAA`
+|Secondary text in tooltips, such as pattern outputs and upgrade destinations
+
+|`text_error`
+|`#FFFF5555`
+|Error text, such as an invalid search query or amount, and error messages in the autocrafting preview
+
+|`text_help`
+|`#FF129ED9`
+|Help text in tooltips
+
+|`text_autocraftable_hint`
+|`#FF9F7F50`
+|The hint in Grid tooltips that a resource is autocraftable
+
+|`text_task_completed_toast_title`
+|`#FFFFA500`
+|The title of the message shown when an autocrafting task is done
+
+|`side_button_hover_overlay`
+|`#80FFFFFF`
+|The highlight over a side button under the mouse
+
+|`search_syntax_identifier`
+|`#FFFFFFFF`
+|Words in the search box
+
+|`search_syntax_operator`
+|`#FF55FFFF`
+|Operators in the search box, such as `!` and `&&`
+
+|`search_syntax_parenthesis`
+|`#FFFFFF55`
+|Parentheses in the search box
+
+|`search_syntax_number`
+|`#FF55FF55`
+|Numbers in the search box
+
+|`grid_slot_disabled`
+|`#FF5B5B5B`
+|Grid slots while the Grid is inactive
+
+|`grid_slot_unavailable`
+|`#66FF0000`
+|Resources in the Grid with an amount of zero
+
+|`grid_slot_autocraftable`
+|`#80FFA500`
+|Autocraftable resources in the Grid and in your inventory
+
+|`grid_slot_pattern_in_inventory`
+|`#3FFFA500`
+|Resources that a pattern in your inventory can craft
+
+|`pattern_grid_alternative_row_background`
+|`#FFC6C6C6`
+|Every other row in the alternatives screen of the Pattern Grid
+
+|`autocrafter_manager_inactive_background`
+|`#FF5B5B5B`
+|The pattern slots of the Autocrafter Manager while it is inactive
+
+|`autocrafting_monitor_item`
+|`#FFDBDBDB`
+|Resources in the Autocrafting Monitor
+
+|`autocrafting_monitor_item_hover`
+|`#FFC5C5C5`
+|Resources in the Autocrafting Monitor under the mouse
+
+|`autocrafting_monitor_processing`
+|`#FFD9EDF7`
+|Resources being processed in the Autocrafting Monitor
+
+|`autocrafting_monitor_processing_hover`
+|`#FFC3D5DE`
+|Resources being processed in the Autocrafting Monitor, under the mouse
+
+|`autocrafting_monitor_scheduled`
+|`#FFE8E5CA`
+|Scheduled resources in the Autocrafting Monitor
+
+|`autocrafting_monitor_scheduled_hover`
+|`#FFD0CEB5`
+|Scheduled resources in the Autocrafting Monitor, under the mouse
+
+|`autocrafting_monitor_crafting`
+|`#FFADDBC6`
+|Resources being crafted in the Autocrafting Monitor
+
+|`autocrafting_monitor_crafting_hover`
+|`#FF9BC5B2`
+|Resources being crafted in the Autocrafting Monitor, under the mouse
+
+|`autocrafting_preview_item`
+|`#FFDBDBDB`
+|Resources in the list of the autocrafting preview
+
+|`autocrafting_preview_item_hover`
+|`#FFC5C5C5`
+|Resources in the list of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_to_craft`
+|`#80FFA500`
+|Resources to craft in the list of the autocrafting preview
+
+|`autocrafting_preview_to_craft_hover`
+|`#80E59400`
+|Resources to craft in the list of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_missing`
+|`#FFA32626`
+|Missing resources in the list of the autocrafting preview
+
+|`autocrafting_preview_missing_hover`
+|`#FF922222`
+|Missing resources in the list of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_tree_node`
+|`#FFDBDBDB`
+|Resources in the tree of the autocrafting preview
+
+|`autocrafting_preview_tree_node_hover`
+|`#FFC5C5C5`
+|Resources in the tree of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_tree_node_to_craft`
+|`#80FFA500`
+|Resources to craft in the tree of the autocrafting preview
+
+|`autocrafting_preview_tree_node_to_craft_hover`
+|`#80E59400`
+|Resources to craft in the tree of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_tree_node_missing`
+|`#FFA32626`
+|Missing resources in the tree of the autocrafting preview
+
+|`autocrafting_preview_tree_node_missing_hover`
+|`#FF922222`
+|Missing resources in the tree of the autocrafting preview, under the mouse
+
+|`autocrafting_preview_tree_node_inactive_overlay`
+|`#80000000`
+|The overlay on resources outside the selected branch in the tree of the autocrafting preview
+
+|`autocrafting_preview_tree_line`
+|`#FF818181`
+|Lines between resources in the tree of the autocrafting preview
+
+|`autocrafting_preview_tree_line_inactive`
+|`#80818181`
+|Lines outside the selected branch in the tree of the autocrafting preview
+
+|`disk_led_inactive`
+|`#FF323232`
+|Disk lights while the network is inactive
+
+|`disk_led_normal`
+|`#FF00E9FF`
+|Disk lights while the disk has room
+
+|`disk_led_near_capacity`
+|`#FFFFB700`
+|Disk lights while the disk is nearly full
+
+|`disk_led_full`
+|`#FFDA4B40`
+|Disk lights while the disk is full
+|===

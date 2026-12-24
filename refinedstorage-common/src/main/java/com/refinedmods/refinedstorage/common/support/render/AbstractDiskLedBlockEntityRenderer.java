@@ -10,10 +10,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_FULL;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_INACTIVE;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_NEAR_CAPACITY;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_NORMAL;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedFull;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedInactive;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNearCapacity;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNormal;
 
 public abstract class AbstractDiskLedBlockEntityRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     protected void renderLed(final PoseStack poseStack,
@@ -47,10 +47,10 @@ public abstract class AbstractDiskLedBlockEntityRenderer<T extends BlockEntity> 
     private int getColor(final StorageState state) {
         return switch (state) {
             case NONE -> 0;
-            case INACTIVE -> DISK_LED_INACTIVE;
-            case NORMAL -> DISK_LED_NORMAL;
-            case NEAR_CAPACITY -> DISK_LED_NEAR_CAPACITY;
-            case FULL -> DISK_LED_FULL;
+            case INACTIVE -> diskLedInactive;
+            case NORMAL -> diskLedNormal;
+            case NEAR_CAPACITY -> diskLedNearCapacity;
+            case FULL -> diskLedFull;
         };
     }
 

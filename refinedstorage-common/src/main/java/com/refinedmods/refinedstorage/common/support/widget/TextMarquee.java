@@ -6,7 +6,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 
 public class TextMarquee {
     private final int maxWidth;
@@ -32,7 +32,7 @@ public class TextMarquee {
     }
 
     public TextMarquee(final Component text, final int maxWidth) {
-        this(text, maxWidth, TEXT_DARK, false, Style.NORMAL);
+        this(text, maxWidth, textDark, false, Style.NORMAL);
     }
 
     private int calculateWidth(final Font font) {

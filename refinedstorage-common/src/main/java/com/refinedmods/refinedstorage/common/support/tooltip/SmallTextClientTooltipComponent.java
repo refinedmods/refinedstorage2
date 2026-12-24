@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
 import org.joml.Matrix4f;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 
 public class SmallTextClientTooltipComponent implements ClientTooltipComponent {
     private final Component text;
@@ -21,7 +21,7 @@ public class SmallTextClientTooltipComponent implements ClientTooltipComponent {
                            final int y,
                            final Matrix4f pose,
                            final MultiBufferSource.BufferSource buffer) {
-        SmallText.render(font, text.getVisualOrderText(), x, y, TEXT_LIGHT, pose, buffer, SmallText.TOOLTIP_SCALE);
+        SmallText.render(font, text.getVisualOrderText(), x, y, textLight, pose, buffer, SmallText.TOOLTIP_SCALE);
     }
 
     @Override

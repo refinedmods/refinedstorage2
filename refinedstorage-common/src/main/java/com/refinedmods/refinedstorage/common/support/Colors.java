@@ -1,59 +1,113 @@
 package com.refinedmods.refinedstorage.common.support;
 
+import java.util.Map;
+import java.util.function.IntConsumer;
+
 public final class Colors {
-    public static final int TEXT_DARK = 0xFF404040;
-    public static final int TEXT_LIGHT = 0xFFFFFFFF;
-    public static final int TEXT_SECONDARY = 0xFFAAAAAA;
-    public static final int TEXT_ERROR = 0xFFFF5555;
-    public static final int TEXT_HELP = 0xFF129ED9;
-    public static final int TEXT_AUTOCRAFTABLE_HINT = 0xFF9F7F50;
-    public static final int TEXT_TASK_COMPLETED_TOAST_TITLE = 0xFFFFA500;
+    public static int textDark;
+    public static int textLight;
+    public static int textSecondary;
+    public static int textError;
+    public static int textHelp;
+    public static int textAutocraftableHint;
+    public static int textTaskCompletedToastTitle;
 
-    public static final int SIDE_BUTTON_HOVER_OVERLAY = 0x80FFFFFF;
+    public static int sideButtonHoverOverlay;
 
-    public static final int SEARCH_SYNTAX_IDENTIFIER = 0xFFFFFFFF;
-    public static final int SEARCH_SYNTAX_OPERATOR = 0xFF55FFFF;
-    public static final int SEARCH_SYNTAX_PARENTHESIS = 0xFFFFFF55;
-    public static final int SEARCH_SYNTAX_NUMBER = 0xFF55FF55;
+    public static int searchSyntaxIdentifier;
+    public static int searchSyntaxOperator;
+    public static int searchSyntaxParenthesis;
+    public static int searchSyntaxNumber;
 
-    public static final int GRID_SLOT_DISABLED = 0xFF5B5B5B;
-    public static final int GRID_SLOT_UNAVAILABLE = 0x66FF0000;
-    public static final int GRID_SLOT_AUTOCRAFTABLE = 0x80FFA500;
-    public static final int GRID_SLOT_PATTERN_IN_INVENTORY = 0x3FFFA500;
-    public static final int PATTERN_GRID_ALTERNATIVE_ROW_BACKGROUND = 0xFFC6C6C6;
+    public static int gridSlotDisabled;
+    public static int gridSlotUnavailable;
+    public static int gridSlotAutocraftable;
+    public static int gridSlotPatternInInventory;
+    public static int patternGridAlternativeRowBackground;
 
-    public static final int AUTOCRAFTER_MANAGER_INACTIVE_BACKGROUND = 0xFF5B5B5B;
+    public static int autocrafterManagerInactiveBackground;
 
-    public static final int AUTOCRAFTING_MONITOR_ITEM = 0xFFDBDBDB;
-    public static final int AUTOCRAFTING_MONITOR_ITEM_HOVER = 0xFFC5C5C5;
-    public static final int AUTOCRAFTING_MONITOR_PROCESSING = 0xFFD9EDF7;
-    public static final int AUTOCRAFTING_MONITOR_PROCESSING_HOVER = 0xFFC3D5DE;
-    public static final int AUTOCRAFTING_MONITOR_SCHEDULED = 0xFFE8E5CA;
-    public static final int AUTOCRAFTING_MONITOR_SCHEDULED_HOVER = 0xFFD0CEB5;
-    public static final int AUTOCRAFTING_MONITOR_CRAFTING = 0xFFADDBC6;
-    public static final int AUTOCRAFTING_MONITOR_CRAFTING_HOVER = 0xFF9BC5B2;
+    public static int autocraftingMonitorItem;
+    public static int autocraftingMonitorItemHover;
+    public static int autocraftingMonitorProcessing;
+    public static int autocraftingMonitorProcessingHover;
+    public static int autocraftingMonitorScheduled;
+    public static int autocraftingMonitorScheduledHover;
+    public static int autocraftingMonitorCrafting;
+    public static int autocraftingMonitorCraftingHover;
 
-    public static final int AUTOCRAFTING_PREVIEW_ITEM = 0xFFDBDBDB;
-    public static final int AUTOCRAFTING_PREVIEW_ITEM_HOVER = 0xFFC5C5C5;
-    public static final int AUTOCRAFTING_PREVIEW_TO_CRAFT = 0x80FFA500;
-    public static final int AUTOCRAFTING_PREVIEW_TO_CRAFT_HOVER = 0x80E59400;
-    public static final int AUTOCRAFTING_PREVIEW_MISSING = 0xFFA32626;
-    public static final int AUTOCRAFTING_PREVIEW_MISSING_HOVER = 0xFF922222;
+    public static int autocraftingPreviewItem;
+    public static int autocraftingPreviewItemHover;
+    public static int autocraftingPreviewToCraft;
+    public static int autocraftingPreviewToCraftHover;
+    public static int autocraftingPreviewMissing;
+    public static int autocraftingPreviewMissingHover;
 
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE = 0xFFDBDBDB;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_HOVER = 0xFFC5C5C5;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT = 0x80FFA500;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT_HOVER = 0x80E59400;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING = 0xFFA32626;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING_HOVER = 0xFF922222;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_NODE_INACTIVE_OVERLAY = 0x80000000;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_LINE = 0xFF818181;
-    public static final int AUTOCRAFTING_PREVIEW_TREE_LINE_INACTIVE = 0x80818181;
+    public static int autocraftingPreviewTreeNode;
+    public static int autocraftingPreviewTreeNodeHover;
+    public static int autocraftingPreviewTreeNodeToCraft;
+    public static int autocraftingPreviewTreeNodeToCraftHover;
+    public static int autocraftingPreviewTreeNodeMissing;
+    public static int autocraftingPreviewTreeNodeMissingHover;
+    public static int autocraftingPreviewTreeNodeInactiveOverlay;
+    public static int autocraftingPreviewTreeLine;
+    public static int autocraftingPreviewTreeLineInactive;
 
-    public static final int DISK_LED_INACTIVE = 0xFF323232;
-    public static final int DISK_LED_NORMAL = 0xFF00E9FF;
-    public static final int DISK_LED_NEAR_CAPACITY = 0xFFFFB700;
-    public static final int DISK_LED_FULL = 0xFFDA4B40;
+    public static int diskLedInactive;
+    public static int diskLedNormal;
+    public static int diskLedNearCapacity;
+    public static int diskLedFull;
+
+    static final Map<String, IntConsumer> SETTERS = Map.ofEntries(
+        Map.entry("text_dark", color -> textDark = color),
+        Map.entry("text_light", color -> textLight = color),
+        Map.entry("text_secondary", color -> textSecondary = color),
+        Map.entry("text_error", color -> textError = color),
+        Map.entry("text_help", color -> textHelp = color),
+        Map.entry("text_autocraftable_hint", color -> textAutocraftableHint = color),
+        Map.entry("text_task_completed_toast_title", color -> textTaskCompletedToastTitle = color),
+        Map.entry("side_button_hover_overlay", color -> sideButtonHoverOverlay = color),
+        Map.entry("search_syntax_identifier", color -> searchSyntaxIdentifier = color),
+        Map.entry("search_syntax_operator", color -> searchSyntaxOperator = color),
+        Map.entry("search_syntax_parenthesis", color -> searchSyntaxParenthesis = color),
+        Map.entry("search_syntax_number", color -> searchSyntaxNumber = color),
+        Map.entry("grid_slot_disabled", color -> gridSlotDisabled = color),
+        Map.entry("grid_slot_unavailable", color -> gridSlotUnavailable = color),
+        Map.entry("grid_slot_autocraftable", color -> gridSlotAutocraftable = color),
+        Map.entry("grid_slot_pattern_in_inventory", color -> gridSlotPatternInInventory = color),
+        Map.entry("pattern_grid_alternative_row_background", color -> patternGridAlternativeRowBackground = color),
+        Map.entry("autocrafter_manager_inactive_background", color -> autocrafterManagerInactiveBackground = color),
+        Map.entry("autocrafting_monitor_item", color -> autocraftingMonitorItem = color),
+        Map.entry("autocrafting_monitor_item_hover", color -> autocraftingMonitorItemHover = color),
+        Map.entry("autocrafting_monitor_processing", color -> autocraftingMonitorProcessing = color),
+        Map.entry("autocrafting_monitor_processing_hover", color -> autocraftingMonitorProcessingHover = color),
+        Map.entry("autocrafting_monitor_scheduled", color -> autocraftingMonitorScheduled = color),
+        Map.entry("autocrafting_monitor_scheduled_hover", color -> autocraftingMonitorScheduledHover = color),
+        Map.entry("autocrafting_monitor_crafting", color -> autocraftingMonitorCrafting = color),
+        Map.entry("autocrafting_monitor_crafting_hover", color -> autocraftingMonitorCraftingHover = color),
+        Map.entry("autocrafting_preview_item", color -> autocraftingPreviewItem = color),
+        Map.entry("autocrafting_preview_item_hover", color -> autocraftingPreviewItemHover = color),
+        Map.entry("autocrafting_preview_to_craft", color -> autocraftingPreviewToCraft = color),
+        Map.entry("autocrafting_preview_to_craft_hover", color -> autocraftingPreviewToCraftHover = color),
+        Map.entry("autocrafting_preview_missing", color -> autocraftingPreviewMissing = color),
+        Map.entry("autocrafting_preview_missing_hover", color -> autocraftingPreviewMissingHover = color),
+        Map.entry("autocrafting_preview_tree_node", color -> autocraftingPreviewTreeNode = color),
+        Map.entry("autocrafting_preview_tree_node_hover", color -> autocraftingPreviewTreeNodeHover = color),
+        Map.entry("autocrafting_preview_tree_node_to_craft", color -> autocraftingPreviewTreeNodeToCraft = color),
+        Map.entry("autocrafting_preview_tree_node_to_craft_hover",
+            color -> autocraftingPreviewTreeNodeToCraftHover = color),
+        Map.entry("autocrafting_preview_tree_node_missing", color -> autocraftingPreviewTreeNodeMissing = color),
+        Map.entry("autocrafting_preview_tree_node_missing_hover",
+            color -> autocraftingPreviewTreeNodeMissingHover = color),
+        Map.entry("autocrafting_preview_tree_node_inactive_overlay",
+            color -> autocraftingPreviewTreeNodeInactiveOverlay = color),
+        Map.entry("autocrafting_preview_tree_line", color -> autocraftingPreviewTreeLine = color),
+        Map.entry("autocrafting_preview_tree_line_inactive", color -> autocraftingPreviewTreeLineInactive = color),
+        Map.entry("disk_led_inactive", color -> diskLedInactive = color),
+        Map.entry("disk_led_normal", color -> diskLedNormal = color),
+        Map.entry("disk_led_near_capacity", color -> diskLedNearCapacity = color),
+        Map.entry("disk_led_full", color -> diskLedFull = color)
+    );
 
     private Colors() {
     }

@@ -13,7 +13,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -56,8 +56,8 @@ public class DiskInterfaceScreen extends AbstractBaseScreen<DiskInterfaceContain
     @Override
     protected void renderLabels(final GuiGraphics graphics, final int x, final int y) {
         super.renderLabels(graphics, x, y);
-        graphics.drawString(font, IN_TEXT, 43, 45, TEXT_DARK, false);
-        graphics.drawString(font, OUT_TEXT, 115, 45, TEXT_DARK, false);
+        graphics.drawString(font, IN_TEXT, 43, 45, textDark, false);
+        graphics.drawString(font, OUT_TEXT, 115, 45, textDark, false);
     }
 
     @Override

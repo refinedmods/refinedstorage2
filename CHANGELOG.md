@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+-   Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks. See the "Changing colors with a resource pack" guide.
+
 ### Fixed
 
 -   Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
