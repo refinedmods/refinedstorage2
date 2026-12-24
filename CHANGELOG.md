@@ -21,6 +21,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
   in a darker red.
 - The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
+- The game crashing when opening the alternatives screen of the Pattern Grid.
 
 ## [3.3.2] - 2026-12-23
 
