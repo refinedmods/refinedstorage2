@@ -32,17 +32,14 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTr
 
 class TreePreviewWidget extends AbstractWidget {
     private static final ResourceLocation BACKGROUND = createIdentifier("autocrafting_preview/tree_background");
-    private static final ResourceLocation NODE_BACKGROUND = createIdentifier("autocrafting_preview/tree_node");
-    private static final ResourceLocation NODE_BACKGROUND_HOVER =
-        createIdentifier("autocrafting_preview/tree_node_hover");
-    private static final ResourceLocation CRAFTING_NODE_BACKGROUND =
-        createIdentifier("autocrafting_preview/tree_node_crafting");
-    private static final ResourceLocation CRAFTING_NODE_BACKGROUND_HOVER =
-        createIdentifier("autocrafting_preview/tree_node_crafting_hover");
-    private static final ResourceLocation MISSING_NODE_BACKGROUND =
-        createIdentifier("autocrafting_preview/tree_node_missing");
-    private static final ResourceLocation MISSING_NODE_BACKGROUND_HOVER =
-        createIdentifier("autocrafting_preview/tree_node_missing_hover");
+    private static final ResourceLocation NODE = createIdentifier("autocrafting_preview/tree_node");
+    private static final int NODE_COLOR = 0xFFDBDBDB;
+    private static final int NODE_HOVER_COLOR = 0xFFC5C5C5;
+    private static final int CRAFTING_NODE_COLOR = 0xFFE8E5CA;
+    private static final int CRAFTING_NODE_HOVER_COLOR = 0xFFD0CEB5;
+    private static final int MISSING_NODE_COLOR = 0xFFF2DEDE;
+    private static final int MISSING_NODE_HOVER_COLOR = 0xFFD9C7C7;
+    private static final int NODE_INSET = 3;
 
     private static final double MIN_ZOOM = 0.5;
     private static final double MAX_ZOOM = 4.0;
@@ -190,8 +187,15 @@ class TreePreviewWidget extends AbstractWidget {
             }
             screen.setTooltipForNextRenderPass(getTooltip(node, rendering));
         }
-        final ResourceLocation background = getNodeBackground(node, hovering);
-        graphics.blitSprite(background, (int) bounds.x, (int) bounds.y, (int) bounds.width, (int) bounds.height);
+        graphics.fill(
+            (int) bounds.x + NODE_INSET,
+            (int) bounds.y + NODE_INSET,
+            (int) bounds.x + (int) bounds.width - NODE_INSET,
+            (int) bounds.y + (int) bounds.height - NODE_INSET,
+            getNodeColor(node, hovering)
+        );
+        graphics.blitSprite(NODE, (int) bounds.x, (int) bounds.y,
+            (int) bounds.width, (int) bounds.height);
         rendering.render(node.getResource(), graphics, (int) bounds.x + 5, (int) bounds.y + 5);
         final boolean large = Minecraft.getInstance().isEnforceUnicode()
             || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
@@ -216,14 +220,14 @@ class TreePreviewWidget extends AbstractWidget {
         node.getChildren().forEach(this::calculateActiveNodes);
     }
 
-    private static ResourceLocation getNodeBackground(final TreePreviewNode node, final boolean hovering) {
+    private static int getNodeColor(final TreePreviewNode node, final boolean hovering) {
         if (node.getMissing() > 0) {
-            return hovering ? MISSING_NODE_BACKGROUND_HOVER : MISSING_NODE_BACKGROUND;
+            return hovering ? MISSING_NODE_HOVER_COLOR : MISSING_NODE_COLOR;
         }
         if (node.getToCraft() > 0) {
-            return hovering ? CRAFTING_NODE_BACKGROUND_HOVER : CRAFTING_NODE_BACKGROUND;
+            return hovering ? CRAFTING_NODE_HOVER_COLOR : CRAFTING_NODE_COLOR;
         }
-        return hovering ? NODE_BACKGROUND_HOVER : NODE_BACKGROUND;
+        return hovering ? NODE_HOVER_COLOR : NODE_COLOR;
     }
 
     private List<FormattedCharSequence> getTooltip(final TreePreviewNode node,
