@@ -11,6 +11,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 -   Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
 -   Items in Refined Storage blocks, such as disks and upgrades, being duplicated when the blocks were moved by other mods, such as Sable.
+-   Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
+    in a darker red.
 
 ## [2.0.11] - 2026-12-23
 
