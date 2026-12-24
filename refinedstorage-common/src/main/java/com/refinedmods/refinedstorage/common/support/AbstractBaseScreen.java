@@ -38,7 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslationAsHeading;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
 
@@ -145,7 +145,7 @@ public abstract class AbstractBaseScreen<T extends AbstractContainerMenu> extend
     }
 
     protected final void renderPlayerInventoryTitle(final GuiGraphicsExtractor graphics) {
-        graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT_DARK, false);
+        graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, textDark, false);
     }
 
     @Override

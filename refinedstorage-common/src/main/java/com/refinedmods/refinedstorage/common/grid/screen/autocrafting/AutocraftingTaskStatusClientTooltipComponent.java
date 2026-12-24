@@ -20,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -92,7 +92,7 @@ public class AutocraftingTaskStatusClientTooltipComponent implements ClientToolt
             .copy().append(" (").append(createTranslation("gui", "autocrafting_monitor.state."
                 + status.state().toString().toLowerCase(Locale.ROOT))).append(")");
         SmallText.render(graphics, Minecraft.getInstance().font, nameAndState.getVisualOrderText(),
-            textX, textY, TEXT_LIGHT, true, SmallText.DEFAULT_SCALE);
+            textX, textY, textLight, true, SmallText.DEFAULT_SCALE);
     }
 
     private static void renderStatusRunningTime(final GuiGraphicsExtractor graphics, final TaskStatus status,
@@ -104,7 +104,7 @@ public class AutocraftingTaskStatusClientTooltipComponent implements ClientToolt
             createTranslation("gui", "autocrafting_monitor.running_time", runningTime)
                 .append(" (" + percentageCompleted + "%)");
         SmallText.render(graphics, Minecraft.getInstance().font, runningTimeText.getVisualOrderText(),
-            textX, textY, TEXT_LIGHT, true, SmallText.DEFAULT_SCALE);
+            textX, textY, textLight, true, SmallText.DEFAULT_SCALE);
     }
 
     private static String getRunningTimeText(final long startTime) {

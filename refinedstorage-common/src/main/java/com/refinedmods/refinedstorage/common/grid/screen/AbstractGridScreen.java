@@ -58,14 +58,14 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_AUTOCRAFTABLE;
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_DISABLED;
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_DRAGGED_PIN_OVERLAY;
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_PATTERN_IN_INVENTORY;
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_PIN;
-import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_UNAVAILABLE;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_ERROR;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotAutocraftable;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotDisabled;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotDraggedPinOverlay;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotPatternInInventory;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotPin;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotUnavailable;
+import static com.refinedmods.refinedstorage.common.support.Colors.textError;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -429,9 +429,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                                               final int slotY,
                                               final GridResource resource) {
         if (resource.isAutocraftable(getMenu().getRepository())) {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_AUTOCRAFTABLE);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotAutocraftable);
         } else if (resource.getAmount(getMenu().getRepository()) == 0) {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_UNAVAILABLE);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotUnavailable);
         }
     }
 
@@ -450,7 +450,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     private void renderPinnedResource(final GuiGraphicsExtractor graphics, final int idx, final int slotX,
                                       final int slotY, final boolean hovering, final float partialTicks) {
         if (idx == draggedPinInsertionIndex && draggedPin != null) {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_PIN);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotPin);
             renderDraggedPinInsertHint(graphics, slotX, slotY);
             return;
         }
@@ -459,12 +459,12 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             : idx;
         final int totalPins = getMenu().getPins().size();
         if (normalizedIdx == totalPins) {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_PIN);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotPin);
             renderPinIcon(graphics, slotX, slotY, hovering, partialTicks);
             return;
         }
         if (normalizedIdx >= totalPins) {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_PIN);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotPin);
             return;
         }
         final Pin pin = getMenu().getPins().get(normalizedIdx);
@@ -482,14 +482,14 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         final boolean tasksRunning = autocraftingResource instanceof PlatformResourceKey resourceKey
             && getMenu().isAutocrafting(resourceKey);
         if (autocraftingPin || tasksRunning) {
-            final int baseColorArgb = GRID_SLOT_AUTOCRAFTABLE;
+            final int baseColorArgb = gridSlotAutocraftable;
             final int modifiedColorArgb = tasksRunning
                 ? ((int) ((0.375F + 0.125F * (float) Math.sin((ticks + partialTicks) * 0.3F)) * 255F) << 24)
                   | (baseColorArgb & 0xFFFFFF)
                 : baseColorArgb;
             renderSlotBackground(graphics, slotX, slotY, false, modifiedColorArgb);
         } else {
-            renderSlotBackground(graphics, slotX, slotY, false, GRID_SLOT_PIN);
+            renderSlotBackground(graphics, slotX, slotY, false, gridSlotPin);
         }
     }
 
@@ -498,7 +498,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             return;
         }
         draggedPin.render(graphics, slotX, slotY);
-        graphics.fill(slotX, slotY, slotX + 16, slotY + 16, GRID_SLOT_DRAGGED_PIN_OVERLAY);
+        graphics.fill(slotX, slotY, slotX + 16, slotY + 16, gridSlotDraggedPinOverlay);
     }
 
     private void renderPinIcon(final GuiGraphicsExtractor graphics, final int slotX, final int slotY,
@@ -523,8 +523,8 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     private static int getHintColor(final AutocraftableResourceHint hint) {
         return switch (hint) {
-            case AUTOCRAFTABLE -> GRID_SLOT_AUTOCRAFTABLE;
-            case PATTERN_IN_INVENTORY -> GRID_SLOT_PATTERN_IN_INVENTORY;
+            case AUTOCRAFTABLE -> gridSlotAutocraftable;
+            case PATTERN_IN_INVENTORY -> gridSlotPatternInInventory;
         };
     }
 
@@ -572,11 +572,11 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private static int getAmountColor(final long amount) {
-        return amount == 0 ? TEXT_ERROR : TEXT_LIGHT;
+        return amount == 0 ? textError : textLight;
     }
 
     private void renderDisabledSlot(final GuiGraphicsExtractor graphics, final int slotX, final int slotY) {
-        graphics.fill(slotX, slotY, slotX + 16, slotY + 16, GRID_SLOT_DISABLED);
+        graphics.fill(slotX, slotY, slotX + 16, slotY + 16, gridSlotDisabled);
     }
 
     @Override
@@ -1025,7 +1025,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         return new TextMarquee(
             createTranslation("gui", "grid.craft"),
             16,
-            TEXT_LIGHT,
+            textLight,
             true,
             (Minecraft.getInstance().isEnforceUnicode() || Platform.INSTANCE.getConfig().getGrid().isLargeFont())
                 ? TextMarquee.Style.NORMAL_SLOT

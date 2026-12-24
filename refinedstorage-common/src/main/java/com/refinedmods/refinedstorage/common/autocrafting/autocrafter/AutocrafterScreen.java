@@ -27,7 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslationAsHeading;
@@ -185,7 +185,7 @@ public class AutocrafterScreen extends AbstractBaseScreen<AutocrafterContainerMe
         }
         super.extractLabels(graphics, mouseX, mouseY);
         final Component title = getChainingTitle(menu);
-        graphics.text(font, title, getChainingTitleX(title), titleLabelY, TEXT_DARK, false);
+        graphics.text(font, title, getChainingTitleX(title), titleLabelY, textDark, false);
     }
 
     private int getChainingTitleX(final Component title) {

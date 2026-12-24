@@ -24,15 +24,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_CRAFTING;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_CRAFTING_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_ITEM;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_ITEM_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_PROCESSING;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_PROCESSING_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_SCHEDULED;
-import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_SCHEDULED_HOVER;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorCrafting;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorCraftingHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorItem;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorItemHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorProcessing;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorProcessingHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorScheduled;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorScheduledHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.support.Sprites.ERROR;
 import static com.refinedmods.refinedstorage.common.support.Sprites.ICON_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -239,15 +239,15 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
 
     private static int getItemColor(final TaskStatus.Item item, final boolean hovering) {
         if (item.processing() > 0) {
-            return hovering ? AUTOCRAFTING_MONITOR_PROCESSING_HOVER : AUTOCRAFTING_MONITOR_PROCESSING;
+            return hovering ? autocraftingMonitorProcessingHover : autocraftingMonitorProcessing;
         }
         if (item.scheduled() > 0) {
-            return hovering ? AUTOCRAFTING_MONITOR_SCHEDULED_HOVER : AUTOCRAFTING_MONITOR_SCHEDULED;
+            return hovering ? autocraftingMonitorScheduledHover : autocraftingMonitorScheduled;
         }
         if (item.crafting() > 0) {
-            return hovering ? AUTOCRAFTING_MONITOR_CRAFTING_HOVER : AUTOCRAFTING_MONITOR_CRAFTING;
+            return hovering ? autocraftingMonitorCraftingHover : autocraftingMonitorCrafting;
         }
-        return hovering ? AUTOCRAFTING_MONITOR_ITEM_HOVER : AUTOCRAFTING_MONITOR_ITEM;
+        return hovering ? autocraftingMonitorItemHover : autocraftingMonitorItem;
     }
 
     private void renderItem(final GuiGraphicsExtractor graphics,
@@ -287,7 +287,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
     }
 
     public static void renderEmptyItem(final GuiGraphicsExtractor graphics, final int x, final int y) {
-        graphics.fill(x, y, x + 73, y + 29, AUTOCRAFTING_MONITOR_ITEM);
+        graphics.fill(x, y, x + 73, y + 29, autocraftingMonitorItem);
     }
 
     private static void renderItemErrorIcon(final GuiGraphicsExtractor graphics, final int x, final int y) {
@@ -341,7 +341,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
                 .getVisualOrderText(),
             x,
             y,
-            TEXT_DARK,
+            textDark,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -412,7 +412,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
 
     @Override
     public void extractLabels(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
-        graphics.text(font, title, titleLabelX, titleLabelY, TEXT_DARK, false);
+        graphics.text(font, title, titleLabelX, titleLabelY, textDark, false);
     }
 
     @Override

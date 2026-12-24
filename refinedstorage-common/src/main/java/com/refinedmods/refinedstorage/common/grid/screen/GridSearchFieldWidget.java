@@ -21,12 +21,12 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_IDENTIFIER;
-import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_NUMBER;
-import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_OPERATOR;
-import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_PARENTHESIS;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_ERROR;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.searchSyntaxIdentifier;
+import static com.refinedmods.refinedstorage.common.support.Colors.searchSyntaxNumber;
+import static com.refinedmods.refinedstorage.common.support.Colors.searchSyntaxOperator;
+import static com.refinedmods.refinedstorage.common.support.Colors.searchSyntaxParenthesis;
+import static com.refinedmods.refinedstorage.common.support.Colors.textError;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 
 public class GridSearchFieldWidget extends SearchFieldWidget implements GridSearchField {
     private final Set<Consumer<String>> listeners = new HashSet<>();
@@ -61,7 +61,7 @@ public class GridSearchFieldWidget extends SearchFieldWidget implements GridSear
     }
 
     private Component invalidText(final String text) {
-        return Component.literal(text).withColor(TEXT_ERROR);
+        return Component.literal(text).withColor(textError);
     }
 
     private MutableComponent toComponent(final List<SyntaxHighlightedCharacter> characters) {
@@ -77,14 +77,14 @@ public class GridSearchFieldWidget extends SearchFieldWidget implements GridSear
     }
 
     private static SyntaxHighlighter createSyntaxHighlighter() {
-        return new SyntaxHighlighter(new SyntaxHighlighterColors(TEXT_LIGHT)
-            .setColor(TokenType.IDENTIFIER, SEARCH_SYNTAX_IDENTIFIER)
-            .setColor(TokenType.UNARY_OP, SEARCH_SYNTAX_OPERATOR)
-            .setColor(TokenType.BIN_OP, SEARCH_SYNTAX_OPERATOR)
-            .setColor(TokenType.PAREN_OPEN, SEARCH_SYNTAX_PARENTHESIS)
-            .setColor(TokenType.PAREN_CLOSE, SEARCH_SYNTAX_PARENTHESIS)
-            .setColor(TokenType.INTEGER_NUMBER, SEARCH_SYNTAX_NUMBER)
-            .setColor(TokenType.FLOATING_NUMBER, SEARCH_SYNTAX_NUMBER));
+        return new SyntaxHighlighter(new SyntaxHighlighterColors(textLight)
+            .setColor(TokenType.IDENTIFIER, searchSyntaxIdentifier)
+            .setColor(TokenType.UNARY_OP, searchSyntaxOperator)
+            .setColor(TokenType.BIN_OP, searchSyntaxOperator)
+            .setColor(TokenType.PAREN_OPEN, searchSyntaxParenthesis)
+            .setColor(TokenType.PAREN_CLOSE, searchSyntaxParenthesis)
+            .setColor(TokenType.INTEGER_NUMBER, searchSyntaxNumber)
+            .setColor(TokenType.FLOATING_NUMBER, searchSyntaxNumber));
     }
 
     private Lexer createLexer(final String text) {
@@ -99,6 +99,6 @@ public class GridSearchFieldWidget extends SearchFieldWidget implements GridSear
     @Override
     public void setValid(final boolean valid) {
         this.valid = valid;
-        setTextColor(valid ? TEXT_LIGHT : TEXT_ERROR);
+        setTextColor(valid ? textLight : textError);
     }
 }

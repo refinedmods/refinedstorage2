@@ -9,7 +9,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
+import static com.refinedmods.refinedstorage.common.support.Colors.textSecondary;
 
 public class ResourceClientTooltipComponent implements ClientTooltipComponent {
     private final ResourceAmount resourceAmount;
@@ -44,7 +44,7 @@ public class ResourceClientTooltipComponent implements ClientTooltipComponent {
             name,
             x + 16 + 4,
             y + 4,
-            TEXT_SECONDARY
+            textSecondary
         );
     }
 

@@ -14,7 +14,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createStoredWithCapacityTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
@@ -86,18 +86,18 @@ public class NetworkStatisticsNetworkMonitorPage implements NetworkMonitorPage {
                                                   final NetworkMonitorNetworkStatistics networkStatistics,
                                                   final int startY, final float scale, final int lineHeight) {
         int y = startY;
-        SmallText.render(graphics, font, ENERGY.getVisualOrderText(), x + 4, y, TEXT_DARK, false, scale);
+        SmallText.render(graphics, font, ENERGY.getVisualOrderText(), x + 4, y, textDark, false, scale);
         y += lineHeight;
         final Component storedAndCapacity = createStoredWithCapacityTranslation(
             networkStatistics.energyStored(), networkStatistics.energyCapacity(), networkStatistics.energyPct(),
-            TEXT_DARK
-        ).withColor(TEXT_DARK);
+            textDark
+        ).withColor(textDark);
         final Component energyUsage = createTranslation("gui", "network_monitor.network.energy.usage_per_tick",
             format(networkStatistics.energyUsage()));
-        SmallText.render(graphics, font, storedAndCapacity.getVisualOrderText(), x + 4 + 4, y, TEXT_DARK,
+        SmallText.render(graphics, font, storedAndCapacity.getVisualOrderText(), x + 4 + 4, y, textDark,
             false, scale);
         y += lineHeight;
-        SmallText.render(graphics, font, energyUsage.getVisualOrderText(), x + 4 + 4, y, TEXT_DARK, false, scale);
+        SmallText.render(graphics, font, energyUsage.getVisualOrderText(), x + 4 + 4, y, textDark, false, scale);
         y += lineHeight;
         ProgressBarWidget.renderHorizontal(graphics, x + 4 + 4, y, 150, PROGRESS_BAR_HEIGHT,
             networkStatistics.energyPct());
@@ -110,7 +110,7 @@ public class NetworkStatisticsNetworkMonitorPage implements NetworkMonitorPage {
                                              final int startY, final float scale, final int lineHeight) {
         final Component text = createTranslation("gui", "network_monitor.network.energy.amount_of_devices",
             format(networkStatistics.amountOfDevices()));
-        SmallText.render(graphics, font, text.getVisualOrderText(), x + 4 + 4, startY, TEXT_DARK, false, scale);
+        SmallText.render(graphics, font, text.getVisualOrderText(), x + 4 + 4, startY, textDark, false, scale);
         return startY + lineHeight;
     }
 
@@ -120,7 +120,7 @@ public class NetworkStatisticsNetworkMonitorPage implements NetworkMonitorPage {
                                                 final NetworkMonitorNetworkStatistics networkStatistics) {
         int y = startY;
         SmallText.render(graphics, font, STORAGE_DISKS_AND_BLOCKS.getVisualOrderText(), viewport.x() + 4, y,
-            TEXT_DARK, false, scale);
+            textDark, false, scale);
         y += lineHeight;
         final int storageStatisticHeight = lineHeight + PROGRESS_BAR_HEIGHT + PADDING;
         for (final NetworkMonitorNetworkStatistics.StorageStatistics storage : networkStatistics.storageStatistics()) {
@@ -141,18 +141,18 @@ public class NetworkStatisticsNetworkMonitorPage implements NetworkMonitorPage {
                                                final int y) {
         final float scale = getScale();
         final StorageType storageType = storage.type();
-        SmallText.render(graphics, font, storageType.getName().getVisualOrderText(), x + 4 + 4, y, TEXT_DARK,
+        SmallText.render(graphics, font, storageType.getName().getVisualOrderText(), x + 4 + 4, y, textDark,
             false, scale);
         final double pct = networkStatistics.storageTypePct(storageType);
         final Component storedAndCapacity = createStoredWithCapacityTranslation(
             networkStatistics.stored(storageType),
             networkStatistics.capacity(storageType),
             pct,
-            TEXT_DARK
-        ).withColor(TEXT_DARK);
+            textDark
+        ).withColor(textDark);
         SmallText.render(graphics, font, storedAndCapacity.getVisualOrderText(),
             x + 4 + 153 - (int) (font.width(storedAndCapacity) * scale),
-            y, TEXT_DARK, false, scale);
+            y, textDark, false, scale);
         ProgressBarWidget.renderHorizontal(graphics, x + 4 + 4, y + lineHeight, 150, PROGRESS_BAR_HEIGHT, pct);
     }
 }

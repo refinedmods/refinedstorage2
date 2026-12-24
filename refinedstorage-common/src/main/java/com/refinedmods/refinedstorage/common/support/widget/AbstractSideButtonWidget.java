@@ -18,7 +18,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.SIDE_BUTTON_HOVER_OVERLAY;
+import static com.refinedmods.refinedstorage.common.support.Colors.sideButtonHoverOverlay;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -70,7 +70,7 @@ public abstract class AbstractSideButtonWidget extends Button {
                 getY(),
                 SIZE,
                 SIZE,
-                SIDE_BUTTON_HOVER_OVERLAY
+                sideButtonHoverOverlay
             );
             final Screen screen = Minecraft.getInstance().screen;
             if (screen instanceof AbstractBaseScreen<?> baseScreen) {

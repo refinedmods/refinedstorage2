@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
+import static com.refinedmods.refinedstorage.common.support.Colors.textSecondary;
 
 public class UpgradeDestinationClientTooltipComponent implements ClientTooltipComponent {
     private final Set<UpgradeMapping> mappings;
@@ -49,7 +49,7 @@ public class UpgradeDestinationClientTooltipComponent implements ClientTooltipCo
             destinationDisplayName,
             x + 16 + 4,
             y + 4,
-            TEXT_SECONDARY
+            textSecondary
         );
     }
 

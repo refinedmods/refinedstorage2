@@ -16,7 +16,7 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getLineHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getTextScale;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderRightAlignedLine;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 
 public class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Text> {
     @Override
@@ -38,7 +38,7 @@ public class TextElementRenderer implements NetworkNodeDetailsElementRenderer<Ne
                                                final int mouseY) {
         int lineY = y;
         for (final FormattedCharSequence line : getLines(element, viewport.width())) {
-            SmallText.render(graphics, Minecraft.getInstance().font, line, viewport.x() + PADDING, lineY, TEXT_DARK,
+            SmallText.render(graphics, Minecraft.getInstance().font, line, viewport.x() + PADDING, lineY, textDark,
                 false, getTextScale());
             lineY += getLineHeight();
         }

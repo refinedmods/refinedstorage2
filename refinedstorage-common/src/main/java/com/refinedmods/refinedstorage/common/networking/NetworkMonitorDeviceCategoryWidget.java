@@ -35,8 +35,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.NETWORK_MONITOR_TREE_LINE;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.networkMonitorTreeLine;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
@@ -160,10 +160,10 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
                                       final float partialTicks) {
         final int expandedHeight = getExpandedHeight();
         graphics.enableScissor(x, y + CATEGORY_HEIGHT, x + WIDTH, y + CATEGORY_HEIGHT + expandedHeight);
-        graphics.verticalLine(x + 2, y + CATEGORY_HEIGHT - 1, y + getHeight(), NETWORK_MONITOR_TREE_LINE);
+        graphics.verticalLine(x + 2, y + CATEGORY_HEIGHT - 1, y + getHeight(), networkMonitorTreeLine);
         for (final NetworkMonitorDeviceWidget deviceButton : deviceButtons) {
             final int lineY = deviceButton.getY() + (CATEGORY_HEIGHT / 2) - 1;
-            graphics.horizontalLine(x + 2, x + 5, lineY, NETWORK_MONITOR_TREE_LINE);
+            graphics.horizontalLine(x + 2, x + 5, lineY, networkMonitorTreeLine);
             deviceButton.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         graphics.disableScissor();
@@ -377,7 +377,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
                 createTranslation("gui", "network_monitor.device_category."
                     + deviceCategory.name().toLowerCase(Locale.ROOT)),
                 CATEGORY_WIDTH - 16 - 4 - 4,
-                TEXT_LIGHT,
+                textLight,
                 true,
                 TextMarquee.Style.SMALL
             );
@@ -419,7 +419,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
                 graphics.setTooltipForNextFrame(createTranslation(
                     "gui",
                     "network_monitor.devices.energy_usage_per_tick",
-                    Component.literal(format(getTotalEnergyUsage())).withColor(TEXT_LIGHT)
+                    Component.literal(format(getTotalEnergyUsage())).withColor(textLight)
                 ).withStyle(ChatFormatting.GRAY), mouseX, mouseY);
             }
         }
@@ -439,7 +439,7 @@ class NetworkMonitorDeviceCategoryWidget implements LayoutElement, Renderable, G
             final boolean large = Minecraft.getInstance().isEnforceUnicode()
                 || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
             ResourceSlotRendering.renderAmount(graphics, resourceX, resourceY,
-                format(deviceButtons.size()), TEXT_LIGHT, large);
+                format(deviceButtons.size()), textLight, large);
         }
 
         @Override

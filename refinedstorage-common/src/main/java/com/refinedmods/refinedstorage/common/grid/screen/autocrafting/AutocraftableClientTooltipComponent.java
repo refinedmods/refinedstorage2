@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_AUTOCRAFTABLE_HINT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textAutocraftableHint;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -65,7 +65,7 @@ public class AutocraftableClientTooltipComponent implements ClientTooltipCompone
             text.getVisualOrderText(),
             x + ICON_SIZE + ICON_MARGIN,
             y + yOffset,
-            TEXT_AUTOCRAFTABLE_HINT,
+            textAutocraftableHint,
             true,
             SmallText.TOOLTIP_SCALE
         );

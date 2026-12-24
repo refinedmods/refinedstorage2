@@ -9,10 +9,10 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.Direction;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_FULL;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_INACTIVE;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_NEAR_CAPACITY;
-import static com.refinedmods.refinedstorage.common.support.Colors.DISK_LED_NORMAL;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedFull;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedInactive;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNearCapacity;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNormal;
 
 public class DiskLedsCustomGeometryRenderer implements SubmitNodeCollector.CustomGeometryRenderer {
     private final OrientedDirection direction;
@@ -77,10 +77,10 @@ public class DiskLedsCustomGeometryRenderer implements SubmitNodeCollector.Custo
     public static int getColor(final StorageState state) {
         return switch (state) {
             case NONE -> 0;
-            case INACTIVE -> DISK_LED_INACTIVE;
-            case NORMAL -> DISK_LED_NORMAL;
-            case NEAR_CAPACITY -> DISK_LED_NEAR_CAPACITY;
-            case FULL -> DISK_LED_FULL;
+            case INACTIVE -> diskLedInactive;
+            case NORMAL -> diskLedNormal;
+            case NEAR_CAPACITY -> diskLedNearCapacity;
+            case FULL -> diskLedFull;
         };
     }
 

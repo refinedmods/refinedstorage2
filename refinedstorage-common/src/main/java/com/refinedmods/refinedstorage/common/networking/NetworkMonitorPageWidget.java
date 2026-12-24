@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 
 class NetworkMonitorPageWidget extends Button {
     private static final int WIDTH = 64;
@@ -24,7 +24,7 @@ class NetworkMonitorPageWidget extends Button {
         this.text = new TextMarquee(
             page.getName(),
             WIDTH - 4 - 4,
-            TEXT_LIGHT,
+            textLight,
             true,
             TextMarquee.Style.SMALL
         );

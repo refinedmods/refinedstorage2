@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
+import static com.refinedmods.refinedstorage.common.support.Colors.textSecondary;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_HEIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_WIDTH;
@@ -85,7 +85,7 @@ class CraftingPatternClientTooltipComponent implements ClientTooltipComponent {
             cycleStart = now;
         }
         if (outputText != null) {
-            graphics.text(font, outputText, x, y, TEXT_SECONDARY);
+            graphics.text(font, outputText, x, y, textSecondary);
         }
         renderInputSlots(x, y + 9 + 2, graphics);
         renderArrow(x, y + 9 + 2, graphics);

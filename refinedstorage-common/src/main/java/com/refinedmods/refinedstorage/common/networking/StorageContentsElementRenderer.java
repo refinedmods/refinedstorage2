@@ -36,7 +36,7 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotY;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotsHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.isHoveringSlot;
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.support.Sprites.SLOT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -186,7 +186,7 @@ public class StorageContentsElementRenderer
         resource.render(graphics, x, y);
         final boolean large = Minecraft.getInstance().isEnforceUnicode()
             || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
-        ResourceSlotRendering.renderAmount(graphics, x, y, resource.getDisplayedAmount(repository), TEXT_LIGHT, large);
+        ResourceSlotRendering.renderAmount(graphics, x, y, resource.getDisplayedAmount(repository), textLight, large);
         if (interact) {
             ClientPlatformUtil.renderSlotHighlightFront(graphics, x, y);
         }

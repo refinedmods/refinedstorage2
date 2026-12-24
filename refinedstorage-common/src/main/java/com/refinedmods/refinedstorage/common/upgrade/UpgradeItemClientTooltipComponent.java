@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 
 public class UpgradeItemClientTooltipComponent implements ClientTooltipComponent {
     private final ItemStack displayItemStack;
@@ -43,7 +43,7 @@ public class UpgradeItemClientTooltipComponent implements ClientTooltipComponent
             displayName,
             x + 16 + 4,
             y + 4,
-            TEXT_LIGHT
+            textLight
         );
     }
 }
