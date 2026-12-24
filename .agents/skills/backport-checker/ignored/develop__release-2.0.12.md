@@ -1,4 +1,4 @@
-# Ignored: develop → release/2.0.11
+# Ignored: develop → release/2.0.12
 
 Commits the maintainers decided not to backport (or forward-port) between these two branches. Never report them as
 missing again. Match on the commit hash.
@@ -7,6 +7,12 @@ missing again. Match on the commit hash.
 
 | Commit | Message | Issue | Milestone | Reason |
 |---|---|---|---|---|
+| `8b463c03d` | fix: crash when opening the pattern grid alternatives screen | – | – | Not needed on v2. |
+| `36d849a37` | fix: autocrafting preview error messages not being shown | – | – | Bug specific to 26.1.2. |
+| `096861eb6` | fix: detector and wireless transmitter torches not matching the redstone torch | GH-1287 | v3.0.x | Only needed on newer Minecraft versions. |
+| `4ad1cc62f` | fix: network monitor widgets receiving input meant for other widgets | – | – | Not needed on v2. |
+| `83e5963fe` | fix: network monitor crash on device add or removal | – | – | Not needed on v2. |
+| `f5078a934` | fix: milestone in backport tracker | – | – | Not needed on v2. |
 | `c2d6e9edf` | fix: correct the torch model for detectors | – | – | Not needed on v2. |
 | `b0e432ad8` | fix: fuzzy crafting recipes in patterns having a wrong expansian | – | – | Bug specific to 26.1.2. |
 | `b4d23f9a5` | fix: locking mode always (un)locking the first autocrafter when load balancing | GH-1296 | v3.0.x | Too intrusive to backport: breaks data compatibility. |

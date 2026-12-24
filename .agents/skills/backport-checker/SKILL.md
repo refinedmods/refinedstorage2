@@ -23,7 +23,7 @@ ahead of `origin/<source>`, say so in one line.
 ## 2. Pick the ignore list
 
 Each branch pair has its own list in [ignored/](ignored/), named `<source>__<target>.md` with `/` replaced by `-`, e.g.
-`ignored/develop__release-2.0.11.md`. The script reads it; read it yourself for the reasons behind the ignored
+`ignored/develop__release-2.0.12.md`. The script reads it; read it yourself for the reasons behind the ignored
 commits, which help you triage.
 
 If the pair has no list yet, but another list for the same source exists (e.g. an older release branch), ask whether
