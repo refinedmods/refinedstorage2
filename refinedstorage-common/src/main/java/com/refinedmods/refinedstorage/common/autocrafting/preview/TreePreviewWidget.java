@@ -35,8 +35,8 @@ class TreePreviewWidget extends AbstractWidget {
     private static final ResourceLocation NODE = createIdentifier("autocrafting_preview/tree_node");
     private static final int NODE_COLOR = 0xFFDBDBDB;
     private static final int NODE_HOVER_COLOR = 0xFFC5C5C5;
-    private static final int CRAFTING_NODE_COLOR = 0xFFE8E5CA;
-    private static final int CRAFTING_NODE_HOVER_COLOR = 0xFFD0CEB5;
+    private static final int CRAFTING_NODE_COLOR = 0x80FFA500;
+    private static final int CRAFTING_NODE_HOVER_COLOR = 0x80E59400;
     private static final int MISSING_NODE_COLOR = 0xFFA32626;
     private static final int MISSING_NODE_HOVER_COLOR = 0xFF922222;
     private static final int NODE_INSET = 3;
@@ -187,6 +187,8 @@ class TreePreviewWidget extends AbstractWidget {
             }
             screen.setTooltipForNextRenderPass(getTooltip(node, rendering));
         }
+        graphics.blitSprite(NODE, (int) bounds.x, (int) bounds.y,
+            (int) bounds.width, (int) bounds.height);
         graphics.fill(
             (int) bounds.x + NODE_INSET,
             (int) bounds.y + NODE_INSET,
@@ -194,8 +196,6 @@ class TreePreviewWidget extends AbstractWidget {
             (int) bounds.y + (int) bounds.height - NODE_INSET,
             getNodeColor(node, hovering)
         );
-        graphics.blitSprite(NODE, (int) bounds.x, (int) bounds.y,
-            (int) bounds.width, (int) bounds.height);
         rendering.render(node.getResource(), graphics, (int) bounds.x + 5, (int) bounds.y + 5);
         final boolean large = Minecraft.getInstance().isEnforceUnicode()
             || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
