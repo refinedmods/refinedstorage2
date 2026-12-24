@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_HEIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_WIDTH;
@@ -30,7 +31,7 @@ class SmithingTablePatternClientTooltipComponent implements ClientTooltipCompone
     @Override
     public void extractImage(final Font font, final int x, final int y, final int w, final int h,
                              final GuiGraphicsExtractor graphics) {
-        graphics.text(font, outputText, x, y, 0xFFAAAAAA);
+        graphics.text(font, outputText, x, y, TEXT_SECONDARY);
         final int slotsY = y + 9 + 2;
         graphics.blitSprite(GUI_TEXTURED, Sprites.SLOT, x, slotsY, 18, 18);
         final ResourceRendering rendering = RefinedStorageClientApi.INSTANCE.getResourceRendering(ItemResource.class);

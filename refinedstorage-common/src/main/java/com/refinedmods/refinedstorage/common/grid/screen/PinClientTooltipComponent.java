@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_PIN_HINT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -45,7 +46,7 @@ class PinClientTooltipComponent implements ClientTooltipComponent {
             DRAG_AND_DROP_TO_PIN.getVisualOrderText(),
             x + ICON_SIZE - 3,
             y + yOffset,
-            0xFFEF2E39,
+            TEXT_PIN_HINT,
             true,
             SmallText.TOOLTIP_SCALE
         );

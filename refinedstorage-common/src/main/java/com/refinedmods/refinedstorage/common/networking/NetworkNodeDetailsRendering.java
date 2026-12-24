@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.support.Sprites.SLOT;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
 
@@ -27,7 +28,6 @@ final class NetworkNodeDetailsRendering {
     static final int PADDING = 4;
     static final int COLUMNS = 9;
     static final int SLOT_SIZE = 18;
-    static final int TEXT_COLOR = 0xFF404040;
 
     private NetworkNodeDetailsRendering() {
     }
@@ -42,7 +42,7 @@ final class NetworkNodeDetailsRendering {
 
     static void renderLine(final GuiGraphicsExtractor graphics, final int x, final int y, final Component text) {
         SmallText.render(graphics, Minecraft.getInstance().font, text.getVisualOrderText(), x + PADDING, y,
-            TEXT_COLOR, false, getTextScale());
+            TEXT_DARK, false, getTextScale());
     }
 
     static void renderRightAlignedLine(final GuiGraphicsExtractor graphics,
@@ -53,7 +53,7 @@ final class NetworkNodeDetailsRendering {
         final Font font = Minecraft.getInstance().font;
         final float scale = getTextScale();
         SmallText.render(graphics, font, text.getVisualOrderText(),
-            x + width - PADDING - (int) (font.width(text) * scale), y, TEXT_COLOR, false, scale);
+            x + width - PADDING - (int) (font.width(text) * scale), y, TEXT_DARK, false, scale);
     }
 
     static int getSlotsHeight(final int slots) {

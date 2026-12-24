@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorScreen.TASK_BUTTON_HEIGHT;
 import static com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorScreen.TASK_BUTTON_WIDTH;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 class AutocraftingTaskButton extends AbstractButton {
@@ -46,7 +47,7 @@ class AutocraftingTaskButton extends AbstractButton {
         this.text = new TextMarquee(
             rendering.getDisplayName(resource),
             TASK_BUTTON_WIDTH - 16 - 4 - 4 - 4,
-            0xFFFFFFFF,
+            TEXT_LIGHT,
             true,
             TextMarquee.Style.SMALL
         );
@@ -72,7 +73,7 @@ class AutocraftingTaskButton extends AbstractButton {
             stateProvider.getPercentageCompleted(task.id()) * 100
         );
         SmallText.render(graphics, Minecraft.getInstance().font, percentageCompleted + "%", textX, textY + ySpacing,
-            0xFFFFFFFF, true, SmallText.DEFAULT_SCALE);
+            TEXT_LIGHT, true, SmallText.DEFAULT_SCALE);
         updateTooltip();
     }
 

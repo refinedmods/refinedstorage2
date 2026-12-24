@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 
 import static com.refinedmods.refinedstorage.common.autocrafting.preview.AutocraftingPreviewScreen.REQUEST_BUTTON_HEIGHT;
 import static com.refinedmods.refinedstorage.common.autocrafting.preview.AutocraftingPreviewScreen.REQUEST_BUTTON_WIDTH;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 
 class AutocraftingRequestButton extends AbstractButton {
     private final AutocraftingRequest request;
@@ -36,7 +37,7 @@ class AutocraftingRequestButton extends AbstractButton {
         this.text = new TextMarquee(
             rendering.getDisplayName(resource),
             REQUEST_BUTTON_WIDTH - 16 - 4 - 4 - 4,
-            0xFFFFFFFF,
+            TEXT_LIGHT,
             true,
             TextMarquee.Style.SMALL
         );

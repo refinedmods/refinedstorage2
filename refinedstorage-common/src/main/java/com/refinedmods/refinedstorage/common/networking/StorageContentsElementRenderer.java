@@ -14,8 +14,6 @@ import com.refinedmods.refinedstorage.common.support.tooltip.SmallTextClientTool
 import com.refinedmods.refinedstorage.common.support.widget.History;
 import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 import com.refinedmods.refinedstorage.query.lexer.LexerTokenMappings;
-import com.refinedmods.refinedstorage.query.lexer.SyntaxHighlighter;
-import com.refinedmods.refinedstorage.query.lexer.SyntaxHighlighterColors;
 import com.refinedmods.refinedstorage.query.parser.ParserOperatorMappings;
 
 import java.util.ArrayList;
@@ -38,6 +36,7 @@ import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetail
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotY;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getSlotsHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.isHoveringSlot;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.SLOT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -75,7 +74,6 @@ public class StorageContentsElementRenderer
             0,
             0,
             width,
-            new SyntaxHighlighter(SyntaxHighlighterColors.DEFAULT_COLORS),
             new History(SEARCH_FIELD_HISTORY)
         );
         searchField.addListener(this::onSearchTextChanged);
@@ -188,7 +186,7 @@ public class StorageContentsElementRenderer
         resource.render(graphics, x, y);
         final boolean large = Minecraft.getInstance().isEnforceUnicode()
             || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
-        ResourceSlotRendering.renderAmount(graphics, x, y, resource.getDisplayedAmount(repository), 0xFFFFFFFF, large);
+        ResourceSlotRendering.renderAmount(graphics, x, y, resource.getDisplayedAmount(repository), TEXT_LIGHT, large);
         if (interact) {
             ClientPlatformUtil.renderSlotHighlightFront(graphics, x, y);
         }

@@ -27,6 +27,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_LINE;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_LINE_INACTIVE;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_INACTIVE_OVERLAY;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -34,12 +44,6 @@ import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
 class TreePreviewWidget extends AbstractWidget {
     private static final Identifier BACKGROUND = createIdentifier("autocrafting_preview/tree_background");
     private static final Identifier NODE = createIdentifier("autocrafting_preview/tree_node");
-    private static final int NODE_COLOR = 0xFFDBDBDB;
-    private static final int NODE_HOVER_COLOR = 0xFFC5C5C5;
-    private static final int CRAFTING_NODE_COLOR = 0x80FFA500;
-    private static final int CRAFTING_NODE_HOVER_COLOR = 0x80E59400;
-    private static final int MISSING_NODE_COLOR = 0xFFA32626;
-    private static final int MISSING_NODE_HOVER_COLOR = 0xFF922222;
     private static final int NODE_INSET = 3;
 
     private static final double MIN_ZOOM = 0.5;
@@ -47,8 +51,6 @@ class TreePreviewWidget extends AbstractWidget {
     private static final double SMOOTH_FACTOR = 0.15;
     private static final double[] ZOOM_LEVELS = new double[] {0.5, 1.0, 2.0, 4.0};
     private static final double DRAG_SMOOTH_FACTOR = 0.15;
-    private static final int LINE_COLOR = 0xFF818181;
-    private static final int INACTIVE_LINE_COLOR = 0x80818181;
     private static final int NODE_SIZE = 26;
 
     private final Set<TreePreviewNode> activeNodes = new HashSet<>();
@@ -208,13 +210,14 @@ class TreePreviewWidget extends AbstractWidget {
             (int) bounds.x + 5,
             (int) bounds.y + 5,
             rendering.formatAmount(node.getAmount(), true),
-            0xFFFFFFFF,
+            TEXT_LIGHT,
             large
         );
         final boolean inactive = !activeNodes.isEmpty() && !activeNodes.contains(node);
         if (inactive) {
             graphics.fill((int) bounds.x + 2, (int) bounds.y + 2,
-                (int) bounds.x + (int) bounds.width - 2, (int) bounds.y + (int) bounds.height - 2, 0x80000000);
+                (int) bounds.x + (int) bounds.width - 2, (int) bounds.y + (int) bounds.height - 2,
+                AUTOCRAFTING_PREVIEW_TREE_NODE_INACTIVE_OVERLAY);
         }
         return hovering;
     }
@@ -226,12 +229,12 @@ class TreePreviewWidget extends AbstractWidget {
 
     private static int getNodeColor(final TreePreviewNode node, final boolean hovering) {
         if (node.getMissing() > 0) {
-            return hovering ? MISSING_NODE_HOVER_COLOR : MISSING_NODE_COLOR;
+            return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE_MISSING;
         }
         if (node.getToCraft() > 0) {
-            return hovering ? CRAFTING_NODE_HOVER_COLOR : CRAFTING_NODE_COLOR;
+            return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE_TO_CRAFT;
         }
-        return hovering ? NODE_HOVER_COLOR : NODE_COLOR;
+        return hovering ? AUTOCRAFTING_PREVIEW_TREE_NODE_HOVER : AUTOCRAFTING_PREVIEW_TREE_NODE;
     }
 
     private List<FormattedCharSequence> getTooltip(final TreePreviewNode node,
@@ -268,9 +271,11 @@ class TreePreviewWidget extends AbstractWidget {
             final int x2 = (int) bounds2.getCenterX();
             final int y2 = (int) bounds2.getCenterY();
             if (isInView(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1))) {
-                final boolean active = !activeNodes.isEmpty()
+                final boolean inactive = !activeNodes.isEmpty()
                     && (!activeNodes.contains(child) || !activeNodes.contains(node));
-                final int lineColor = active ? INACTIVE_LINE_COLOR : LINE_COLOR;
+                final int lineColor = inactive
+                    ? AUTOCRAFTING_PREVIEW_TREE_LINE_INACTIVE
+                    : AUTOCRAFTING_PREVIEW_TREE_LINE;
                 drawLine(graphics, x1, y1, x2, y2, lineColor);
             }
             renderEdges(graphics, child);

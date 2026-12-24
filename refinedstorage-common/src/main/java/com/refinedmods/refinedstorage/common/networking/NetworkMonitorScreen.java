@@ -41,6 +41,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
@@ -1257,7 +1258,7 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
 
     @Override
     public void extractLabels(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
-        graphics.text(font, title, titleLabelX, titleLabelY, -12566464, false);
+        graphics.text(font, title, titleLabelX, titleLabelY, TEXT_DARK, false);
     }
 
     @Override

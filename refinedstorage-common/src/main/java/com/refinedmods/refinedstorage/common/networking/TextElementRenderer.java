@@ -13,10 +13,10 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.util.FormattedCharSequence;
 
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.PADDING;
-import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.TEXT_COLOR;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getLineHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getTextScale;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderRightAlignedLine;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 
 public class TextElementRenderer implements NetworkNodeDetailsElementRenderer<NetworkNodeDetailsElements.Text> {
     @Override
@@ -38,7 +38,7 @@ public class TextElementRenderer implements NetworkNodeDetailsElementRenderer<Ne
                                                final int mouseY) {
         int lineY = y;
         for (final FormattedCharSequence line : getLines(element, viewport.width())) {
-            SmallText.render(graphics, Minecraft.getInstance().font, line, viewport.x() + PADDING, lineY, TEXT_COLOR,
+            SmallText.render(graphics, Minecraft.getInstance().font, line, viewport.x() + PADDING, lineY, TEXT_DARK,
                 false, getTextScale());
             lineY += getLineHeight();
         }

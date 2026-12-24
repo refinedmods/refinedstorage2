@@ -10,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -55,7 +56,7 @@ public class WirelessTransmitterScreen extends AbstractBaseScreen<WirelessTransm
     protected void extractLabels(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
         super.extractLabels(graphics, mouseX, mouseY);
         if (!getMenu().isActive()) {
-            graphics.text(font, INACTIVE, 7 + icon.getWidth() + 4, 25, -12566464, false);
+            graphics.text(font, INACTIVE, 7 + icon.getWidth() + 4, 25, TEXT_DARK, false);
             return;
         }
         graphics.text(
@@ -63,7 +64,7 @@ public class WirelessTransmitterScreen extends AbstractBaseScreen<WirelessTransm
             createTranslation("gui", "wireless_transmitter.distance", getMenu().getRange()),
             7 + icon.getWidth() + 4,
             25,
-            -12566464,
+            TEXT_DARK,
             false
         );
     }

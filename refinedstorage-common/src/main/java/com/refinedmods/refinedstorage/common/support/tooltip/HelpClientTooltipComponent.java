@@ -12,6 +12,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_HELP;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslationAsHeading;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -21,7 +23,7 @@ public class HelpClientTooltipComponent implements ClientTooltipComponent {
     private static final ClientTooltipComponent PRESS_SHIFT_FOR_HELP = new SmallTextClientTooltipComponent(
         createTranslationAsHeading("misc", "press_shift_for_help")
     );
-    private static final Style STYLE = Style.EMPTY.withColor(0xFF129ED9);
+    private static final Style STYLE = Style.EMPTY.withColor(TEXT_HELP);
     private static final int MAX_CHARS = 200;
     private static final int HELP_ICON_SIZE = 20;
     private static final int HELP_ICON_MARGIN = 4;
@@ -59,7 +61,7 @@ public class HelpClientTooltipComponent implements ClientTooltipComponent {
         final int xx = x + HELP_ICON_SIZE + HELP_ICON_MARGIN;
         int yy = y + paddingTop;
         for (final FormattedCharSequence line : lines) {
-            SmallText.render(graphics, font, line, xx, yy, -1, true, SmallText.TOOLTIP_SCALE);
+            SmallText.render(graphics, font, line, xx, yy, TEXT_LIGHT, true, SmallText.TOOLTIP_SCALE);
             yy += 9;
         }
     }

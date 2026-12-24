@@ -12,9 +12,9 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.network.chat.MutableComponent;
 
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.PADDING;
-import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.TEXT_COLOR;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.getLineHeight;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsRendering.renderLine;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createStoredWithCapacityTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
@@ -39,7 +39,7 @@ public class ProgressElementRenderer implements NetworkNodeDetailsElementRendere
                                                final int y,
                                                final int mouseX,
                                                final int mouseY) {
-        renderLine(graphics, viewport.x(), y, getStoredText(element).withColor(TEXT_COLOR));
+        renderLine(graphics, viewport.x(), y, getStoredText(element).withColor(TEXT_DARK));
         ProgressBarWidget.renderHorizontal(graphics, viewport.x() + PADDING, y + getLineHeight(),
             viewport.width() - (PADDING * 2), BAR_HEIGHT, element.getProgress());
         return Collections.emptyList();
@@ -50,6 +50,6 @@ public class ProgressElementRenderer implements NetworkNodeDetailsElementRendere
             return createTranslation("misc", "stored", format(element.stored()));
         }
         return createStoredWithCapacityTranslation(element.stored(), element.capacity(), element.getProgress(),
-            TEXT_COLOR);
+            TEXT_DARK);
     }
 }

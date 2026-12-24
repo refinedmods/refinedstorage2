@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
@@ -39,7 +40,7 @@ class NetworkMonitorDeviceWidget extends AbstractButton {
         this.text = new TextMarquee(
             device.name(),
             width - 16 - 4 - 4,
-            0xFFFFFFFF,
+            TEXT_LIGHT,
             true,
             TextMarquee.Style.SMALL
         );
@@ -135,17 +136,17 @@ class NetworkMonitorDeviceWidget extends AbstractButton {
             tooltipLines.add(createTranslation(
                 "gui",
                 "network_monitor.devices.energy_usage_per_tick",
-                Component.literal(format(device.energyUsage())).withColor(0xFFFFFFFF)
+                Component.literal(format(device.energyUsage())).withColor(TEXT_LIGHT)
             ).withStyle(ChatFormatting.GRAY));
             device.insertPriority().ifPresent(insertPriority -> tooltipLines.add(createTranslation(
                 "gui",
                 "network_monitor.devices.insert_priority",
-                Component.literal(String.valueOf(insertPriority)).withColor(0xFFFFFFFF)
+                Component.literal(String.valueOf(insertPriority)).withColor(TEXT_LIGHT)
             ).withStyle(ChatFormatting.GRAY)));
             device.extractPriority().ifPresent(extractPriority -> tooltipLines.add(createTranslation(
                 "gui",
                 "network_monitor.devices.extract_priority",
-                Component.literal(String.valueOf(extractPriority)).withColor(0xFFFFFFFF)
+                Component.literal(String.valueOf(extractPriority)).withColor(TEXT_LIGHT)
             ).withStyle(ChatFormatting.GRAY)));
             graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, tooltipLines, mouseX, mouseY);
         }

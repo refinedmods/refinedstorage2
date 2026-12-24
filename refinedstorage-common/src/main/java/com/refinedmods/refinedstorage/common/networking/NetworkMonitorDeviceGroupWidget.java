@@ -33,6 +33,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.NETWORK_MONITOR_TREE_LINE;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
@@ -160,9 +162,10 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
                                       final float partialTicks) {
         final int expandedHeight = getExpandedHeight();
         graphics.enableScissor(x, y + GROUP_HEIGHT, x + WIDTH, y + GROUP_HEIGHT + expandedHeight);
-        graphics.verticalLine(x + 2, y + GROUP_HEIGHT - 1, y + getHeight(), 0xFF333333);
+        graphics.verticalLine(x + 2, y + GROUP_HEIGHT - 1, y + getHeight(), NETWORK_MONITOR_TREE_LINE);
         for (final NetworkMonitorDeviceWidget deviceButton : deviceButtons) {
-            graphics.horizontalLine(x + 2, x + 5, deviceButton.getY() + (GROUP_HEIGHT / 2) - 1, 0xFF333333);
+            final int lineY = deviceButton.getY() + (GROUP_HEIGHT / 2) - 1;
+            graphics.horizontalLine(x + 2, x + 5, lineY, NETWORK_MONITOR_TREE_LINE);
             deviceButton.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         graphics.disableScissor();
@@ -376,7 +379,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
             this.text = new TextMarquee(
                 deviceGroup.type().name(),
                 GROUP_WIDTH - 16 - 4 - 4,
-                0xFFFFFFFF,
+                TEXT_LIGHT,
                 true,
                 TextMarquee.Style.SMALL
             );
@@ -419,7 +422,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
                 graphics.setTooltipForNextFrame(createTranslation(
                     "gui",
                     "network_monitor.devices.energy_usage_per_tick",
-                    Component.literal(format(deviceGroup.totalEnergyUsage())).withColor(0xFFFFFFFF)
+                    Component.literal(format(deviceGroup.totalEnergyUsage())).withColor(TEXT_LIGHT)
                 ).withStyle(ChatFormatting.GRAY), mouseX, mouseY);
             }
         }
@@ -432,7 +435,7 @@ class NetworkMonitorDeviceGroupWidget implements LayoutElement, Renderable, GuiE
             final boolean large = Minecraft.getInstance().isEnforceUnicode()
                 || Platform.INSTANCE.getConfig().getGrid().isLargeFont();
             ResourceSlotRendering.renderAmount(graphics, resourceX, resourceY,
-                format(deviceGroup.devices().size()), 0xFFFFFFFF, large);
+                format(deviceGroup.devices().size()), TEXT_LIGHT, large);
         }
 
         @Override
