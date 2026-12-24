@@ -12,6 +12,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_HEIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_WIDTH;
@@ -32,7 +33,7 @@ class StonecutterPatternClientTooltipComponent implements ClientTooltipComponent
 
     @Override
     public void renderImage(final Font font, final int x, final int y, final GuiGraphics graphics) {
-        graphics.drawString(font, outputText, x, y, 0xAAAAAA);
+        graphics.drawString(font, outputText, x, y, TEXT_SECONDARY);
         final int slotY = y + 9 + 2;
         graphics.blitSprite(SLOT, x, y + 9 + 2, 18, 18);
         final ResourceRendering rendering = RefinedStorageClientApi.INSTANCE.getResourceRendering(ItemResource.class);

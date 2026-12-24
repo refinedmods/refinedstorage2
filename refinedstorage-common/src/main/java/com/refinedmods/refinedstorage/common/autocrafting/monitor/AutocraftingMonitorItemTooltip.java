@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_SECONDARY;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 class AutocraftingMonitorItemTooltip implements ClientTooltipComponent {
@@ -47,7 +49,7 @@ class AutocraftingMonitorItemTooltip implements ClientTooltipComponent {
             rendering.getDisplayName(item.resource()),
             x,
             yy,
-            0xFFFFFF
+            TEXT_LIGHT
         );
         yy += 9 + SPACING;
         if (item.type() != TaskStatus.ItemType.NORMAL) {
@@ -56,7 +58,7 @@ class AutocraftingMonitorItemTooltip implements ClientTooltipComponent {
                 getErrorTooltip(item.type()),
                 x,
                 yy,
-                0xAAAAAA
+                TEXT_SECONDARY
             );
             yy += 9 + SPACING;
         }
@@ -67,7 +69,7 @@ class AutocraftingMonitorItemTooltip implements ClientTooltipComponent {
                 name,
                 x + 18 + SPACING,
                 yy + 4,
-                0xAAAAAA
+                TEXT_SECONDARY
             );
         }
     }

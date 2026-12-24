@@ -10,6 +10,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+
 public final class ResourceSlotRendering {
     private ResourceSlotRendering() {
     }
@@ -57,7 +59,7 @@ public final class ResourceSlotRendering {
             x,
             y,
             formattedAmount,
-            0xFFFFFF,
+            TEXT_LIGHT,
             large
         );
     }

@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_AUTOCRAFTABLE_HINT;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -68,7 +69,7 @@ class AutocraftableClientTooltipComponent implements ClientTooltipComponent {
             text.getVisualOrderText(),
             x + ICON_SIZE + ICON_MARGIN,
             y + yOffset,
-            0x9F7F50,
+            TEXT_AUTOCRAFTABLE_HINT,
             matrix,
             bufferSource,
             SmallText.TOOLTIP_SCALE

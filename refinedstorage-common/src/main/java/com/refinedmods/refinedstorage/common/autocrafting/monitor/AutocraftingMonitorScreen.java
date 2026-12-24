@@ -22,11 +22,19 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_CRAFTING;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_CRAFTING_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_ITEM;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_ITEM_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_PROCESSING;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_PROCESSING_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_SCHEDULED;
+import static com.refinedmods.refinedstorage.common.support.Colors.AUTOCRAFTING_MONITOR_SCHEDULED_HOVER;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.support.Sprites.ERROR;
 import static com.refinedmods.refinedstorage.common.support.Sprites.ICON_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
-import static com.refinedmods.refinedstorage.common.util.MathUtil.darkenARGB;
 
 public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocraftingMonitorContainerMenu>
     implements AutocraftingMonitorListener {
@@ -36,11 +44,6 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
     private static final int ROWS_VISIBLE = 6;
     private static final int COLUMNS = 3;
     private static final int ITEMS_AREA_HEIGHT = 179;
-
-    private static final int ITEM_COLOR = 0xFFDBDBDB;
-    private static final int PROCESSING_COLOR = 0xFFD9EDF7;
-    private static final int SCHEDULED_COLOR = 0xFFE8E5CA;
-    private static final int CRAFTING_COLOR = 0xFFADDBC6;
 
     private static final int ROW_HEIGHT = 30;
     private static final int ROW_WIDTH = 221;
@@ -220,28 +223,28 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
             return;
         }
         graphics.blitSprite(ROW, x, y, ROW_WIDTH, ROW_HEIGHT);
-        for (int column = i * COLUMNS; column < Math.min(i * COLUMNS + COLUMNS, items.size()); ++column) {
-            final TaskStatus.Item item = items.get(column);
+        for (int column = i * COLUMNS; column < i * COLUMNS + COLUMNS; ++column) {
             final int xx = x + (column % COLUMNS) * 74;
+            if (column >= items.size()) {
+                renderEmptyItem(graphics, xx, y);
+                continue;
+            }
+            final TaskStatus.Item item = items.get(column);
             renderItem(graphics, xx, y, item, mouseX, mouseY);
         }
     }
 
     private static int getItemColor(final TaskStatus.Item item, final boolean hovering) {
-        return hovering ? darkenARGB(getItemColor(item), 0.1) : getItemColor(item);
-    }
-
-    private static int getItemColor(final TaskStatus.Item item) {
         if (item.processing() > 0) {
-            return PROCESSING_COLOR;
+            return hovering ? AUTOCRAFTING_MONITOR_PROCESSING_HOVER : AUTOCRAFTING_MONITOR_PROCESSING;
         }
         if (item.scheduled() > 0) {
-            return SCHEDULED_COLOR;
+            return hovering ? AUTOCRAFTING_MONITOR_SCHEDULED_HOVER : AUTOCRAFTING_MONITOR_SCHEDULED;
         }
         if (item.crafting() > 0) {
-            return CRAFTING_COLOR;
+            return hovering ? AUTOCRAFTING_MONITOR_CRAFTING_HOVER : AUTOCRAFTING_MONITOR_CRAFTING;
         }
-        return ITEM_COLOR;
+        return hovering ? AUTOCRAFTING_MONITOR_ITEM_HOVER : AUTOCRAFTING_MONITOR_ITEM;
     }
 
     private void renderItem(final GuiGraphics graphics,
@@ -251,10 +254,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
                             final double mouseX,
                             final double mouseY) {
         final boolean hovering = isHovering(x - leftPos, y - topPos, 73, 29, mouseX, mouseY);
-        final int color = getItemColor(item, hovering);
-        if (color != ITEM_COLOR) {
-            graphics.fill(x, y, x + 73, y + 29, color);
-        }
+        graphics.fill(x, y, x + 73, y + 29, getItemColor(item, hovering));
         if (item.type() != TaskStatus.ItemType.NORMAL) {
             renderItemErrorIcon(graphics, x, y);
         }
@@ -273,6 +273,10 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
         }
         xx += 16 + 3;
         renderItemText(graphics, item, rendering, xx, yy);
+    }
+
+    private static void renderEmptyItem(final GuiGraphics graphics, final int x, final int y) {
+        graphics.fill(x, y, x + 73, y + 29, AUTOCRAFTING_MONITOR_ITEM);
     }
 
     private static void renderItemErrorIcon(final GuiGraphics graphics, final int x, final int y) {
@@ -325,7 +329,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
                 .getVisualOrderText(),
             x,
             y,
-            0x404040,
+            TEXT_DARK,
             false,
             SmallText.DEFAULT_SCALE
         );
@@ -397,7 +401,7 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
 
     @Override
     public void renderLabels(final GuiGraphics graphics, final int mouseX, final int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 4210752, false);
+        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT_DARK, false);
     }
 
     @Override

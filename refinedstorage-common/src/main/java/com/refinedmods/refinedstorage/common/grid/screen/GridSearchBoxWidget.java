@@ -9,33 +9,41 @@ import com.refinedmods.refinedstorage.query.lexer.LexerTokenMappings;
 import com.refinedmods.refinedstorage.query.lexer.Source;
 import com.refinedmods.refinedstorage.query.lexer.SyntaxHighlightedCharacter;
 import com.refinedmods.refinedstorage.query.lexer.SyntaxHighlighter;
+import com.refinedmods.refinedstorage.query.lexer.SyntaxHighlighterColors;
+import com.refinedmods.refinedstorage.query.lexer.TokenType;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_IDENTIFIER;
+import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_NUMBER;
+import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_OPERATOR;
+import static com.refinedmods.refinedstorage.common.support.Colors.SEARCH_SYNTAX_PARENTHESIS;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_ERROR;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_LIGHT;
+
 class GridSearchBoxWidget extends SearchFieldWidget implements GridSearchBox {
     private final Set<Consumer<String>> listeners = new HashSet<>();
+    private final SyntaxHighlighter syntaxHighlighter = createSyntaxHighlighter();
     private boolean valid = true;
 
     GridSearchBoxWidget(final Font textRenderer,
                         final int x,
                         final int y,
                         final int width,
-                        final SyntaxHighlighter syntaxHighlighter,
                         final History history) {
         super(textRenderer, x, y, width, history);
-        setFormatter((text, offset) -> format(syntaxHighlighter, text, offset).getVisualOrderText());
+        setFormatter((text, offset) -> format(text, offset).getVisualOrderText());
         setResponder(text -> listeners.forEach(l -> l.accept(text)));
     }
 
-    private Component format(final SyntaxHighlighter syntaxHighlighter, final String text, final int offset) {
+    private Component format(final String text, final int offset) {
         final String actualText = getValue();
         final int startIndex = offset;
         final int endIndex = Math.min(actualText.length(), offset + text.length());
@@ -56,7 +64,7 @@ class GridSearchBoxWidget extends SearchFieldWidget implements GridSearchBox {
     }
 
     private Component invalidText(final String text) {
-        return Component.literal(text).withStyle(ChatFormatting.RED);
+        return Component.literal(text).withColor(TEXT_ERROR);
     }
 
     private MutableComponent toComponent(final List<SyntaxHighlightedCharacter> characters) {
@@ -68,8 +76,18 @@ class GridSearchBoxWidget extends SearchFieldWidget implements GridSearchBox {
     }
 
     private Component toComponent(final SyntaxHighlightedCharacter character) {
-        final ChatFormatting color = ChatFormatting.getByName(character.getColor());
-        return Component.literal(character.getCharacter()).withStyle(color == null ? ChatFormatting.WHITE : color);
+        return Component.literal(character.getCharacter()).withColor(character.getColor());
+    }
+
+    private static SyntaxHighlighter createSyntaxHighlighter() {
+        return new SyntaxHighlighter(new SyntaxHighlighterColors(TEXT_LIGHT)
+            .setColor(TokenType.IDENTIFIER, SEARCH_SYNTAX_IDENTIFIER)
+            .setColor(TokenType.UNARY_OP, SEARCH_SYNTAX_OPERATOR)
+            .setColor(TokenType.BIN_OP, SEARCH_SYNTAX_OPERATOR)
+            .setColor(TokenType.PAREN_OPEN, SEARCH_SYNTAX_PARENTHESIS)
+            .setColor(TokenType.PAREN_CLOSE, SEARCH_SYNTAX_PARENTHESIS)
+            .setColor(TokenType.INTEGER_NUMBER, SEARCH_SYNTAX_NUMBER)
+            .setColor(TokenType.FLOATING_NUMBER, SEARCH_SYNTAX_NUMBER));
     }
 
     private Lexer createLexer(final String text) {
@@ -84,6 +102,6 @@ class GridSearchBoxWidget extends SearchFieldWidget implements GridSearchBox {
     @Override
     public void setValid(final boolean valid) {
         this.valid = valid;
-        setTextColor(valid ? 0xFFFFFF : 0xFF5555);
+        setTextColor(valid ? TEXT_LIGHT : TEXT_ERROR);
     }
 }

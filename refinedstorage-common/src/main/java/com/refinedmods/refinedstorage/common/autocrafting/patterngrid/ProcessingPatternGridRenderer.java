@@ -1,7 +1,6 @@
 package com.refinedmods.refinedstorage.common.autocrafting.patterngrid;
 
 import com.refinedmods.refinedstorage.common.Platform;
-import com.refinedmods.refinedstorage.common.grid.AutocraftableResourceHint;
 import com.refinedmods.refinedstorage.common.grid.screen.AbstractGridScreen;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
 import com.refinedmods.refinedstorage.common.support.containermenu.ResourceSlot;
@@ -19,6 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_HEIGHT;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_PADDING;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_WIDTH;
+import static com.refinedmods.refinedstorage.common.support.Colors.GRID_SLOT_AUTOCRAFTABLE;
+import static com.refinedmods.refinedstorage.common.support.Colors.TEXT_DARK;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.renderSlotHighlight;
@@ -257,7 +258,7 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
                 resourceSlot.x + leftPos,
                 resourceSlot.y + topPos,
                 false,
-                AutocraftableResourceHint.AUTOCRAFTABLE.getColor()
+                GRID_SLOT_AUTOCRAFTABLE
             );
         }
         ResourceSlotRendering.render(graphics, resourceSlot, leftPos, topPos);
@@ -289,8 +290,8 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
     public void renderLabels(final GuiGraphics graphics, final Font font, final int mouseX, final int mouseY) {
         final int xx = x - leftPos + INSET_PADDING;
         final int yy = y - topPos - 1 + INSET_PADDING;
-        graphics.drawString(font, INPUTS, xx, yy, 4210752, false);
-        graphics.drawString(font, OUTPUTS, xx + 56, yy, 4210752, false);
+        graphics.drawString(font, INPUTS, xx, yy, TEXT_DARK, false);
+        graphics.drawString(font, OUTPUTS, xx + 56, yy, TEXT_DARK, false);
     }
 
     @Override

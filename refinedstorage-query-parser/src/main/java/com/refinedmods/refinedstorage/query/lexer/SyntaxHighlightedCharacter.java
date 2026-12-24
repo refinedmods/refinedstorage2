@@ -2,9 +2,9 @@ package com.refinedmods.refinedstorage.query.lexer;
 
 public class SyntaxHighlightedCharacter {
     private final String character;
-    private String color;
+    private int color;
 
-    public SyntaxHighlightedCharacter(final String text, final String color) {
+    public SyntaxHighlightedCharacter(final String text, final int color) {
         this.character = text;
         this.color = color;
     }
@@ -13,11 +13,11 @@ public class SyntaxHighlightedCharacter {
         return character;
     }
 
-    public String getColor() {
+    public int getColor() {
         return color;
     }
 
-    public void setColor(final String color) {
+    public void setColor(final int color) {
         this.color = color;
     }
 }
