@@ -28,6 +28,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.autocrafterManagerInactiveBackground;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -38,7 +40,6 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
     private static final List<String> SEARCH_FIELD_HISTORY = new ArrayList<>();
     private static final Identifier AUTOCRAFTER_NAME = createIdentifier("autocrafter_manager/autocrafter_name");
     private static final int COLUMNS = 9;
-    private static final int INACTIVE_COLOR = 0xFF5B5B5B;
 
     private static final MutableComponent HELP_ALL =
         createTranslation("gui", "autocrafter_manager.search_mode.all.help");
@@ -164,7 +165,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
                 y + TOP_HEIGHT + 1,
                 x + 7 + (ROW_SIZE * COLUMNS) - 1,
                 y + TOP_HEIGHT + 1 + (ROW_SIZE * rows) - 2,
-                INACTIVE_COLOR
+                autocrafterManagerInactiveBackground
             );
             return;
         }
@@ -185,7 +186,7 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
             }
             if (!isOutOfFrame(y, topHeight, rows, rowY)) {
                 graphics.blitSprite(GUI_TEXTURED, AUTOCRAFTER_NAME, rowX, rowY, 162, ROW_SIZE);
-                graphics.text(font, group.getName(), rowX + 4, rowY + 6, -12566464, false);
+                graphics.text(font, group.getName(), rowX + 4, rowY + 6, textDark, false);
             }
             renderGroup(graphics, y, topHeight, rows, group, rowX, rowY);
             rowY += (group.getVisibleRows() + 1) * ROW_SIZE;

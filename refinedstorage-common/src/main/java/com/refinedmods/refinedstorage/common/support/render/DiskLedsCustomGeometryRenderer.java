@@ -9,6 +9,11 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.Direction;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedFull;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedInactive;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNearCapacity;
+import static com.refinedmods.refinedstorage.common.support.Colors.diskLedNormal;
+
 public class DiskLedsCustomGeometryRenderer implements SubmitNodeCollector.CustomGeometryRenderer {
     private final OrientedDirection direction;
     private final Disk[] disks;
@@ -72,10 +77,10 @@ public class DiskLedsCustomGeometryRenderer implements SubmitNodeCollector.Custo
     public static int getColor(final StorageState state) {
         return switch (state) {
             case NONE -> 0;
-            case INACTIVE -> 0x323232;
-            case NORMAL -> 0x00E9FF;
-            case NEAR_CAPACITY -> 0xFFB700;
-            case FULL -> 0xDA4B40;
+            case INACTIVE -> diskLedInactive;
+            case NORMAL -> diskLedNormal;
+            case NEAR_CAPACITY -> diskLedNearCapacity;
+            case FULL -> diskLedFull;
         };
     }
 

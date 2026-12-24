@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.common.controller.ControllerEnergyLevelIte
 import com.refinedmods.refinedstorage.common.networking.ActiveNetworkCardItemModelProperty;
 import com.refinedmods.refinedstorage.common.security.ActiveSecurityCardItemModelProperty;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntityRenderer;
+import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.RecipeMapRecipeProvider;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkBoundItemModelProperty;
 import com.refinedmods.refinedstorage.common.support.tooltip.CompositeClientTooltipComponent;
@@ -46,6 +47,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
@@ -69,6 +71,11 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createId
 
 public final class ClientModInitializer extends AbstractClientModInitializer {
     private ClientModInitializer() {
+    }
+
+    @SubscribeEvent
+    public static void onAddClientReloadListeners(final AddClientReloadListenersEvent e) {
+        e.addListener(ColorsReloadListener.ID, new ColorsReloadListener());
     }
 
     @SubscribeEvent

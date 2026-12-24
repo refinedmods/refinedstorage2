@@ -7,8 +7,15 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid,
+  the cells in the autocrafting preview and the lights on disks.
+
 ### Fixed
 
+- Error messages in the autocrafting preview, such as when a cycle is detected or the request is too large, not
+  being shown.
 - Resources that will be crafted being hard to spot in the autocrafting preview. They are now highlighted in orange in
   both the list and the tree view, matching how the Grid shows autocraftable resources.
 - Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown

@@ -36,6 +36,8 @@ import net.minecraft.world.entity.player.Inventory;
 import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.patternGridAlternativeRowBackground;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -353,7 +355,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
                 y,
                 x + INSET_WIDTH,
                 y + height,
-                0xFFC6C6C6
+                patternGridAlternativeRowBackground
             );
         }
         final int mainSlotsY = y + ALTERNATIVE_ROW_HEIGHT;
@@ -457,7 +459,7 @@ public class AlternativesScreen extends AbstractAmountScreen<AlternativeContaine
     @Override
     protected void extractLabels(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
         super.extractLabels(graphics, mouseX, mouseY);
-        graphics.text(font, ALTERNATIVES, 7, 96, -12566464, false);
+        graphics.text(font, ALTERNATIVES, 7, 96, textDark, false);
     }
 
     @Override
