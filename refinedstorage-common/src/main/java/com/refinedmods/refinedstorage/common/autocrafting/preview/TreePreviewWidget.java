@@ -38,8 +38,8 @@ class TreePreviewWidget extends AbstractWidget {
     private static final int NODE_HOVER_COLOR = 0xFFC5C5C5;
     private static final int CRAFTING_NODE_COLOR = 0xFFE8E5CA;
     private static final int CRAFTING_NODE_HOVER_COLOR = 0xFFD0CEB5;
-    private static final int MISSING_NODE_COLOR = 0xFFF2DEDE;
-    private static final int MISSING_NODE_HOVER_COLOR = 0xFFD9C7C7;
+    private static final int MISSING_NODE_COLOR = 0xFFA32626;
+    private static final int MISSING_NODE_HOVER_COLOR = 0xFF922222;
     private static final int NODE_INSET = 3;
 
     private static final double MIN_ZOOM = 0.5;

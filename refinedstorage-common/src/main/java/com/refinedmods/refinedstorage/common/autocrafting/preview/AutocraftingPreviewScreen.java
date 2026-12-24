@@ -130,7 +130,9 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
     private static final int REQUESTS_VISIBLE = 4;
 
     private static final int ITEM_COLOR = 0xFFDBDBDB;
-    private static final int MISSING_COLOR = 0xFFF2DEDE;
+    private static final int MISSING_COLOR = 0xFFA32626;
+    private static final int ITEM_TEXT_COLOR = 0xFF404040;
+    private static final int MISSING_TEXT_COLOR = 0xFFFFFFFF;
 
     @Nullable
     private ScrollbarWidget scrollbar;
@@ -704,16 +706,17 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
             yy -= 2;
         }
         xx += 16 + 3;
+        final int textColor = item.missing() > 0 ? MISSING_TEXT_COLOR : ITEM_TEXT_COLOR;
         if (item.missing() > 0) {
-            renderCellText(graphics, "missing", rendering, xx, yy, item.missing());
+            renderCellText(graphics, "missing", rendering, xx, yy, item.missing(), textColor);
             yy += 7;
         }
         if (item.available() > 0) {
-            renderCellText(graphics, "available", rendering, xx, yy, item.available());
+            renderCellText(graphics, "available", rendering, xx, yy, item.available(), textColor);
             yy += 7;
         }
         if (item.toCraft() > 0) {
-            renderCellText(graphics, "to_craft", rendering, xx, yy, item.toCraft());
+            renderCellText(graphics, "to_craft", rendering, xx, yy, item.toCraft(), textColor);
         }
     }
 
@@ -733,7 +736,8 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                                 final ResourceRendering rendering,
                                 final int x,
                                 final int y,
-                                final long amount) {
+                                final long amount,
+                                final int color) {
         SmallText.render(
             graphics,
             font,
@@ -741,7 +745,7 @@ public class AutocraftingPreviewScreen extends AbstractAmountScreen<Autocrafting
                 .getVisualOrderText(),
             x,
             y,
-            0xFF404040,
+            color,
             false,
             SmallText.DEFAULT_SCALE
         );

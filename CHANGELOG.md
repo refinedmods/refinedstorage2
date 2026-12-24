@@ -9,6 +9,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
+  in a darker red.
 - The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
 
 ## [3.3.2] - 2026-12-23
