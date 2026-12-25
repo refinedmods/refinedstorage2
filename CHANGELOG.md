@@ -10,6 +10,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - The server freezing or lagging when a network spans chunks that are still loading.
+- Part of a network sometimes staying disconnected after walking away and coming back, until a block in the network
+  was changed.
 
 ## [3.4.0] - 2026-12-25
 

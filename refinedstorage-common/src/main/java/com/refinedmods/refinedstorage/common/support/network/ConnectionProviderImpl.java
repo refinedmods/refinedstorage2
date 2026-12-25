@@ -101,6 +101,7 @@ public class ConnectionProviderImpl implements ConnectionProvider {
     private Set<InWorldNetworkNodeContainer> getConnections(final InWorldNetworkNodeContainer from,
                                                             final ConnectionSinkImpl.Connection connection) {
         final NetworkNodeContainerProvider provider = getContainerProviderSafely(
+            from,
             connection.pos(),
             connection.incomingDirection()
         );
@@ -139,7 +140,8 @@ public class ConnectionProviderImpl implements ConnectionProvider {
     }
 
     @Nullable
-    private NetworkNodeContainerProvider getContainerProviderSafely(final GlobalPos pos,
+    private NetworkNodeContainerProvider getContainerProviderSafely(final InWorldNetworkNodeContainer from,
+                                                                    final GlobalPos pos,
                                                                     @Nullable final Direction direction) {
         final MinecraftServer server = originLevel.getServer();
         if (server == null) {
@@ -147,6 +149,12 @@ public class ConnectionProviderImpl implements ConnectionProvider {
         }
         final Level level = server.getLevel(pos.dimension());
         if (level == null) {
+            return null;
+        }
+        // Never look into a chunk that isn't FULL, as that would make the server wait for it (GH-1420). The neighbor
+        // is treated as absent, and the network is rescanned from here once the chunk is FULL (see NetworkRescans).
+        if (!NetworkRescans.isChunkFull(level, pos.pos())) {
+            NetworkRescans.blocked(pos, from);
             return null;
         }
         return Platform.INSTANCE.getContainerProviderSafely(level, pos.pos(), direction);
