@@ -71,9 +71,9 @@ When several resource packs change the same color, the pack highest in the list 
 |`#FF55FF55`
 |Numbers in the search box
 
-|`grid_slot_disabled`
+|`grid_inactive_background`
 |`#FF5B5B5B`
-|Grid slots while the Grid is inactive
+|The background of the Grid while it is inactive
 
 |`grid_slot_unavailable`
 |`#66FF0000`

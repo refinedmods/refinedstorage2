@@ -77,8 +77,8 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
@@ -707,9 +707,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(EnergyInfoPacket::handle)
         );
         registrar.playToClient(
-            GridActivePacket.PACKET_TYPE,
-            GridActivePacket.STREAM_CODEC,
-            wrapHandler(GridActivePacket::handle)
+            GridStatusPacket.PACKET_TYPE,
+            GridStatusPacket.STREAM_CODEC,
+            wrapHandler(GridStatusPacket::handle)
         );
         registrar.playToClient(
             AutocrafterManagerActivePacket.PACKET_TYPE,

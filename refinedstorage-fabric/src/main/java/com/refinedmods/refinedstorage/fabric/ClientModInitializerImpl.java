@@ -37,8 +37,8 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
@@ -291,8 +291,8 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler((packet, ctx) -> GridClearPacket.handle(ctx))
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            GridActivePacket.PACKET_TYPE,
-            wrapHandler(GridActivePacket::handle)
+            GridStatusPacket.PACKET_TYPE,
+            wrapHandler(GridStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocrafterManagerActivePacket.PACKET_TYPE,

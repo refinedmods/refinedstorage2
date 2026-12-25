@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.grid.GridScrollMode;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.cape.TenthAnniversaryScreen;
 import com.refinedmods.refinedstorage.common.grid.AbstractGridContainerMenu;
@@ -34,6 +35,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javax.annotation.Nullable;
 
 import net.minecraft.ChatFormatting;
@@ -43,11 +45,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -55,8 +57,8 @@ import org.apiguardian.api.API;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.gridInactiveBackground;
 import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotAutocraftable;
-import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotDisabled;
 import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotPatternInInventory;
 import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotUnavailable;
 import static com.refinedmods.refinedstorage.common.support.Colors.textError;
@@ -86,6 +88,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         createTranslation("gui", "grid.tenth_anniversary_ribbon");
     private static final Component CLICK_TO_LEARN_MORE =
         createTranslation("gui", "grid.tenth_anniversary_ribbon.click_to_learn_more");
+    private static final int STATUS_MESSAGE_WIDTH = 150;
 
     protected final int bottomHeight;
 
@@ -248,6 +251,33 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     @Override
+    protected void renderBg(final GuiGraphics graphics, final float delta, final int mouseX, final int mouseY) {
+        super.renderBg(graphics, delta, mouseX, mouseY);
+        renderStatusMessage(graphics);
+    }
+
+    private void renderStatusMessage(final GuiGraphics graphics) {
+        final GridStatus status = getMenu().getStatus();
+        if (status == GridStatus.ACTIVE) {
+            return;
+        }
+        final Component message = createTranslation("gui", "grid.status." + status.name().toLowerCase(Locale.ROOT));
+        final List<FormattedCharSequence> lines = font.split(message, STATUS_MESSAGE_WIDTH);
+        final int areaLeft = leftPos + 7 + 1;
+        final int areaRight = leftPos + 7 + (ROW_SIZE * COLUMNS) - 1;
+        final int areaTop = topPos + TOP_HEIGHT + 1;
+        final int areaBottom = topPos + TOP_HEIGHT + 1 + (ROW_SIZE * getVisibleRows()) - 2;
+        graphics.fill(areaLeft, areaTop, areaRight, areaBottom, gridInactiveBackground);
+        final int textHeight = lines.size() * font.lineHeight;
+        int y = areaTop + ((areaBottom - areaTop - textHeight) / 2);
+        for (final FormattedCharSequence line : lines) {
+            final int x = areaLeft + ((areaRight - areaLeft) - font.width(line)) / 2;
+            graphics.drawString(font, line, x, y, textError, true);
+            y += font.lineHeight;
+        }
+    }
+
+    @Override
     protected void renderRows(final GuiGraphics graphics,
                               final int x,
                               final int y,
@@ -257,6 +287,10 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                               final int mouseY,
                               final float partialTicks) {
         currentGridSlotIndex = -1;
+        if (!getMenu().isActive()) {
+            scrollingCraftText.resetState();
+            return;
+        }
         for (int row = 0; row < Math.max(totalRows, rows); ++row) {
             final int rowX = x + 7;
             final int rowY = y + topHeight + (row * ROW_SIZE) - getScrollbarOffset();
@@ -296,11 +330,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         final ResourceRepository<GridResource> repository = getMenu().getRepository();
         final int slotX = rowX + 1 + (column * ROW_SIZE);
         final int slotY = rowY + 1;
-        if (!getMenu().isActive()) {
-            renderDisabledSlot(graphics, slotX, slotY);
-        } else {
-            renderSlot(graphics, mouseX, mouseY, idx, repository, slotX, slotY, partialTicks);
-        }
+        renderSlot(graphics, mouseX, mouseY, idx, repository, slotX, slotY, partialTicks);
     }
 
     @Override
@@ -482,10 +512,6 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             return I18n.get(createTranslationKey("gui", "grid.craft"));
         }
         return resource.getDisplayedAmount(getMenu().getRepository());
-    }
-
-    private void renderDisabledSlot(final GuiGraphics graphics, final int slotX, final int slotY) {
-        graphics.fill(RenderType.guiOverlay(), slotX, slotY, slotX + 16, slotY + 16, gridSlotDisabled);
     }
 
     @Override

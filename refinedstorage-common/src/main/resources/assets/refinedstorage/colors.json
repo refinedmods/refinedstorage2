@@ -11,7 +11,7 @@
   "search_syntax_operator": "#FF55FFFF",
   "search_syntax_parenthesis": "#FFFFFF55",
   "search_syntax_number": "#FF55FF55",
-  "grid_slot_disabled": "#FF5B5B5B",
+  "grid_inactive_background": "#FF5B5B5B",
   "grid_slot_unavailable": "#66FF0000",
   "grid_slot_autocraftable": "#80FFA500",
   "grid_slot_pattern_in_inventory": "#3FFFA500",
