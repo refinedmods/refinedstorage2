@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.util;
 
+import com.refinedmods.refinedstorage.common.support.network.NetworkRescans;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.concurrent.ExecutorService;
@@ -36,6 +38,7 @@ public final class ServerListener {
                 action.accept(server);
             }
         }
+        NetworkRescans.tick(server);
     }
 
     public static void queue(final Consumer<MinecraftServer> runnable) {
@@ -71,6 +74,7 @@ public final class ServerListener {
     }
 
     public static void stopped() {
+        NetworkRescans.clear();
         if (autocraftingPool != null) {
             LOGGER.debug("Stopping autocrafting pool");
             stopPool(autocraftingPool);
