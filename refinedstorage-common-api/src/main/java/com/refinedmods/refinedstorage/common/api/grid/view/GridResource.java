@@ -36,6 +36,11 @@ public interface GridResource {
 
     long getAmount(ResourceRepository<GridResource> repository);
 
+    @API(status = API.Status.STABLE, since = "3.6.0")
+    default double getSortAmount(final ResourceRepository<GridResource> repository) {
+        return getAmount(repository);
+    }
+
     String getSortName();
 
     Set<String> getSearchableNames();

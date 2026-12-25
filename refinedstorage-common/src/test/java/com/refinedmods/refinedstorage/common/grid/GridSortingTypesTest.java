@@ -7,7 +7,7 @@ import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryMapper;
 import com.refinedmods.refinedstorage.api.resource.repository.SortingDirection;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
-import com.refinedmods.refinedstorage.common.MinecraftRegistriesTest;
+import com.refinedmods.refinedstorage.common.RefinedStorageApiTest;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.view.AbstractItemGridResourceType;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
@@ -21,15 +21,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.fail;
 
-@MinecraftRegistriesTest
+@RefinedStorageApiTest
 class GridSortingTypesTest {
-    private static final ResourceRepositoryMapper<GridResource> MAPPER =
+    private static final ResourceRepositoryMapper<GridResource> ITEM_MAPPER =
         new AbstractItemGridResourceType() {
             @Override
             public String getModId(final ItemStack itemStack) {
@@ -41,6 +42,8 @@ class GridSortingTypesTest {
                 return Optional.empty();
             }
         };
+    private static final ResourceRepositoryMapper<GridResource> MAPPER = resource ->
+        resource instanceof TestFluidResource fluid ? new TestFluidGridResource(fluid) : ITEM_MAPPER.apply(resource);
 
     private ResourceRepositoryBuilder<GridResource> builder;
     private ItemResource dirt;
@@ -171,5 +174,29 @@ class GridSortingTypesTest {
                 );
             default -> fail();
         }
+    }
+
+    @Test
+    void shouldSortFluidsByQuantityInBuckets() {
+        // Arrange
+        final ResourceRepository<GridResource> repository = builder
+            .addResource(dirt, 10)
+            .addResource(new TestFluidResource("Water"), TestFluidResource.BUCKET_AMOUNT * 2)
+            .addResource(stone, 1)
+            .build();
+
+        repository.setSort(GridSortingTypes.QUANTITY.apply(_ -> null).apply(repository), SortingDirection.DESCENDING);
+
+        // Act
+        repository.sort();
+
+        // Assert
+        assertThat(repository.getViewList())
+            .extracting(GridResource::getSortName)
+            .containsExactly(
+                "Dirt",
+                "Water",
+                "Stone"
+            );
     }
 }

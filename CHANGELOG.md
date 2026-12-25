@@ -21,6 +21,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The `grid_slot_disabled` color for resource packs is renamed to `grid_inactive_background`, as an inactive Grid now
   has a gray background instead of gray slots.
+- Sorting by quantity in the Grid now counts fluids in buckets, the same unit the Grid shows, so fluids are no longer
+  ranked above items with a higher displayed amount.
 
 ## [3.5.0] - 2026-12-25
 
