@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.12] - 2026-12-25
+
 ### Added
 
 -   Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks. See the "Changing colors with a resource pack" guide.
