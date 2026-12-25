@@ -1,11 +1,8 @@
 package com.refinedmods.refinedstorage.common.api.grid;
 
-import org.apiguardian.api.API;
-
 /**
  * Whether a {@link Grid} can be used, and if not, why.
  */
-@API(status = API.Status.STABLE, since = "3.6.0")
 public enum GridStatus {
     /**
      * The grid can be used.

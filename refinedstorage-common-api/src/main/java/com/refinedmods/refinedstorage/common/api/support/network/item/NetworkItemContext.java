@@ -19,7 +19,6 @@ public interface NetworkItemContext {
      *
      * @return true if the item is bound to a network, true by default
      */
-    @API(status = API.Status.STABLE, since = "3.6.0")
     default boolean isBound() {
         return true;
     }
@@ -30,7 +29,6 @@ public interface NetworkItemContext {
      *
      * @return true if the player is out of range of a loaded network, false by default
      */
-    @API(status = API.Status.STABLE, since = "3.6.0")
     default boolean isOutOfRange() {
         return false;
     }

@@ -33,7 +33,6 @@ public interface Grid extends PreviewProvider {
      *
      * @return the status, {@link GridStatus#ACTIVE} or {@link GridStatus#INACTIVE} by default
      */
-    @API(status = API.Status.STABLE, since = "3.6.0")
     default GridStatus getStatus() {
         return isGridActive() ? GridStatus.ACTIVE : GridStatus.INACTIVE;
     }
