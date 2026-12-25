@@ -7,6 +7,7 @@ missing again. Match on the commit hash.
 
 | Commit | Message | Issue | Milestone | Reason |
 |---|---|---|---|---|
+| `b298b37fb` | fix: reject non-positive amounts when creating item stacks | – | – | Not needed on v2: it makes an invariant stricter, which could break things on a stable branch for no real gain. |
 | `8b463c03d` | fix: crash when opening the pattern grid alternatives screen | – | – | Not needed on v2. |
 | `36d849a37` | fix: autocrafting preview error messages not being shown | – | – | Bug specific to 26.1.2. |
 | `096861eb6` | fix: detector and wireless transmitter torches not matching the redstone torch | GH-1287 | v3.0.x | Only needed on newer Minecraft versions. |
