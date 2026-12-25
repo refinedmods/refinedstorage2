@@ -284,7 +284,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
 
     private static ResourceRepositoryFilter<GridResource> createViewTypeFilter() {
         return (v, resource) -> Platform.INSTANCE.getConfig().getGrid().getViewType()
-            .accepts(resource.isAutocraftable(v));
+            .accepts(resource.isAutocraftable(v), resource.getAmount(v));
     }
 
     private static ResourceRepositoryFilter<GridResource> andFilter(final ResourceRepositoryFilter<GridResource> a,

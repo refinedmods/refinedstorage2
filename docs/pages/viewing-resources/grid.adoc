@@ -111,6 +111,8 @@ Even if the corresponding xref:../autocrafting/pattern.adoc[] is only in your in
 
 The {doctitle} can be configured to only show autocraftable resources or only show non-autocraftable resources.
 
+It can also be configured to only show stored resources. This hides autocraftable resources that you have none of.
+
 > The view type applies to all {doctitle}s and is stored on the client for each player.
 
 === Resource type

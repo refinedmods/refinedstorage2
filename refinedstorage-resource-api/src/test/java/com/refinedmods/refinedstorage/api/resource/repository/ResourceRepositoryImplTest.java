@@ -681,6 +681,64 @@ class ResourceRepositoryImplTest {
         );
     }
 
+    @Test
+    void shouldRemoveStickyResourceWhenFilteringNoLongerAllowsIt() {
+        // Arrange
+        final ResourceRepository<ResourceKey> sut = builder
+            .addResource(A, 15)
+            .addResource(B, 10)
+            .addStickyResource(A)
+            .build();
+
+        sut.setFilterAndSort((repository, resource) -> repository.getAmount(resource) > 0);
+
+        // Act
+        sut.update(A, -15);
+
+        // Assert
+        assertThat(sut.getViewList()).usingRecursiveFieldByFieldElementComparator().containsExactly(B);
+        assertThat(sut.isSticky(A)).isTrue();
+        assertThat(sut.getAmount(A)).isZero();
+    }
+
+    @Test
+    void shouldRemoveExistingResourceOnPartialRemovalWhenFilteringNoLongerAllowsIt() {
+        // Arrange
+        final ResourceRepository<ResourceKey> sut = builder
+            .addResource(A, 15)
+            .addResource(B, 10)
+            .build();
+
+        sut.setFilterAndSort((repository, resource) -> repository.getAmount(resource) > 5);
+
+        // Act
+        sut.update(A, -12);
+
+        // Assert
+        assertThat(sut.getViewList()).usingRecursiveFieldByFieldElementComparator().containsExactly(B);
+        assertThat(sut.getAmount(A)).isEqualTo(3);
+    }
+
+    @Test
+    void shouldNotRemoveStickyResourceWhenFilteringNoLongerAllowsItAndPreventingSorting() {
+        // Arrange
+        final ResourceRepository<ResourceKey> sut = builder
+            .addResource(A, 15)
+            .addResource(B, 10)
+            .addStickyResource(A)
+            .build();
+
+        sut.setFilterAndSort((repository, resource) -> repository.getAmount(resource) > 0);
+        sut.setPreventSorting(true);
+
+        // Act
+        sut.update(A, -15);
+
+        // Assert
+        assertThat(sut.getViewList()).usingRecursiveFieldByFieldElementComparator().containsExactly(B, A);
+        assertThat(sut.getAmount(A)).isZero();
+    }
+
     // Ensure that we do not get in trouble when adding 2 resources with the same name, but a different identity.
     // This test avoids the bug where the view insertion fails, because the resource is already "contained"
     // in the view, but actually isn't because it has a different identity.

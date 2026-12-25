@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
+  have none of.
+
 ### Fixed
 
 - The server freezing or lagging when a network spans chunks that are still loading.

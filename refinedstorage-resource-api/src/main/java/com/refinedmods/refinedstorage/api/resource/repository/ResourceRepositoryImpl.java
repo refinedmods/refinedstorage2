@@ -124,7 +124,8 @@ public class ResourceRepositoryImpl<T> implements ResourceRepository<T> {
         final boolean canBeSorted = !preventSorting;
         if (canBeSorted) {
             LOGGER.debug("Actually updating {} resource in the view list", resource);
-            if (removedFromBackingList && !stickyResources.contains(resource)) {
+            final boolean noLongerAvailable = removedFromBackingList && !stickyResources.contains(resource);
+            if (noLongerAvailable || !filter.test(this, mapped)) {
                 viewList.remove(resource, mapped);
                 notifyListener();
             } else {
