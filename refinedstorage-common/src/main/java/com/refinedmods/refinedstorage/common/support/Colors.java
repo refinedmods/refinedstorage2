@@ -35,6 +35,8 @@ public final class Colors {
     public static int autocraftingMonitorScheduledHover;
     public static int autocraftingMonitorCrafting;
     public static int autocraftingMonitorCraftingHover;
+    public static int autocraftingMonitorProgress;
+    public static int autocraftingMonitorProgressBackground;
 
     public static int autocraftingPreviewItem;
     public static int autocraftingPreviewItemHover;
@@ -85,6 +87,9 @@ public final class Colors {
         Map.entry("autocrafting_monitor_scheduled_hover", color -> autocraftingMonitorScheduledHover = color),
         Map.entry("autocrafting_monitor_crafting", color -> autocraftingMonitorCrafting = color),
         Map.entry("autocrafting_monitor_crafting_hover", color -> autocraftingMonitorCraftingHover = color),
+        Map.entry("autocrafting_monitor_progress", color -> autocraftingMonitorProgress = color),
+        Map.entry("autocrafting_monitor_progress_background",
+            color -> autocraftingMonitorProgressBackground = color),
         Map.entry("autocrafting_preview_item", color -> autocraftingPreviewItem = color),
         Map.entry("autocrafting_preview_item_hover", color -> autocraftingPreviewItemHover = color),
         Map.entry("autocrafting_preview_to_craft", color -> autocraftingPreviewToCraft = color),
