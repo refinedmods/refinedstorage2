@@ -38,6 +38,9 @@ abstract class AbstractResourceContainerContainerAdapter implements Container {
 
     @Override
     public ItemStack removeItem(final int slotIndex, final int amount) {
+        if (amount <= 0) {
+            return ItemStack.EMPTY;
+        }
         final ResourceKey resource = container.getResource(slotIndex);
         if (resource instanceof ItemResource itemResource) {
             final long maxRemove = Math.min(amount, container.getAmount(slotIndex));

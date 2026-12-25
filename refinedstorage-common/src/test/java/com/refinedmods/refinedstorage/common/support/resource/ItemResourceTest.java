@@ -92,6 +92,22 @@ class ItemResourceTest {
         assertThat(stack.getCount()).isEqualTo(Integer.MAX_VALUE);
     }
 
+    @ParameterizedTest
+    @ValueSource(longs = {0, -1, Integer.MIN_VALUE, Long.MIN_VALUE})
+    void shouldNotCreateItemStackWithoutPositiveAmount(final long amount) {
+        // Arrange
+        final ItemResource sut = new ItemResource(Items.DIRT);
+
+        // Act
+        final IllegalArgumentException e = assertThrows(
+            IllegalArgumentException.class,
+            () -> sut.toItemStack(amount)
+        );
+
+        // Assert
+        assertThat(e).hasMessage("Amount must be larger than 0");
+    }
+
     @Test
     void shouldCreateFromItemStack() {
         // Arrange

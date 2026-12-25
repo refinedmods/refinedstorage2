@@ -41,6 +41,7 @@ public final class ItemResource
     }
 
     public ItemStack toItemStack(final long amount) {
+        CoreValidations.validateLargerThanZero(amount, "Amount must be larger than 0");
         if (amount > Integer.MAX_VALUE) {
             LOGGER.warn("Truncating too large amount for {} to fit into ItemStack {}", this, amount);
         }
