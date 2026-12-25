@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.common.storage.portablegrid;
 
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.storage.StateTrackedStorage;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.storage.DiskInventory;
 
 import net.minecraft.core.BlockPos;
@@ -26,11 +27,15 @@ class InWorldPortableGrid extends PortableGrid {
     }
 
     @Override
-    public boolean isGridActive() {
+    public GridStatus getStatus() {
+        final GridStatus status = super.getStatus();
+        if (status != GridStatus.ACTIVE) {
+            return status;
+        }
         final Level level = blockEntity.getLevel();
         final BlockPos worldPosition = blockEntity.getBlockPos();
-        return super.isGridActive()
-            && level != null
+        final boolean redstoneModeActive = level != null
             && blockEntity.getRedstoneMode().isActive(level.hasNeighborSignal(worldPosition));
+        return redstoneModeActive ? GridStatus.ACTIVE : GridStatus.INACTIVE;
     }
 }

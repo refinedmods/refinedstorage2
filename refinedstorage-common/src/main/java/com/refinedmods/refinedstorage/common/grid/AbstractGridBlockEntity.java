@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatus;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.container.NetworkNodeContainerPriorities;
 import com.refinedmods.refinedstorage.api.network.impl.node.grid.GridNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
@@ -20,6 +21,7 @@ import com.refinedmods.refinedstorage.api.storage.TrackedResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.security.PlatformSecurityNetworkComponent;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.storage.root.FuzzyRootStorage;
@@ -121,6 +123,23 @@ public abstract class AbstractGridBlockEntity extends AbstractBaseNetworkNodeCon
     @Override
     public boolean isGridActive() {
         return mainNetworkNode.isActive();
+    }
+
+    @Override
+    public GridStatus getStatus() {
+        if (mainNetworkNode.isActive()) {
+            return GridStatus.ACTIVE;
+        }
+        final Network network = mainNetworkNode.getNetwork();
+        if (network != null && isOutOfEnergy(network)) {
+            return GridStatus.NETWORK_OUT_OF_ENERGY;
+        }
+        return GridStatus.INACTIVE;
+    }
+
+    private boolean isOutOfEnergy(final Network network) {
+        return RefinedStorageApi.INSTANCE.isEnergyRequired()
+            && network.getComponent(EnergyNetworkComponent.class).getStored() < mainNetworkNode.getEnergyUsage();
     }
 
     @Override

@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.storage.StorageInfo;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
@@ -39,8 +40,8 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new WirelessTransmitterDataPacket(range, active));
     }
 
-    public static void sendGridActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new GridActivePacket(active));
+    public static void sendGridStatus(final ServerPlayer player, final GridStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new GridStatusPacket(status));
     }
 
     public static void sendAutocrafterManagerActive(final ServerPlayer player, final boolean active) {

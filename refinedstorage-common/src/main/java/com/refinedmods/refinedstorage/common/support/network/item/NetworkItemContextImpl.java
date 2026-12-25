@@ -50,30 +50,28 @@ class NetworkItemContextImpl implements NetworkItemContext {
 
     @Override
     public Optional<Network> resolveNetwork(final boolean force) {
+        return resolveNetworkIgnoringRange(force).filter(network -> force || isInRange(network));
+    }
+
+    @Override
+    public boolean isOutOfRange() {
+        return resolveNetworkIgnoringRange(false).map(network -> !isInRange(network)).orElse(false);
+    }
+
+    private Optional<Network> resolveNetworkIgnoringRange(final boolean force) {
         if (networkLocation == null) {
             return Optional.empty();
         }
         return Optional.ofNullable(player.level().getServer())
             .map(server -> server.getLevel(networkLocation.dimension()))
-            .filter(level -> {
-                if (force) {
-                    return true;
-                }
-                return level.isLoaded(networkLocation.pos());
-            })
+            .filter(level -> force || level.isLoaded(networkLocation.pos()))
             .map(level -> level.getBlockEntity(networkLocation.pos()))
             .filter(NetworkItemTargetBlockEntity.class::isInstance)
             .map(NetworkItemTargetBlockEntity.class::cast)
-            .map(NetworkItemTargetBlockEntity::getNetworkForItem)
-            .filter(network -> {
-                if (force) {
-                    return true;
-                }
-                return isValid(network);
-            });
+            .map(NetworkItemTargetBlockEntity::getNetworkForItem);
     }
 
-    private boolean isValid(final Network network) {
+    private boolean isInRange(final Network network) {
         return network.getComponent(GraphNetworkComponent.class)
             .getContainers(NetworkItemPlayerValidator.class)
             .stream()

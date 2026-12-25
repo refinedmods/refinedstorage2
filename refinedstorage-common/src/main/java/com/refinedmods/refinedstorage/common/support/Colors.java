@@ -20,7 +20,7 @@ public final class Colors {
     public static int searchSyntaxParenthesis;
     public static int searchSyntaxNumber;
 
-    public static int gridSlotDisabled;
+    public static int gridInactiveBackground;
     public static int gridSlotUnavailable;
     public static int gridSlotAutocraftable;
     public static int gridSlotPatternInInventory;
@@ -79,7 +79,7 @@ public final class Colors {
         Map.entry("search_syntax_operator", color -> searchSyntaxOperator = color),
         Map.entry("search_syntax_parenthesis", color -> searchSyntaxParenthesis = color),
         Map.entry("search_syntax_number", color -> searchSyntaxNumber = color),
-        Map.entry("grid_slot_disabled", color -> gridSlotDisabled = color),
+        Map.entry("grid_inactive_background", color -> gridInactiveBackground = color),
         Map.entry("grid_slot_unavailable", color -> gridSlotUnavailable = color),
         Map.entry("grid_slot_autocraftable", color -> gridSlotAutocraftable = color),
         Map.entry("grid_slot_pattern_in_inventory", color -> gridSlotPatternInInventory = color),
