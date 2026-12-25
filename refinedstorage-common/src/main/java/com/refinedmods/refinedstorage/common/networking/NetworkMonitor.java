@@ -7,7 +7,7 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 interface NetworkMonitor {
-    boolean isActive();
+    NetworkMonitorStatus getStatus();
 
     @Nullable
     Network getNetwork();

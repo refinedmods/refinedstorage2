@@ -10,11 +10,15 @@ import com.refinedmods.refinedstorage.api.network.node.NetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.storage.StorageInfo;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
+import com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager.AutocrafterManagerStatus;
+import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorStatus;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorDevice;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorNetworkStatistics;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorStatus;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
 
 import java.util.List;
@@ -39,12 +43,12 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new WirelessTransmitterDataPacket(range, active));
     }
 
-    public static void sendGridActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new GridActivePacket(active));
+    public static void sendGridStatus(final ServerPlayer player, final GridStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new GridStatusPacket(status));
     }
 
-    public static void sendAutocrafterManagerActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new AutocrafterManagerActivePacket(active));
+    public static void sendAutocrafterManagerStatus(final ServerPlayer player, final AutocrafterManagerStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new AutocrafterManagerStatusPacket(status));
     }
 
     public static void sendGridUpdate(final ServerPlayer player,
@@ -144,8 +148,9 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorTaskStatusChangedPacket(taskStatus));
     }
 
-    public static void sendAutocraftingMonitorActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorActivePacket(active));
+    public static void sendAutocraftingMonitorStatus(final ServerPlayer player,
+                                                     final AutocraftingMonitorStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorStatusPacket(status));
     }
 
     public static void sendGridAutocraftingTaskAdded(final ServerPlayer player,
@@ -189,8 +194,8 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDeviceRemovedPacket(nodeId.id()));
     }
 
-    public static void sendNetworkMonitorActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorActivePacket(active));
+    public static void sendNetworkMonitorStatus(final ServerPlayer player, final NetworkMonitorStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorStatusPacket(status));
     }
 
     public static void sendNetworkMonitorDetailsUpdate(final ServerPlayer player,

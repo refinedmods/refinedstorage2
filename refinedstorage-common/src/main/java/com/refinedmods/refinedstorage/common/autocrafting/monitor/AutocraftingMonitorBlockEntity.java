@@ -5,8 +5,10 @@ import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusListener
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
@@ -60,7 +62,7 @@ public class AutocraftingMonitorBlockEntity
 
     @Override
     public AutocraftingMonitorData getMenuData() {
-        return new AutocraftingMonitorData(getStatuses(), isAutocraftingMonitorActive());
+        return new AutocraftingMonitorData(getStatuses(), getStatus());
     }
 
     @Override
@@ -117,7 +119,19 @@ public class AutocraftingMonitorBlockEntity
     }
 
     @Override
-    public boolean isAutocraftingMonitorActive() {
-        return mainNetworkNode.isActive();
+    public AutocraftingMonitorStatus getStatus() {
+        if (mainNetworkNode.isActive()) {
+            return AutocraftingMonitorStatus.ACTIVE;
+        }
+        final Network network = mainNetworkNode.getNetwork();
+        if (network != null && isOutOfEnergy(network)) {
+            return AutocraftingMonitorStatus.NETWORK_OUT_OF_ENERGY;
+        }
+        return AutocraftingMonitorStatus.INACTIVE;
+    }
+
+    private boolean isOutOfEnergy(final Network network) {
+        return RefinedStorageApi.INSTANCE.isEnergyRequired()
+            && network.getComponent(EnergyNetworkComponent.class).getStored() < mainNetworkNode.getEnergyUsage();
     }
 }

@@ -65,9 +65,9 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.SingleAmountChan
 import com.refinedmods.refinedstorage.common.support.packet.c2s.StorageInfoRequestPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReferencedItemPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -79,14 +79,13 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTasksUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
@@ -94,6 +93,7 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDe
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -551,10 +551,10 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             WirelessTransmitterDataPacket.PACKET_TYPE,
             WirelessTransmitterDataPacket.STREAM_CODEC
         );
-        PayloadTypeRegistry.clientboundPlay().register(GridActivePacket.PACKET_TYPE, GridActivePacket.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(GridStatusPacket.PACKET_TYPE, GridStatusPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            AutocrafterManagerActivePacket.STREAM_CODEC
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            AutocrafterManagerStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.clientboundPlay().register(GridClearPacket.PACKET_TYPE, GridClearPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(GridUpdatePacket.PACKET_TYPE, GridUpdatePacket.STREAM_CODEC);
@@ -619,8 +619,8 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             AutocraftingMonitorTaskStatusChangedPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.clientboundPlay().register(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            AutocraftingMonitorActivePacket.STREAM_CODEC
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            AutocraftingMonitorStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.clientboundPlay().register(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
@@ -655,8 +655,8 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             NetworkMonitorDeviceUpdatedPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.clientboundPlay().register(
-            NetworkMonitorActivePacket.PACKET_TYPE,
-            NetworkMonitorActivePacket.STREAM_CODEC
+            NetworkMonitorStatusPacket.PACKET_TYPE,
+            NetworkMonitorStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.clientboundPlay().register(
             NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,

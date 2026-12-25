@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.autocrafting.monitor;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatus;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusListener;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
+import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.common.Platform;
@@ -39,12 +40,26 @@ class WirelessAutocraftingMonitor implements AutocraftingMonitor {
     }
 
     @Override
-    public boolean isAutocraftingMonitorActive() {
-        final boolean networkActive = context.resolveNetwork()
-            .map(network -> !RefinedStorageApi.INSTANCE.isEnergyRequired()
-                || network.getComponent(EnergyNetworkComponent.class).getStored() > 0)
-            .orElse(false);
-        return networkActive && context.isActive();
+    public AutocraftingMonitorStatus getStatus() {
+        if (!context.isBound()) {
+            return AutocraftingMonitorStatus.UNBOUND;
+        }
+        if (!context.isActive()) {
+            return AutocraftingMonitorStatus.OUT_OF_ENERGY;
+        }
+        return context.resolveNetwork()
+            .map(WirelessAutocraftingMonitor::getNetworkStatus)
+            .orElseGet(() -> context.isOutOfRange()
+                ? AutocraftingMonitorStatus.NETWORK_OUT_OF_RANGE
+                : AutocraftingMonitorStatus.NETWORK_UNREACHABLE);
+    }
+
+    private static AutocraftingMonitorStatus getNetworkStatus(final Network network) {
+        if (!RefinedStorageApi.INSTANCE.isEnergyRequired()) {
+            return AutocraftingMonitorStatus.ACTIVE;
+        }
+        final long stored = network.getComponent(EnergyNetworkComponent.class).getStored();
+        return stored > 0 ? AutocraftingMonitorStatus.ACTIVE : AutocraftingMonitorStatus.NETWORK_OUT_OF_ENERGY;
     }
 
     @Override

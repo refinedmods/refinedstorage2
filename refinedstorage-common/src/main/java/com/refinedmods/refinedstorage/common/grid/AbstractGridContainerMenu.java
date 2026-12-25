@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.CancelablePreviewProvider;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
 import com.refinedmods.refinedstorage.common.api.grid.GridScrollMode;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.grid.GridSynchronizer;
 import com.refinedmods.refinedstorage.common.api.grid.strategy.GridExtractionStrategy;
 import com.refinedmods.refinedstorage.common.api.grid.strategy.GridInsertionStrategy;
@@ -106,7 +107,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     private GridSynchronizer synchronizer;
     @Nullable
     private GridResourceType resourceTypeFilter;
-    private boolean active;
+    private GridStatus gridStatus;
     private final PendingAutocraftingRequests pendingAutocraftingRequests = new PendingAutocraftingRequests();
     private Set<TaskId> subscribedAutocraftingTaskIds = Set.of();
     private final AutocraftingTasks autocraftingTasks = new AutocraftingTasks();
@@ -124,7 +125,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
 
         this.playerInventory = playerInventory;
 
-        this.active = gridData.active();
+        this.gridStatus = gridData.status();
 
         final ResourceRepositoryBuilder<GridResource> repositoryBuilder = createRepositoryBuilder(this);
         gridData.resources().forEach(gridResource -> {
@@ -168,6 +169,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         this.playerInventory = playerInventory;
         this.grid = grid;
         this.grid.addWatcher(this, PlayerActor.class);
+        this.gridStatus = grid.getStatus();
         this.pendingUpdates = new PendingGridUpdates(serverPlayer);
 
         this.synchronizer = NoopGridSynchronizer.INSTANCE;
@@ -351,10 +353,22 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
 
     @Override
     public void onActiveChanged(final boolean newActive) {
-        this.active = newActive;
-        if (this.playerInventory.player instanceof ServerPlayer serverPlayerEntity) {
-            S2CPackets.sendGridActive(serverPlayerEntity, newActive);
+        updateStatus();
+    }
+
+    private void updateStatus() {
+        if (grid == null || !(playerInventory.player instanceof ServerPlayer serverPlayer)) {
+            return;
         }
+        final GridStatus newStatus = grid.getStatus();
+        if (newStatus != gridStatus) {
+            this.gridStatus = newStatus;
+            S2CPackets.sendGridStatus(serverPlayer, newStatus);
+        }
+    }
+
+    public void onStatusChanged(final GridStatus newStatus) {
+        this.gridStatus = newStatus;
     }
 
     @Override
@@ -371,6 +385,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
+        updateStatus();
         if (pendingUpdates != null) {
             pendingUpdates.tryFlush();
         }
@@ -403,7 +418,11 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     }
 
     public boolean isActive() {
-        return active;
+        return gridStatus == GridStatus.ACTIVE;
+    }
+
+    public GridStatus getStatus() {
+        return gridStatus;
     }
 
     private GridSynchronizer loadSynchronizer() {

@@ -12,9 +12,11 @@ import org.jspecify.annotations.Nullable;
 
 class ServerNetworkMonitorSessionListener implements NetworkMonitorSessionListener {
     private final ServerPlayer player;
+    private final Runnable activeChangedListener;
 
-    ServerNetworkMonitorSessionListener(final ServerPlayer player) {
+    ServerNetworkMonitorSessionListener(final ServerPlayer player, final Runnable activeChangedListener) {
         this.player = player;
+        this.activeChangedListener = activeChangedListener;
     }
 
     @Override
@@ -36,7 +38,7 @@ class ServerNetworkMonitorSessionListener implements NetworkMonitorSessionListen
 
     @Override
     public void onActiveChanged(final boolean active) {
-        S2CPackets.sendNetworkMonitorActive(player, active);
+        activeChangedListener.run();
     }
 
     @Override

@@ -75,9 +75,9 @@ When several resource packs change the same color, the pack highest in the list 
 |`#FF55FF55`
 |Numbers in the search box
 
-|`grid_slot_disabled`
+|`grid_inactive_background`
 |`#FF5B5B5B`
-|Grid slots while the Grid is inactive
+|The background of the Grid while it is inactive
 
 |`grid_slot_unavailable`
 |`#66FF0000`
@@ -105,7 +105,11 @@ When several resource packs change the same color, the pack highest in the list 
 
 |`autocrafter_manager_inactive_background`
 |`#FF5B5B5B`
-|The pattern slots of the Autocrafter Manager while it is inactive
+|The background of the Autocrafter Manager while it is inactive
+
+|`autocrafting_monitor_inactive_background`
+|`#FF5B5B5B`
+|The background of the Autocrafting Monitor while it is inactive
 
 |`autocrafting_monitor_item`
 |`#FFDBDBDB`
@@ -206,6 +210,10 @@ When several resource packs change the same color, the pack highest in the list 
 |`autocrafting_preview_tree_line_inactive`
 |`#80818181`
 |Lines outside the selected branch in the tree of the autocrafting preview
+
+|`network_monitor_inactive_background`
+|`#FF5B5B5B`
+|The background of the Network Monitor while it is inactive
 
 |`network_monitor_tree_line`
 |`#FF333333`
