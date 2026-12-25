@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.api.support.resource.ResourceType;
 import java.util.List;
 import java.util.Objects;
 
+import com.google.common.primitives.Ints;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -43,7 +44,7 @@ public final class ItemResource
         if (amount > Integer.MAX_VALUE) {
             LOGGER.warn("Truncating too large amount for {} to fit into ItemStack {}", this, amount);
         }
-        return new ItemStack(BuiltInRegistries.ITEM.wrapAsHolder(item), (int) amount, components);
+        return new ItemStack(BuiltInRegistries.ITEM.wrapAsHolder(item), Ints.saturatedCast(amount), components);
     }
 
     @Override

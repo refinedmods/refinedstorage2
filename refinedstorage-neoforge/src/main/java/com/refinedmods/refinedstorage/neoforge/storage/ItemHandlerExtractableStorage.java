@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.ExtractableStorage;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
+import com.google.common.primitives.Ints;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -47,7 +48,7 @@ public class ItemHandlerExtractableStorage implements ExtractableStorage {
                 continue;
             }
             final long toExtract = amount - extracted;
-            extracted += extractSlot(action, itemHandler, stackInSlot, slot, (int) toExtract);
+            extracted += extractSlot(action, itemHandler, stackInSlot, slot, Ints.saturatedCast(toExtract));
             if (extracted >= amount) {
                 break;
             }

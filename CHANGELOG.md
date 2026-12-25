@@ -19,6 +19,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     both the list and the tree view, matching how the Grid shows autocraftable resources.
 -   Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
     in a darker red.
+-   Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
+    of that fluid is stored.
+-   Other mods seeing a negative amount of stored energy in a Creative Controller on NeoForge.
 
 ## [2.0.11] - 2026-12-23
 
