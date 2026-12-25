@@ -54,6 +54,11 @@ class NetworkItemContextImpl implements NetworkItemContext {
     }
 
     @Override
+    public boolean isBound() {
+        return networkLocation != null;
+    }
+
+    @Override
     public boolean isOutOfRange() {
         return resolveNetworkIgnoringRange(false).map(network -> !isInRange(network)).orElse(false);
     }

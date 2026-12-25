@@ -99,6 +99,9 @@ class WirelessGrid implements Grid {
 
     @Override
     public GridStatus getStatus() {
+        if (!context.isBound()) {
+            return GridStatus.UNBOUND;
+        }
         if (!context.isActive()) {
             return GridStatus.OUT_OF_ENERGY;
         }

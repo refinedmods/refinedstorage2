@@ -28,6 +28,10 @@ public enum GridStatus {
      */
     NETWORK_OUT_OF_ENERGY,
     /**
+     * The grid isn't bound to a network, such as an unbound wireless grid.
+     */
+    UNBOUND,
+    /**
      * The network of the grid can't be reached because it isn't loaded, such as for a wireless grid.
      */
     NETWORK_UNREACHABLE,

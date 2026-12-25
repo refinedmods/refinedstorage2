@@ -41,6 +41,9 @@ class WirelessAutocraftingMonitor implements AutocraftingMonitor {
 
     @Override
     public AutocraftingMonitorStatus getStatus() {
+        if (!context.isBound()) {
+            return AutocraftingMonitorStatus.UNBOUND;
+        }
         if (!context.isActive()) {
             return AutocraftingMonitorStatus.OUT_OF_ENERGY;
         }
