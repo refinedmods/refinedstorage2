@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorPage;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElement;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsElementRenderer;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsViewport;
+import com.refinedmods.refinedstorage.common.support.StatusMessageRenderer;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.stretching.AbstractStretchingScreen;
 import com.refinedmods.refinedstorage.common.support.widget.AutoSelectedSideButtonWidget;
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Stream;
@@ -41,6 +43,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.networkMonitorInactiveBackground;
 import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
@@ -1007,6 +1010,10 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         final int baseY = y + topHeight;
         final int scrollY = baseY - getScrollbarOffset();
         final int xx = x + 7;
+        if (!menu.isActive()) {
+            renderStatusMessage(graphics, x, y, topHeight, rows);
+            return;
+        }
         final NetworkNodeDetailsViewport viewport = new NetworkNodeDetailsViewport(xx, DETAILS_WIDTH, baseY,
             rows * ROW_SIZE);
         this.detailsViewport = viewport;
@@ -1030,6 +1037,21 @@ public class NetworkMonitorScreen extends AbstractStretchingScreen<NetworkMonito
         for (final AbstractWidget detailsWidget : detailsWidgets) {
             detailsWidget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
+    }
+
+    private void renderStatusMessage(final GuiGraphicsExtractor graphics, final int x, final int y,
+                                     final int topHeight, final int rows) {
+        final String status = menu.getStatus().name().toLowerCase(Locale.ROOT);
+        StatusMessageRenderer.render(
+            graphics,
+            font,
+            createTranslation("gui", "network_monitor.status." + status),
+            x + 7 + 1,
+            y + topHeight + 1,
+            x + 7 + DETAILS_WIDTH - 1,
+            y + topHeight + 1 + (ROW_SIZE * rows) - 2,
+            networkMonitorInactiveBackground
+        );
     }
 
     private void renderPage(final NetworkMonitorPage page, final GuiGraphicsExtractor graphics,

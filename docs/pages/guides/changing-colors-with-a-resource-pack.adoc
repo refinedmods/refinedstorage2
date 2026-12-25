@@ -211,6 +211,10 @@ When several resource packs change the same color, the pack highest in the list 
 |`#80818181`
 |Lines outside the selected branch in the tree of the autocrafting preview
 
+|`network_monitor_inactive_background`
+|`#FF5B5B5B`
+|The background of the Network Monitor while it is inactive
+
 |`network_monitor_tree_line`
 |`#FF333333`
 |Lines between groups and devices in the Network Monitor

@@ -24,10 +24,27 @@ class WirelessNetworkMonitor implements NetworkMonitor {
     }
 
     @Override
-    public boolean isActive() {
-        final boolean networkActive = network != null && (!RefinedStorageApi.INSTANCE.isEnergyRequired()
-            || network.getComponent(EnergyNetworkComponent.class).getStored() > 0);
-        return networkActive && context.isActive();
+    public NetworkMonitorStatus getStatus() {
+        if (!context.isBound()) {
+            return NetworkMonitorStatus.UNBOUND;
+        }
+        if (!context.isActive()) {
+            return NetworkMonitorStatus.OUT_OF_ENERGY;
+        }
+        if (network == null) {
+            return context.isOutOfRange()
+                ? NetworkMonitorStatus.NETWORK_OUT_OF_RANGE
+                : NetworkMonitorStatus.NETWORK_UNREACHABLE;
+        }
+        return getNetworkStatus(network);
+    }
+
+    private static NetworkMonitorStatus getNetworkStatus(final Network network) {
+        if (!RefinedStorageApi.INSTANCE.isEnergyRequired()) {
+            return NetworkMonitorStatus.ACTIVE;
+        }
+        final long stored = network.getComponent(EnergyNetworkComponent.class).getStored();
+        return stored > 0 ? NetworkMonitorStatus.ACTIVE : NetworkMonitorStatus.NETWORK_OUT_OF_ENERGY;
     }
 
     @Override

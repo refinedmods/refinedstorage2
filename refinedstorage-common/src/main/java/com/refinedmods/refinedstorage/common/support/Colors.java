@@ -59,6 +59,7 @@ public final class Colors {
     public static int autocraftingPreviewTreeLine;
     public static int autocraftingPreviewTreeLineInactive;
 
+    public static int networkMonitorInactiveBackground;
     public static int networkMonitorTreeLine;
 
     public static int diskLedInactive;
@@ -119,6 +120,7 @@ public final class Colors {
             color -> autocraftingPreviewTreeNodeInactiveOverlay = color),
         Map.entry("autocrafting_preview_tree_line", color -> autocraftingPreviewTreeLine = color),
         Map.entry("autocrafting_preview_tree_line_inactive", color -> autocraftingPreviewTreeLineInactive = color),
+        Map.entry("network_monitor_inactive_background", color -> networkMonitorInactiveBackground = color),
         Map.entry("network_monitor_tree_line", color -> networkMonitorTreeLine = color),
         Map.entry("disk_led_inactive", color -> diskLedInactive = color),
         Map.entry("disk_led_normal", color -> diskLedNormal = color),

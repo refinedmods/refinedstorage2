@@ -46,6 +46,7 @@
   "autocrafting_preview_tree_node_inactive_overlay": "#80000000",
   "autocrafting_preview_tree_line": "#FF818181",
   "autocrafting_preview_tree_line_inactive": "#80818181",
+  "network_monitor_inactive_background": "#FF5B5B5B",
   "network_monitor_tree_line": "#FF333333",
   "disk_led_inactive": "#FF323232",
   "disk_led_normal": "#FF00E9FF",

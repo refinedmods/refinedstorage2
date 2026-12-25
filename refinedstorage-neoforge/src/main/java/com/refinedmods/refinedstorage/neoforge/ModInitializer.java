@@ -87,7 +87,6 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
@@ -95,6 +94,7 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDe
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -938,9 +938,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(NetworkMonitorDeviceUpdatedPacket::handle)
         );
         registrar.playToClient(
-            NetworkMonitorActivePacket.PACKET_TYPE,
-            NetworkMonitorActivePacket.STREAM_CODEC,
-            wrapHandler(NetworkMonitorActivePacket::handle)
+            NetworkMonitorStatusPacket.PACKET_TYPE,
+            NetworkMonitorStatusPacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorStatusPacket::handle)
         );
         registrar.playToClient(
             NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,

@@ -17,6 +17,7 @@ import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResour
 import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorStatus;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorDevice;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorNetworkStatistics;
+import com.refinedmods.refinedstorage.common.networking.NetworkMonitorStatus;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
 
 import java.util.List;
@@ -192,8 +193,8 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorDeviceRemovedPacket(nodeId.id()));
     }
 
-    public static void sendNetworkMonitorActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorActivePacket(active));
+    public static void sendNetworkMonitorStatus(final ServerPlayer player, final NetworkMonitorStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new NetworkMonitorStatusPacket(status));
     }
 
     public static void sendNetworkMonitorDetailsUpdate(final ServerPlayer player,

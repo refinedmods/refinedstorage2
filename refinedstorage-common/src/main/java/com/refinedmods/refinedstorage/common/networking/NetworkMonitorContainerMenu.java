@@ -45,7 +45,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     @Nullable
     private Player player;
     private NetworkMonitorNetworkStatistics lastNetworkStatistics;
-    private boolean active;
+    private NetworkMonitorStatus monitorStatus;
     private NetworkMonitorGroupType groupType = Platform.INSTANCE.getConfig().getNetworkMonitor().getGroupType();
     @Nullable
     private NetworkMonitorDeviceCategory viewType = Platform.INSTANCE.getConfig().getNetworkMonitor().getViewType()
@@ -85,7 +85,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
         this.stillValid = _ -> true;
         this.devices = new NetworkMonitorDevices(data.deviceGroups());
         updateEmptyDeviceCategoryWarning();
-        this.active = data.active();
+        this.monitorStatus = data.status();
         this.lastNetworkStatistics = data.networkStatistics();
         this.deviceGroupSorter = createDeviceGroupSorter();
         this.deviceCategorySorter = createDeviceCategorySorter();
@@ -102,12 +102,15 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
         this.networkMonitor = networkMonitor;
         this.devices = new NetworkMonitorDevices(Collections.emptyList());
         this.player = player;
+        this.monitorStatus = networkMonitor.getStatus();
         this.lastNetworkStatistics = networkMonitor.getNetworkStatistics();
         this.deviceGroupSorter = createDeviceGroupSorter();
         this.deviceCategorySorter = createDeviceCategorySorter();
         this.deviceSorter = createDeviceSorter();
         if (player instanceof ServerPlayer serverPlayer) {
-            this.session = networkMonitor.open(new ServerNetworkMonitorSessionListener(serverPlayer));
+            this.session = networkMonitor.open(
+                new ServerNetworkMonitorSessionListener(serverPlayer, this::updateStatus)
+            );
         }
     }
 
@@ -128,6 +131,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
+        updateStatus();
         if (session != null) {
             session.tick();
         }
@@ -374,7 +378,11 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     }
 
     boolean isActive() {
-        return active;
+        return monitorStatus == NetworkMonitorStatus.ACTIVE;
+    }
+
+    NetworkMonitorStatus getStatus() {
+        return monitorStatus;
     }
 
     @Override
@@ -415,14 +423,25 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
         return selectionRemoved;
     }
 
-    public void updateActive(final boolean newActive) {
-        this.active = newActive;
-        if (!active) {
+    private void updateStatus() {
+        if (networkMonitor == null || !(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+        final NetworkMonitorStatus newStatus = networkMonitor.getStatus();
+        if (newStatus != monitorStatus) {
+            this.monitorStatus = newStatus;
+            S2CPackets.sendNetworkMonitorStatus(serverPlayer, newStatus);
+        }
+    }
+
+    public void onStatusChanged(final NetworkMonitorStatus newStatus) {
+        this.monitorStatus = newStatus;
+        if (!isActive()) {
             clientSelection.update(null, null, null);
         }
         notifySelectionChanged();
         if (listener != null) {
-            listener.onActiveChanged(newActive);
+            listener.onActiveChanged(isActive());
         }
     }
 

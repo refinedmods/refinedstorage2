@@ -1,8 +1,10 @@
 package com.refinedmods.refinedstorage.common.networking;
 
 import com.refinedmods.refinedstorage.api.network.Network;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorNetworkNode;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
@@ -45,7 +47,7 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
 
     @Override
     public NetworkMonitorData getMenuData() {
-        return new NetworkMonitorData(isActive(), getNetworkStatistics(), getDeviceGroups());
+        return new NetworkMonitorData(getStatus(), getNetworkStatistics(), getDeviceGroups());
     }
 
     @Override
@@ -59,8 +61,20 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     }
 
     @Override
-    public boolean isActive() {
-        return mainNetworkNode.isActive();
+    public NetworkMonitorStatus getStatus() {
+        if (mainNetworkNode.isActive()) {
+            return NetworkMonitorStatus.ACTIVE;
+        }
+        final Network network = mainNetworkNode.getNetwork();
+        if (network != null && isOutOfEnergy(network)) {
+            return NetworkMonitorStatus.NETWORK_OUT_OF_ENERGY;
+        }
+        return NetworkMonitorStatus.INACTIVE;
+    }
+
+    private boolean isOutOfEnergy(final Network network) {
+        return RefinedStorageApi.INSTANCE.isEnergyRequired()
+            && network.getComponent(EnergyNetworkComponent.class).getStored() < mainNetworkNode.getEnergyUsage();
     }
 
     @Override

@@ -21,7 +21,7 @@ class WirelessNetworkMonitorExtendedMenuProvider implements ExtendedMenuProvider
     @Override
     public NetworkMonitorData getMenuData() {
         return new NetworkMonitorData(
-            networkMonitor.isActive(),
+            networkMonitor.getStatus(),
             networkMonitor.getNetworkStatistics(),
             networkMonitor.getDeviceGroups()
         );
