@@ -22,6 +22,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
     of that fluid is stored.
 -   Other mods seeing a negative amount of stored energy in a Creative Controller on NeoForge.
+-   The completion percentage of an autocrafting task staying at 0% while waiting for a processing pattern to give
+    back its outputs.
 
 ## [2.0.11] - 2026-12-23
 
