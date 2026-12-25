@@ -7,13 +7,16 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The progress of a task in the Autocrafting Monitor being hard to see. Each task now has a progress bar.
+
 ## [3.5.0] - 2026-12-25
 
 ### Added
 
 - A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
   have none of.
-- A progress bar under each task in the Autocrafting Monitor.
 
 ### Fixed
 
