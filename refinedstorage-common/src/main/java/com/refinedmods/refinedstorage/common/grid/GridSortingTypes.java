@@ -9,7 +9,7 @@ import java.util.function.Function;
 import javax.annotation.Nullable;
 
 public enum GridSortingTypes {
-    QUANTITY(trp -> view -> Comparator.comparingLong(value -> value.getAmount(view))),
+    QUANTITY(trp -> view -> Comparator.comparingDouble(value -> value.getSortAmount(view))),
     NAME(trp -> view -> Comparator.comparing(GridResource::getSortName)),
     ID(trp -> view -> (a, b) -> {
         if (a instanceof GridResource aa && b instanceof GridResource bb) {

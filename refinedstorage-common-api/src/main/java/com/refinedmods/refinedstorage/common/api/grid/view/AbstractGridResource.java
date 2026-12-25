@@ -45,6 +45,11 @@ public abstract class AbstractGridResource<T extends PlatformResourceKey> implem
     }
 
     @Override
+    public double getSortAmount(final ResourceRepository<GridResource> repository) {
+        return resource.getResourceType().getDisplayAmount(getAmount(repository));
+    }
+
+    @Override
     public String getName() {
         return sortName;
     }
