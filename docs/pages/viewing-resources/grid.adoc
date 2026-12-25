@@ -12,6 +12,7 @@ You can insert and extract resources in the storage network within the {doctitle
 If the {doctitle} can't be used, it shows why, for example:
 
 - The network is out of energy. Provide more energy, or add more xref:../networking/controller.adoc[Controllers] to meet the energy demand.
+- The xref:../wireless-networking/wireless-grid.adoc[] isn't bound to a network yet.
 - The network can't be reached because its chunk isn't loaded (for the xref:../wireless-networking/wireless-grid.adoc[]).
 - You are out of range of a xref:../wireless-networking/wireless-transmitter.adoc[] (for the xref:../wireless-networking/wireless-grid.adoc[]).
 - The {doctitle} itself is out of energy (for the xref:../wireless-networking/wireless-grid.adoc[] and the xref:portable-grid.adoc[]).
