@@ -17,6 +17,7 @@
   "grid_slot_pattern_in_inventory": "#3FFFA500",
   "pattern_grid_alternative_row_background": "#FFC6C6C6",
   "autocrafter_manager_inactive_background": "#FF5B5B5B",
+  "autocrafting_monitor_inactive_background": "#FF5B5B5B",
   "autocrafting_monitor_item": "#FFDBDBDB",
   "autocrafting_monitor_item_hover": "#FFC5C5C5",
   "autocrafting_monitor_processing": "#FFD9EDF7",

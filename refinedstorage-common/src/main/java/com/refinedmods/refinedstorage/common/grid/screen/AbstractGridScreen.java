@@ -18,6 +18,7 @@ import com.refinedmods.refinedstorage.common.grid.AutocraftableResourceHint;
 import com.refinedmods.refinedstorage.common.grid.NoopGridSynchronizer;
 import com.refinedmods.refinedstorage.common.grid.view.ItemGridResource;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
+import com.refinedmods.refinedstorage.common.support.StatusMessageRenderer;
 import com.refinedmods.refinedstorage.common.support.containermenu.DisabledSlot;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.containermenu.ResourceSlot;
@@ -49,7 +50,6 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -88,7 +88,6 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         createTranslation("gui", "grid.tenth_anniversary_ribbon");
     private static final Component CLICK_TO_LEARN_MORE =
         createTranslation("gui", "grid.tenth_anniversary_ribbon.click_to_learn_more");
-    private static final int STATUS_MESSAGE_WIDTH = 150;
 
     protected final int bottomHeight;
 
@@ -262,19 +261,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             return;
         }
         final Component message = createTranslation("gui", "grid.status." + status.name().toLowerCase(Locale.ROOT));
-        final List<FormattedCharSequence> lines = font.split(message, STATUS_MESSAGE_WIDTH);
-        final int areaLeft = leftPos + 7 + 1;
-        final int areaRight = leftPos + 7 + (ROW_SIZE * COLUMNS) - 1;
-        final int areaTop = topPos + TOP_HEIGHT + 1;
-        final int areaBottom = topPos + TOP_HEIGHT + 1 + (ROW_SIZE * getVisibleRows()) - 2;
-        graphics.fill(areaLeft, areaTop, areaRight, areaBottom, gridInactiveBackground);
-        final int textHeight = lines.size() * font.lineHeight;
-        int y = areaTop + ((areaBottom - areaTop - textHeight) / 2);
-        for (final FormattedCharSequence line : lines) {
-            final int x = areaLeft + ((areaRight - areaLeft) - font.width(line)) / 2;
-            graphics.drawString(font, line, x, y, textError, true);
-            y += font.lineHeight;
-        }
+        StatusMessageRenderer.render(
+            graphics,
+            font,
+            message,
+            leftPos + 7 + 1,
+            topPos + TOP_HEIGHT + 1,
+            leftPos + 7 + (ROW_SIZE * COLUMNS) - 1,
+            topPos + TOP_HEIGHT + 1 + (ROW_SIZE * getVisibleRows()) - 2,
+            gridInactiveBackground
+        );
     }
 
     @Override
