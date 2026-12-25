@@ -26,10 +26,15 @@ import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorScreen.TASK_BUTTON_HEIGHT;
 import static com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorScreen.TASK_BUTTON_WIDTH;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorProgress;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorProgressBackground;
 import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 class AutocraftingTaskButton extends AbstractButton {
+    private static final int PROGRESS_BAR_HEIGHT = 2;
+    private static final int PROGRESS_BAR_PADDING = 2;
+
     private final TaskStatus.TaskInfo task;
     private final TextMarquee text;
     private final Consumer<TaskId> onPress;
@@ -69,19 +74,28 @@ class AutocraftingTaskButton extends AbstractButton {
         final int textY = getY() + yOffset;
         text.updateStateAndRender(graphics, textX, textY, Minecraft.getInstance().font, isHovered, partialTicks);
         final int ySpacing = SmallText.isSmall() ? 7 : 8;
-        final long percentageCompleted = Math.round(
-            stateProvider.getPercentageCompleted(task.id()) * 100
-        );
-        SmallText.render(graphics, Minecraft.getInstance().font, percentageCompleted + "%", textX, textY + ySpacing,
-            textLight, true, SmallText.DEFAULT_SCALE);
+        final double percentageCompleted = stateProvider.getPercentageCompleted(task.id());
+        SmallText.render(graphics, Minecraft.getInstance().font, Math.round(percentageCompleted * 100) + "%", textX,
+            textY + ySpacing, textLight, true, SmallText.DEFAULT_SCALE);
+        renderProgressBar(graphics, percentageCompleted);
         updateTooltip();
+    }
+
+    private void renderProgressBar(final GuiGraphicsExtractor graphics, final double percentageCompleted) {
+        final int barX = getX() + PROGRESS_BAR_PADDING;
+        final int barY = getY() + getHeight() - PROGRESS_BAR_PADDING - PROGRESS_BAR_HEIGHT;
+        final int barWidth = getWidth() - (PROGRESS_BAR_PADDING * 2);
+        final double clampedPercentage = Math.clamp(percentageCompleted, 0, 1);
+        final int filledWidth = (int) Math.round(barWidth * clampedPercentage);
+        graphics.fill(barX, barY, barX + barWidth, barY + PROGRESS_BAR_HEIGHT, autocraftingMonitorProgressBackground);
+        graphics.fill(barX, barY, barX + filledWidth, barY + PROGRESS_BAR_HEIGHT, autocraftingMonitorProgress);
     }
 
     private void renderResourceIcon(final GuiGraphicsExtractor graphics) {
         final ResourceKey resource = task.resource();
         final ResourceRendering rendering = RefinedStorageClientApi.INSTANCE.getResourceRendering(resource.getClass());
         final int resourceX = getX() + 3;
-        final int resourceY = getY() + 4;
+        final int resourceY = getY() + 2;
         rendering.render(resource, graphics, resourceX, resourceY);
         ResourceSlotRendering.renderAmount(graphics, resourceX, resourceY, task.amount(), rendering);
     }

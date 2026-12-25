@@ -139,6 +139,14 @@ When several resource packs change the same color, the pack highest in the list 
 |`#FF9BC5B2`
 |Resources being crafted in the Autocrafting Monitor, under the mouse
 
+|`autocrafting_monitor_progress`
+|`#FF3FBF3F`
+|Progress bar of a task in the Autocrafting Monitor
+
+|`autocrafting_monitor_progress_background`
+|`#80000000`
+|Background of the progress bar of a task in the Autocrafting Monitor
+
 |`autocrafting_preview_item`
 |`#FFDBDBDB`
 |Resources in the list of the autocrafting preview

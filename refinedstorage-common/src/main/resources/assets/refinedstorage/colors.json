@@ -28,6 +28,8 @@
   "autocrafting_monitor_scheduled_hover": "#FFD0CEB5",
   "autocrafting_monitor_crafting": "#FFADDBC6",
   "autocrafting_monitor_crafting_hover": "#FF9BC5B2",
+  "autocrafting_monitor_progress": "#FF3FBF3F",
+  "autocrafting_monitor_progress_background": "#80000000",
   "autocrafting_preview_item": "#FFDBDBDB",
   "autocrafting_preview_item_hover": "#FFC5C5C5",
   "autocrafting_preview_to_craft": "#80FFA500",

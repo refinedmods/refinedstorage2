@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
   have none of.
+- A progress bar under each task in the Autocrafting Monitor.
 
 ### Fixed
 
