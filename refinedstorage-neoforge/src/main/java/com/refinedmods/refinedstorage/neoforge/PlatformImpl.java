@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.google.common.primitives.Ints;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -169,7 +170,8 @@ public final class PlatformImpl extends AbstractPlatform {
             return Optional.empty();
         }
         try (Transaction tx = Transaction.openRoot()) {
-            final long inserted = storage.insert(toPlatform(fluidResource), (int) resourceAmount.amount(), tx);
+            final int amount = Ints.saturatedCast(resourceAmount.amount());
+            final long inserted = storage.insert(toPlatform(fluidResource), amount, tx);
             return Optional.of(new FluidOperationResult(
                 interceptingHandler.getStack(),
                 fluidResource,
@@ -192,7 +194,7 @@ public final class PlatformImpl extends AbstractPlatform {
             VanillaContainerWrapper.of(container);
         final net.neoforged.neoforge.transfer.item.ItemResource platformResource = toPlatform(itemResource);
         try (Transaction tx = Transaction.openRoot()) {
-            final long inserted = wrapper.insert(platformResource, (int) amount, tx);
+            final long inserted = wrapper.insert(platformResource, Ints.saturatedCast(amount), tx);
             if (inserted > 0 && action == Action.EXECUTE) {
                 tx.commit();
             }

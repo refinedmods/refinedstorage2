@@ -16,6 +16,7 @@ import com.refinedmods.refinedstorage.common.controller.ControllerEnergyLevelIte
 import com.refinedmods.refinedstorage.common.networking.ActiveNetworkCardItemModelProperty;
 import com.refinedmods.refinedstorage.common.security.ActiveSecurityCardItemModelProperty;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntityRenderer;
+import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkBoundItemModelProperty;
 import com.refinedmods.refinedstorage.common.support.packet.PacketHandler;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
@@ -81,6 +82,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateMo
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -92,6 +94,7 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import org.lwjgl.glfw.GLFW;
@@ -122,6 +125,14 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
         registerNetworkMonitorPages();
         registerNetworkNodeDetailsElementRenderers();
         registerItemProperties();
+        registerColors();
+    }
+
+    private void registerColors() {
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
+            ColorsReloadListener.ID,
+            new ColorsReloadListener()
+        );
     }
 
     private void registerPacketHandlers() {

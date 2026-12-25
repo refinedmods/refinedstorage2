@@ -13,6 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_HEIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_WIDTH;
@@ -124,7 +125,7 @@ public class MouseClientTooltipComponent implements ClientTooltipComponent {
         graphics.blitSprite(GUI_TEXTURED, type.texture, x + type.leftPad, y, type.width, type.height);
         iconRenderer.render(graphics, x + 9 + PADDING, y);
         if (amount != null) {
-            graphics.text(font, amount, x + 9 + PADDING + 16 - font.width(amount), y + 9, 0xFFFFFFFF, true);
+            graphics.text(font, amount, x + 9 + PADDING + 16 - font.width(amount), y + 9, textLight, true);
         }
     }
 

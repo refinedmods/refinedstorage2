@@ -59,6 +59,9 @@
       },
       {
         "ref": "guides/autocrafting-with-filled-buckets.adoc"
+      },
+      {
+        "ref": "guides/changing-colors-with-a-resource-pack.adoc"
       }
     ]
   },

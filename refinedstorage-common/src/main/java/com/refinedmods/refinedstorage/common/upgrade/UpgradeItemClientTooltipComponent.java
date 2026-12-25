@@ -1,6 +1,5 @@
 package com.refinedmods.refinedstorage.common.upgrade;
 
-
 import com.refinedmods.refinedstorage.common.api.upgrade.UpgradeMapping;
 
 import net.minecraft.client.gui.Font;
@@ -8,6 +7,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 
 public class UpgradeItemClientTooltipComponent implements ClientTooltipComponent {
     private final ItemStack displayItemStack;
@@ -42,7 +43,7 @@ public class UpgradeItemClientTooltipComponent implements ClientTooltipComponent
             displayName,
             x + 16 + 4,
             y + 4,
-            0xFFFFFFFF
+            textLight
         );
     }
 }

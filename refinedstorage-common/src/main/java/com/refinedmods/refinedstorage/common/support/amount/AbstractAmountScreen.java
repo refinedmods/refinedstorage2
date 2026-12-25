@@ -22,6 +22,9 @@ import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
+import static com.refinedmods.refinedstorage.common.support.Colors.textError;
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N extends Number>
@@ -128,7 +131,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             Component.empty()
         );
         amountField.setBordered(false);
-        amountField.setTextColor(0xFFFFFFFF);
+        amountField.setTextColor(textLight);
         if (originalValue != null) {
             amountField.setValue(originalValue);
             onAmountFieldChanged();
@@ -165,7 +168,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         } else {
             tryConfirm();
         }
-        amountField.setTextColor(valid ? 0xFFFFFFFF : 0xFFFF5555);
+        amountField.setTextColor(valid ? textLight : textError);
     }
 
     private void addIncrementButtons() {
@@ -243,7 +246,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
 
     @Override
     protected void extractLabels(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
-        graphics.text(font, title, titleLabelX, titleLabelY, -12566464, false);
+        graphics.text(font, title, titleLabelX, titleLabelY, textDark, false);
     }
 
     @Override

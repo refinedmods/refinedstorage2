@@ -2,17 +2,21 @@
 
 ## Talk to a human first
 
-This project does not accept pull requests at this time, except from its collaborators.
+This project does not accept pull requests, except from its collaborators.
 
 Too many pull requests are generated with an LLM and opened without much thought, which puts the whole burden of review
 on the maintainers. Such a pull request adds little: the maintainers can use an LLM too. When they make the change
 themselves, they follow the reasoning behind it as it happens, which is much easier than reviewing the result
 afterwards.
 
+If you can't bring more to a change than typing in a prompt and opening the pull request, it's better left to the
+maintainers.
+
 This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
 spent on the mod than on reviewing generated changes that nobody has carefully thought through.
 
-If you want to contribute, talk to the maintainers first, in `#refinedstorage-dev` on
+If you have experience with software engineering and can explain every part of your change and why it's built that
+way, you are welcome to talk to the maintainers about the change you want to make, in `#refinedstorage-dev` on
 [Discord](https://discordapp.com/invite/VYzsydb). They decide whether the change is wanted, and may upstream your
 commits themselves.
 

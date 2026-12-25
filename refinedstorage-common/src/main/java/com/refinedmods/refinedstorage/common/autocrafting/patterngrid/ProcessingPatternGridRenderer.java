@@ -2,7 +2,6 @@ package com.refinedmods.refinedstorage.common.autocrafting.patterngrid;
 
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
-import com.refinedmods.refinedstorage.common.grid.AutocraftableResourceHint;
 import com.refinedmods.refinedstorage.common.grid.screen.AbstractGridScreen;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
 import com.refinedmods.refinedstorage.common.support.containermenu.ResourceSlot;
@@ -22,6 +21,8 @@ import org.jspecify.annotations.Nullable;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_HEIGHT;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_PADDING;
 import static com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridScreen.INSET_WIDTH;
+import static com.refinedmods.refinedstorage.common.support.Colors.gridSlotAutocraftable;
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -266,7 +267,7 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
                 resourceSlot.x,
                 resourceSlot.y,
                 false,
-                AutocraftableResourceHint.AUTOCRAFTABLE.getColor()
+                gridSlotAutocraftable
             );
         }
         final boolean hovering = mouseX >= resourceSlot.x + leftPos
@@ -303,8 +304,8 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
                               final int mouseY) {
         final int xx = x - leftPos + INSET_PADDING;
         final int yy = y - topPos - 1 + INSET_PADDING;
-        graphics.text(font, INPUTS, xx, yy, -12566464, false);
-        graphics.text(font, OUTPUTS, xx + 56, yy, -12566464, false);
+        graphics.text(font, INPUTS, xx, yy, textDark, false);
+        graphics.text(font, OUTPUTS, xx + 56, yy, textDark, false);
     }
 
     @Override

@@ -177,8 +177,12 @@ public class ScrollbarWidget extends AbstractWidget {
 
     public void setMaxOffset(final double maxOffset) {
         final double oldMaxOffset = this.maxOffset;
+        final double newMaxOffset = Math.max(0, maxOffset);
+        if (newMaxOffset == oldMaxOffset) {
+            return;
+        }
         final double relativeOffset = oldMaxOffset > 0 ? offset / oldMaxOffset : 0;
-        this.maxOffset = Math.max(0, maxOffset);
+        this.maxOffset = newMaxOffset;
         setOffset(relativeOffset * this.maxOffset);
     }
 

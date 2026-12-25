@@ -13,6 +13,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -53,8 +54,8 @@ public class DiskInterfaceScreen extends AbstractBaseScreen<DiskInterfaceContain
     @Override
     protected void extractLabels(final GuiGraphicsExtractor graphics, final int x, final int y) {
         super.extractLabels(graphics, x, y);
-        graphics.text(font, IN_TEXT, 43, 45, -12566464, false);
-        graphics.text(font, OUT_TEXT, 115, 45, -12566464, false);
+        graphics.text(font, IN_TEXT, 43, 45, textDark, false);
+        graphics.text(font, OUT_TEXT, 115, 45, textDark, false);
     }
 
     @Override

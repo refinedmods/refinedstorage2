@@ -18,6 +18,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.sideButtonHoverOverlay;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -62,7 +63,15 @@ public abstract class AbstractSideButtonWidget extends Button {
             ICON_SIZE
         );
         if (isHovered) {
-            graphics.blitSprite(GUI_TEXTURED, HOVER_OVERLAY_SPRITE, getX(), getY(), SIZE, SIZE, 0x80FFFFFF);
+            graphics.blitSprite(
+                GUI_TEXTURED,
+                HOVER_OVERLAY_SPRITE,
+                getX(),
+                getY(),
+                SIZE,
+                SIZE,
+                sideButtonHoverOverlay
+            );
             final Screen screen = Minecraft.getInstance().screen;
             if (screen instanceof AbstractBaseScreen<?> baseScreen) {
                 baseScreen.setDeferredTooltip(buildTooltip());

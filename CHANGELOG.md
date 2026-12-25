@@ -7,6 +7,28 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-25
+
+### Added
+
+- Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid,
+  the cells in the autocrafting preview and the lights on disks.
+
+### Fixed
+
+- Error messages in the autocrafting preview, such as when a cycle is detected or the request is too large, not
+  being shown.
+- Resources that will be crafted being hard to spot in the autocrafting preview. They are now highlighted in orange in
+  both the list and the tree view, matching how the Grid shows autocraftable resources.
+- Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
+  in a darker red.
+- The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
+- The game crashing when opening the alternatives screen of the Pattern Grid.
+- Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
+  of that fluid is stored.
+- The completion percentage of an autocrafting task staying at 0% while waiting for a processing pattern to give
+  back its outputs.
+
 ## [3.3.2] - 2026-12-23
 
 ### Fixed
@@ -1393,7 +1415,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.2...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.2...v3.4.0
 [3.3.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.2.1...v3.3.0

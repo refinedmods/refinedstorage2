@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridInsertionStra
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceTypes;
 
+import com.google.common.primitives.Ints;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -50,7 +51,7 @@ public class FluidGridInsertionStrategy implements GridInsertionStrategy {
             }
             final net.neoforged.neoforge.transfer.fluid.FluidResource platformFluid = toPlatform(fluidResource2);
             try (Transaction tx = Transaction.openRoot()) {
-                final long extracted = playerCursor.extract(platformFluid, (int) amount, tx);
+                final long extracted = playerCursor.extract(platformFluid, Ints.saturatedCast(amount), tx);
                 if (action == Action.EXECUTE) {
                     tx.commit();
                 }

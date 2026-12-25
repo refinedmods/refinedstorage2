@@ -12,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
+import static com.refinedmods.refinedstorage.common.support.Colors.textTaskCompletedToastTitle;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
@@ -56,7 +58,7 @@ public class TaskCompletedToast implements Toast {
     public void extractRenderState(final GuiGraphicsExtractor graphics, final Font font, final long l) {
         graphics.blitSprite(GUI_TEXTURED, SPRITE, 0, 0, width(), height());
         rendering.render(resource, graphics, 8, 8);
-        graphics.text(font, TITLE, 8 + 18 + MARGIN, 7, 0xFFFFA500);
-        graphics.text(font, resourceTitle, 8 + 18 + MARGIN, 7 + 2 + 9, 0xFFFFFFFF);
+        graphics.text(font, TITLE, 8 + 18 + MARGIN, 7, textTaskCompletedToastTitle);
+        graphics.text(font, resourceTitle, 8 + 18 + MARGIN, 7 + 2 + 9, textLight);
     }
 }

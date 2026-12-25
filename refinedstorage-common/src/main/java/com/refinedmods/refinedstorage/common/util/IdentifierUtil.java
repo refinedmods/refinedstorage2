@@ -11,6 +11,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
+
 public final class IdentifierUtil {
     public static final String MOD_ID = "refinedstorage";
     public static final MutableComponent MOD_NAME = Component.translatable("mod." + MOD_ID);
@@ -52,7 +54,7 @@ public final class IdentifierUtil {
 
     public static MutableComponent createStoredWithCapacityTranslation(final long stored, final long capacity,
                                                                        final double pct) {
-        return createStoredWithCapacityTranslation(stored, capacity, pct, 0xFFFFFFFF);
+        return createStoredWithCapacityTranslation(stored, capacity, pct, textLight);
     }
 
     public static MutableComponent createStoredWithCapacityTranslation(final long stored, final long capacity,

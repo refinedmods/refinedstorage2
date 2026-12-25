@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.neoforge.storage.ResourceHandlerProvider;
 
 import java.util.function.Function;
 
+import com.google.common.primitives.Ints;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
@@ -36,7 +37,8 @@ class ResourceHandlerExternalPatternSinkStrategyImpl<T extends Resource>
         if (handler == null) {
             return ExternalPatternSink.Result.SKIPPED;
         }
-        return handler.insert(platformResource, (int) resourceAmount.amount(), tx) == resourceAmount.amount()
+        final int amount = Ints.saturatedCast(resourceAmount.amount());
+        return handler.insert(platformResource, amount, tx) == resourceAmount.amount()
             ? ExternalPatternSink.Result.ACCEPTED
             : ExternalPatternSink.Result.REJECTED;
     }
