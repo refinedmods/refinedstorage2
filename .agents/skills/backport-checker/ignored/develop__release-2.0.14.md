@@ -1,4 +1,4 @@
-# Ignored: develop → release/2.0.12
+# Ignored: develop → release/2.0.14
 
 Commits the maintainers decided not to backport (or forward-port) between these two branches. Never report them as
 missing again. Match on the commit hash.
@@ -102,3 +102,4 @@ missing again. Match on the commit hash.
 | `2bbec8cb0` | fix: enchanted book upgrade recipes not showing in jei on fabric | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
 | `15f5e89c4` | fix: silk touch upgrade not being craftable | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
 | `45405b379` | fix: restore SimpleNetworkNode for addon compatibility | – | – | Not needed on v2: `SimpleNetworkNode` was never renamed there. |
+| `1629cac8a` | fix: restore compat with recipe mod integrations | – | – | Forward-port direction: on 26.1.2 the recipe mod integrations are fixed upstream, so no change in Refined Storage is needed. |
