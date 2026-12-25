@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+-   The server freezing or lagging when a network spans chunks that are still loading.
+
 ## [2.0.12] - 2026-12-25
 
 ### Added
