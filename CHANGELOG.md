@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.13] - 2026-12-25
+
 ### Added
 
 -   A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
