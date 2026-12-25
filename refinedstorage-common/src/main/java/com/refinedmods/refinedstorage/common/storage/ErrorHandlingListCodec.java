@@ -23,6 +23,8 @@ class ErrorHandlingListCodec<E> implements Codec<List<E>> {
         Error message:""";
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ErrorHandlingListCodec.class);
+    private static final String ENCODE_ERROR_MESSAGE =
+        "Refined Storage could not save {}, it will be skipped. Error message: {}";
 
     private final Codec<E> elementCodec;
 
@@ -34,7 +36,9 @@ class ErrorHandlingListCodec<E> implements Codec<List<E>> {
     public <T> DataResult<T> encode(final List<E> input, final DynamicOps<T> ops, final T prefix) {
         final ListBuilder<T> builder = ops.listBuilder();
         for (final E element : input) {
-            builder.add(elementCodec.encodeStart(ops, element));
+            final DataResult<T> elementResult = elementCodec.encodeStart(ops, element);
+            elementResult.error().ifPresent(error -> LOGGER.warn(ENCODE_ERROR_MESSAGE, element, error.message()));
+            elementResult.resultOrPartial().ifPresent(builder::add);
         }
         return builder.build(prefix);
     }

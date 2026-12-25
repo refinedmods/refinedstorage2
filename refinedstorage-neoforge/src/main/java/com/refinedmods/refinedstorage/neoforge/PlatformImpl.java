@@ -38,6 +38,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
@@ -346,7 +347,18 @@ public final class PlatformImpl extends AbstractPlatform {
     public NetworkNodeContainerProvider getContainerProviderSafely(final Level level,
                                                                    final BlockPos pos,
                                                                    @Nullable final Direction direction) {
-        if (!level.isLoaded(pos)) {
+        // Don't use Level#isLoaded and Level#getChunkAt here. On the server, #isLoaded only checks whether the chunk
+        // has a ticket at the FULL level, not whether it has finished loading. For a chunk that is still loading,
+        // #getChunkAt then makes the server thread wait until it is FULL, even when there's nothing at this position.
+        // That stalls the tick, and it hangs the server when this runs inside another blocking load of that same
+        // chunk (seen with C2ME, see GH-1420).
+        // #getChunkNow never loads: it only returns a chunk that is already FULL. When it isn't, the neighbor is
+        // treated as absent. It connects later, when its chunk becomes FULL and its block entities initialize.
+        final LevelChunk chunk = level.getChunkSource().getChunkNow(
+            SectionPos.blockToSectionCoord(pos.getX()),
+            SectionPos.blockToSectionCoord(pos.getZ())
+        );
+        if (chunk == null) {
             return null;
         }
         // Avoid using EntityCreationType.IMMEDIATE.
@@ -359,10 +371,7 @@ public final class PlatformImpl extends AbstractPlatform {
         // the block is still there.
         // If the block entity is returned here again even if it is removed, the preconditions in NetworkBuilder will
         // fail as the "removed" block entity/connection would still be present.
-        final BlockEntity safeBlockEntity = level.getChunkAt(pos).getBlockEntity(
-            pos,
-            LevelChunk.EntityCreationType.CHECK
-        );
+        final BlockEntity safeBlockEntity = chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK);
         if (safeBlockEntity == null) {
             return null;
         }

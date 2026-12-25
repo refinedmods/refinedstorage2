@@ -7,6 +7,20 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.13] - 2026-12-25
+
+### Added
+
+-   A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
+    have none of.
+
+### Fixed
+
+-   The server freezing or lagging when a network spans chunks that are still loading.
+-   Part of a network sometimes staying disconnected after walking away and coming back, until a block in the network
+    was changed.
+-   Storage not saving when it contained an item with broken data from another mod. That item is now skipped instead.
+
 ## [2.0.12] - 2026-12-25
 
 ### Added

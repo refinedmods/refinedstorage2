@@ -24,11 +24,15 @@ class ViewTypeSideButtonWidget extends AbstractSideButtonWidget {
     private static final List<MutableComponent> SUBTEXT_NON_AUTOCRAFTABLE = List.of(
         createTranslation("gui", "grid.view_type.non_autocraftable").withStyle(ChatFormatting.GRAY)
     );
+    private static final List<MutableComponent> SUBTEXT_STORED = List.of(
+        createTranslation("gui", "grid.view_type.stored").withStyle(ChatFormatting.GRAY)
+    );
     private static final ResourceLocation ALL = createIdentifier("widget/side_button/grid/view_type/all");
     private static final ResourceLocation CRAFTABLE =
         createIdentifier("widget/side_button/grid/view_type/autocraftable");
     private static final ResourceLocation NON_CRAFTABLE =
         createIdentifier("widget/side_button/grid/view_type/non_autocraftable");
+    private static final ResourceLocation STORED = createIdentifier("widget/side_button/grid/view_type/stored");
 
     private final AbstractGridContainerMenu menu;
 
@@ -45,7 +49,8 @@ class ViewTypeSideButtonWidget extends AbstractSideButtonWidget {
         return switch (sortingType) {
             case ALL -> GridViewType.AUTOCRAFTABLE;
             case AUTOCRAFTABLE -> GridViewType.NON_AUTOCRAFTABLE;
-            case NON_AUTOCRAFTABLE -> GridViewType.ALL;
+            case NON_AUTOCRAFTABLE -> GridViewType.STORED;
+            case STORED -> GridViewType.ALL;
         };
     }
 
@@ -55,6 +60,7 @@ class ViewTypeSideButtonWidget extends AbstractSideButtonWidget {
             case ALL -> ALL;
             case AUTOCRAFTABLE -> CRAFTABLE;
             case NON_AUTOCRAFTABLE -> NON_CRAFTABLE;
+            case STORED -> STORED;
         };
     }
 
@@ -69,6 +75,7 @@ class ViewTypeSideButtonWidget extends AbstractSideButtonWidget {
             case ALL -> SUBTEXT_ALL;
             case AUTOCRAFTABLE -> SUBTEXT_AUTOCRAFTABLE;
             case NON_AUTOCRAFTABLE -> SUBTEXT_NON_AUTOCRAFTABLE;
+            case STORED -> SUBTEXT_STORED;
         };
     }
 }

@@ -9,6 +9,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.Lifecycle;
 import com.mojang.serialization.MapLike;
+import com.mojang.serialization.RecordBuilder;
 import com.mojang.serialization.codecs.BaseMapCodec;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
@@ -21,6 +22,8 @@ record ErrorHandlingMapCodec<K, V>(
 ) implements BaseMapCodec<K, V>, Codec<Map<K, V>> {
     private static final Logger LOGGER = LoggerFactory.getLogger(ErrorHandlingMapCodec.class);
     private static final String ERROR_MESSAGE = "Refined Storage could not load a storage. Error message:";
+    private static final String ENCODE_ERROR_MESSAGE =
+        "Refined Storage could not save storage {}, it will be skipped. Error message: {}";
 
     @Override
     public <T> DataResult<Pair<Map<K, V>, T>> decode(final DynamicOps<T> ops, final T input) {
@@ -46,6 +49,18 @@ record ErrorHandlingMapCodec<K, V>(
     @Override
     public <T> DataResult<T> encode(final Map<K, V> input, final DynamicOps<T> ops, final T prefix) {
         return encode(input, ops, ops.mapBuilder()).build(prefix);
+    }
+
+    @Override
+    public <T> RecordBuilder<T> encode(final Map<K, V> input, final DynamicOps<T> ops, final RecordBuilder<T> prefix) {
+        input.forEach((key, value) -> {
+            final DataResult<T> encodedKey = keyCodec.encodeStart(ops, key);
+            final DataResult<T> encodedValue = elementCodec.encodeStart(ops, value);
+            final DataResult<Pair<T, T>> entryResult = encodedKey.apply2stable(Pair::of, encodedValue);
+            entryResult.error().ifPresent(e -> LOGGER.warn(ENCODE_ERROR_MESSAGE, key, e.message()));
+            entryResult.resultOrPartial().ifPresent(pair -> prefix.add(pair.getFirst(), pair.getSecond()));
+        });
+        return prefix;
     }
 
     @Override
