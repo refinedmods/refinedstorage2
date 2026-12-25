@@ -6,6 +6,10 @@ An optional integration mod adds support for Curios on NeoForge, providing two d
 - xref:../wireless-networking/creative-wireless-grid.adoc[]
 - xref:../wireless-networking/wireless-crafting-grid.adoc[]
 - xref:../wireless-networking/creative-wireless-crafting-grid.adoc[]
+- xref:../wireless-networking/wireless-autocrafting-monitor.adoc[]
+- xref:../wireless-networking/creative-wireless-autocrafting-monitor.adoc[]
+- xref:../wireless-networking/wireless-network-monitor.adoc[]
+- xref:../wireless-networking/creative-wireless-network-monitor.adoc[]
 - xref:../viewing-resources/portable-grid.adoc[]
 - xref:../viewing-resources/creative-portable-grid.adoc[]
 
