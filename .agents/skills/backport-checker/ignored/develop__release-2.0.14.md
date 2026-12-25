@@ -103,3 +103,4 @@ missing again. Match on the commit hash.
 | `15f5e89c4` | fix: silk touch upgrade not being craftable | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
 | `45405b379` | fix: restore SimpleNetworkNode for addon compatibility | – | – | Not needed on v2: `SimpleNetworkNode` was never renamed there. |
 | `1629cac8a` | fix: restore compat with recipe mod integrations | – | – | Forward-port direction: on 26.1.2 the recipe mod integrations are fixed upstream, so no change in Refined Storage is needed. |
+| `97ccb3e19` | feat: show why a network monitor is inactive | GH-1298 | none | Part of the network monitor (GH-81), which is v3 only. |

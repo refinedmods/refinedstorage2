@@ -9,6 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Each task now shows a progress bar on the task's button in the Autocrafting Monitor.
 - The Grid now shows why it can't be used, such as the network being out of energy, the network not being reachable
   because its chunk isn't loaded, or being out of range of a Wireless Transmitter.
 - The Autocrafting Monitor and the Wireless Autocrafting Monitor now show why they can't be used, in the same way as
@@ -20,10 +21,6 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The `grid_slot_disabled` color for resource packs is renamed to `grid_inactive_background`, as an inactive Grid now
   has a gray background instead of gray slots.
-
-### Fixed
-
-- Each task now shows a progress bar in the Autocrafting Monitor.
 
 ## [3.5.0] - 2026-12-25
 
