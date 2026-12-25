@@ -13,6 +13,7 @@ import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceTypes;
 import com.refinedmods.refinedstorage.neoforge.support.resource.SimpleItemStackResourceHandler;
 
+import com.google.common.primitives.Ints;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -84,7 +85,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
                     return 0;
                 }
                 try (Transaction innerTx = Transaction.open(tx)) {
-                    final long inserted = dest.insert(toPlatform(fluidResource2), (int) amount, innerTx);
+                    final long inserted = dest.insert(toPlatform(fluidResource2), Ints.saturatedCast(amount), innerTx);
                     final boolean couldInsertContainer = insertResultingContainerIntoInventory(
                         interceptingHandler,
                         true,
@@ -126,7 +127,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
                 return 0;
             }
             try (Transaction tx = Transaction.openRoot()) {
-                final long inserted = destination.insert(toPlatform(fluidResource2), (int) amount, tx);
+                final long inserted = destination.insert(toPlatform(fluidResource2), Ints.saturatedCast(amount), tx);
                 final boolean couldInsertBucket =
                     insertResultingContainerIntoInventory(interceptingHandler, cursor, tx);
                 if (!couldInsertBucket) {
@@ -158,7 +159,7 @@ public class FluidGridExtractionStrategy implements GridExtractionStrategy {
                     return 0;
                 }
                 try (Transaction innerTx = Transaction.open(tx)) {
-                    final long inserted = dest.insert(toPlatform(fluidResource2), (int) amount, innerTx);
+                    final long inserted = dest.insert(toPlatform(fluidResource2), Ints.saturatedCast(amount), innerTx);
                     final boolean couldInsertBucket = insertResultingContainerIntoInventory(
                         interceptingHandler,
                         cursor,

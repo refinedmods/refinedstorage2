@@ -44,7 +44,7 @@ class StorageExternalPatternSinkStrategyImpl<T> implements StorageExternalPatter
         if (handler == null) {
             return ExternalPatternSink.Result.SKIPPED;
         }
-        return handler.insert(platformResource, (int) resourceAmount.amount(), tx) == resourceAmount.amount()
+        return handler.insert(platformResource, resourceAmount.amount(), tx) == resourceAmount.amount()
             ? ExternalPatternSink.Result.ACCEPTED
             : ExternalPatternSink.Result.REJECTED;
     }

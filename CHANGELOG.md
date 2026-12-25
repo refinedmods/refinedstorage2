@@ -22,6 +22,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   in a darker red.
 - The torches on the Detector and the Wireless Transmitter now match the look of the Redstone Torch.
 - The game crashing when opening the alternatives screen of the Pattern Grid.
+- Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
+  of that fluid is stored.
 
 ## [3.3.2] - 2026-12-23
 
