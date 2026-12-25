@@ -1,9 +1,11 @@
 package com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager;
 
 import com.refinedmods.refinedstorage.api.network.Network;
+import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.GraphNetworkComponent;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.autocrafting.Autocrafter;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
@@ -13,9 +15,7 @@ import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetwork
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -33,8 +33,6 @@ import org.jspecify.annotations.Nullable;
 public class AutocrafterManagerBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<ConfigurableEnergyNetworkNode>
     implements NetworkNodeExtendedMenuProvider<AutocrafterManagerData> {
-    private final Set<AutocrafterManagerWatcher> watchers = new HashSet<>();
-
     public AutocrafterManagerBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getAutocrafterManager(), pos, state, new ConfigurableEnergyNetworkNode(
             PlatformNetworkNodeTypes.AUTOCRAFTER_MANAGER,
@@ -42,18 +40,20 @@ public class AutocrafterManagerBlockEntity
         ));
     }
 
-    void addWatcher(final AutocrafterManagerWatcher watcher) {
-        watchers.add(watcher);
+    AutocrafterManagerStatus getStatus() {
+        if (mainNetworkNode.isActive()) {
+            return AutocrafterManagerStatus.ACTIVE;
+        }
+        final Network network = mainNetworkNode.getNetwork();
+        if (network != null && isOutOfEnergy(network)) {
+            return AutocrafterManagerStatus.NETWORK_OUT_OF_ENERGY;
+        }
+        return AutocrafterManagerStatus.INACTIVE;
     }
 
-    void removeWatcher(final AutocrafterManagerWatcher watcher) {
-        watchers.remove(watcher);
-    }
-
-    @Override
-    protected void activenessChanged(final boolean newActive) {
-        super.activenessChanged(newActive);
-        watchers.forEach(watcher -> watcher.activeChanged(newActive));
+    private boolean isOutOfEnergy(final Network network) {
+        return RefinedStorageApi.INSTANCE.isEnergyRequired()
+            && network.getComponent(EnergyNetworkComponent.class).getStored() < mainNetworkNode.getEnergyUsage();
     }
 
     @Override
@@ -71,7 +71,7 @@ public class AutocrafterManagerBlockEntity
     public AutocrafterManagerData getMenuData() {
         return new AutocrafterManagerData(
             getGroups().stream().map(AutocrafterManagerData.Group::of).toList(),
-            mainNetworkNode.isActive()
+            getStatus()
         );
     }
 
