@@ -200,7 +200,7 @@ class ExternalTaskPattern extends AbstractTaskPattern {
 
     @Override
     long getWeight() {
-        return iterationsToSendToSink;
+        return originalIterationsToSendToSink;
     }
 
     @Override

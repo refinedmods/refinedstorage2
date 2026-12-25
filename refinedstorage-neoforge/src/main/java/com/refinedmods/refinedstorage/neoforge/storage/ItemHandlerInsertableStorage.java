@@ -46,6 +46,6 @@ public class ItemHandlerInsertableStorage implements InsertableStorage {
             stack,
             action == Action.SIMULATE
         );
-        return amount - remainder.getCount();
+        return (long) stack.getCount() - remainder.getCount();
     }
 }

@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 
 import java.util.Objects;
 
+import com.google.common.primitives.Ints;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -34,7 +35,7 @@ public final class VariantUtil {
         }
         return new FluidStack(
             BuiltInRegistries.FLUID.wrapAsHolder(fluidResource.fluid()),
-            (int) amount,
+            Ints.saturatedCast(amount),
             fluidResource.components()
         );
     }

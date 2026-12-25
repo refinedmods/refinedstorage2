@@ -2,6 +2,8 @@ package com.refinedmods.refinedstorage.common.support.direction;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public interface DirectionType<T extends Enum<T> & StringRepresentable> {
@@ -13,5 +15,9 @@ public interface DirectionType<T extends Enum<T> & StringRepresentable> {
 
     T getDirection(Direction clickedFace, Direction playerFacing, float playerPitch);
 
-    T rotate(T direction);
+    T cycle(T direction);
+
+    T rotate(T direction, Rotation rotation);
+
+    T mirror(T direction, Mirror mirror);
 }

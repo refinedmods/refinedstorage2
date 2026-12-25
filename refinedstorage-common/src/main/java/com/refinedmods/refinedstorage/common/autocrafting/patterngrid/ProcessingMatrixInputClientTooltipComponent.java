@@ -19,6 +19,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
+import static com.refinedmods.refinedstorage.common.support.Colors.textSecondary;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 class ProcessingMatrixInputClientTooltipComponent implements ClientTooltipComponent {
@@ -62,7 +64,7 @@ class ProcessingMatrixInputClientTooltipComponent implements ClientTooltipCompon
             cycleStart = now;
         }
 
-        graphics.drawString(font, ALLOWED_ALTERNATIVES, x, y, 0x00FFFFFF);
+        graphics.drawString(font, ALLOWED_ALTERNATIVES, x, y, textLight);
 
         for (int i = 0; i < allowedAlternatives.size(); i++) {
             final ResourceTag alternative = allowedAlternatives.get(i);
@@ -78,7 +80,7 @@ class ProcessingMatrixInputClientTooltipComponent implements ClientTooltipCompon
                 names.get(i),
                 x + 18 + PADDING,
                 y + 9 + PADDING + i * 18 + (18 / 2) - (9 / 2),
-                11184810
+                textSecondary
             );
         }
     }

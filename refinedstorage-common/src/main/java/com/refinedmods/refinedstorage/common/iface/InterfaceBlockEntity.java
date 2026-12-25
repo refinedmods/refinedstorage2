@@ -35,6 +35,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class InterfaceBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<InterfaceNetworkNode>
-    implements NetworkNodeExtendedMenuProvider<InterfaceData>, BlockEntityWithDrops {
+    implements Clearable, NetworkNodeExtendedMenuProvider<InterfaceData>, BlockEntityWithDrops {
     private static final String TAG_EXPORT_ITEMS = "ei";
     private static final int EXPORT_SLOTS = 9;
     private static final String TAG_UPGRADES = "upgr";
@@ -249,6 +250,12 @@ public class InterfaceBlockEntity
         }
         drops.addAll(upgradeContainer.getDrops());
         return drops;
+    }
+
+    @Override
+    public final void clearContent() {
+        exportedResourcesAsContainer.clearContent();
+        upgradeContainer.clearContent();
     }
 
     InterfaceExternalStorageProvider getExternalStorageProvider() {

@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.neoforge.support.energy;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 
+import com.google.common.primitives.Ints;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 public record EnergyStorageAdapter(EnergyStorage energyStorage) implements IEnergyStorage {
@@ -18,12 +19,12 @@ public record EnergyStorageAdapter(EnergyStorage energyStorage) implements IEner
 
     @Override
     public int getEnergyStored() {
-        return (int) energyStorage.getStored();
+        return Ints.saturatedCast(energyStorage.getStored());
     }
 
     @Override
     public int getMaxEnergyStored() {
-        return (int) energyStorage.getCapacity();
+        return Ints.saturatedCast(energyStorage.getCapacity());
     }
 
     @Override

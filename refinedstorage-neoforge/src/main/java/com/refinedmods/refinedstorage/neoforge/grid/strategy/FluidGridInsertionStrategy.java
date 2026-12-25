@@ -45,10 +45,7 @@ public class FluidGridInsertionStrategy implements GridInsertionStrategy {
             if (!(resource instanceof FluidResource fluidResource2)) {
                 return 0;
             }
-            final FluidStack toDrain = toFluidStack(
-                fluidResource2,
-                amount == Long.MAX_VALUE ? Integer.MAX_VALUE : amount
-            );
+            final FluidStack toDrain = toFluidStack(fluidResource2, amount);
             final FluidStack drained = cursorStorage.drain(toDrain, toFluidAction(action));
             if (action == Action.EXECUTE) {
                 menu.setCarried(cursorStorage.getContainer());

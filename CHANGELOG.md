@@ -7,6 +7,26 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.12] - 2026-12-25
+
+### Added
+
+-   Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks. See the "Changing colors with a resource pack" guide.
+
+### Fixed
+
+-   Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
+-   Items in Refined Storage blocks, such as disks and upgrades, being duplicated when the blocks were moved by other mods, such as Sable.
+-   Resources that will be crafted being hard to spot in the autocrafting preview. They are now highlighted in orange in
+    both the list and the tree view, matching how the Grid shows autocraftable resources.
+-   Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
+    in a darker red.
+-   Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
+    of that fluid is stored.
+-   Other mods seeing a negative amount of stored energy in a Creative Controller on NeoForge.
+-   The completion percentage of an autocrafting task staying at 0% while waiting for a processing pattern to give
+    back its outputs.
+
 ## [2.0.11] - 2026-12-23
 
 ### Fixed

@@ -255,6 +255,7 @@ public class ModInitializer extends AbstractModInitializer {
             eventBus.addListener(ClientModInitializer::onRegisterTooltipFactories);
             eventBus.addListener(ClientModInitializer::onConfigReloading);
             NeoForge.EVENT_BUS.addListener(ClientModInitializer::onLoggingIn);
+            eventBus.addListener(ClientModInitializer::onRegisterClientReloadListeners);
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
 

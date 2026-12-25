@@ -10,6 +10,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textSecondary;
+
 public class UpgradeDestinationClientTooltipComponent implements ClientTooltipComponent {
     private final Set<UpgradeMapping> mappings;
 
@@ -44,7 +46,7 @@ public class UpgradeDestinationClientTooltipComponent implements ClientTooltipCo
             mapping.destinationDisplayName().copy().withStyle(ChatFormatting.GRAY),
             x + 16 + 4,
             y + 4,
-            0xAAAAAA
+            textSecondary
         );
     }
 

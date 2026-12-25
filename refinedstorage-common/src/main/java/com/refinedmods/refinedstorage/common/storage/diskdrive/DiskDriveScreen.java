@@ -8,6 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -27,6 +28,6 @@ public class DiskDriveScreen extends AbstractProgressStorageScreen<DiskDriveCont
     @Override
     protected void renderLabels(final GuiGraphics graphics, final int mouseX, final int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
-        graphics.drawString(font, DISKS_TEXT, 60, 42, 4210752, false);
+        graphics.drawString(font, DISKS_TEXT, 60, 42, textDark, false);
     }
 }

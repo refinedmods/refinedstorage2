@@ -165,7 +165,7 @@ public final class PlatformImpl extends AbstractPlatform {
         final InvWrapper wrapper = new InvWrapper(container);
         final ItemStack stack = itemResource.toItemStack(amount);
         final ItemStack remainder = ItemHandlerHelper.insertItem(wrapper, stack, action == Action.SIMULATE);
-        return amount - remainder.getCount();
+        return (long) stack.getCount() - remainder.getCount();
     }
 
     @Override

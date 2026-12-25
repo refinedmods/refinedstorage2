@@ -10,3 +10,4 @@
 - xref:keeping-resources-in-stock.adoc[]
 - xref:fluid-autocrafting.adoc[]
 - xref:autocrafting-with-filled-buckets.adoc[]
+- xref:changing-colors-with-a-resource-pack.adoc[]

@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING;
 import static com.refinedmods.refinedstorage.common.support.Sprites.WARNING_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -58,7 +59,7 @@ public class NetworkTransmitterScreen extends AbstractBaseScreen<NetworkTransmit
         if (status.error()) {
             graphics.blitSprite(WARNING, x, 23, WARNING_SIZE, WARNING_SIZE);
         }
-        graphics.drawString(font, status.message(), x + (status.error() ? (10 + 4) : 0), 25, 4210752, false);
+        graphics.drawString(font, status.message(), x + (status.error() ? (10 + 4) : 0), 25, textDark, false);
     }
 
     @Override

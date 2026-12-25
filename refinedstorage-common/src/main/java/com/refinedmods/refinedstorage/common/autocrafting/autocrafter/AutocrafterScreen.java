@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslationAsHeading;
@@ -180,7 +181,7 @@ public class AutocrafterScreen extends AbstractBaseScreen<AutocrafterContainerMe
         }
         super.renderLabels(graphics, mouseX, mouseY);
         final Component title = getChainingTitle(menu);
-        graphics.drawString(font, title, getChainingTitleX(title), titleLabelY, 4210752, false);
+        graphics.drawString(font, title, getChainingTitleX(title), titleLabelY, textDark, false);
     }
 
     private int getChainingTitleX(final Component title) {

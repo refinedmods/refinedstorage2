@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
+import static com.refinedmods.refinedstorage.common.support.Colors.textTaskCompletedToastTitle;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
@@ -45,8 +47,8 @@ public class TaskCompletedToast implements Toast {
         graphics.blitSprite(SPRITE, 0, 0, width(), height());
         rendering.render(resource, graphics, 8, 8);
         final Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, TITLE, 8 + 18 + MARGIN, 7, 0xFFFFA500);
-        graphics.drawString(font, resourceTitle, 8 + 18 + MARGIN, 7 + 2 + 9, 0xFFFFFFFF);
+        graphics.drawString(font, TITLE, 8 + 18 + MARGIN, 7, textTaskCompletedToastTitle);
+        graphics.drawString(font, resourceTitle, 8 + 18 + MARGIN, 7 + 2 + 9, textLight);
         return timeSinceLastVisible >= TIME_VISIBLE ? Visibility.HIDE : Visibility.SHOW;
     }
 }

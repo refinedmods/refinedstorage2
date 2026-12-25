@@ -11,6 +11,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
+
 public final class IdentifierUtil {
     public static final String MOD_ID = "refinedstorage";
 
@@ -57,8 +59,8 @@ public final class IdentifierUtil {
         return createTranslation(
             "misc",
             "stored_with_capacity",
-            Component.literal(stored == Long.MAX_VALUE ? "∞" : format(stored)).withStyle(ChatFormatting.WHITE),
-            Component.literal(capacity == Long.MAX_VALUE ? "∞" : format(capacity)).withStyle(ChatFormatting.WHITE),
+            Component.literal(stored == Long.MAX_VALUE ? "∞" : format(stored)).withColor(textLight),
+            Component.literal(capacity == Long.MAX_VALUE ? "∞" : format(capacity)).withColor(textLight),
             Component.literal(String.valueOf((int) (pct * 100D)))
         ).withStyle(ChatFormatting.GRAY);
     }

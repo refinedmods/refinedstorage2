@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
+import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_HEIGHT;
 import static com.refinedmods.refinedstorage.common.support.Sprites.LIGHT_ARROW_WIDTH;
@@ -126,7 +127,7 @@ public class MouseClientTooltipComponent implements ClientTooltipComponent {
             final PoseStack poseStack = graphics.pose();
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.0F, 200.0F);
-            graphics.drawString(font, amount, x + 9 + PADDING + 16 - font.width(amount), y + 9, 16777215, true);
+            graphics.drawString(font, amount, x + 9 + PADDING + 16 - font.width(amount), y + 9, textLight, true);
             poseStack.popPose();
         }
     }

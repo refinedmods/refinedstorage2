@@ -24,6 +24,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultContainer;
@@ -33,7 +34,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class CraftingGridBlockEntity extends AbstractGridBlockEntity implements BlockEntityWithDrops,
+public class CraftingGridBlockEntity extends AbstractGridBlockEntity implements Clearable, BlockEntityWithDrops,
     NetworkNodeExtendedMenuProvider<GridData>, CraftingGrid {
     private static final String TAG_MATRIX = "matrix";
 
@@ -168,6 +169,11 @@ public class CraftingGridBlockEntity extends AbstractGridBlockEntity implements 
             drops.add(craftingRecipe.getMatrix().getItem(i));
         }
         return drops;
+    }
+
+    @Override
+    public final void clearContent() {
+        craftingRecipe.getMatrix().clearContent();
     }
 
     private Optional<Network> getNetwork() {

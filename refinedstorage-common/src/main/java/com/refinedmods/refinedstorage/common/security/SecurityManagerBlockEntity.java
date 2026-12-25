@@ -25,6 +25,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -33,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class SecurityManagerBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<SecurityDecisionProviderProxyNetworkNode>
-    implements BlockEntityWithDrops, NetworkNodeMenuProvider {
+    implements Clearable, BlockEntityWithDrops, NetworkNodeMenuProvider {
     static final int CARD_AMOUNT = 18;
 
     private static final String TAG_SECURITY_CARDS = "sc";
@@ -141,6 +142,12 @@ public class SecurityManagerBlockEntity
         }
         drops.add(fallbackSecurityCard.getItem(0));
         return drops;
+    }
+
+    @Override
+    public final void clearContent() {
+        securityCards.clearContent();
+        fallbackSecurityCard.clearContent();
     }
 
     FilteredContainer getSecurityCards() {

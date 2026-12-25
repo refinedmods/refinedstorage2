@@ -47,6 +47,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultContainer;
@@ -63,7 +64,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import static com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl.setResourceContainerData;
 
-public class PatternGridBlockEntity extends AbstractGridBlockEntity implements BlockEntityWithDrops,
+public class PatternGridBlockEntity extends AbstractGridBlockEntity implements Clearable, BlockEntityWithDrops,
     NetworkNodeExtendedMenuProvider<PatternGridData> {
     private static final String TAG_CRAFTING_INPUT = "crafting_input";
     private static final String TAG_PATTERN_INPUT = "pattern_input";
@@ -255,6 +256,12 @@ public class PatternGridBlockEntity extends AbstractGridBlockEntity implements B
         drops.add(patternInput.getItem(0));
         drops.add(patternOutput.getItem(0));
         return drops;
+    }
+
+    @Override
+    public final void clearContent() {
+        patternInput.clearContent();
+        patternOutput.clearContent();
     }
 
     void clear() {
