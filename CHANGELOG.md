@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   because its chunk isn't loaded, or being out of range of a Wireless Transmitter.
 - The Autocrafting Monitor and the Wireless Autocrafting Monitor now show why they can't be used, in the same way as
   the Grid.
+- The Autocrafter Manager now shows why it can't be used, in the same way as the Grid.
 
 ### Changed
 

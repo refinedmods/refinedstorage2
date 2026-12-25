@@ -23,7 +23,7 @@ import com.refinedmods.refinedstorage.common.support.network.item.NetworkItemPro
 import com.refinedmods.refinedstorage.common.support.packet.PacketHandler;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.SetTenthAnniversaryCapePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
@@ -295,8 +295,8 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler(GridStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            wrapHandler(AutocrafterManagerActivePacket::handle)
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            wrapHandler(AutocrafterManagerStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             EnergyInfoPacket.PACKET_TYPE,

@@ -93,7 +93,7 @@ When several resource packs change the same color, the pack highest in the list 
 
 |`autocrafter_manager_inactive_background`
 |`#FF5B5B5B`
-|The pattern slots of the Autocrafter Manager while it is inactive
+|The background of the Autocrafter Manager while it is inactive
 
 |`autocrafting_monitor_inactive_background`
 |`#FF5B5B5B`

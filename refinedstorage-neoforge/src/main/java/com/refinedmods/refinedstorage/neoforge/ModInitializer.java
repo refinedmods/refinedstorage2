@@ -63,7 +63,7 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.SingleAmountChan
 import com.refinedmods.refinedstorage.common.support.packet.c2s.StorageInfoRequestPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReferencedItemPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
@@ -712,9 +712,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(GridStatusPacket::handle)
         );
         registrar.playToClient(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            AutocrafterManagerActivePacket.STREAM_CODEC,
-            wrapHandler(AutocrafterManagerActivePacket::handle)
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            AutocrafterManagerStatusPacket.STREAM_CODEC,
+            wrapHandler(AutocrafterManagerStatusPacket::handle)
         );
         registrar.playToClient(
             GridClearPacket.PACKET_TYPE,

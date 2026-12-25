@@ -62,7 +62,7 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.SingleAmountChan
 import com.refinedmods.refinedstorage.common.support.packet.c2s.StorageInfoRequestPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReferencedItemPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
@@ -508,8 +508,8 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         );
         PayloadTypeRegistry.playS2C().register(GridStatusPacket.PACKET_TYPE, GridStatusPacket.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            AutocrafterManagerActivePacket.STREAM_CODEC
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            AutocrafterManagerStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.playS2C().register(GridClearPacket.PACKET_TYPE, GridClearPacket.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(GridUpdatePacket.PACKET_TYPE, GridUpdatePacket.STREAM_CODEC);

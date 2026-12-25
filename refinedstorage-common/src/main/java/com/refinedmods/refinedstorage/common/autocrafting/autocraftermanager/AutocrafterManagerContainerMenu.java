@@ -32,8 +32,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener,
-    AutocrafterManagerWatcher {
+public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu implements ScreenSizeListener {
     private final Inventory playerInventory;
     private final List<ViewGroup> groups;
     private final List<AutocrafterManagerSlot> autocrafterSlots = new ArrayList<>();
@@ -43,7 +42,7 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
     @Nullable
     private AutocrafterManagerBlockEntity autocrafterManager;
     private String query = "";
-    private boolean active;
+    private AutocrafterManagerStatus managerStatus;
 
     public AutocrafterManagerContainerMenu(final int syncId,
                                            final Inventory playerInventory,
@@ -52,7 +51,7 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
         this.playerInventory = playerInventory;
         registerProperty(new ClientProperty<>(PropertyTypes.REDSTONE_MODE, RedstoneMode.IGNORE));
         this.groups = data.groups().stream().map(g -> ViewGroup.from(playerInventory.player.level(), g)).toList();
-        this.active = data.active();
+        this.managerStatus = data.status();
         resized(0, 0, 0);
     }
 
@@ -63,7 +62,7 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
         super(Menus.INSTANCE.getAutocrafterManager(), syncId);
         this.playerInventory = playerInventory;
         this.autocrafterManager = autocrafterManager;
-        this.autocrafterManager.addWatcher(this);
+        this.managerStatus = autocrafterManager.getStatus();
         registerProperty(new ServerProperty<>(
             PropertyTypes.REDSTONE_MODE,
             autocrafterManager::getRedstoneMode,
@@ -74,10 +73,19 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
     }
 
     @Override
-    public void removed(final Player playerEntity) {
-        super.removed(playerEntity);
-        if (autocrafterManager != null) {
-            autocrafterManager.removeWatcher(this);
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        updateStatus();
+    }
+
+    private void updateStatus() {
+        if (autocrafterManager == null || !(playerInventory.player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+        final AutocrafterManagerStatus newStatus = autocrafterManager.getStatus();
+        if (newStatus != managerStatus) {
+            this.managerStatus = newStatus;
+            S2CPackets.sendAutocrafterManagerStatus(serverPlayer, newStatus);
         }
     }
 
@@ -155,7 +163,7 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
         int slotsWithinGroup = 0;
         for (final SubViewGroup subGroup : group.subViewGroups) {
             int slotsWithinSubGroup = 0;
-            final boolean visible = active && isVisible(subGroup);
+            final boolean visible = isActive() && isVisible(subGroup);
             for (int i = 0; i < subGroup.backingInventory.getContainerSize(); i++) {
                 final int slotX = rowX + ((slotsWithinGroup % 9) * 18);
                 final int slotY = rowY + 18 + ((slotsWithinGroup / 9) * 18);
@@ -227,20 +235,17 @@ public class AutocrafterManagerContainerMenu extends AbstractBaseContainerMenu i
         notifyListener();
     }
 
-    public void setActive(final boolean active) {
-        this.active = active;
+    public void onStatusChanged(final AutocrafterManagerStatus newStatus) {
+        this.managerStatus = newStatus;
         notifyListener();
     }
 
     boolean isActive() {
-        return active;
+        return managerStatus == AutocrafterManagerStatus.ACTIVE;
     }
 
-    @Override
-    public void activeChanged(final boolean newActive) {
-        if (playerInventory.player instanceof ServerPlayer serverPlayerEntity) {
-            S2CPackets.sendAutocrafterManagerActive(serverPlayerEntity, newActive);
-        }
+    AutocrafterManagerStatus getStatus() {
+        return managerStatus;
     }
 
     static class SubViewGroup {

@@ -27,6 +27,14 @@ The pattern search can be filtered by:
 - **Pattern outputs**
 - xref:autocrafter.adoc#_naming[**Autocrafter names**]
 
+[#_inactive]
+== When the {doctitle} doesn't work
+
+If the {doctitle} can't be used, it shows why:
+
+- The network is out of energy. Provide more energy, or add more xref:../networking/controller.adoc[Controllers] to meet the energy demand.
+- The {doctitle} is turned off by its redstone mode.
+
 == Search box autoselected
 
 include::../../partials/search-box-autoselected.adoc[]
