@@ -228,6 +228,38 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct the torch model for detectors.
 
+## [2.0.12] - 2026-12-25
+
+### Added
+
+- Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks. See the "Changing colors with a resource pack" guide.
+
+### Fixed
+
+- Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods.
+- Items in Refined Storage blocks, such as disks and upgrades, being duplicated when the blocks were moved by other mods, such as Sable.
+- Resources that will be crafted being hard to spot in the autocrafting preview. They are now highlighted in orange in
+  both the list and the tree view, matching how the Grid shows autocraftable resources.
+- Missing resources in the autocrafting preview being hard to tell apart from available resources. They are now shown
+  in a darker red.
+- Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB
+  of that fluid is stored.
+- Other mods seeing a negative amount of stored energy in a Creative Controller on NeoForge.
+- The completion percentage of an autocrafting task staying at 0% while waiting for a processing pattern to give
+  back its outputs.
+
+## [2.0.11] - 2026-12-23
+
+### Fixed
+
+- The Controller now stores 4000 energy instead of 1000, so large networks need fewer Controllers. Existing configs keep their current value.
+- Grid extracting a different variant of an item, with an "inaccurate extraction" warning, when the clicked item couldn't be extracted from its storage, for example from an External Storage set to "Insert only".
+- Grid extracting a different variant of an item as well, with an "inaccurate extraction" warning, when clicking an item quickly several times while holding Shift.
+- Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
+- Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
+- Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
+- Grid showing a resource with an amount of 0 instead of removing it, after scrolling over the Grid with the mouse wheel.
+
 ## [2.0.10] - 2026-12-22
 
 ### Fixed
@@ -1437,6 +1469,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [3.0.0-beta.3]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.2...v3.0.0-beta.3
 [3.0.0-beta.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
+[2.0.12]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.11...v2.0.12
+[2.0.11]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.10...v2.0.11
 [2.0.10]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.9...v2.0.10
 [2.0.9]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.8...v2.0.9
 [2.0.8]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.7...v2.0.8
