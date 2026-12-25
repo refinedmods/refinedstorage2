@@ -134,6 +134,7 @@
   "gui.refinedstorage.grid.view_type.all": "All",
   "gui.refinedstorage.grid.view_type.autocraftable": "Autocraftable",
   "gui.refinedstorage.grid.view_type.non_autocraftable": "Non-autocraftable",
+  "gui.refinedstorage.grid.view_type.stored": "Stored",
   "gui.refinedstorage.grid.sorting.direction": "Sorting direction",
   "gui.refinedstorage.grid.sorting.direction.ascending": "Ascending",
   "gui.refinedstorage.grid.sorting.direction.descending": "Descending",
