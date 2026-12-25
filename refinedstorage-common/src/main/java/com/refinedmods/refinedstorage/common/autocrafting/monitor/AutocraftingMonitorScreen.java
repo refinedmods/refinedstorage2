@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseScreen;
+import com.refinedmods.refinedstorage.common.support.StatusMessageRenderer;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.tooltip.SmallText;
 import com.refinedmods.refinedstorage.common.support.widget.RedstoneModeSideButtonWidget;
@@ -12,6 +13,7 @@ import com.refinedmods.refinedstorage.common.support.widget.ScrollbarWidget;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorCrafting;
 import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorCraftingHover;
+import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorInactiveBackground;
 import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorItem;
 import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorItemHover;
 import static com.refinedmods.refinedstorage.common.support.Colors.autocraftingMonitorProcessing;
@@ -184,8 +187,12 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
                                   final float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         graphics.blitSprite(GUI_TEXTURED, TASKS, leftPos - TASKS_WIDTH + 4, topPos, TASKS_WIDTH, TASKS_HEIGHT);
+        if (!getMenu().isActive()) {
+            renderStatusMessage(graphics);
+            return;
+        }
         final List<TaskStatus.Item> items = getMenu().getCurrentItems();
-        if (items.isEmpty() || taskItemsScrollbar == null || !getMenu().isActive()) {
+        if (items.isEmpty() || taskItemsScrollbar == null) {
             return;
         }
         final int x = leftPos + 8;
@@ -213,6 +220,20 @@ public class AutocraftingMonitorScreen extends AbstractBaseScreen<AbstractAutocr
             taskButton.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         graphics.disableScissor();
+    }
+
+    private void renderStatusMessage(final GuiGraphicsExtractor graphics) {
+        final String status = getMenu().getStatus().name().toLowerCase(Locale.ROOT);
+        StatusMessageRenderer.render(
+            graphics,
+            font,
+            createTranslation("gui", "autocrafting_monitor.status." + status),
+            leftPos + 8,
+            topPos + 20,
+            leftPos + 8 + ROW_WIDTH,
+            topPos + 20 + ITEMS_AREA_HEIGHT,
+            autocraftingMonitorInactiveBackground
+        );
     }
 
     private void renderRow(final GuiGraphicsExtractor graphics,

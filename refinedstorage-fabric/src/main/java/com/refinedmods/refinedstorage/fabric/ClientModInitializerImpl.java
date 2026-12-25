@@ -22,7 +22,7 @@ import com.refinedmods.refinedstorage.common.support.packet.PacketHandler;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -221,8 +221,8 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler(AutocraftingMonitorTaskStatusChangedPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            wrapHandler(AutocraftingMonitorActivePacket::handle)
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            wrapHandler(AutocraftingMonitorStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,

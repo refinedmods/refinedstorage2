@@ -68,7 +68,7 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReference
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -893,9 +893,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(AutocraftingMonitorTaskStatusChangedPacket::handle)
         );
         registrar.playToClient(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            AutocraftingMonitorActivePacket.STREAM_CODEC,
-            wrapHandler(AutocraftingMonitorActivePacket::handle)
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            AutocraftingMonitorStatusPacket.STREAM_CODEC,
+            wrapHandler(AutocraftingMonitorStatusPacket::handle)
         );
         registrar.playToClient(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,

@@ -30,6 +30,7 @@ public final class Colors {
 
     public static int autocrafterManagerInactiveBackground;
 
+    public static int autocraftingMonitorInactiveBackground;
     public static int autocraftingMonitorItem;
     public static int autocraftingMonitorItemHover;
     public static int autocraftingMonitorProcessing;
@@ -87,6 +88,8 @@ public final class Colors {
         Map.entry("grid_slot_dragged_pin_overlay", color -> gridSlotDraggedPinOverlay = color),
         Map.entry("pattern_grid_alternative_row_background", color -> patternGridAlternativeRowBackground = color),
         Map.entry("autocrafter_manager_inactive_background", color -> autocrafterManagerInactiveBackground = color),
+        Map.entry("autocrafting_monitor_inactive_background",
+            color -> autocraftingMonitorInactiveBackground = color),
         Map.entry("autocrafting_monitor_item", color -> autocraftingMonitorItem = color),
         Map.entry("autocrafting_monitor_item_hover", color -> autocraftingMonitorItemHover = color),
         Map.entry("autocrafting_monitor_processing", color -> autocraftingMonitorProcessing = color),

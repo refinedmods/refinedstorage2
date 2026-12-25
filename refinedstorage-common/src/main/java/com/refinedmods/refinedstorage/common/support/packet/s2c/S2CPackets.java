@@ -14,6 +14,7 @@ import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.storage.StorageInfo;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
+import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorStatus;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorDevice;
 import com.refinedmods.refinedstorage.common.networking.NetworkMonitorNetworkStatistics;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterData;
@@ -145,8 +146,9 @@ public final class S2CPackets {
         Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorTaskStatusChangedPacket(taskStatus));
     }
 
-    public static void sendAutocraftingMonitorActive(final ServerPlayer player, final boolean active) {
-        Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorActivePacket(active));
+    public static void sendAutocraftingMonitorStatus(final ServerPlayer player,
+                                                     final AutocraftingMonitorStatus status) {
+        Platform.INSTANCE.sendPacketToClient(player, new AutocraftingMonitorStatusPacket(status));
     }
 
     public static void sendGridAutocraftingTaskAdded(final ServerPlayer player,
