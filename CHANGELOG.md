@@ -9,7 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- The progress of a task in the Autocrafting Monitor being hard to see. Each task now has a progress bar.
+- Each task now shows a progress bar in the Autocrafting Monitor.
 
 ## [3.5.0] - 2026-12-25
 
