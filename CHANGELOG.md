@@ -246,6 +246,20 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct the torch model for detectors.
 
+## [2.0.13] - 2026-12-25
+
+### Added
+
+- A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you
+  have none of.
+
+### Fixed
+
+- The server freezing or lagging when a network spans chunks that are still loading.
+- Part of a network sometimes staying disconnected after walking away and coming back, until a block in the network
+  was changed.
+- Storage not saving when it contained an item with broken data from another mod. That item is now skipped instead.
+
 ## [2.0.12] - 2026-12-25
 
 ### Added
@@ -1488,6 +1502,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [3.0.0-beta.3]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.2...v3.0.0-beta.3
 [3.0.0-beta.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
+[2.0.13]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.12...v2.0.13
 [2.0.12]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.11...v2.0.12
 [2.0.11]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.10...v2.0.11
 [2.0.10]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.9...v2.0.10
