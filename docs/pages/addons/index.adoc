@@ -11,6 +11,7 @@
 - xref:just-enough-items.adoc[]
 - xref:roughly-enough-items.adoc[]
 - xref:emi.adoc[]
+- xref:jade.adoc[]
 - xref:curios.adoc[]
 - xref:trinkets.adoc[]
 - xref:fabric-ecosystem.adoc[]

@@ -1,0 +1,23 @@
+= Jade
+
+Refined Storage has an optional integration mod for Jade, showing extra information about the device you're looking at.
+
+== Device information
+
+When you look at a Refined Storage device, Jade shows:
+
+- Whether the device is active
+- The energy usage of the device, per tick
+- The xref:../upgrades/index.adoc[upgrades] in the device
+
+You can turn each of these on or off in the Jade plugin settings, under "Refined Storage".
+
+[NOTE]
+====
+This information comes from the server, so Jade and this integration mod need to be installed on the server as well.
+====
+
+== Download
+
+- link:https://www.curseforge.com/minecraft/mc-mods/refined-storage-jade-integration[Download on CurseForge]
+- link:https://modrinth.com/mod/refined-storage-jade-integration[Download on Modrinth]
