@@ -16,6 +16,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the Grid.
 - The Network Monitor and the Wireless Network Monitor now show why they can't be used, in the same way as the Grid.
 - The Autocrafter Manager now shows why it can't be used, in the same way as the Grid.
+- Shift + right-clicking the Grid while holding a fluid container, like a tank, now empties the whole container
+  into storage instead of a single bucket.
 
 ### Changed
 

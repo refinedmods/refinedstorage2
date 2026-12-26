@@ -911,11 +911,11 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     private void mouseClickedInGrid(final int clickedButton) {
-        final GridInsertMode mode = clickedButton == 1
+        final boolean rightClicked = clickedButton == 1;
+        final GridInsertMode mode = rightClicked && !minecraft.hasShiftDown()
             ? GridInsertMode.SINGLE_RESOURCE
             : GridInsertMode.ENTIRE_RESOURCE;
-        final boolean tryAlternatives = clickedButton == 1;
-        getMenu().onInsert(mode, tryAlternatives);
+        getMenu().onInsert(mode, rightClicked);
     }
 
     protected void mouseClickedInGrid(final int clickedButton, final GridResource resource) {

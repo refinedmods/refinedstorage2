@@ -34,7 +34,8 @@ If the {doctitle} can't be used, it shows why, for example:
 | Right-clicking with an empty hand in the {doctitle} | Takes half of the maximum stacking size of a resource
 | Left-clicking with a resource in hand in the {doctitle} | Inserts the resource into the {doctitle}.
 | Right-clicking with a resource in hand in the {doctitle} | Inserts a single resource into the {doctitle}.
-| Right-clicking with a resource container in hand in the {doctitle} | Empties the resource container into the {doctitle}.
+| Right-clicking with a resource container in hand in the {doctitle} | Inserts a single bucket from the resource container into the {doctitle}.
+| SHIFT + right-clicking with a resource container in hand in the {doctitle} | Empties the resource container into the {doctitle}.
 | SHIFT clicking a resource in the player inventory | Inserts the resource into the {doctitle}.
 | CTRL/CMD + clicking with an empty hand in the {doctitle} | Forces the autocrafting request window to open *even if the resource is available*.
 | Right click on search bar | Clears the search query.
