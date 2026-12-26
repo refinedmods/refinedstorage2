@@ -12,10 +12,7 @@ When you look at a Refined Storage device, Jade shows:
 
 You can turn each of these on or off in the Jade plugin settings, under "Refined Storage".
 
-[NOTE]
-====
-This information comes from the server, so Jade and this integration mod need to be installed on the server as well.
-====
+image::../../assets/addons/jade.png[Screenshot showing Jade overlay for a Refined Storage device]
 
 == Download
 
