@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.StorageContainerItemEntityLifetime;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.AbstractDiskInterfaceBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridBlockItem;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridType;
@@ -165,6 +166,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -266,6 +268,7 @@ public class ModInitializer extends AbstractModInitializer {
 
         NeoForge.EVENT_BUS.addListener(this::registerWrenchingEvent);
         NeoForge.EVENT_BUS.addListener(this::registerSecurityBlockBreakEvent);
+        NeoForge.EVENT_BUS.addListener(this::registerStorageContainerItemEntityLifetime);
     }
 
     private void registerGridResourceRepositoryMappers() {
@@ -691,6 +694,14 @@ public class ModInitializer extends AbstractModInitializer {
             );
             e.setCanceled(true);
         }
+    }
+
+    @SubscribeEvent
+    public void registerStorageContainerItemEntityLifetime(final EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide()) {
+            return;
+        }
+        StorageContainerItemEntityLifetime.onEntityJoin(e.getEntity());
     }
 
     @SubscribeEvent
