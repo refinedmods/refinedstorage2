@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Autocrafter Manager now shows why it can't be used, in the same way as the Grid.
 - Shift + right-clicking the Grid while holding a fluid container, like a tank, now empties the whole container
   into storage instead of a single bucket.
+- Dropped Storage Disks, Fluid Storage Disks, Storage Blocks and Fluid Storage Blocks no longer despawn.
 
 ### Changed
 

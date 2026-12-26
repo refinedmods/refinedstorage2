@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.StorageContainerItemEntityLifetime;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.AbstractDiskInterfaceBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridBlockItem;
@@ -140,6 +141,7 @@ import java.util.function.Predicate;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -242,6 +244,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         registerTickHandler();
         registerWrenchingEvent();
         registerSecurityBlockBreakEvent();
+        registerStorageContainerItemEntityLifetime();
         registerNetworkMonitorDeviceTypes();
         registerNetworkNodeDetailsElements();
 
@@ -1087,5 +1090,9 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
 
     private void registerSecurityBlockBreakEvent() {
         PlayerBlockBreakEvents.BEFORE.register(new NetworkNodeBreakSecurityEventListener());
+    }
+
+    private void registerStorageContainerItemEntityLifetime() {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, _) -> StorageContainerItemEntityLifetime.onEntityJoin(entity));
     }
 }
