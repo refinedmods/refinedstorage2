@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.amount;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import net.minecraft.util.Mth;
@@ -18,9 +19,13 @@ public class LongAmountOperations implements AmountOperations<Long> {
 
     @Override
     public Optional<Long> parse(final String value) {
+        return AmountExpressionParser.parse(value).flatMap(LongAmountOperations::toLong);
+    }
+
+    private static Optional<Long> toLong(final BigDecimal value) {
         try {
-            return Optional.of(Long.parseLong(value));
-        } catch (final NumberFormatException e) {
+            return Optional.of(value.longValueExact());
+        } catch (final ArithmeticException e) {
             return Optional.empty();
         }
     }

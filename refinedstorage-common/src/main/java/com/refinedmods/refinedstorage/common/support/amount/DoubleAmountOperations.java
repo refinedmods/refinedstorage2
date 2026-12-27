@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.amount;
 
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
@@ -30,11 +31,7 @@ public class DoubleAmountOperations implements AmountOperations<Double> {
 
     @Override
     public Optional<Double> parse(final String value) {
-        try {
-            return Optional.of(Double.parseDouble(value));
-        } catch (final NumberFormatException e) {
-            return Optional.empty();
-        }
+        return AmountExpressionParser.parse(value).map(BigDecimal::doubleValue);
     }
 
     @Override
