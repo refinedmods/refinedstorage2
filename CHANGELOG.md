@@ -26,6 +26,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Blocks always give no signal.
 - The Portable Grid now gives a comparator signal based on how full its disk is, when placed as a block. Creative
   Storage Disks give no signal.
+- The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
+  gives a full signal.
 
 ### Changed
 
