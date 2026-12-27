@@ -65,7 +65,7 @@ public class RelayBlock extends AbstractActiveColoredDirectionalBlock<Direction,
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, RelayBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

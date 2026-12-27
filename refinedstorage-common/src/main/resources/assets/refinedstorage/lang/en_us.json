@@ -563,6 +563,8 @@
   "misc.refinedstorage.configuration.insert_priority": "Insert priority: %d",
   "misc.refinedstorage.configuration.extract_priority": "Extract priority: %d",
   "misc.refinedstorage.configuration.void_excess": "Voids excess resources",
+  "misc.refinedstorage.configuration.relay.pass_through_off": "Pass-through: Off",
+  "misc.refinedstorage.configuration.relay.passes": "Passes: %s",
   "misc.refinedstorage.configuration.disk_interface.transfer_mode": "Transfer mode: %s",
   "misc.refinedstorage.configuration.disk_interface.disks_in_use": "Disks in use:",
   "misc.refinedstorage.configuration.disk_interface.disks_waiting": "Disks waiting:",
