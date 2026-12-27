@@ -75,7 +75,7 @@ public class AutocrafterBlock extends AbstractActiveColoredDirectionalBlock<Dire
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, AutocrafterBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

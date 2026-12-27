@@ -55,6 +55,8 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpda
 import com.refinedmods.refinedstorage.common.support.packet.s2c.StorageInfoResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.WirelessTransmitterDataPacket;
 import com.refinedmods.refinedstorage.common.support.tooltip.CompositeClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipComponent;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
 import com.refinedmods.refinedstorage.common.upgrade.RegulatorUpgradeItem;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinationClientTooltipComponent;
@@ -347,6 +349,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
                     r,
                     helpText
                 );
+            }
+            return null;
+        });
+        ClientTooltipComponentCallback.EVENT.register(data -> {
+            if (data instanceof ConfigurationTooltipComponent component) {
+                return ConfigurationClientTooltipComponent.create(component);
             }
             return null;
         });

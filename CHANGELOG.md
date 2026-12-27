@@ -28,6 +28,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Storage Disks give no signal.
 - The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
   gives a full signal.
+- Devices dismantled with a Wrench now show their configuration in their tooltip, such as their filters and upgrades.
 
 ### Changed
 
@@ -37,6 +38,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ranked above items with a higher displayed amount.
 - The Disk Drive now shows a separate bar for each storage type, like items and fluids, with how much is stored and
   how much fits, instead of a single bar that adds them together. Fluids are shown in buckets.
+
+### Fixed
+
+- Fixed devices dismantled with a Wrench not showing the name they were given in an anvil.
+- Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
+- Fixed Storage Blocks and Fluid Storage Blocks dismantled with a Wrench not showing how much they store.
 
 ## [3.5.0] - 2026-12-25
 

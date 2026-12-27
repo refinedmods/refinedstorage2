@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetwork
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.math.BigDecimal;
 import java.util.Locale;
@@ -45,6 +46,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
 
 public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<DetectorNetworkNode>
@@ -160,10 +162,26 @@ public class DetectorBlockEntity extends AbstractBaseNetworkNodeContainerBlockEn
     }
 
     private String formatAmount() {
+        return formatAmount(amount);
+    }
+
+    private static String formatAmount(final double amount) {
         if (amount == Math.floor(amount) && !Double.isInfinite(amount)) {
             return format((long) amount);
         }
         return BigDecimal.valueOf(amount).stripTrailingZeros().toPlainString();
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        final DetectorMode mode = DetectorModeSettings.getDetectorMode(
+            input.getIntOr(TAG_MODE, DetectorModeSettings.getDetectorMode(DetectorMode.EQUAL))
+        );
+        builder.text(createTranslation("misc", "configuration.detector.mode", createDetailsTranslation(
+            "detector.mode." + mode.name().toLowerCase(Locale.ROOT)
+        )));
+        builder.text(createTranslation("misc", "configuration.detector.amount",
+            formatAmount(input.getDoubleOr(TAG_AMOUNT, 0))));
+        FilterWithFuzzyMode.addToTooltip(input, builder);
     }
 
     @Override

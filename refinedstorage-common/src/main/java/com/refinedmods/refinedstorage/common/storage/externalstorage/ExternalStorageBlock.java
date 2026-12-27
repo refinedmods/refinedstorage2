@@ -119,7 +119,7 @@ public class ExternalStorageBlock extends AbstractDirectionalCableBlock
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, AbstractExternalStorageBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

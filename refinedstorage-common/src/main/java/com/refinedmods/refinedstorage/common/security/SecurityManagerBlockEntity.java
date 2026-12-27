@@ -22,8 +22,10 @@ import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeMe
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.network.NetworkNodeContainerProviderImpl;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -46,6 +48,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public class SecurityManagerBlockEntity
     extends AbstractBaseNetworkNodeContainerBlockEntity<SecurityDecisionProviderProxyNetworkNode>
@@ -216,15 +219,37 @@ public class SecurityManagerBlockEntity
     }
 
     private SortedSet<String> getPlayerNames() {
+        return getPlayerNames(securityCards.getItems());
+    }
+
+    private static SortedSet<String> getPlayerNames(final List<ItemStack> securityCards) {
         final SortedSet<String> playerNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-        for (int i = 0; i < securityCards.getContainerSize(); ++i) {
-            final SecurityCardBoundPlayer boundPlayer = securityCards.getItem(i)
+        for (final ItemStack securityCard : securityCards) {
+            final SecurityCardBoundPlayer boundPlayer = securityCard
                 .get(DataComponents.INSTANCE.getSecurityCardBoundPlayer());
             if (boundPlayer != null) {
                 playerNames.add(boundPlayer.playerName());
             }
         }
         return playerNames;
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        input.read(TAG_SECURITY_CARDS, ItemContainerContents.CODEC)
+            .map(securityCards -> getPlayerNames(securityCards.allItemsCopyStream().toList()))
+            .filter(playerNames -> !playerNames.isEmpty())
+            .ifPresent(playerNames -> builder.text(createTranslation(
+                "misc",
+                "configuration.security_manager.players",
+                String.join(", ", playerNames)
+            )));
+        final boolean hasFallbackSecurityCard = input.read(TAG_FALLBACK_SECURITY_CARD, ItemContainerContents.CODEC)
+            .map(contents -> contents.nonEmptyItemCopyStream().findAny().isPresent())
+            .orElse(false);
+        if (hasFallbackSecurityCard) {
+            builder.text(createTranslation("misc", "configuration.security_manager.fallback_security_card"));
+        }
     }
 
     private static void addPlayerNames(final Collection<String> playerNames, final NetworkNodeDetailsBuilder builder) {

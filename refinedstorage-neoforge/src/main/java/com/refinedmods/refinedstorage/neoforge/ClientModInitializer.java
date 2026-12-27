@@ -19,6 +19,8 @@ import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.RecipeMapRecipeProvider;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkBoundItemModelProperty;
 import com.refinedmods.refinedstorage.common.support.tooltip.CompositeClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipComponent;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
 import com.refinedmods.refinedstorage.common.upgrade.RegulatorUpgradeItem;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinationClientTooltipComponent;
@@ -248,6 +250,7 @@ public final class ClientModInitializer extends AbstractClientModInitializer {
                 component.helpText()
             )
         );
+        e.register(ConfigurationTooltipComponent.class, ConfigurationClientTooltipComponent::create);
         e.register(PatternItem.CraftingPatternTooltipComponent.class, PatternTooltipCache::getComponent);
         e.register(PatternItem.ProcessingPatternTooltipComponent.class, PatternTooltipCache::getComponent);
         e.register(PatternItem.StonecutterPatternTooltipComponent.class, PatternTooltipCache::getComponent);

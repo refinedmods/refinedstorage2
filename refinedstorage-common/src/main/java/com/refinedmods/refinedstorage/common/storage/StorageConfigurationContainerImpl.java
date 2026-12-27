@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.support.FilterModeSettings;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -44,6 +45,13 @@ public final class StorageConfigurationContainerImpl implements StorageConfigura
         input.getInt(TAG_FILTER_MODE).map(FilterModeSettings::getFilterMode).ifPresent(config::setFilterMode);
         input.getInt(TAG_ACCESS_MODE).map(AccessModeSettings::getAccessMode).ifPresent(config::setAccessMode);
         config.setVoidExcess(input.getBooleanOr(TAG_VOID_EXCESS, false));
+    }
+
+    public static void addToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        builder.filterMode(FilterModeSettings.getFilterMode(input.getIntOr(TAG_FILTER_MODE, 0)));
+        input.getInt(TAG_ACCESS_MODE).map(AccessModeSettings::getAccessMode).ifPresent(builder::accessMode);
+        builder.priority(input.getIntOr(TAG_INSERT_PRIORITY, 0), input.getIntOr(TAG_EXTRACT_PRIORITY, 0));
+        builder.voidExcess(input.getBooleanOr(TAG_VOID_EXCESS, false));
     }
 
     public void store(final ValueOutput output) {

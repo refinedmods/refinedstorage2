@@ -13,7 +13,9 @@ import com.refinedmods.refinedstorage.common.storage.AbstractDiskContainerBlockE
 import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
 import com.refinedmods.refinedstorage.common.support.AnalogOutputSignal;
+import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.Set;
 import java.util.function.UnaryOperator;
@@ -95,6 +97,13 @@ public abstract class AbstractDiskDriveBlockEntity extends AbstractDiskContainer
 
     void setExtractPriority(final int priority) {
         mainNetworkNode.getStorageConfiguration().setExtractPriority(priority);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        StorageConfigurationContainerImpl.addToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        addDisksToTooltip(input, builder);
     }
 
     @Override

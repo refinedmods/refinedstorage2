@@ -13,6 +13,7 @@ import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -35,6 +37,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -212,9 +215,7 @@ public abstract class AbstractBaseBlock extends Block {
         final ItemStack stack = Platform.INSTANCE.getCloneItemStack(state, level, hitResult, player);
         if (blockEntity != null) {
             if (!(blockEntity instanceof AbstractCableBlockEntity)) {
-                final CompoundTag tag = blockEntity.saveWithoutMetadata(level.registryAccess());
-                CableConnections.stripTag(tag);
-                stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(blockEntity.getType(), tag));
+                saveToStack(blockEntity, stack, level.registryAccess());
             }
             // Ensure that we don't drop items
             level.removeBlockEntity(hitResult.getBlockPos());
@@ -228,6 +229,19 @@ public abstract class AbstractBaseBlock extends Block {
             stack
         ));
         return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void saveToStack(final BlockEntity blockEntity,
+                                    final ItemStack stack,
+                                    final HolderLookup.Provider registries) {
+        final TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+        blockEntity.saveWithoutMetadata(output);
+        blockEntity.removeComponentsFromTag(output);
+        final CompoundTag tag = output.buildResult();
+        CableConnections.stripTag(tag);
+        stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(blockEntity.getType(), tag));
+        stack.applyComponents(blockEntity.collectComponents());
     }
 
     public final Optional<InteractionResult> tryUpdateColor(final BlockState state,

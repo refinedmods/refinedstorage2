@@ -81,6 +81,11 @@ public class DiskDriveBlock extends AbstractDirectionalBlock<OrientedDirection> 
     }
 
     public BlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(ContentIds.DISK_DRIVE, this, HELP);
+        return new NetworkNodeBlockItem(
+            ContentIds.DISK_DRIVE,
+            this,
+            HELP,
+            AbstractDiskDriveBlockEntity::addConfigurationToTooltip
+        );
     }
 }

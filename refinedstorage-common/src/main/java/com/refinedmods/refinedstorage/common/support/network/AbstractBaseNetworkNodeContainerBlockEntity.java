@@ -12,6 +12,7 @@ import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkIte
 import com.refinedmods.refinedstorage.common.support.PlayerAwareBlockEntity;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 import com.refinedmods.refinedstorage.common.support.RedstoneModeSettings;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.util.PlatformUtil;
 
 import java.util.Objects;
@@ -226,6 +227,10 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
         }
     }
 
+    public static void addRedstoneModeToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        input.getInt(TAG_REDSTONE_MODE).map(RedstoneModeSettings::getRedstoneMode).ifPresent(builder::redstoneMode);
+    }
+
     protected boolean hasRedstoneMode() {
         return true;
     }
@@ -261,6 +266,13 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
     protected void applyImplicitComponents(final DataComponentGetter components) {
         super.applyImplicitComponents(components);
         this.customName = components.get(DataComponents.CUSTOM_NAME);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void removeComponentsFromTag(final ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard(TAG_CUSTOM_NAME);
     }
 
     @Override

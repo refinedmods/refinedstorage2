@@ -115,6 +115,11 @@ public class StorageMonitorBlock extends AbstractDirectionalBlock<OrientedDirect
     }
 
     public BlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(ContentIds.STORAGE_MONITOR, this, HELP);
+        return new NetworkNodeBlockItem(
+            ContentIds.STORAGE_MONITOR,
+            this,
+            HELP,
+            StorageMonitorBlockEntity::addConfigurationToTooltip
+        );
     }
 }

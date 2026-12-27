@@ -11,6 +11,7 @@ import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.StorageTypes;
 import com.refinedmods.refinedstorage.common.storage.StorageVariant;
 import com.refinedmods.refinedstorage.common.storage.UpgradeableStorageContainer;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipComponent;
 
 import java.util.Optional;
 
@@ -104,7 +105,8 @@ public class ItemStorageBlockBlockItem extends AbstractStorageContainerBlockItem
 
     @Override
     public Optional<TooltipComponent> getTooltipImage(final ItemStack stack) {
-        return Optional.of(new HelpTooltipComponent(helpText));
+        return ConfigurationTooltipComponent.create(stack, StorageBlockBlockEntity::addConfigurationToTooltip, helpText)
+            .or(() -> Optional.of(new HelpTooltipComponent(helpText)));
     }
 
     @Override
