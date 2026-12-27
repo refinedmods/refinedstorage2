@@ -23,6 +23,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Disk Drive now gives a comparator signal based on how full its disks are. Creative Storage Disks don't count.
 - Storage Blocks and Fluid Storage Blocks now give a comparator signal based on how full they are. Creative Storage
   Blocks always give no signal.
+- The Portable Grid now gives a comparator signal based on how full its disk is, when placed as a block. Creative
+  Storage Disks give no signal.
 
 ### Changed
 

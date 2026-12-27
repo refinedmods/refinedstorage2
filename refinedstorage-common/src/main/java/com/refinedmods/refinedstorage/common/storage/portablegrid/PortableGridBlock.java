@@ -83,6 +83,18 @@ public class PortableGridBlock extends AbstractDirectionalBlock<BiDirection> imp
     }
 
     @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state, final Level level, final BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof AbstractPortableGridBlockEntity portableGrid
+            ? portableGrid.getAnalogOutputSignal()
+            : 0;
+    }
+
+    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(final Level level,
                                                                   final BlockState state,
                                                                   final BlockEntityType<T> type) {
