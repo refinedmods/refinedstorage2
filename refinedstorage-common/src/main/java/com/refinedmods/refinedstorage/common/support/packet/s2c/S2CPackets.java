@@ -80,7 +80,12 @@ public final class S2CPackets {
                                                final StorageInfo storageInfo) {
         Platform.INSTANCE.sendPacketToClient(
             player,
-            new StorageInfoResponsePacket(id, storageInfo.stored(), storageInfo.capacity())
+            new StorageInfoResponsePacket(
+                id,
+                storageInfo.stored(),
+                storageInfo.capacity(),
+                Optional.ofNullable(storageInfo.type())
+            )
         );
     }
 

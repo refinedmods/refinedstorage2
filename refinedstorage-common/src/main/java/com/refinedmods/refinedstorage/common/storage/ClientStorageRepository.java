@@ -52,8 +52,8 @@ public class ClientStorageRepository implements StorageRepository {
         return info.computeIfAbsent(id, _ -> new ClientStorageInfo());
     }
 
-    public void updateInfo(final UUID id, final long stored, final long capacity) {
-        getOrCreateClientInfo(id).info = new StorageInfo(stored, capacity);
+    public void updateInfo(final UUID id, final StorageInfo storageInfo) {
+        getOrCreateClientInfo(id).info = storageInfo;
     }
 
     @Override

@@ -28,6 +28,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   has a gray background instead of gray slots.
 - Sorting by quantity in the Grid now counts fluids in buckets, the same unit the Grid shows, so fluids are no longer
   ranked above items with a higher displayed amount.
+- The Disk Drive now shows a separate bar for each storage type, like items and fluids, with how much is stored and
+  how much fits, instead of a single bar that adds them together. Fluids are shown in buckets.
 
 ## [3.5.0] - 2026-12-25
 
