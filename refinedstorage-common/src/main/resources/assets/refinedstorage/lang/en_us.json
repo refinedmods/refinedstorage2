@@ -570,6 +570,8 @@
   "misc.refinedstorage.configuration.autocrafter.patterns": "Patterns:",
   "misc.refinedstorage.configuration.network_transmitter.transmits_to": "Transmits to %d, %d, %d in %s",
   "misc.refinedstorage.configuration.network_transmitter.unbound": "Contains an unbound Network Card",
+  "misc.refinedstorage.configuration.security_manager.players": "Security Cards for: %s",
+  "misc.refinedstorage.configuration.security_manager.fallback_security_card": "Contains a Fallback Security Card",
   "misc.refinedstorage.configuration.disk_interface.transfer_mode": "Transfer mode: %s",
   "misc.refinedstorage.configuration.disk_interface.disks_in_use": "Disks in use:",
   "misc.refinedstorage.configuration.disk_interface.disks_waiting": "Disks waiting:",
