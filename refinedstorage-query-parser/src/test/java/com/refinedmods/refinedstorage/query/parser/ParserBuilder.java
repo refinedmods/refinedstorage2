@@ -19,7 +19,7 @@ class ParserBuilder {
         .addBinaryOperator("||", new Operator(1, Associativity.LEFT))
         .addBinaryOperator("&&", new Operator(2, Associativity.LEFT))
         .addBinaryOperator("+", new Operator(3, Associativity.LEFT))
-        .addBinaryOperator("-", new Operator(3, Associativity.LEFT))
+        .addBinaryOperatorUsableAsUnary("-", new Operator(3, Associativity.LEFT))
         .addBinaryOperator("*", new Operator(4, Associativity.LEFT))
         .addBinaryOperator("/", new Operator(4, Associativity.LEFT))
         .addBinaryOperator("^", new Operator(5, Associativity.RIGHT));

@@ -27,6 +27,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Storage Disks give no signal.
 - The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
   gives a full signal.
+- Amount fields, such as the one in the autocrafting preview, now accept calculations like `8*26`, and shorthands
+  like `1.5k` for 1500 or `2m` for 2 million. The result is shown below the field.
 
 ### Changed
 

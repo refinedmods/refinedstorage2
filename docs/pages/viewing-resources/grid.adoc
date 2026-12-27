@@ -67,6 +67,11 @@ In the preview, you can:
 - Enable **Notify** to receive a notification when the task is complete.
 - Toggle between a list view and a tree view.
 
+The amount can be a calculation, such as `8*26` or `(3+5)*64`.
+You can also write `k`, `m`, `g` or `t` after a number for thousands, millions, billions or trillions, such as `1.5k` for 1500.
+The result is shown below the field.
+This works in every amount field, not only in the preview.
+
 == Searching
 
 Use the text box at the top of the {doctitle} to search.

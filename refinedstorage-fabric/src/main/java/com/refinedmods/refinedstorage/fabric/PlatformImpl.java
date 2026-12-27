@@ -56,6 +56,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -354,13 +355,16 @@ public final class PlatformImpl extends AbstractPlatform {
                               final List<ClientTooltipComponent> components,
                               final int x,
                               final int y) {
-        graphics.renderTooltipInternal(
-            Minecraft.getInstance().font,
-            components,
-            x,
-            y,
-            DefaultTooltipPositioner.INSTANCE
-        );
+        renderTooltip(graphics, components, x, y, DefaultTooltipPositioner.INSTANCE);
+    }
+
+    @Override
+    public void renderTooltip(final GuiGraphics graphics,
+                              final List<ClientTooltipComponent> components,
+                              final int x,
+                              final int y,
+                              final ClientTooltipPositioner positioner) {
+        graphics.renderTooltipInternal(Minecraft.getInstance().font, components, x, y, positioner);
     }
 
     @Override

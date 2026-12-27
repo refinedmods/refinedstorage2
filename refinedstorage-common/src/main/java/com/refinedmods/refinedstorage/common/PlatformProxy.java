@@ -23,6 +23,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -199,6 +200,15 @@ public class PlatformProxy implements Platform {
                               final int x,
                               final int y) {
         ensureLoaded().renderTooltip(graphics, components, x, y);
+    }
+
+    @Override
+    public void renderTooltip(final GuiGraphics graphics,
+                              final List<ClientTooltipComponent> components,
+                              final int x,
+                              final int y,
+                              final ClientTooltipPositioner positioner) {
+        ensureLoaded().renderTooltip(graphics, components, x, y, positioner);
     }
 
     @Override
