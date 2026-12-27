@@ -33,6 +33,7 @@ import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.util.PlatformUtil;
 
 import java.util.Optional;
@@ -312,6 +313,11 @@ public class StorageMonitorBlockEntity
 
     public boolean isCurrentlyActive() {
         return currentlyActive;
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltip(input, builder);
     }
 
     @Override
