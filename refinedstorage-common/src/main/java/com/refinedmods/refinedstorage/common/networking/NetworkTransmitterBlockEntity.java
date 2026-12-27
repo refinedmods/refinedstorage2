@@ -11,14 +11,17 @@ import com.refinedmods.refinedstorage.common.api.support.network.ConnectionSink;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.content.DataComponents;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.network.ColoredConnectionStrategy;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import com.google.common.util.concurrent.RateLimiter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -30,6 +33,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -215,6 +219,30 @@ public class NetworkTransmitterBlockEntity
             containers.update(level);
         }
         super.loadAdditional(input);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        input.read(TAG_NETWORK_CARD_INVENTORY, ItemContainerContents.CODEC)
+            .flatMap(networkCards -> networkCards.nonEmptyItemCopyStream().findFirst())
+            .ifPresent(networkCard -> addNetworkCardToTooltip(networkCard, builder));
+    }
+
+    private static void addNetworkCardToTooltip(final ItemStack networkCard,
+                                                final ConfigurationTooltipBuilder builder) {
+        final GlobalPos location = networkCard.get(DataComponents.INSTANCE.getNetworkLocation());
+        if (location == null) {
+            builder.text(createTranslation("misc", "configuration.network_transmitter.unbound"));
+            return;
+        }
+        builder.text(createTranslation(
+            "misc",
+            "configuration.network_transmitter.transmits_to",
+            location.pos().getX(),
+            location.pos().getY(),
+            location.pos().getZ(),
+            NetworkReceiverKey.getDimensionName(location.dimension())
+        ));
     }
 
     @Override

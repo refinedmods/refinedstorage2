@@ -76,7 +76,7 @@ public class NetworkTransmitterBlock extends AbstractColoredBlock<NetworkTransmi
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, NetworkTransmitterBlockEntity::addConfigurationToTooltip);
     }
 
     @Override
