@@ -99,7 +99,7 @@ public class WirelessTransmitterBlock
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, WirelessTransmitterBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

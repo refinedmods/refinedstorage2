@@ -12,6 +12,7 @@ import com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -115,6 +116,11 @@ public class WirelessTransmitterBlockEntity
     @Override
     public StreamEncoder<RegistryFriendlyByteBuf, WirelessTransmitterData> getMenuCodec() {
         return WirelessTransmitterData.STREAM_CODEC;
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     int getRange() {
