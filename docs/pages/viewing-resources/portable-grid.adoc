@@ -17,3 +17,9 @@ The {doctitle} consumes energy when opening the view, inserting, or extracting a
 An unbound keybinding is available to open the {doctitle}.
 
 include::../../partials/redstone-mode.adoc[]
+
+== Comparator output
+
+When placed as a block, a comparator next to the {doctitle} gives a signal from 0 to 15 depending on how full its disk is. It gives no signal when there is no disk or the disk is empty, and at least 1 as soon as anything is stored.
+
+xref:../storage/creative-storage-disk.adoc[] and xref:../storage/creative-fluid-storage-disk.adoc[] give no signal, as they have no limit.

@@ -19,6 +19,14 @@ class PortableGridStorage {
         return diskStorage.getState();
     }
 
+    long getStored() {
+        return diskStorage.getStored();
+    }
+
+    long getCapacity() {
+        return diskStorage.getCapacity();
+    }
+
     RootStorage getRootStorage() {
         return rootStorage;
     }

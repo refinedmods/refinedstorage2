@@ -89,6 +89,14 @@ class PortableGrid implements Grid {
         return storage.getState();
     }
 
+    long getStored() {
+        return storage != null ? storage.getStored() : 0;
+    }
+
+    long getCapacity() {
+        return storage != null ? storage.getCapacity() : 0;
+    }
+
     @Override
     public void addWatcher(final GridWatcher watcher, final Class<? extends Actor> actorType) {
         energyStorage.extract(Platform.INSTANCE.getConfig().getPortableGrid().getOpenEnergyUsage(), Action.EXECUTE);
