@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.support.amount;
 import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AlternativesScreen;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseScreen;
 
+import java.util.List;
 import java.util.Optional;
 
 import net.minecraft.client.Minecraft;
@@ -10,6 +11,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
@@ -45,6 +48,8 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
     private final Screen parent;
     private final AmountScreenConfiguration<N> configuration;
     private final AmountOperations<N> amountOperations;
+    @Nullable
+    private ClientTooltipComponent calculationResultTooltip;
 
     protected AbstractAmountScreen(final T containerMenu,
                                    @Nullable final Screen parent,
@@ -134,7 +139,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         amountField.setTextColor(textLight);
         if (originalValue != null) {
             amountField.setValue(originalValue);
-            onAmountFieldChanged();
+            onAmountFieldChangedAndUpdateResult();
         } else {
             final N initialAmount = configuration.getInitialAmount();
             if (initialAmount != null) {
@@ -144,7 +149,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         amountField.setVisible(true);
         amountField.setCanLoseFocus(this instanceof AlternativesScreen);
         amountField.setFocused(true);
-        amountField.setResponder(_ -> onAmountFieldChanged());
+        amountField.setResponder(_ -> onAmountFieldChangedAndUpdateResult());
         setFocused(amountField);
 
         addRenderableWidget(amountField);
@@ -155,6 +160,40 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             return;
         }
         amountField.setValue(amountOperations.format(amount));
+    }
+
+    private void onAmountFieldChangedAndUpdateResult() {
+        updateCalculationResult();
+        onAmountFieldChanged();
+    }
+
+    private void updateCalculationResult() {
+        if (amountField == null) {
+            return;
+        }
+        final String value = amountField.getValue();
+        calculationResultTooltip = amountOperations.parse(value)
+            .map(amountOperations::format)
+            .filter(formattedAmount -> !formattedAmount.equals(value.trim()))
+            .map(formattedAmount -> ClientTooltipComponent.create(
+                Component.literal("= " + formattedAmount).getVisualOrderText()
+            ))
+            .orElse(null);
+    }
+
+    @Override
+    protected void extractTooltip(final GuiGraphicsExtractor graphics, final int x, final int y) {
+        if (amountField != null && amountField.isVisible() && calculationResultTooltip != null) {
+            graphics.tooltip(
+                font,
+                List.of(calculationResultTooltip),
+                x,
+                y,
+                new BelowOrAboveWidgetTooltipPositioner(amountField.getRectangle()),
+                null
+            );
+        }
+        super.extractTooltip(graphics, x, y);
     }
 
     protected void onAmountFieldChanged() {
