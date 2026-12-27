@@ -10,6 +10,8 @@ The {doctitle} is a tool that can dismantle or rotate Refined Storage blocks.
 
 When using the {doctitle} on a Refined Storage block while crouching, the block will drop as-is with all configuration intact.
 
+The tooltip of the dropped block shows its configuration, such as its filters and upgrades.
+
 == Rotating
 
 When using the {doctitle} on a Refined Storage block while **not** crouching, the {doctitle} will rotate the block.

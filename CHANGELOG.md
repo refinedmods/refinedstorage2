@@ -28,6 +28,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Storage Disks give no signal.
 - The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
   gives a full signal.
+- A dismantled Importer now shows its configuration in its tooltip, such as its filters and upgrades.
 
 ### Changed
 

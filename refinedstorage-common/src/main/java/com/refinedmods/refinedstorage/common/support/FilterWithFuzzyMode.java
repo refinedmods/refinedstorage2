@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.common.api.support.resource.FuzzyModeNorma
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainerContents;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.List;
 import java.util.Set;
@@ -76,6 +77,11 @@ public final class FilterWithFuzzyMode {
         fuzzyMode = input.getBooleanOr(TAG_FUZZY_MODE, false);
         input.read(TAG_RESOURCE_FILTER, ResourceCodecs.CONTAINER_CONTENTS_CODEC).ifPresent(filterContainer::load);
         notifyListeners(false);
+    }
+
+    public static void addToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        builder.fuzzyMode(input.getBooleanOr(TAG_FUZZY_MODE, false));
+        input.read(TAG_RESOURCE_FILTER, ResourceCodecs.CONTAINER_CONTENTS_CODEC).ifPresent(builder::filters);
     }
 
     private void notifyListeners(final boolean changed) {
