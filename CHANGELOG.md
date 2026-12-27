@@ -42,6 +42,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Fixed devices dismantled with a Wrench not showing the name they were given in an anvil.
+- Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
 
 ## [3.5.0] - 2026-12-25
 
