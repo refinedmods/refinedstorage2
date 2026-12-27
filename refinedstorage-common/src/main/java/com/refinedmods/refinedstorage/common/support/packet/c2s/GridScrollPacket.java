@@ -21,7 +21,7 @@ public record GridScrollPacket(
 ) implements CustomPacketPayload {
     public static final Type<GridScrollPacket> PACKET_TYPE = new Type<>(createIdentifier("grid_scroll"));
     public static final StreamCodec<RegistryFriendlyByteBuf, GridScrollPacket> STREAM_CODEC = StreamCodec.composite(
-        ResourceCodecs.STREAM_CODEC, GridScrollPacket::resource,
+        ResourceCodecs.UNTRUSTED_STREAM_CODEC, GridScrollPacket::resource,
         enumStreamCodec(GridScrollMode.values()), GridScrollPacket::mode,
         ByteBufCodecs.INT, GridScrollPacket::slotIndex,
         GridScrollPacket::new

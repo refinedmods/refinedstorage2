@@ -20,7 +20,7 @@ public record AutocraftingPreviewMaxAmountRequestPacket(PlatformResourceKey reso
     ));
     public static final StreamCodec<RegistryFriendlyByteBuf, AutocraftingPreviewMaxAmountRequestPacket> STREAM_CODEC =
         StreamCodec.composite(
-            ResourceCodecs.STREAM_CODEC, AutocraftingPreviewMaxAmountRequestPacket::resource,
+            ResourceCodecs.UNTRUSTED_STREAM_CODEC, AutocraftingPreviewMaxAmountRequestPacket::resource,
             AutocraftingPreviewMaxAmountRequestPacket::new
         );
 

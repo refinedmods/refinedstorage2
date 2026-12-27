@@ -24,10 +24,10 @@ public record PatternGridProcessingRecipeTransferPacket(List<List<ResourceAmount
     public static final StreamCodec<RegistryFriendlyByteBuf, PatternGridProcessingRecipeTransferPacket> STREAM_CODEC =
         StreamCodec.composite(
             ByteBufCodecs.collection(ArrayList::new,
-                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.AMOUNT_STREAM_CODEC)),
+                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_AMOUNT_STREAM_CODEC)),
             PatternGridProcessingRecipeTransferPacket::inputs,
             ByteBufCodecs.collection(ArrayList::new,
-                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.AMOUNT_STREAM_CODEC)),
+                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_AMOUNT_STREAM_CODEC)),
             PatternGridProcessingRecipeTransferPacket::outputs,
             PatternGridProcessingRecipeTransferPacket::new
         );

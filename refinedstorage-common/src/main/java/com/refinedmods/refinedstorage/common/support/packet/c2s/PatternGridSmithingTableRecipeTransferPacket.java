@@ -25,11 +25,11 @@ public record PatternGridSmithingTableRecipeTransferPacket(List<ItemResource> te
     public static final StreamCodec<RegistryFriendlyByteBuf, PatternGridSmithingTableRecipeTransferPacket>
         STREAM_CODEC =
         StreamCodec.composite(
-            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.ITEM_STREAM_CODEC),
+            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC),
             PatternGridSmithingTableRecipeTransferPacket::template,
-            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.ITEM_STREAM_CODEC),
+            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC),
             PatternGridSmithingTableRecipeTransferPacket::base,
-            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.ITEM_STREAM_CODEC),
+            ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC),
             PatternGridSmithingTableRecipeTransferPacket::addition,
             PatternGridSmithingTableRecipeTransferPacket::new
         );

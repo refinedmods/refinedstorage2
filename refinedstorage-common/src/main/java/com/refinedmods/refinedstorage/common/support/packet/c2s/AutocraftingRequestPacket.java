@@ -30,7 +30,7 @@ public record AutocraftingRequestPacket(UUID id,
     public static final StreamCodec<RegistryFriendlyByteBuf, AutocraftingRequestPacket> STREAM_CODEC =
         StreamCodec.composite(
             UUIDUtil.STREAM_CODEC, AutocraftingRequestPacket::id,
-            ResourceCodecs.STREAM_CODEC, AutocraftingRequestPacket::resource,
+            ResourceCodecs.UNTRUSTED_STREAM_CODEC, AutocraftingRequestPacket::resource,
             ByteBufCodecs.VAR_LONG, AutocraftingRequestPacket::amount,
             ByteBufCodecs.BOOL, AutocraftingRequestPacket::notifyPlayer,
             AutocraftingRequestPacket::new

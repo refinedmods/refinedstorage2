@@ -21,7 +21,7 @@ public record GridExtractPacket(
 ) implements CustomPacketPayload {
     public static final Type<GridExtractPacket> PACKET_TYPE = new Type<>(createIdentifier("grid_extract"));
     public static final StreamCodec<RegistryFriendlyByteBuf, GridExtractPacket> STREAM_CODEC = StreamCodec.composite(
-        ResourceCodecs.STREAM_CODEC, GridExtractPacket::resource,
+        ResourceCodecs.UNTRUSTED_STREAM_CODEC, GridExtractPacket::resource,
         enumStreamCodec(GridExtractMode.values()), GridExtractPacket::mode,
         ByteBufCodecs.BOOL, GridExtractPacket::cursor,
         GridExtractPacket::new
