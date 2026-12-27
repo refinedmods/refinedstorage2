@@ -1,0 +1,3 @@
+== Comparator output
+
+A comparator next to the {doctitle} gives a signal from 0 to 15 depending on how full it is. It gives no signal when it's empty, and at least 1 as soon as anything is stored.
