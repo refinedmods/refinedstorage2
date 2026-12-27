@@ -164,7 +164,7 @@ public class DetectorBlock extends AbstractDirectionalBlock<Direction>
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, DetectorBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

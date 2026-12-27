@@ -19,6 +19,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public class ConfigurationTooltipBuilder {
+    private static final Component FILTER = createConfigurationTranslation("filter");
     private static final Component FILTERS = createConfigurationTranslation("filters");
     private static final Component UPGRADES = createConfigurationTranslation("upgrades");
 
@@ -85,7 +86,7 @@ public class ConfigurationTooltipBuilder {
     }
 
     public ConfigurationTooltipBuilder filters(final ResourceContainerContents filters) {
-        return resources(FILTERS, filters.slots().stream()
+        return resources(filters.slots().size() == 1 ? FILTER : FILTERS, filters.slots().stream()
             .flatMap(Optional::stream)
             .map(ResourceAmount::resource)
             .toList());
