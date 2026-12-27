@@ -6,16 +6,13 @@ import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationToolti
 
 import java.util.Optional;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -42,15 +39,11 @@ public class NetworkNodeBlockItem extends BaseBlockItem {
 
     @Override
     public Optional<TooltipComponent> getTooltipImage(final ItemStack stack) {
-        final TypedEntityData<BlockEntityType<?>> blockEntityData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (configurationTooltipProvider == null || blockEntityData == null) {
+        if (configurationTooltipProvider == null) {
             return super.getTooltipImage(stack);
         }
-        return Optional.of(new ConfigurationTooltipComponent(
-            blockEntityData.copyTagWithoutId(),
-            configurationTooltipProvider,
-            getHelpText()
-        ));
+        return ConfigurationTooltipComponent.create(stack, configurationTooltipProvider, getHelpText())
+            .or(() -> super.getTooltipImage(stack));
     }
 
     @Override

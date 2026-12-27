@@ -28,6 +28,7 @@ import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetwork
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.Optional;
 import java.util.Set;
@@ -142,6 +143,12 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
         if (storageId != null) {
             output.store(TAG_STORAGE_ID, UUIDUtil.CODEC, storageId);
         }
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        StorageConfigurationContainerImpl.addToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltip(input, builder);
     }
 
     @Override
