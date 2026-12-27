@@ -144,6 +144,7 @@ import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlock;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorBlockEntity;
 import com.refinedmods.refinedstorage.common.storagemonitor.StorageMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.support.BaseBlockItem;
+import com.refinedmods.refinedstorage.common.support.CableAttachmentLootPoolEntry;
 import com.refinedmods.refinedstorage.common.support.RecoloringRecipe;
 import com.refinedmods.refinedstorage.common.support.SimpleItem;
 import com.refinedmods.refinedstorage.common.support.SimpleStoneBlock;
@@ -186,6 +187,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
@@ -916,6 +918,12 @@ public abstract class AbstractModInitializer {
             EnergyLootItemFunction.NAME,
             () -> EnergyLootItemFunction.FUNCTION_CODEC
         ));
+    }
+
+    protected final void registerLootPoolEntries(
+        final RegistryCallback<MapCodec<? extends LootPoolEntryContainer>> callback
+    ) {
+        callback.register(createIdentifier("cable_attachments"), () -> CableAttachmentLootPoolEntry.ENTRY_CODEC);
     }
 
     protected final void registerSounds(final RegistryCallback<SoundEvent> callback) {

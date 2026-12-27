@@ -392,6 +392,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             }
         });
         registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE));
+        registerLootPoolEntries(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_POOL_ENTRY_TYPE));
         registerDataComponents(new DirectRegistryCallback<>(BuiltInRegistries.DATA_COMPONENT_TYPE));
     }
 

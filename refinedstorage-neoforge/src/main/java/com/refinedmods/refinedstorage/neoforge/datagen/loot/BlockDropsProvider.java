@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridLootItemFunction;
 import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockLootItemFunction;
+import com.refinedmods.refinedstorage.common.support.CableAttachmentLootPoolEntry;
 import com.refinedmods.refinedstorage.common.support.energy.EnergyLootItemFunction;
 
 import java.util.ArrayList;
@@ -16,6 +17,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
@@ -26,7 +30,7 @@ public class BlockDropsProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        Blocks.INSTANCE.getCable().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getCable().forEach((_, _, block) -> dropCable(block.get()));
         Blocks.INSTANCE.getGrid().forEach((_, _, block) -> drop(block.get()));
         Blocks.INSTANCE.getCraftingGrid().forEach((_, _, block) -> drop(block.get()));
         Blocks.INSTANCE.getPatternGrid().forEach((_, _, block) -> drop(block.get()));
@@ -43,11 +47,11 @@ public class BlockDropsProvider extends BlockLootSubProvider {
             .apply(PortableGridLootItemFunction::new));
         Blocks.INSTANCE.getCreativeController().forEach((_, _, block) -> drop(block.get()));
         Blocks.INSTANCE.getDetector().forEach((_, _, block) -> drop(block.get()));
-        Blocks.INSTANCE.getConstructor().forEach((_, _, block) -> drop(block.get()));
-        Blocks.INSTANCE.getDestructor().forEach((_, _, block) -> drop(block.get()));
-        Blocks.INSTANCE.getExternalStorage().forEach((_, _, block) -> drop(block.get()));
-        Blocks.INSTANCE.getImporter().forEach((_, _, block) -> drop(block.get()));
-        Blocks.INSTANCE.getExporter().forEach((_, _, block) -> drop(block.get()));
+        Blocks.INSTANCE.getConstructor().forEach((_, _, block) -> dropCable(block.get()));
+        Blocks.INSTANCE.getDestructor().forEach((_, _, block) -> dropCable(block.get()));
+        Blocks.INSTANCE.getExternalStorage().forEach((_, _, block) -> dropCable(block.get()));
+        Blocks.INSTANCE.getImporter().forEach((_, _, block) -> dropCable(block.get()));
+        Blocks.INSTANCE.getExporter().forEach((_, _, block) -> dropCable(block.get()));
         Blocks.INSTANCE.getWirelessTransmitter().forEach((_, _, block) -> drop(block.get()));
         Blocks.INSTANCE.getNetworkReceiver().forEach((_, _, block) -> drop(block.get()));
         Blocks.INSTANCE.getNetworkTransmitter().forEach((_, _, block) -> drop(block.get()));
@@ -73,6 +77,14 @@ public class BlockDropsProvider extends BlockLootSubProvider {
     private void drop(final Block block) {
         add(block, createSingleItemTable(block)
             .apply(copyName()));
+    }
+
+    private void dropCable(final Block block) {
+        add(block, LootTable.lootTable()
+            .withPool(applyExplosionCondition(block, LootPool.lootPool()
+                .add(LootItem.lootTableItem(block).apply(copyName()))))
+            .withPool(applyExplosionCondition(block, LootPool.lootPool()
+                .add(CableAttachmentLootPoolEntry.builder()))));
     }
 
     private void dropStorageBlock(final Block block) {

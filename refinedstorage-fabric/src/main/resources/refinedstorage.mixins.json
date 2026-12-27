@@ -4,7 +4,8 @@
   "package": "com.refinedmods.refinedstorage.fabric.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "AbstractContainerMenuMixin"
+    "AbstractContainerMenuMixin",
+    "AbstractStructureTemplateMixin"
   ],
   "client": [
     "EditBoxAccessor",
