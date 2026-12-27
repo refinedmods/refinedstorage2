@@ -550,6 +550,7 @@
   "misc.refinedstorage.configuration.redstone_mode": "Redstone mode: %s",
   "misc.refinedstorage.configuration.filter_mode": "Filter mode: %s",
   "misc.refinedstorage.configuration.fuzzy_mode": "Fuzzy mode: %s",
+  "misc.refinedstorage.configuration.scheduling_mode": "Scheduling mode: %s",
   "misc.refinedstorage.configuration.filters": "Filters:",
   "misc.refinedstorage.configuration.upgrades": "Upgrades:",
   "misc.refinedstorage.press_shift_for_help": "Press SHIFT for help",

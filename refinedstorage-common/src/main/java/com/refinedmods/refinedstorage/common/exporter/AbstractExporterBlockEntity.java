@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.common.support.exportingindicator.Exportin
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -150,6 +151,13 @@ public abstract class AbstractExporterBlockEntity extends AbstractCableLikeBlock
         super.readConfiguration(input);
         schedulingModeContainer.read(input);
         filter.read(input);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        SchedulingModeContainer.addToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     void setSchedulingModeType(final SchedulingModeType type) {

@@ -98,7 +98,7 @@ public class ExporterBlock extends AbstractDirectionalCableBlock
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, AbstractExporterBlockEntity::addConfigurationToTooltip);
     }
 
     @Override

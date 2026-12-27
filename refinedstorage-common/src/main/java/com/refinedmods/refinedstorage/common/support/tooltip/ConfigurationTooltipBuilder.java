@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainerContents;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
+import com.refinedmods.refinedstorage.common.support.SchedulingModeType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,6 +66,13 @@ public class ConfigurationTooltipBuilder {
             return this;
         }
         return text(createConfigurationTranslation("fuzzy_mode", createTranslation("gui", "fuzzy_mode.on")));
+    }
+
+    public ConfigurationTooltipBuilder schedulingMode(final SchedulingModeType schedulingModeType) {
+        if (schedulingModeType == SchedulingModeType.DEFAULT) {
+            return this;
+        }
+        return text(createConfigurationTranslation("scheduling_mode", schedulingModeType.getName()));
     }
 
     public ConfigurationTooltipBuilder filters(final ResourceContainerContents filters) {
