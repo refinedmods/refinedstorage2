@@ -47,6 +47,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
 - Fixed Storage Blocks and Fluid Storage Blocks dismantled with a Wrench not showing how much they store.
 
+### Security
+
+- Fixed players with a modified game being able to corrupt parts of a server's world through filters and the Pattern
+  Grid.
+
 ## [3.5.0] - 2026-12-25
 
 ### Added

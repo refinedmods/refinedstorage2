@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.common.storage.ResourceStorageType;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
+import com.refinedmods.refinedstorage.common.support.resource.ResourceTypes;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -24,6 +25,8 @@ class SetupRefinedStorageApi implements BeforeAllCallback {
             return;
         }
         ((RefinedStorageApiProxy) RefinedStorageApi.INSTANCE).setDelegate(new RefinedStorageApiImpl());
+        RefinedStorageApi.INSTANCE.getResourceTypeRegistry().register(createIdentifier("item"), ResourceTypes.ITEM);
+        RefinedStorageApi.INSTANCE.getResourceTypeRegistry().register(createIdentifier("fluid"), ResourceTypes.FLUID);
         RefinedStorageApi.INSTANCE.getStorageTypeRegistry().register(
             createIdentifier("item"),
             new ResourceStorageType(

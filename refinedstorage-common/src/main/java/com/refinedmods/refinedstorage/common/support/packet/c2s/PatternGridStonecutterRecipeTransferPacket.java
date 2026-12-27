@@ -19,9 +19,9 @@ public record PatternGridStonecutterRecipeTransferPacket(ItemResource input,
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, PatternGridStonecutterRecipeTransferPacket> STREAM_CODEC =
         StreamCodec.composite(
-            ResourceCodecs.ITEM_STREAM_CODEC,
+            ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC,
             PatternGridStonecutterRecipeTransferPacket::input,
-            ResourceCodecs.ITEM_STREAM_CODEC,
+            ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC,
             PatternGridStonecutterRecipeTransferPacket::selectedOutput,
             PatternGridStonecutterRecipeTransferPacket::new
         );
