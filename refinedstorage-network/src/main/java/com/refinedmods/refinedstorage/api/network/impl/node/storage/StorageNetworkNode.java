@@ -120,7 +120,6 @@ public class StorageNetworkNode extends AbstractStorageContainerNetworkNode
         return capacity;
     }
 
-
     @Override
     public long getCapacity(final Predicate<Storage> storageFilter) {
         long capacity = 0;

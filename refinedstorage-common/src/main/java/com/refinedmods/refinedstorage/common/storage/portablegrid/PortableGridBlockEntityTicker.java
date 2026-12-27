@@ -22,5 +22,6 @@ class PortableGridBlockEntityTicker extends AbstractBlockEntityTicker<AbstractPo
                      final BlockState state,
                      final AbstractPortableGridBlockEntity blockEntity) {
         blockEntity.update(state);
+        blockEntity.updateAnalogOutputSignalIfNecessary();
     }
 }

@@ -26,3 +26,5 @@ include::../partials/storage-void-excess-resources.adoc[]
 
 include::../partials/redstone-mode.adoc[]
 
+include::../partials/comparator-output.adoc[]
+

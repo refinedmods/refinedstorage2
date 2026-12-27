@@ -9,3 +9,5 @@ include::../../partials/fluid-storage-block.adoc[]
 The {doctitle} can store an infinite amount of buckets.
 
 It can only be obtained in creative mode.
+
+As it has no limit, a comparator next to it gives no signal.

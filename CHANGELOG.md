@@ -21,6 +21,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Dropped Storage Disks, Fluid Storage Disks, Storage Blocks and Fluid Storage Blocks no longer despawn.
 - On Fabric, there are now keybindings to clear the Crafting Grid matrix to the network or to your inventory. They
   are unbound by default.
+- The Disk Drive now gives a comparator signal based on how full its disks are. Creative Storage Disks don't count.
+- Storage Blocks and Fluid Storage Blocks now give a comparator signal based on how full they are. Creative Storage
+  Blocks always give no signal.
+- The Portable Grid now gives a comparator signal based on how full its disk is, when placed as a block. Creative
+  Storage Disks give no signal.
+- The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
+  gives a full signal.
 
 ### Changed
 

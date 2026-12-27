@@ -23,3 +23,5 @@ include::../partials/access-mode.adoc[]
 include::../partials/storage-priority.adoc[]
 
 include::../partials/redstone-mode.adoc[]
+
+include::../partials/comparator-output.adoc[]

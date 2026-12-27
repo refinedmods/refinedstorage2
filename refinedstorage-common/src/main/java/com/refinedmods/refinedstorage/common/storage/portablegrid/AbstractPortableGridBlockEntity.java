@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.common.grid.PortableGridData;
 import com.refinedmods.refinedstorage.common.storage.Disk;
 import com.refinedmods.refinedstorage.common.storage.DiskInventory;
 import com.refinedmods.refinedstorage.common.storage.DiskStateChangeListener;
+import com.refinedmods.refinedstorage.common.support.AnalogOutputSignal;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 import com.refinedmods.refinedstorage.common.support.RedstoneModeSettings;
 import com.refinedmods.refinedstorage.common.support.containermenu.ExtendedMenuProvider;
@@ -76,6 +77,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
     private final RateLimiter activenessChangeRateLimiter = RateLimiter.create(1);
     private final PortableGrid grid;
     private final PortableGridType type;
+    private final AnalogOutputSignal analogOutputSignal;
 
     private RedstoneMode redstoneMode = RedstoneMode.IGNORE;
 
@@ -84,6 +86,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
         this.diskInventory = new DiskInventory(_ -> onDiskChanged(), 1);
         this.energyStorage = createEnergyStorage(type, this);
         this.grid = new InWorldPortableGrid(energyStorage, diskInventory, diskStateListener, this);
+        this.analogOutputSignal = new AnalogOutputSignal(this, grid::getStored, grid::getCapacity);
         this.type = type;
     }
 
@@ -117,6 +120,14 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
 
     Grid getGrid() {
         return grid;
+    }
+
+    void updateAnalogOutputSignalIfNecessary() {
+        analogOutputSignal.updateIfNecessary();
+    }
+
+    int getAnalogOutputSignal() {
+        return analogOutputSignal.get();
     }
 
     void update(final BlockState state) {
