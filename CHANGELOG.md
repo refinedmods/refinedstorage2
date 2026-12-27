@@ -35,6 +35,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Sorting by quantity in the Grid now counts fluids in buckets, the same unit the Grid shows, so fluids are no longer
   ranked above items with a higher displayed amount.
 
+### Fixed
+
+- Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
+
 ## [2.0.13] - 2026-12-25
 
 ### Added

@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.common.support.AbstractActiveColoredDirect
 import com.refinedmods.refinedstorage.common.support.AbstractBlockEntityTicker;
 import com.refinedmods.refinedstorage.common.support.BaseBlockItem;
 import com.refinedmods.refinedstorage.common.support.BlockItemProvider;
+import com.refinedmods.refinedstorage.common.support.NetworkNodeBlockItem;
 import com.refinedmods.refinedstorage.common.support.direction.DefaultDirectionType;
 import com.refinedmods.refinedstorage.common.support.direction.DirectionType;
 import com.refinedmods.refinedstorage.common.support.network.NetworkNodeBlockEntityTicker;
@@ -61,7 +62,7 @@ public class RelayBlock extends AbstractActiveColoredDirectionalBlock<Direction,
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new BaseBlockItem(this, HELP);
+        return new NetworkNodeBlockItem(this, HELP);
     }
 
     @Override
