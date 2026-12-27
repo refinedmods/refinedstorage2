@@ -52,7 +52,7 @@ public class DestructorBlock extends AbstractConstructorDestructorBlock<
 
     @Override
     public BaseBlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(id, this, HELP);
+        return new NetworkNodeBlockItem(id, this, HELP, AbstractDestructorBlockEntity::addConfigurationToTooltip);
     }
 
     @Override
