@@ -241,7 +241,7 @@ public abstract class AbstractBaseBlock extends Block {
         final CompoundTag tag = output.buildResult();
         CableConnections.stripTag(tag);
         stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(blockEntity.getType(), tag));
-        stack.set(DataComponents.CUSTOM_NAME, blockEntity.collectComponents().get(DataComponents.CUSTOM_NAME));
+        stack.applyComponents(blockEntity.collectComponents());
     }
 
     public final Optional<InteractionResult> tryUpdateColor(final BlockState state,
