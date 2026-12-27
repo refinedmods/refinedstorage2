@@ -14,7 +14,9 @@ import com.refinedmods.refinedstorage.common.content.Items;
 import com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl;
 import com.refinedmods.refinedstorage.common.storage.AbstractDiskContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.FilterModeSettings;
+import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -111,6 +113,29 @@ public abstract class AbstractDiskInterfaceBlockEntity
     public void loadAdditional(final ValueInput input) {
         input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(upgradeContainer::load);
         super.loadAdditional(input);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        final StorageTransferMode transferMode = TransferModeSettings.getTransferMode(
+            input.getIntOr(TAG_TRANSFER_MODE, 0)
+        );
+        builder.text(createTranslation("misc", "configuration.disk_interface.transfer_mode", createTranslation(
+            "gui",
+            "disk_interface.transfer_mode." + transferMode.name().toLowerCase(Locale.ROOT)
+        )));
+        builder.filterMode(FilterModeSettings.getFilterMode(input.getIntOr(TAG_FILTER_MODE, 0)));
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        final List<ItemStack> disks = readDisks(input, AMOUNT_OF_DISKS);
+        builder.items(
+            createTranslation("misc", "configuration.disk_interface.disks_in_use"),
+            disks.subList(0, AMOUNT_OF_DISKS / 2)
+        );
+        builder.items(
+            createTranslation("misc", "configuration.disk_interface.disks_waiting"),
+            disks.subList(AMOUNT_OF_DISKS / 2, AMOUNT_OF_DISKS)
+        );
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     @Override

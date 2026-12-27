@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeEx
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.util.PlatformUtil;
 
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -43,12 +45,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+
 
 public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorageContainerNetworkNode>
     extends AbstractBaseNetworkNodeContainerBlockEntity<T>
     implements Clearable, NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DISK_INVENTORY = "inv";
     private static final String TAG_DISKS = "disks";
+    private static final Component DISKS = createTranslation("misc", "configuration.disks");
 
     protected final FilterWithFuzzyMode filter;
     protected final DiskInventory diskInventory;
@@ -126,6 +131,17 @@ public abstract class AbstractDiskContainerBlockEntity<T extends AbstractStorage
             initialize(level);
         }
         super.loadAdditional(input);
+    }
+
+    protected static List<ItemStack> readDisks(final ValueInput input, final int amountOfDisks) {
+        final NonNullList<ItemStack> disks = NonNullList.withSize(amountOfDisks, ItemStack.EMPTY);
+        input.read(TAG_DISK_INVENTORY, ItemContainerContents.CODEC).ifPresent(contents -> contents.copyInto(disks));
+        return disks;
+    }
+
+    protected static void addDisksToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        input.read(TAG_DISK_INVENTORY, ItemContainerContents.CODEC)
+            .ifPresent(disks -> builder.items(DISKS, disks.allItemsCopyStream().toList()));
     }
 
     @Override
