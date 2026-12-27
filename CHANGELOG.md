@@ -18,6 +18,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Shift + right-clicking the Grid while holding a fluid container, like a tank, now empties the whole container
   into storage instead of a single bucket.
 - Dropped Storage Disks, Fluid Storage Disks, Storage Blocks and Fluid Storage Blocks no longer despawn.
+- On Fabric, there are now keybindings to clear the Crafting Grid matrix to the network or to your inventory. They
+  are unbound by default.
 
 ### Changed
 

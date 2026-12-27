@@ -12,7 +12,7 @@ Additional controls xref:grid.adoc#_controls[on top of the existing Grid control
 |===
 | Action | Description
 
-| **CTRL/CMD + X** | Clears the crafting matrix into the storage network. A separate keybinding allows clearing to the player inventory.
+| **CTRL/CMD + X** | Clears the crafting matrix into the storage network. A separate keybinding allows clearing to the player inventory. On Fabric, both keybindings are unbound by default and can be set in the controls settings.
 | **CTRL/CMD + SHIFT on the crafting result slot** | Filters the {doctitle} view based on the items in the crafting matrix.
 |===
 

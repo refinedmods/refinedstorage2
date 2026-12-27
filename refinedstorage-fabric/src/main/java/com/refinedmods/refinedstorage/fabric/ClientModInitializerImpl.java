@@ -548,6 +548,20 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             GLFW.GLFW_KEY_TAB,
             ContentNames.MOD_TRANSLATION_KEY
         )));
+        // Unbound by default: unlike NeoForge, Fabric has no key modifiers, so the Ctrl+X default isn't possible,
+        // and a plain key would clear the matrix while typing in the search box.
+        KeyMappings.INSTANCE.setClearCraftingGridMatrixToNetwork(KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            ContentNames.CLEAR_CRAFTING_MATRIX_TO_NETWORK_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            ContentNames.MOD_TRANSLATION_KEY
+        )));
+        KeyMappings.INSTANCE.setClearCraftingGridMatrixToInventory(KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            ContentNames.CLEAR_CRAFTING_MATRIX_TO_INVENTORY_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            ContentNames.MOD_TRANSLATION_KEY
+        )));
         KeyMappings.INSTANCE.setOpenWirelessGrid(KeyBindingHelper.registerKeyBinding(new KeyMapping(
             ContentNames.OPEN_WIRELESS_GRID_TRANSLATION_KEY,
             InputConstants.Type.KEYSYM,
