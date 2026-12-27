@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.support.tooltip;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
+import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainerContents;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 import com.refinedmods.refinedstorage.common.support.SchedulingModeType;
@@ -83,6 +84,28 @@ public class ConfigurationTooltipBuilder {
             return this;
         }
         return text(createConfigurationTranslation("scheduling_mode", schedulingModeType.getName()));
+    }
+
+    public ConfigurationTooltipBuilder accessMode(final AccessMode accessMode) {
+        return switch (accessMode) {
+            case INSERT_EXTRACT -> this;
+            case INSERT -> text(createConfigurationTranslation("access_mode",
+                createTranslation("gui", "access_mode.insert")));
+            case EXTRACT -> text(createConfigurationTranslation("access_mode",
+                createTranslation("gui", "access_mode.extract")));
+        };
+    }
+
+    public ConfigurationTooltipBuilder priority(final int insertPriority, final int extractPriority) {
+        if (insertPriority == extractPriority) {
+            return insertPriority == 0 ? this : text(createConfigurationTranslation("priority", insertPriority));
+        }
+        text(createConfigurationTranslation("insert_priority", insertPriority));
+        return text(createConfigurationTranslation("extract_priority", extractPriority));
+    }
+
+    public ConfigurationTooltipBuilder voidExcess(final boolean voidExcess) {
+        return voidExcess ? text(createConfigurationTranslation("void_excess")) : this;
     }
 
     public ConfigurationTooltipBuilder filters(final ResourceContainerContents filters) {
