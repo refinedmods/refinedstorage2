@@ -39,6 +39,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Disk Drive now shows a separate bar for each storage type, like items and fluids, with how much is stored and
   how much fits, instead of a single bar that adds them together. Fluids are shown in buckets.
 
+### Fixed
+
+- Fixed devices dismantled with a Wrench not showing the name they were given in an anvil.
+
 ## [3.5.0] - 2026-12-25
 
 ### Added

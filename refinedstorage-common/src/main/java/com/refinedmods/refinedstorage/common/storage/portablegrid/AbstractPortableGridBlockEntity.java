@@ -231,6 +231,13 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
     }
 
     @Override
+    @SuppressWarnings("deprecation")
+    public void removeComponentsFromTag(final ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard(TAG_CUSTOM_NAME);
+    }
+
+    @Override
     protected void collectImplicitComponents(final DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         components.set(DataComponents.CUSTOM_NAME, customName);
