@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
@@ -82,6 +83,14 @@ public final class FilterWithFuzzyMode {
     public static void addToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
         builder.fuzzyMode(input.getBooleanOr(TAG_FUZZY_MODE, false));
         input.read(TAG_RESOURCE_FILTER, ResourceCodecs.CONTAINER_CONTENTS_CODEC).ifPresent(builder::filters);
+    }
+
+    public static void addToTooltipWithAmounts(final ValueInput input,
+                                               final ConfigurationTooltipBuilder builder,
+                                               final Component title) {
+        builder.fuzzyMode(input.getBooleanOr(TAG_FUZZY_MODE, false));
+        input.read(TAG_RESOURCE_FILTER, ResourceCodecs.CONTAINER_CONTENTS_CODEC)
+            .ifPresent(filters -> builder.resourceAmounts(title, filters));
     }
 
     private void notifyListeners(final boolean changed) {

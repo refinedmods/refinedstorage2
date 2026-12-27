@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.tooltip;
 
+import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 
 import java.util.List;
@@ -13,6 +14,12 @@ public sealed interface ConfigurationTooltipLine {
 
     record Resources(Component title, List<ResourceKey> resources) implements ConfigurationTooltipLine {
         public Resources {
+            resources = List.copyOf(resources);
+        }
+    }
+
+    record ResourceAmounts(Component title, List<ResourceAmount> resources) implements ConfigurationTooltipLine {
+        public ResourceAmounts {
             resources = List.copyOf(resources);
         }
     }

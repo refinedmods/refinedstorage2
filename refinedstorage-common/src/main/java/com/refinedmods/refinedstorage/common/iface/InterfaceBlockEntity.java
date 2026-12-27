@@ -26,6 +26,7 @@ import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNode
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -52,12 +53,15 @@ import org.jspecify.annotations.Nullable;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createFuzzyModeText;
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.getResourceAmounts;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 
 public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<InterfaceNetworkNode>
     implements Clearable, NetworkNodeExtendedMenuProvider<InterfaceData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_EXPORT_ITEMS = "ei";
     private static final int EXPORT_SLOTS = 9;
     private static final String TAG_UPGRADES = "upgr";
+    private static final Component EXPORTING = createTranslation("misc", "configuration.interface.exporting");
+    private static final Component EXPORTED = createTranslation("misc", "configuration.interface.exported");
 
     private final UpgradeContainer upgradeContainer;
     private final FilterWithFuzzyMode filter;
@@ -96,6 +100,14 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
         this.mainNetworkNode.setExportState(exportedResources);
         this.exportedResourcesAsContainer = exportedResources.toItemContainer();
         this.externalStorageProvider = new InterfaceExternalStorageProviderImpl(mainNetworkNode);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltipWithAmounts(input, builder, EXPORTING);
+        input.read(TAG_EXPORT_ITEMS, ResourceCodecs.CONTAINER_CONTENTS_CODEC)
+            .ifPresent(exported -> builder.resourceAmounts(EXPORTED, exported));
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     static ResourceContainer createFilterContainer() {

@@ -36,6 +36,15 @@ public class ConfigurationTooltipBuilder {
         return this;
     }
 
+    public ConfigurationTooltipBuilder resourceAmounts(final Component title,
+                                                       final ResourceContainerContents contents) {
+        final List<ResourceAmount> resources = contents.slots().stream().flatMap(Optional::stream).toList();
+        if (!resources.isEmpty()) {
+            lines.add(new ConfigurationTooltipLine.ResourceAmounts(title, resources));
+        }
+        return this;
+    }
+
     public ConfigurationTooltipBuilder items(final Component title, final List<ItemStack> items) {
         final List<ItemStack> nonEmptyItems = items.stream().filter(stack -> !stack.isEmpty()).toList();
         if (!nonEmptyItems.isEmpty()) {

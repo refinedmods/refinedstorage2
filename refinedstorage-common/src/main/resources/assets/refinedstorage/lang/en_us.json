@@ -553,6 +553,8 @@
   "misc.refinedstorage.configuration.scheduling_mode": "Scheduling mode: %s",
   "misc.refinedstorage.configuration.constructor.drop_items": "Drops items instead of placing blocks",
   "misc.refinedstorage.configuration.destructor.pickup_items": "Picks up items instead of breaking blocks",
+  "misc.refinedstorage.configuration.interface.exporting": "Exporting:",
+  "misc.refinedstorage.configuration.interface.exported": "Exported:",
   "misc.refinedstorage.configuration.filters": "Filters:",
   "misc.refinedstorage.configuration.upgrades": "Upgrades:",
   "misc.refinedstorage.press_shift_for_help": "Press SHIFT for help",

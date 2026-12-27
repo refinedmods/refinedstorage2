@@ -1,7 +1,10 @@
 package com.refinedmods.refinedstorage.common.support.tooltip;
 
+import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
+import com.refinedmods.refinedstorage.common.api.support.resource.ResourceRendering;
+import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,6 +58,8 @@ public class ConfigurationClientTooltipComponent implements ClientTooltipCompone
             case ConfigurationTooltipLine.Text _ -> TEXT_HEIGHT;
             case ConfigurationTooltipLine.Resources resources ->
                 TEXT_HEIGHT + getSlotsHeight(resources.resources().size());
+            case ConfigurationTooltipLine.ResourceAmounts resources ->
+                TEXT_HEIGHT + getSlotsHeight(resources.resources().size());
             case ConfigurationTooltipLine.Items items -> TEXT_HEIGHT + getSlotsHeight(items.items().size());
         };
     }
@@ -72,6 +77,8 @@ public class ConfigurationClientTooltipComponent implements ClientTooltipCompone
         return switch (line) {
             case ConfigurationTooltipLine.Text text -> font.width(text.text());
             case ConfigurationTooltipLine.Resources resources ->
+                Math.max(font.width(resources.title()), getSlotsWidth(resources.resources().size()));
+            case ConfigurationTooltipLine.ResourceAmounts resources ->
                 Math.max(font.width(resources.title()), getSlotsWidth(resources.resources().size()));
             case ConfigurationTooltipLine.Items items ->
                 Math.max(font.width(items.title()), getSlotsWidth(items.items().size()));
@@ -92,6 +99,10 @@ public class ConfigurationClientTooltipComponent implements ClientTooltipCompone
                 case ConfigurationTooltipLine.Resources resources -> {
                     renderText(font, x, yy, graphics, resources.title());
                     renderResources(x, yy + TEXT_HEIGHT, graphics, resources.resources());
+                }
+                case ConfigurationTooltipLine.ResourceAmounts resources -> {
+                    renderText(font, x, yy, graphics, resources.title());
+                    renderResourceAmounts(x, yy + TEXT_HEIGHT, graphics, resources.resources());
                 }
                 case ConfigurationTooltipLine.Items items -> {
                     renderText(font, x, yy, graphics, items.title());
@@ -118,6 +129,22 @@ public class ConfigurationClientTooltipComponent implements ClientTooltipCompone
             final ResourceKey resource = resources.get(i);
             RefinedStorageClientApi.INSTANCE.getResourceRendering(resource.getClass())
                 .render(resource, graphics, getSlotX(x, i), getSlotY(y, i));
+        }
+    }
+
+    private static void renderResourceAmounts(final int x,
+                                              final int y,
+                                              final GuiGraphicsExtractor graphics,
+                                              final List<ResourceAmount> resources) {
+        for (int i = 0; i < resources.size(); ++i) {
+            final ResourceAmount resourceAmount = resources.get(i);
+            final ResourceRendering rendering = RefinedStorageClientApi.INSTANCE.getResourceRendering(
+                resourceAmount.resource().getClass()
+            );
+            final int slotX = getSlotX(x, i);
+            final int slotY = getSlotY(y, i);
+            rendering.render(resourceAmount.resource(), graphics, slotX, slotY);
+            ResourceSlotRendering.renderAmount(graphics, slotX, slotY, resourceAmount.amount(), rendering);
         }
     }
 
