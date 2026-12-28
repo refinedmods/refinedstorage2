@@ -23,6 +23,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -109,6 +110,12 @@ public interface Platform {
     );
 
     void renderTooltip(GuiGraphics graphics, List<ClientTooltipComponent> components, int x, int y);
+
+    void renderTooltip(GuiGraphics graphics,
+                       List<ClientTooltipComponent> components,
+                       int x,
+                       int y,
+                       ClientTooltipPositioner positioner);
 
     Optional<EnergyStorage> getEnergyStorage(ItemStack stack);
 

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.MOD_ID;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.format;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.formatWithDecimals;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.formatWithUnits;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -106,5 +107,19 @@ class IdentifierUtilTest {
         assertThat(format(10500)).isEqualTo("10,500");
         assertThat(format(100500)).isEqualTo("100,500");
         assertThat(format(1000500)).isEqualTo("1,000,500");
+    }
+
+    @Test
+    void shouldFormatWithDecimals() {
+        // Act & assert
+        assertThat(formatWithDecimals(0)).isEqualTo("0");
+        assertThat(formatWithDecimals(105)).isEqualTo("105");
+        assertThat(formatWithDecimals(12000)).isEqualTo("12,000");
+        assertThat(formatWithDecimals(-12000)).isEqualTo("-12,000");
+        assertThat(formatWithDecimals(1_500_000_000_000L)).isEqualTo("1,500,000,000,000");
+        assertThat(formatWithDecimals(Long.MAX_VALUE)).isEqualTo("9,223,372,036,854,775,807");
+        assertThat(formatWithDecimals(0.25)).isEqualTo("0.25");
+        assertThat(formatWithDecimals(1500.5)).isEqualTo("1,500.5");
+        assertThat(formatWithDecimals(1.0 / 3)).isEqualTo("0.333");
     }
 }

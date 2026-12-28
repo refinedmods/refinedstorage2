@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.api.storage.Storage;
+import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorage;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.storage.StorageBlockData;
@@ -14,6 +15,7 @@ import com.refinedmods.refinedstorage.common.api.storage.StorageBlockProvider;
 import com.refinedmods.refinedstorage.common.api.storage.StorageRepository;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
+import com.refinedmods.refinedstorage.common.support.AnalogOutputSignal;
 import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
@@ -51,6 +53,11 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
     private final FilterWithFuzzyMode filter;
     private final Component displayName;
     private final StorageBlockProvider storageBlockProvider;
+    private final AnalogOutputSignal analogOutputSignal = new AnalogOutputSignal(
+        this,
+        () -> mainNetworkNode.getStored(LimitedStorage.class::isInstance),
+        () -> mainNetworkNode.getCapacity(LimitedStorage.class::isInstance)
+    );
 
     @Nullable
     private UUID storageId;
@@ -95,6 +102,14 @@ public class StorageBlockBlockEntity extends AbstractBaseNetworkNodeContainerBlo
             storageRepository.set(storageId, storage);
         }
         mainNetworkNode.setProvider(this);
+    }
+
+    void updateAnalogOutputSignalIfNecessary() {
+        analogOutputSignal.updateIfNecessary();
+    }
+
+    int getAnalogOutputSignal() {
+        return analogOutputSignal.get();
     }
 
     @Override

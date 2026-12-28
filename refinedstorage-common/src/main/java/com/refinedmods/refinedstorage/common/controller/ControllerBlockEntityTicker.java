@@ -23,5 +23,6 @@ public class ControllerBlockEntityTicker
                      final ControllerBlockEntity blockEntity) {
         super.tick(level, pos, state, blockEntity);
         blockEntity.updateEnergyTypeInLevel(state);
+        blockEntity.updateAnalogOutputSignalIfNecessary();
     }
 }

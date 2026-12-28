@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.autocrafting.PatternOutputRenderingScreen;
 import com.refinedmods.refinedstorage.common.support.Sprites;
+import com.refinedmods.refinedstorage.common.support.StatusMessageRenderer;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyTypes;
 import com.refinedmods.refinedstorage.common.support.stretching.AbstractStretchingScreen;
 import com.refinedmods.refinedstorage.common.support.widget.AutoSelectedSideButtonWidget;
@@ -14,11 +15,11 @@ import com.refinedmods.refinedstorage.common.support.widget.TextMarquee;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javax.annotation.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -158,18 +159,26 @@ public class AutocrafterManagerScreen extends AbstractStretchingScreen<Autocraft
                               final int mouseY,
                               final float partialTicks) {
         if (!menu.isActive()) {
-            graphics.fill(
-                RenderType.guiOverlay(),
-                x + 7 + 1,
-                y + TOP_HEIGHT + 1,
-                x + 7 + (ROW_SIZE * COLUMNS) - 1,
-                y + TOP_HEIGHT + 1 + (ROW_SIZE * rows) - 2,
-                autocrafterManagerInactiveBackground
-            );
+            renderStatusMessage(graphics, x, y, rows);
             return;
         }
         renderGroups(graphics, x, y, topHeight, rows);
         renderSlotContents(graphics, mouseX, mouseY, y, topHeight, rows);
+    }
+
+    private void renderStatusMessage(final GuiGraphics graphics, final int x, final int y,
+                                     final int rows) {
+        final String status = menu.getStatus().name().toLowerCase(Locale.ROOT);
+        StatusMessageRenderer.render(
+            graphics,
+            font,
+            createTranslation("gui", "autocrafter_manager.status." + status),
+            x + 7 + 1,
+            y + TOP_HEIGHT + 1,
+            x + 7 + (ROW_SIZE * COLUMNS) - 1,
+            y + TOP_HEIGHT + 1 + (ROW_SIZE * rows) - 2,
+            autocrafterManagerInactiveBackground
+        );
     }
 
     private void renderGroups(final GuiGraphics graphics,

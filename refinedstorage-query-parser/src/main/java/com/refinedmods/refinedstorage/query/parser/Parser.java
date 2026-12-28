@@ -96,7 +96,7 @@ public class Parser {
 
     private Node parseUnaryOp() {
         final Token maybeUnaryOp = current();
-        if (maybeUnaryOp.type() == TokenType.UNARY_OP) {
+        if (operatorMappings.isUnaryOperator(maybeUnaryOp)) {
             next();
             if (!isNotEof()) {
                 throw new ParserException("Unary operator has no target", maybeUnaryOp);

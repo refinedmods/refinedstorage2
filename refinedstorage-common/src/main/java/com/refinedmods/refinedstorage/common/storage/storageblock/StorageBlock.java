@@ -33,6 +33,9 @@ public class StorageBlock<T extends BlockEntity> extends AbstractBaseBlock imple
                     networkNode.updateActiveness(blockState, null);
                     networkNode.doWork();
                 }
+                if (blockEntity instanceof StorageBlockBlockEntity storageBlock) {
+                    storageBlock.updateAnalogOutputSignalIfNecessary();
+                }
             }
         };
         this.provider = provider;
@@ -41,6 +44,18 @@ public class StorageBlock<T extends BlockEntity> extends AbstractBaseBlock imple
     @Override
     public BlockEntity newBlockEntity(final BlockPos pos, final BlockState state) {
         return RefinedStorageApi.INSTANCE.createStorageBlockEntity(pos, state, provider);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state, final Level level, final BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof StorageBlockBlockEntity storageBlock
+            ? storageBlock.getAnalogOutputSignal()
+            : 0;
     }
 
     @Nullable

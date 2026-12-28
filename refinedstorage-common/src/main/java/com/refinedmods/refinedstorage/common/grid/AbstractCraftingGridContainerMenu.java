@@ -3,6 +3,7 @@ package com.refinedmods.refinedstorage.common.grid;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryFilter;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.view.ItemGridResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
@@ -57,10 +58,10 @@ public abstract class AbstractCraftingGridContainerMenu extends AbstractGridCont
     }
 
     @Override
-    public void onActiveChanged(final boolean newActive) {
-        super.onActiveChanged(newActive);
+    public void onStatusChanged(final GridStatus newStatus) {
+        super.onStatusChanged(newStatus);
         if (activenessListener != null) {
-            activenessListener.accept(newActive);
+            activenessListener.accept(newStatus == GridStatus.ACTIVE);
         }
     }
 

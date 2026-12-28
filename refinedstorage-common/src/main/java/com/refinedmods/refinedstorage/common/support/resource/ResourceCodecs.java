@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResour
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceType;
 
 import java.util.Optional;
+import java.util.function.Function;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -15,10 +16,12 @@ import io.netty.handler.codec.DecoderException;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 public final class ResourceCodecs {
     public static final MapCodec<ItemResource> ITEM_MAP_CODEC = RecordCodecBuilder.mapCodec(ins -> ins.group(
@@ -91,6 +94,27 @@ public final class ResourceCodecs {
         FluidResource::new
     );
 
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, PlatformResourceKey> UNTRUSTED_STREAM_CODEC =
+        untrusted(CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemResource> UNTRUSTED_ITEM_STREAM_CODEC =
+        untrusted(ITEM_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ResourceAmount> UNTRUSTED_AMOUNT_STREAM_CODEC =
+        untrusted(AMOUNT_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemStack> UNTRUSTED_ITEM_STACK_STREAM_CODEC = untrusted(
+        ItemStack.CODEC.xmap(Function.identity(), stack -> stack.copyWithCount(1))
+    );
+
+    static final int MAX_UNTRUSTED_NBT_DEPTH = 128;
+    private static final long MAX_UNTRUSTED_NBT_BYTES = 2097152L;
+
     private ResourceCodecs() {
+    }
+
+    private static <T> StreamCodec<RegistryFriendlyByteBuf, T> untrusted(final Codec<T> codec) {
+        return ByteBufCodecs.fromCodecWithRegistries(
+            codec,
+            () -> new NbtAccounter(MAX_UNTRUSTED_NBT_BYTES, MAX_UNTRUSTED_NBT_DEPTH)
+        );
     }
 }

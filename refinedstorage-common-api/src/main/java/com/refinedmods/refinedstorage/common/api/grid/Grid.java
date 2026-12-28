@@ -26,6 +26,17 @@ public interface Grid extends PreviewProvider {
 
     boolean isGridActive();
 
+    /**
+     * Returns whether the grid can be used, and if not, why. Shown to the player when the grid can't be used.
+     * Implementations that override this should make {@link #isGridActive()} return {@code true} only when this
+     * returns {@link GridStatus#ACTIVE}.
+     *
+     * @return the status, {@link GridStatus#ACTIVE} or {@link GridStatus#INACTIVE} by default
+     */
+    default GridStatus getStatus() {
+        return isGridActive() ? GridStatus.ACTIVE : GridStatus.INACTIVE;
+    }
+
     List<TrackedResourceAmount> getResources(Class<? extends Actor> actorType);
 
     Set<PlatformResourceKey> getAutocraftableResources();

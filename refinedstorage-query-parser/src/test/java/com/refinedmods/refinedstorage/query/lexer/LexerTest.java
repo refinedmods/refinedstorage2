@@ -370,6 +370,29 @@ class LexerTest {
 
 
     @Test
+    void testNumberWithImmediateProceedingIdentifierEndsAtTokenMapping() {
+        // Act
+        final List<Token> tokens = getTokens("8/2 1.5k*3");
+
+        // Assert
+        assertThat(tokens).hasSize(6);
+
+        assertToken(tokens.getFirst(), "8", TokenType.INTEGER_NUMBER);
+        assertToken(tokens.get(1), "/", TokenType.BIN_OP);
+        assertToken(tokens.get(2), "2", TokenType.INTEGER_NUMBER);
+        assertToken(tokens.get(3), "1.5k", TokenType.IDENTIFIER);
+        assertToken(tokens.get(4), "*", TokenType.BIN_OP);
+        assertToken(tokens.get(5), "3", TokenType.INTEGER_NUMBER);
+
+        assertPosition(tokens.getFirst().position(), SOURCE_NAME, 1, 1, 1, 1);
+        assertPosition(tokens.get(1).position(), SOURCE_NAME, 1, 2, 1, 2);
+        assertPosition(tokens.get(2).position(), SOURCE_NAME, 1, 3, 1, 3);
+        assertPosition(tokens.get(3).position(), SOURCE_NAME, 1, 5, 1, 8);
+        assertPosition(tokens.get(4).position(), SOURCE_NAME, 1, 9, 1, 9);
+        assertPosition(tokens.get(5).position(), SOURCE_NAME, 1, 10, 1, 10);
+    }
+
+    @Test
     void testTokenMappings() {
         // Arrange
         final Lexer lexer = createLexer("()+-/*!&&||");

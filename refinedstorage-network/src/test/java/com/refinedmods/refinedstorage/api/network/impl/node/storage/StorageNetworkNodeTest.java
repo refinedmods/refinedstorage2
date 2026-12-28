@@ -702,6 +702,55 @@ class StorageNetworkNodeTest {
         verify(listener, times(1)).onStorageStateChanged();
     }
 
+    @Test
+    void shouldReturnZeroCapacityAndStoredWithFilterWhenNoStoragesArePresent() {
+        // Act & assert
+        assertThat(sut.getCapacity(storage -> true)).isZero();
+        assertThat(sut.getStored(storage -> true)).isZero();
+    }
+
+    @Test
+    void shouldCalculateCapacityAndStoredWithFilterMatchingEverything() {
+        // Arrange
+        final Storage limitedStorage1 = new LimitedStorageImpl(100);
+        limitedStorage1.insert(A, 30, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, limitedStorage1);
+
+        final Storage limitedStorage2 = new LimitedStorageImpl(50);
+        limitedStorage2.insert(A, 20, Action.EXECUTE, Actor.EMPTY);
+        provider.set(2, limitedStorage2);
+
+        final Storage unlimitedStorage = new StorageImpl();
+        unlimitedStorage.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+        provider.set(3, unlimitedStorage);
+
+        // Act
+        sut.setProvider(provider);
+
+        // Assert
+        assertThat(sut.getCapacity(storage -> true)).isEqualTo(150);
+        assertThat(sut.getStored(storage -> true)).isEqualTo(50);
+    }
+
+    @Test
+    void shouldOnlyCalculateCapacityAndStoredForStoragesMatchingFilter() {
+        // Arrange
+        final Storage limitedStorage1 = new LimitedStorageImpl(100);
+        limitedStorage1.insert(A, 30, Action.EXECUTE, Actor.EMPTY);
+        provider.set(1, limitedStorage1);
+
+        final Storage limitedStorage2 = new LimitedStorageImpl(50);
+        limitedStorage2.insert(A, 20, Action.EXECUTE, Actor.EMPTY);
+        provider.set(2, limitedStorage2);
+
+        // Act
+        sut.setProvider(provider);
+
+        // Assert
+        assertThat(sut.getCapacity(storage -> storage == limitedStorage1)).isEqualTo(100);
+        assertThat(sut.getStored(storage -> storage == limitedStorage1)).isEqualTo(30);
+    }
+
     private void initializeAndActivate() {
         sut.setProvider(provider);
         sut.setActive(true);

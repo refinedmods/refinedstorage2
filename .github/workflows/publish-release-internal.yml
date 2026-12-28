@@ -14,3 +14,4 @@ jobs:
       gametests: true
       curseforge: true
       modrinth: true
+      mutation-testing: false

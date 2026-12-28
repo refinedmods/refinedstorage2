@@ -1,5 +1,7 @@
 Fluids in the storage network can be stored on a {doctitle}, which must be placed in a xref:../pages/storage/disk-drive.adoc[].
 
+> A dropped {doctitle} never despawns.
+
 == Upgrading
 
 You can combine the {doctitle} with a higher tier xref:../pages/storage/index.adoc#_fluid_storage_parts[fluid storage part] to upgrade it.

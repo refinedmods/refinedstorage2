@@ -4,10 +4,12 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.TrackedResourceAmount;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.storage.StorageCodecs;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
+import com.refinedmods.refinedstorage.common.util.PlatformUtil;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -19,9 +21,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public record GridData(boolean active, List<GridResource> resources, Set<PlatformResourceKey> autocraftableResources) {
+public record GridData(GridStatus status,
+                       List<GridResource> resources,
+                       Set<PlatformResourceKey> autocraftableResources) {
     public static final StreamCodec<RegistryFriendlyByteBuf, GridData> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.BOOL, GridData::active,
+        PlatformUtil.enumStreamCodec(GridStatus.values()), GridData::status,
         ByteBufCodecs.collection(ArrayList::new, StreamCodec.composite(
             ResourceCodecs.AMOUNT_STREAM_CODEC, GridResource::resourceAmount,
             StorageCodecs.TRACKED_RESOURCE_OPTIONAL_STREAM_CODEC, GridResource::trackedResource,
@@ -33,7 +37,7 @@ public record GridData(boolean active, List<GridResource> resources, Set<Platfor
 
     public static GridData of(final Grid grid) {
         return new GridData(
-            grid.isGridActive(),
+            grid.getStatus(),
             grid.getResources(PlayerActor.class).stream().map(GridResource::of).toList(),
             grid.getAutocraftableResources()
         );

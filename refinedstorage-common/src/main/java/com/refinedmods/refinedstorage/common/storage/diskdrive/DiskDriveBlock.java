@@ -26,7 +26,16 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTr
 public class DiskDriveBlock extends AbstractDirectionalBlock<BiDirection> implements EntityBlock {
     private static final Component HELP = createTranslation("item", "disk_drive.help");
     private static final DiskContainerBlockEntityTicker<StorageNetworkNode, AbstractDiskDriveBlockEntity> TICKER =
-        new DiskContainerBlockEntityTicker<>(BlockEntities.INSTANCE::getDiskDrive);
+        new DiskContainerBlockEntityTicker<>(BlockEntities.INSTANCE::getDiskDrive) {
+            @Override
+            public void tick(final Level level,
+                             final BlockPos pos,
+                             final BlockState state,
+                             final AbstractDiskDriveBlockEntity blockEntity) {
+                super.tick(level, pos, state, blockEntity);
+                blockEntity.updateAnalogOutputSignalIfNecessary();
+            }
+        };
 
     private final BlockEntityProvider<AbstractDiskDriveBlockEntity> blockEntityProvider;
 
@@ -43,6 +52,18 @@ public class DiskDriveBlock extends AbstractDirectionalBlock<BiDirection> implem
     @Override
     public BlockEntity newBlockEntity(final BlockPos pos, final BlockState state) {
         return blockEntityProvider.create(pos, state);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state, final Level level, final BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof AbstractDiskDriveBlockEntity diskDrive
+            ? diskDrive.getAnalogOutputSignal()
+            : 0;
     }
 
     @Override

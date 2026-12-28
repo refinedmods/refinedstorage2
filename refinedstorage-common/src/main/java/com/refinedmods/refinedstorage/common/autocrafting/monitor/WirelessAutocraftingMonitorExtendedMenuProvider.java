@@ -25,7 +25,7 @@ class WirelessAutocraftingMonitorExtendedMenuProvider implements ExtendedMenuPro
     public AutocraftingMonitorData getMenuData() {
         return new AutocraftingMonitorData(
             autocraftingMonitor.getStatuses(),
-            autocraftingMonitor.isAutocraftingMonitorActive()
+            autocraftingMonitor.getStatus()
         );
     }
 

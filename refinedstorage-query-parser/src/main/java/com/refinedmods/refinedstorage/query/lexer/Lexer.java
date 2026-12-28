@@ -89,13 +89,17 @@ public class Lexer {
     }
 
     private boolean scanNumberWithImmediateProceedingIdentifier() {
-        if (isNotEof() && isValidIdentifier(current())) {
-            while (isNotEof() && isValidIdentifier(current())) {
-                position.advance();
-            }
-            return true;
+        if (!isProceedingIdentifierOfNumber()) {
+            return false;
         }
-        return false;
+        while (isProceedingIdentifierOfNumber()) {
+            position.advance();
+        }
+        return true;
+    }
+
+    private boolean isProceedingIdentifierOfNumber() {
+        return isNotEof() && isValidIdentifier(current()) && !tokenMappings.hasMapping(position, source);
     }
 
     private void scanIdentifier() {

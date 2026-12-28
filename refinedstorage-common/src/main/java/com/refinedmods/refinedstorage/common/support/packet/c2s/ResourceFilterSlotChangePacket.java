@@ -21,7 +21,7 @@ public record ResourceFilterSlotChangePacket(int slotIndex, PlatformResourceKey 
     public static final StreamCodec<RegistryFriendlyByteBuf, ResourceFilterSlotChangePacket> STREAM_CODEC = StreamCodec
         .composite(
             ByteBufCodecs.INT, ResourceFilterSlotChangePacket::slotIndex,
-            ResourceCodecs.STREAM_CODEC, ResourceFilterSlotChangePacket::resource,
+            ResourceCodecs.UNTRUSTED_STREAM_CODEC, ResourceFilterSlotChangePacket::resource,
             ResourceFilterSlotChangePacket::new
         );
 

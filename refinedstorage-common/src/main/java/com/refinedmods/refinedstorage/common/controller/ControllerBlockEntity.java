@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.support.energy.TransferableBlockEntityEnergy;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
+import com.refinedmods.refinedstorage.common.support.AnalogOutputSignal;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.energy.BlockEntityEnergyStorage;
 import com.refinedmods.refinedstorage.common.support.energy.CreativeEnergyStorage;
@@ -38,6 +39,11 @@ public class ControllerBlockEntity extends AbstractBaseNetworkNodeContainerBlock
     private final ControllerType type;
     private final EnergyStorage energyStorage;
     private final RateLimiter energyStateChangeRateLimiter = RateLimiter.create(1);
+    private final AnalogOutputSignal analogOutputSignal = new AnalogOutputSignal(
+        this,
+        this::getActualStored,
+        this::getActualCapacity
+    );
 
     public ControllerBlockEntity(final ControllerType type, final BlockPos pos, final BlockState state) {
         super(getBlockEntityType(type), pos, state, new ControllerNetworkNode());
@@ -76,6 +82,14 @@ public class ControllerBlockEntity extends AbstractBaseNetworkNodeContainerBlock
             );
             level.setBlockAndUpdate(getBlockPos(), state.setValue(AbstractControllerBlock.ENERGY_TYPE, newEnergyType));
         }
+    }
+
+    void updateAnalogOutputSignalIfNecessary() {
+        analogOutputSignal.updateIfNecessary();
+    }
+
+    int getAnalogOutputSignal() {
+        return analogOutputSignal.get();
     }
 
     @Override

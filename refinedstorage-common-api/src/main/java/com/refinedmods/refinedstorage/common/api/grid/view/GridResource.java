@@ -31,6 +31,10 @@ public interface GridResource {
 
     long getAmount(ResourceRepository<GridResource> repository);
 
+    default double getSortAmount(final ResourceRepository<GridResource> repository) {
+        return getAmount(repository);
+    }
+
     String getName();
 
     default String getSortName() {

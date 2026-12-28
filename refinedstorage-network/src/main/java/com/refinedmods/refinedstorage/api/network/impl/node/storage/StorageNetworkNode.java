@@ -6,6 +6,9 @@ import com.refinedmods.refinedstorage.api.network.impl.storage.StorageConfigurat
 import com.refinedmods.refinedstorage.api.network.storage.StorageProvider;
 import com.refinedmods.refinedstorage.api.storage.StateTrackedStorage;
 import com.refinedmods.refinedstorage.api.storage.Storage;
+import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorage;
+
+import java.util.function.Predicate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -74,11 +77,39 @@ public class StorageNetworkNode extends AbstractStorageContainerNetworkNode impl
         return stored;
     }
 
+    public long getStored(final Predicate<Storage> storageFilter) {
+        long stored = 0;
+        for (final StateTrackedStorage internalStorage : storages) {
+            if (internalStorage == null) {
+                continue;
+            }
+            final Storage delegate = internalStorage.getDelegate();
+            if (delegate instanceof LimitedStorage limitedStorage && storageFilter.test(delegate)) {
+                stored += limitedStorage.getStored();
+            }
+        }
+        return stored;
+    }
+
     public long getCapacity() {
         long capacity = 0;
         for (final StateTrackedStorage internalStorage : storages) {
             if (internalStorage != null) {
                 capacity += internalStorage.getCapacity();
+            }
+        }
+        return capacity;
+    }
+
+    public long getCapacity(final Predicate<Storage> storageFilter) {
+        long capacity = 0;
+        for (final StateTrackedStorage internalStorage : storages) {
+            if (internalStorage == null) {
+                continue;
+            }
+            final Storage delegate = internalStorage.getDelegate();
+            if (delegate instanceof LimitedStorage limitedStorage && storageFilter.test(delegate)) {
+                capacity += limitedStorage.getCapacity();
             }
         }
         return capacity;

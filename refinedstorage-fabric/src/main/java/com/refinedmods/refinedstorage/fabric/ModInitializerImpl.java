@@ -24,6 +24,7 @@ import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.StorageContainerItemEntityLifetime;
 import com.refinedmods.refinedstorage.common.storage.diskdrive.AbstractDiskDriveBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.AbstractDiskInterfaceBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridBlockItem;
@@ -62,9 +63,9 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.SingleAmountChan
 import com.refinedmods.refinedstorage.common.support.packet.c2s.StorageInfoRequestPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReferencedItemPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -76,8 +77,8 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
@@ -126,6 +127,7 @@ import java.util.function.Predicate;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -220,6 +222,7 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
         registerTickHandler();
         registerWrenchingEvent();
         registerSecurityBlockBreakEvent();
+        registerStorageContainerItemEntityLifetime();
 
         final List<RefinedStoragePlugin> pluginEntrypoints = FabricLoader.getInstance()
             .getEntrypoints(PLUGIN_ENTRYPOINT_KEY, RefinedStoragePlugin.class);
@@ -506,10 +509,10 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             WirelessTransmitterDataPacket.PACKET_TYPE,
             WirelessTransmitterDataPacket.STREAM_CODEC
         );
-        PayloadTypeRegistry.playS2C().register(GridActivePacket.PACKET_TYPE, GridActivePacket.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(GridStatusPacket.PACKET_TYPE, GridStatusPacket.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            AutocrafterManagerActivePacket.STREAM_CODEC
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            AutocrafterManagerStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.playS2C().register(GridClearPacket.PACKET_TYPE, GridClearPacket.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(GridUpdatePacket.PACKET_TYPE, GridUpdatePacket.STREAM_CODEC);
@@ -574,8 +577,8 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
             AutocraftingMonitorTaskStatusChangedPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.playS2C().register(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            AutocraftingMonitorActivePacket.STREAM_CODEC
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            AutocraftingMonitorStatusPacket.STREAM_CODEC
         );
         PayloadTypeRegistry.playS2C().register(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
@@ -976,5 +979,11 @@ public class ModInitializerImpl extends AbstractModInitializer implements ModIni
 
     private void registerSecurityBlockBreakEvent() {
         PlayerBlockBreakEvents.BEFORE.register(new NetworkNodeBreakSecurityEventListener());
+    }
+
+    private void registerStorageContainerItemEntityLifetime() {
+        ServerEntityEvents.ENTITY_LOAD.register(
+            (entity, level) -> StorageContainerItemEntityLifetime.onEntityJoin(entity)
+        );
     }
 }
