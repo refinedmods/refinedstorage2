@@ -13,6 +13,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Security Card, Fallback Security Card and Regulator
   Upgrade staying open after being moved out of their slot.
 
+### Security
+
+- Fixed players being able to corrupt parts of a server's world by putting items inside each other many times, for
+  example a pattern inside a pattern. Items that are nested too deeply can no longer be used as a filter or in the
+  Pattern Grid, and devices holding them can no longer be dismantled with a Wrench.
+
 ## [2.0.14] - 2026-12-28
 
 ### Added

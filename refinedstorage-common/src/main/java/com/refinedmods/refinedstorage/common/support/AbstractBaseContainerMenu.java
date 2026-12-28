@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.support.containermenu.Property;
 import com.refinedmods.refinedstorage.common.support.containermenu.PropertyType;
 import com.refinedmods.refinedstorage.common.support.containermenu.ServerProperty;
 import com.refinedmods.refinedstorage.common.support.containermenu.TransferManager;
+import com.refinedmods.refinedstorage.common.support.resource.ItemNesting;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -120,7 +121,7 @@ public abstract class AbstractBaseContainerMenu extends AbstractContainerMenu {
             final ItemStack carried = player.containerMenu.getCarried();
             if (carried.isEmpty()) {
                 slot.set(ItemStack.EMPTY);
-            } else if (slot.mayPlace(carried)) {
+            } else if (slot.mayPlace(carried) && !ItemNesting.isTooDeep(carried, player.registryAccess())) {
                 slot.set(carried.copy());
             }
             return;
