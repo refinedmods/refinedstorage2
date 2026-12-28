@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.content.Sounds;
 import com.refinedmods.refinedstorage.common.networking.AbstractCableBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.CableConnections;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeMenuProvider;
+import com.refinedmods.refinedstorage.common.support.resource.ItemNesting;
 
 import java.util.Optional;
 
@@ -223,12 +224,15 @@ public abstract class AbstractBaseBlock extends Block {
         }
         final BlockEntity blockEntity = level.getBlockEntity(hitResult.getBlockPos());
         final ItemStack stack = Platform.INSTANCE.getCloneItemStack(state, level, hitResult, player);
+        if (blockEntity != null && !(blockEntity instanceof AbstractCableBlockEntity)) {
+            saveToStack(blockEntity, stack, level.registryAccess());
+            if (ItemNesting.isTooDeep(stack, level.registryAccess())) {
+                return false;
+            }
+        }
         if (blockEntity != null) {
             if (blockEntity instanceof AbstractCableLikeBlockEntity<?> cable) {
                 Containers.dropContents(level, hitResult.getBlockPos(), cable.getAttachmentDrops());
-            }
-            if (!(blockEntity instanceof AbstractCableBlockEntity)) {
-                saveToStack(blockEntity, stack, level.registryAccess());
             }
             // Ensure that we don't drop items
             level.removeBlockEntity(hitResult.getBlockPos());
