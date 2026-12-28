@@ -41,10 +41,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 
-class PortableGrid implements Grid {
+abstract class AbstractPortableGrid implements Grid {
     private final EnergyStorage energyStorage;
     private final DiskInventory diskInventory;
     private final GridWatcherManager watchers = new GridWatcherManagerImpl();
@@ -52,11 +51,11 @@ class PortableGrid implements Grid {
     @Nullable
     private PortableGridStorage storage;
 
-    PortableGrid(final EnergyStorage energyStorage, final DiskInventory diskInventory) {
+    protected AbstractPortableGrid(final EnergyStorage energyStorage, final DiskInventory diskInventory) {
         this(energyStorage, diskInventory, null);
     }
 
-    PortableGrid(final EnergyStorage energyStorage,
+    protected AbstractPortableGrid(final EnergyStorage energyStorage,
                  final DiskInventory diskInventory,
                  final StateTrackedStorage.@Nullable Listener diskListener) {
         this.energyStorage = energyStorage;
@@ -177,11 +176,6 @@ class PortableGrid implements Grid {
         final RootStorage rootStorage = this.storage.getRootStorage();
         final GridOperations operations = resourceType.createGridOperations(rootStorage, new PlayerActor(player));
         return new PortableGridOperations(operations, energyStorage);
-    }
-
-    @Override
-    public boolean canMenuStayOpen(final Player player) {
-        return true;
     }
 
     @Override

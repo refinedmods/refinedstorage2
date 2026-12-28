@@ -175,7 +175,11 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Us
             level.registryAccess());
         final DiskInventory diskInventory = createDiskInventory(stack, listener, level.registryAccess());
         diskInventory.setStorageRepository(RefinedStorageApi.INSTANCE.getStorageRepository(level));
-        final PortableGrid portableGrid = new PortableGrid(energyStorage, diskInventory);
+        final AbstractPortableGrid portableGrid = new ItemPortableGrid(
+            energyStorage,
+            diskInventory,
+            playerSlotReference
+        );
         listener.portableGrid = portableGrid;
         energyStorage.portableGrid = portableGrid;
         portableGrid.updateStorage();
@@ -220,7 +224,7 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Us
         private final PlayerSlotReference playerSlotReference;
         private final HolderLookup.Provider registries;
         @Nullable
-        private PortableGrid portableGrid;
+        private AbstractPortableGrid portableGrid;
 
         private DiskInventoryListener(final Player player,
                                       final PlayerSlotReference playerSlotReference,
@@ -236,7 +240,11 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Us
             if (stillLoading) {
                 return;
             }
-            setDiskInventory(playerSlotReference.get(player), inventory, registries);
+            final ItemStack stack = playerSlotReference.get(player);
+            if (!(stack.getItem() instanceof PortableGridBlockItem)) {
+                return;
+            }
+            setDiskInventory(stack, inventory, registries);
             final boolean wasActive = portableGrid.isGridActive();
             portableGrid.updateStorage();
             final boolean isActive = portableGrid.isGridActive();
@@ -248,7 +256,7 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Us
 
     private static class PortableGridEnergyStorage extends AbstractProxyEnergyStorage {
         @Nullable
-        private PortableGrid portableGrid;
+        private AbstractPortableGrid portableGrid;
 
         private PortableGridEnergyStorage(final EnergyStorage energyStorage) {
             super(energyStorage);

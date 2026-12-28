@@ -53,6 +53,6 @@ public class RegulatorUpgradeContainerMenu extends AbstractSingleAmountContainer
 
     @Override
     public boolean stillValid(final Player player) {
-        return true;
+        return disabledSlot != null && disabledSlot.get(player).getItem() instanceof RegulatorUpgradeItem;
     }
 }

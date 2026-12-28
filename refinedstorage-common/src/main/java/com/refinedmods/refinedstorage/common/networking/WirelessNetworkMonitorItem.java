@@ -56,7 +56,7 @@ public class WirelessNetworkMonitorItem extends AbstractNetworkEnergyItem {
             return;
         }
         context.drainEnergy(Platform.INSTANCE.getConfig().getWirelessNetworkMonitor().getOpenEnergyUsage());
-        final WirelessNetworkMonitor networkMonitor = new WirelessNetworkMonitor(network, context);
+        final WirelessNetworkMonitor networkMonitor = new WirelessNetworkMonitor(network, context, playerSlotReference);
         final Component correctedName = requireNonNullElse(
             name,
             creative ? ContentNames.CREATIVE_WIRELESS_NETWORK_MONITOR : ContentNames.WIRELESS_NETWORK_MONITOR

@@ -24,11 +24,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Predicate;
 
 import com.google.common.util.concurrent.RateLimiter;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jspecify.annotations.Nullable;
@@ -36,7 +34,6 @@ import org.jspecify.annotations.Nullable;
 public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     implements ScreenSizeListener, NetworkMonitorMenu {
     private final RateLimiter networkStatisticsUpdateRateLimiter = RateLimiter.create(2);
-    private final Predicate<Player> stillValid;
     private final NetworkMonitorDevices devices;
     @Nullable
     private NetworkMonitorListener listener;
@@ -69,8 +66,7 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     NetworkMonitorContainerMenu(final int syncId,
                                 final Player player,
                                 final NetworkMonitorBlockEntity blockEntity) {
-        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, blockEntity,
-            p -> Container.stillValidBlockEntity(blockEntity, p));
+        this(Menus.INSTANCE.getNetworkMonitor(), syncId, player, blockEntity);
         registerProperty(new ServerProperty<>(
             PropertyTypes.REDSTONE_MODE,
             blockEntity::getRedstoneMode,
@@ -82,7 +78,6 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
                                 final int syncId,
                                 final NetworkMonitorData data) {
         super(menuType, syncId);
-        this.stillValid = _ -> true;
         this.devices = new NetworkMonitorDevices(data.deviceGroups());
         updateEmptyDeviceCategoryWarning();
         this.monitorStatus = data.status();
@@ -95,10 +90,8 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
     NetworkMonitorContainerMenu(final MenuType<?> menuType,
                                 final int syncId,
                                 final Player player,
-                                final NetworkMonitor networkMonitor,
-                                final Predicate<Player> stillValid) {
+                                final NetworkMonitor networkMonitor) {
         super(menuType, syncId);
-        this.stillValid = stillValid;
         this.networkMonitor = networkMonitor;
         this.devices = new NetworkMonitorDevices(Collections.emptyList());
         this.player = player;
@@ -387,7 +380,10 @@ public class NetworkMonitorContainerMenu extends AbstractBaseContainerMenu
 
     @Override
     public boolean stillValid(final Player p) {
-        return this.stillValid.test(p);
+        if (networkMonitor == null) {
+            return false;
+        }
+        return networkMonitor.canMenuStayOpen(p);
     }
 
     @Override

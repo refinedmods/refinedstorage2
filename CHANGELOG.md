@@ -11,6 +11,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Clicking a resource in the Grid could pin it instead of taking it out when the mouse moved slightly during the
   click.
+- Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
+- The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Wireless Network Monitor, Security Card, Fallback
+  Security Card and Regulator Upgrade staying open after being moved out of their slot.
 
 ## [3.6.0] - 2026-12-28
 
