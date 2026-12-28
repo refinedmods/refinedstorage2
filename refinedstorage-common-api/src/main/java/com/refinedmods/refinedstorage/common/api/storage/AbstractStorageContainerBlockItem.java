@@ -58,7 +58,13 @@ public abstract class AbstractStorageContainerBlockItem extends BlockItem {
         );
     }
 
+    /**
+     * @deprecated The storage should be transferred from the item to the block entity by reading the storage
+     *     reference component in {@code BlockEntity#applyImplicitComponents}. To be moved there when porting to
+     *     a new Minecraft version.
+     */
     @Override
+    @Deprecated(since = "3.6.1")
     protected boolean updateCustomBlockEntityTag(final BlockPos pos,
                                                  final Level level,
                                                  @Nullable final Player player,
