@@ -287,6 +287,47 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct the torch model for detectors.
 
+## [2.0.14] - 2026-12-28
+
+### Added
+
+- Each task now shows a progress bar on the task's button in the Autocrafting Monitor.
+- The Grid now shows why it can't be used, such as the network being out of energy, the network not being reachable
+  because its chunk isn't loaded, or being out of range of a Wireless Transmitter.
+- The Autocrafting Monitor and the Wireless Autocrafting Monitor now show why they can't be used, in the same way as
+  the Grid.
+- The Autocrafter Manager now shows why it can't be used, in the same way as the Grid.
+- Shift + right-clicking the Grid while holding a fluid container, like a tank, now empties the whole container
+  into storage instead of a single bucket.
+- Dropped Storage Disks, Fluid Storage Disks, Storage Blocks and Fluid Storage Blocks no longer despawn.
+- On Fabric, there are now keybindings to clear the Crafting Grid matrix to the network or to your inventory. They
+  are unbound by default.
+- The Disk Drive now gives a comparator signal based on how full its disks are. Creative Storage Disks don't count.
+- Storage Blocks and Fluid Storage Blocks now give a comparator signal based on how full they are. Creative Storage
+  Blocks always give no signal.
+- The Portable Grid now gives a comparator signal based on how full its disk is, when placed as a block. Creative
+  Storage Disks give no signal.
+- The Controller now gives a comparator signal based on how much energy it has stored. The Creative Controller always
+  gives a full signal.
+- Amount fields, such as the one in the autocrafting preview, now accept calculations like `8*26`, and shorthands
+  like `1.5k` for 1500 or `2m` for 2 million. The result is shown below the field.
+
+### Changed
+
+- The `grid_slot_disabled` color for resource packs is renamed to `grid_inactive_background`, as an inactive Grid now
+  has a gray background instead of gray slots.
+- Sorting by quantity in the Grid now counts fluids in buckets, the same unit the Grid shows, so fluids are no longer
+  ranked above items with a higher displayed amount.
+
+### Fixed
+
+- Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
+
+### Security
+
+- Fixed players with a modified game being able to corrupt parts of a server's world through filters and the Pattern
+  Grid.
+
 ## [2.0.13] - 2026-12-25
 
 ### Added
@@ -1543,6 +1584,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [3.0.0-beta.3]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.2...v3.0.0-beta.3
 [3.0.0-beta.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
+[2.0.14]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.13...v2.0.14
 [2.0.13]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.12...v2.0.13
 [2.0.12]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.11...v2.0.12
 [2.0.11]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.10...v2.0.11
