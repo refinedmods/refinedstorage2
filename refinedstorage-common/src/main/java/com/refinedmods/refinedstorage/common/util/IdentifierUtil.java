@@ -28,6 +28,10 @@ public final class IdentifierUtil {
         "#,###",
         DecimalFormatSymbols.getInstance(Locale.US)
     );
+    private static final DecimalFormat FORMATTER_WITH_DECIMALS = new DecimalFormat(
+        "#,##0.###",
+        DecimalFormatSymbols.getInstance(Locale.US)
+    );
 
     static {
         FORMATTER_WITH_UNITS.setRoundingMode(RoundingMode.FLOOR);
@@ -113,5 +117,9 @@ public final class IdentifierUtil {
 
     public static String format(final long qty) {
         return FORMATTER.format(qty);
+    }
+
+    public static String formatWithDecimals(final Number qty) {
+        return FORMATTER_WITH_DECIMALS.format(qty);
     }
 }

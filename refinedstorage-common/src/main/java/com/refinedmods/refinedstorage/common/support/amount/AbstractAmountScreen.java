@@ -29,6 +29,7 @@ import static com.refinedmods.refinedstorage.common.support.Colors.textDark;
 import static com.refinedmods.refinedstorage.common.support.Colors.textError;
 import static com.refinedmods.refinedstorage.common.support.Colors.textLight;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.formatWithDecimals;
 
 public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N extends Number>
     extends AbstractBaseScreen<T> {
@@ -173,10 +174,9 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
         }
         final String value = amountField.getValue();
         calculationResultTooltip = amountOperations.parse(value)
-            .map(amountOperations::format)
-            .filter(formattedAmount -> !formattedAmount.equals(value.trim()))
-            .map(formattedAmount -> ClientTooltipComponent.create(
-                Component.literal("= " + formattedAmount).getVisualOrderText()
+            .filter(amount -> !amountOperations.format(amount).equals(value.trim()))
+            .map(amount -> ClientTooltipComponent.create(
+                Component.literal("= " + formatWithDecimals(amount)).getVisualOrderText()
             ))
             .orElse(null);
     }
