@@ -106,7 +106,7 @@ public final class ResourceCodecs {
     );
 
     static final int MAX_UNTRUSTED_NBT_DEPTH = 128;
-    private static final long MAX_UNTRUSTED_NBT_BYTES = 2097152L;
+    static final long MAX_UNTRUSTED_NBT_BYTES = 2097152L;
 
     private ResourceCodecs() {
     }

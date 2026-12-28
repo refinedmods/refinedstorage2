@@ -8,7 +8,7 @@ import com.refinedmods.refinedstorage.common.content.Sounds;
 import com.refinedmods.refinedstorage.common.networking.AbstractCableBlockEntity;
 import com.refinedmods.refinedstorage.common.networking.CableConnections;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeMenuProvider;
-import com.refinedmods.refinedstorage.common.support.resource.ItemNesting;
+import com.refinedmods.refinedstorage.common.support.resource.ItemDataLimits;
 
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -231,7 +231,7 @@ public abstract class AbstractBaseBlock extends Block {
         if (blockEntity != null && !(blockEntity instanceof AbstractCableBlockEntity)) {
             blockEntity.saveToItem(stack, level.registryAccess());
             CustomData.update(DataComponents.BLOCK_ENTITY_DATA, stack, CableConnections::stripTag);
-            if (ItemNesting.isTooDeep(stack, level.registryAccess())) {
+            if (ItemDataLimits.isExceeded(stack, level.registryAccess())) {
                 return false;
             }
         }

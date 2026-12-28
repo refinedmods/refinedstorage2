@@ -4,7 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.C2SPackets;
-import com.refinedmods.refinedstorage.common.support.resource.ItemNesting;
+import com.refinedmods.refinedstorage.common.support.resource.ItemDataLimits;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +53,7 @@ public abstract class AbstractResourceContainerMenu extends AbstractBaseContaine
 
     public void handleResourceSlotChange(final int slotIndex, final boolean tryAlternatives) {
         final ItemStack carried = getCarried();
-        if (isTooDeep(carried)) {
+        if (exceedsItemDataLimits(carried)) {
             return;
         }
         getResourceSlot(slotIndex).ifPresent(slot -> slot.change(carried, tryAlternatives));
@@ -97,7 +97,7 @@ public abstract class AbstractResourceContainerMenu extends AbstractBaseContaine
     }
 
     public void addToResourceSlotIfNotExisting(final ItemStack stack) {
-        if (isTooDeep(stack)) {
+        if (exceedsItemDataLimits(stack)) {
             return;
         }
         for (final ResourceSlot resourceSlot : resourceSlots) {
@@ -112,8 +112,8 @@ public abstract class AbstractResourceContainerMenu extends AbstractBaseContaine
         }
     }
 
-    private boolean isTooDeep(final ItemStack stack) {
-        return player != null && ItemNesting.isTooDeep(stack, player.registryAccess());
+    private boolean exceedsItemDataLimits(final ItemStack stack) {
+        return player != null && ItemDataLimits.isExceeded(stack, player.registryAccess());
     }
 
     protected final boolean areAllResourceSlotsEmpty() {
