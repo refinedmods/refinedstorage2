@@ -11,25 +11,28 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 
-public final class ItemNesting {
-    private ItemNesting() {
+public final class ItemDataLimits {
+    private ItemDataLimits() {
     }
 
-    public static boolean isTooDeep(final ItemStack stack, final HolderLookup.Provider registries) {
+    public static boolean isExceeded(final ItemStack stack, final HolderLookup.Provider registries) {
         final DataComponentPatch components = stack.getComponentsPatch();
         if (components.isEmpty()) {
             return false;
         }
         return DataComponentPatch.CODEC
             .encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), components)
-            .mapOrElse(ItemNesting::isTooDeep, _ -> true);
+            .mapOrElse(ItemDataLimits::isExceeded, _ -> true);
     }
 
-    private static boolean isTooDeep(final Tag tag) {
+    private static boolean isExceeded(final Tag tag) {
         final ByteBuf buf = Unpooled.buffer();
         try {
             FriendlyByteBuf.writeNbt(buf, tag);
-            FriendlyByteBuf.readNbt(buf, new NbtAccounter(Long.MAX_VALUE, ResourceCodecs.MAX_UNTRUSTED_NBT_DEPTH));
+            FriendlyByteBuf.readNbt(buf, new NbtAccounter(
+                ResourceCodecs.MAX_UNTRUSTED_NBT_BYTES,
+                ResourceCodecs.MAX_UNTRUSTED_NBT_DEPTH
+            ));
             return false;
         } catch (final NbtAccounterException e) {
             return true;
