@@ -26,13 +26,14 @@ public final class ItemDataLimits {
     }
 
     private static boolean isExceeded(final Tag tag) {
+        return isExceeded(tag, ResourceCodecs.MAX_UNTRUSTED_NBT_BYTES, ResourceCodecs.MAX_UNTRUSTED_NBT_DEPTH);
+    }
+
+    public static boolean isExceeded(final Tag tag, final long maxBytes, final int maxDepth) {
         final ByteBuf buf = Unpooled.buffer();
         try {
             FriendlyByteBuf.writeNbt(buf, tag);
-            FriendlyByteBuf.readNbt(buf, new NbtAccounter(
-                ResourceCodecs.MAX_UNTRUSTED_NBT_BYTES,
-                ResourceCodecs.MAX_UNTRUSTED_NBT_DEPTH
-            ));
+            FriendlyByteBuf.readNbt(buf, new NbtAccounter(maxBytes, maxDepth));
             return false;
         } catch (final NbtAccounterException e) {
             return true;

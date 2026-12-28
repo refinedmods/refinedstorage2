@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorage;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedStorage;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
+import com.refinedmods.refinedstorage.common.support.resource.ItemDataLimits;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,13 +16,20 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.Encoder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 public final class StorageCodecs {
+    private static final int MAX_LOADABLE_NBT_DEPTH = 512;
+    private static final int STORAGE_FILE_LEVELS_ABOVE_RESOURCE = 4;
+    private static final int MAX_RESOURCE_NBT_DEPTH = MAX_LOADABLE_NBT_DEPTH - STORAGE_FILE_LEVELS_ABOVE_RESOURCE;
     private static final StreamCodec<RegistryFriendlyByteBuf, TrackedResource> TRACKED_RESOURCE_STREAM_CODEC =
         StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, TrackedResource::getSourceName,
@@ -49,8 +57,25 @@ public final class StorageCodecs {
 
         return RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.optionalField("capacity", Codec.LONG, false).forGetter(StorageData::capacity),
-            new ErrorHandlingListCodec<>(storageResourceCodec).fieldOf("resources").forGetter(StorageData::resources)
+            new ErrorHandlingListCodec<>(skipIfTooDeepToLoad(storageResourceCodec))
+                .fieldOf("resources").forGetter(StorageData::resources)
         ).apply(instance, StorageData::new));
+    }
+
+    private static <A> Codec<A> skipIfTooDeepToLoad(final Codec<A> codec) {
+        final Encoder<A> encoder = new Encoder<>() {
+            @Override
+            public <T> DataResult<T> encode(final A input, final DynamicOps<T> ops, final T prefix) {
+                return codec.encode(input, ops, prefix).flatMap(encoded -> isTooDeepToLoad(encoded)
+                    ? DataResult.error(() -> "Resource is nested too deeply to be loaded again")
+                    : DataResult.success(encoded));
+            }
+        };
+        return Codec.of(encoder, codec);
+    }
+
+    private static boolean isTooDeepToLoad(final Object encoded) {
+        return encoded instanceof Tag tag && ItemDataLimits.isExceeded(tag, Long.MAX_VALUE, MAX_RESOURCE_NBT_DEPTH);
     }
 
     record StorageData<T extends ResourceKey>(Optional<Long> capacity, List<StorageResource<T>> resources) {

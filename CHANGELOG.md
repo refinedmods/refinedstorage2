@@ -19,6 +19,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   many times, for example a pattern inside a pattern. Items that are nested too deeply or hold too much data can no
   longer be used as a filter or in the Pattern Grid, the Pattern Grid no longer creates such patterns, and devices
   holding them can no longer be dismantled with a Wrench.
+- Fixed all storages in a world being emptied after a restart when one of them held an item that was nested too
+  deeply. Such an item is now left out when saving, so that the other items and storages are kept.
 
 ## [2.0.14] - 2026-12-28
 
