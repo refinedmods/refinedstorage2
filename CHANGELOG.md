@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Clicking a resource in the Grid could pin it instead of taking it out when the mouse moved slightly during the
+  click.
+
 ## [3.6.0] - 2026-12-28
 
 ### Added

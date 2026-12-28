@@ -56,6 +56,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec2;
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -91,7 +92,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         .append("\n")
         .append(createTranslation("gui", "grid.search_help.tooltip_search").withStyle(ChatFormatting.GRAY));
     private static final Component PIN_HELP = createTranslation("gui", "grid.pin_help");
-    private static final double DRAG_THRESHOLD = 0.35;
+    private static final double DRAG_START_DISTANCE = 4;
 
     protected final int bottomHeight;
 
@@ -112,6 +113,12 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     private GridResource draggedPin;
     private int draggedPinInsertionIndex = -1;
     private boolean releaseOfOpeningClickPending = true;
+    @Nullable
+    private Vec2 pressedPosition;
+    @Nullable
+    private GridResource pressedGridResource;
+    @Nullable
+    private Pin pressedPin;
 
     private final TextMarquee scrollingCraftText = createCraftTextMarquee();
     private final TextMarquee craftText = createCraftTextMarquee();
@@ -785,7 +792,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Override
     public boolean mouseDragged(final MouseButtonEvent e, final double dx, final double dy) {
-        final boolean canDrag = Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD;
+        final boolean canDrag = isFarEnoughFromPressedPosition(e.x(), e.y());
         final boolean nothingOnCursor = getMenu().getCarried().isEmpty() && draggedPin == null;
         if (e.button() == 0 && nothingOnCursor && canDrag && startDraggingPinnedResource()) {
             return true;
@@ -804,21 +811,31 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         return super.mouseDragged(e, dx, dy);
     }
 
+    private boolean isFarEnoughFromPressedPosition(final double mouseX, final double mouseY) {
+        if (pressedPosition == null) {
+            return false;
+        }
+        final double distanceX = mouseX - pressedPosition.x;
+        final double distanceY = mouseY - pressedPosition.y;
+        return distanceX * distanceX + distanceY * distanceY >= DRAG_START_DISTANCE * DRAG_START_DISTANCE;
+    }
+
     private boolean canInsertDraggedPin(final GridResource pin, final int mouseX, final int mouseY) {
         return getMenu().isManualPinsEnabled() && isOverPinArea(mouseX, mouseY) && !getMenu().hasPin(pin);
     }
 
     private boolean startDraggingPinnedResource() {
-        final GridResource inGrid = getCurrentGridResource();
-        if (inGrid != null && getMenu().isManualPinsEnabled()) {
-            draggedPin = inGrid;
+        if (pressedGridResource != null && getMenu().isManualPinsEnabled()) {
+            draggedPin = pressedGridResource;
             final boolean willPinRowAppear = !getMenu().hasPins();
             if (willPinRowAppear) {
                 onPinsUpdated();
             }
             return true;
-        } else if (currentPinSlotIndex >= 0) {
-            draggedPin = getMenu().removePin(currentPinSlotIndex).gridResource();
+        }
+        final int pressedPinIndex = pressedPin != null ? getMenu().getPins().indexOf(pressedPin) : -1;
+        if (pressedPinIndex >= 0) {
+            draggedPin = getMenu().removePin(pressedPinIndex).gridResource();
             onPinsUpdated();
             return true;
         }
@@ -827,6 +844,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Override
     public boolean mouseReleased(final MouseButtonEvent e) {
+        clearPressed();
         if (releaseOfOpeningClickPending) {
             releaseOfOpeningClickPending = false;
             return super.mouseReleased(e);
@@ -884,7 +902,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         if (searchField != null && searchField.mouseClicked(e, doubleClick)) {
             return true;
         }
+        pressedPosition = new Vec2((float) e.x(), (float) e.y());
+        pressedGridResource = getCurrentGridResource();
+        pressedPin = getCurrentPinnedResource();
         return super.mouseClicked(e, doubleClick);
+    }
+
+    private void clearPressed() {
+        pressedPosition = null;
+        pressedGridResource = null;
+        pressedPin = null;
     }
 
     private boolean canExtract(@Nullable final GridResource resource, final ItemStack carriedStack) {
