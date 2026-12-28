@@ -6,6 +6,8 @@ Currently, it adds:
 
 - xref:../wireless-networking/wireless-crafting-grid.adoc[]
 - xref:../wireless-networking/creative-wireless-crafting-grid.adoc[]
+- xref:../wireless-networking/wireless-pattern-grid.adoc[]
+- xref:../wireless-networking/creative-wireless-pattern-grid.adoc[]
 
 == Download
 

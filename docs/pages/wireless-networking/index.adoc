@@ -10,6 +10,7 @@
 - xref:wireless-network-monitor.adoc[]
 - xref:creative-wireless-network-monitor.adoc[]
 - xref:wireless-crafting-grid.adoc[]
+- xref:wireless-pattern-grid.adoc[]
 
 == Wireless networks
 
