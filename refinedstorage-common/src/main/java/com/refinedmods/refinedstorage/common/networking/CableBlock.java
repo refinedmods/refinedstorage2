@@ -123,7 +123,7 @@ public class CableBlock extends AbstractColoredBlock<CableBlock>
             return Shapes.block();
         }
         final CableConnections connections = cable.getConnections();
-        return CableShapes.getShape(connections);
+        return cable.addAttachmentsToShape(state, CableShapes.getShape(connections));
     }
 
     @Override

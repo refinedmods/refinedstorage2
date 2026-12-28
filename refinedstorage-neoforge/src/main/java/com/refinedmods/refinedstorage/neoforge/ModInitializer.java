@@ -716,6 +716,10 @@ public class ModInitializer extends AbstractModInitializer {
             Registries.LOOT_FUNCTION_TYPE,
             _ -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
         );
+        e.register(
+            Registries.LOOT_POOL_ENTRY_TYPE,
+            _ -> registerLootPoolEntries(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_POOL_ENTRY_TYPE))
+        );
         e.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(
             RefinedStorageApi.INSTANCE.getCreativeModeTabId(),
             CreativeModeTab.builder()

@@ -28,6 +28,7 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridScrollingStra
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.CableAttachmentType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
@@ -176,6 +177,7 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     private final List<GridInsertionStrategyFactory> gridInsertionStrategyFactories = new ArrayList<>();
     private final List<GridExtractionStrategyFactory> gridExtractionStrategyFactories = new ArrayList<>();
     private final List<GridScrollingStrategyFactory> gridScrollingStrategyFactories = new ArrayList<>();
+    private final PlatformRegistry<CableAttachmentType<?>> cableAttachmentTypeRegistry = new PlatformRegistryImpl<>();
     private final ResourceFactory itemResourceFactory = new ItemResourceFactory();
     private final ResourceFactory fluidResourceFactory = new FluidResourceFactory();
     private final Set<ResourceFactory> resourceFactories = new HashSet<>();
@@ -438,6 +440,11 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     @Override
     public void addGridScrollingStrategyFactory(final GridScrollingStrategyFactory scrollingStrategyFactory) {
         gridScrollingStrategyFactories.add(scrollingStrategyFactory);
+    }
+
+    @Override
+    public PlatformRegistry<CableAttachmentType<?>> getCableAttachmentTypeRegistry() {
+        return cableAttachmentTypeRegistry;
     }
 
     @Override

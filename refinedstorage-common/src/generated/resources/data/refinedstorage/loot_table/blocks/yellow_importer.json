@@ -1,14 +1,5 @@
 {
   "type": "minecraft:block",
-  "functions": [
-    {
-      "function": "minecraft:copy_components",
-      "include": [
-        "minecraft:custom_name"
-      ],
-      "source": "block_entity"
-    }
-  ],
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -20,7 +11,30 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "refinedstorage:yellow_importer"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "refinedstorage:cable_attachments"
         }
       ],
       "rolls": 1.0
