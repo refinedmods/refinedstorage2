@@ -21,6 +21,7 @@ import com.refinedmods.refinedstorage.common.support.exportingindicator.Exportin
 import com.refinedmods.refinedstorage.common.support.exportingindicator.ExportingIndicators;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -45,10 +46,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+
 public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBlockEntity<ConstructorNetworkNode>
     implements Clearable, NetworkNodeExtendedMenuProvider<ConstructorData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DROP_ITEMS = "di";
     private static final String TAG_UPGRADES = "upgr";
+    private static final Component DROP_ITEMS = createTranslation("misc", "configuration.constructor.drop_items");
 
     private final UpgradeContainer upgradeContainer;
     private final FilterWithFuzzyMode filter;
@@ -163,6 +167,16 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
     @Override
     public final void clearContent() {
         upgradeContainer.clearContent();
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        SchedulingModeContainer.addToTooltip(input, builder);
+        if (input.getBooleanOr(TAG_DROP_ITEMS, false)) {
+            builder.text(DROP_ITEMS);
+        }
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     void setSchedulingModeType(final SchedulingModeType type) {

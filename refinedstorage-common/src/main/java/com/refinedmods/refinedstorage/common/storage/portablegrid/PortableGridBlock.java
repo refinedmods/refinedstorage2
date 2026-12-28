@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.support.direction.OrientedDirection
 import com.refinedmods.refinedstorage.common.support.direction.OrientedDirectionType;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -84,6 +85,21 @@ public class PortableGridBlock extends AbstractDirectionalBlock<OrientedDirectio
     @Override
     public BlockEntity newBlockEntity(final BlockPos blockPos, final BlockState blockState) {
         return blockEntityProvider.create(blockPos, blockState);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state,
+                                        final Level level,
+                                        final BlockPos pos,
+                                        final Direction direction) {
+        return level.getBlockEntity(pos) instanceof AbstractPortableGridBlockEntity portableGrid
+            ? portableGrid.getAnalogOutputSignal()
+            : 0;
     }
 
     @Override

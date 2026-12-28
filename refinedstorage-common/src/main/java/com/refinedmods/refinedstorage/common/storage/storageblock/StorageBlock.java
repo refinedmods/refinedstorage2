@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.common.support.AbstractBlockEntityTicker;
 import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetworkNodeContainerBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,6 +33,9 @@ public class StorageBlock<T extends BlockEntity> extends AbstractBaseBlock imple
                     networkNode.updateActiveness(blockState, null);
                     networkNode.doWork();
                 }
+                if (blockEntity instanceof StorageBlockBlockEntity storageBlock) {
+                    storageBlock.updateAnalogOutputSignalIfNecessary();
+                }
             }
         };
         this.provider = provider;
@@ -40,6 +44,21 @@ public class StorageBlock<T extends BlockEntity> extends AbstractBaseBlock imple
     @Override
     public BlockEntity newBlockEntity(final BlockPos pos, final BlockState state) {
         return RefinedStorageApi.INSTANCE.createStorageBlockEntity(pos, state, provider);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state,
+                                        final Level level,
+                                        final BlockPos pos,
+                                        final Direction direction) {
+        return level.getBlockEntity(pos) instanceof StorageBlockBlockEntity storageBlock
+            ? storageBlock.getAnalogOutputSignal()
+            : 0;
     }
 
     @Nullable

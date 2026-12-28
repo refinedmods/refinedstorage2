@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.common.support;
 
 import com.refinedmods.refinedstorage.api.network.node.SchedulingMode;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.Collections;
 import java.util.List;
@@ -68,6 +69,10 @@ public class SchedulingModeContainer {
     public void store(final ValueOutput output) {
         output.putInt(TAG_SCHEDULING_MODE, type.getId());
         type.store(output, schedulingMode);
+    }
+
+    public static void addToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        input.getInt(TAG_SCHEDULING_MODE).map(SchedulingModeType::getById).ifPresent(builder::schedulingMode);
     }
 
     public void execute(final List<? extends SchedulingMode.ScheduledTask> tasks) {

@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.autocrafting.autocraftermanager;
 
+import com.refinedmods.refinedstorage.common.util.PlatformUtil;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +9,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public record AutocrafterManagerData(List<Group> groups, boolean active) {
+public record AutocrafterManagerData(List<Group> groups, AutocrafterManagerStatus status) {
     private static final StreamCodec<RegistryFriendlyByteBuf, SubGroup> SUB_GROUP_STREAM_CODEC = StreamCodec.composite(
         ByteBufCodecs.INT, SubGroup::slotCount,
         ByteBufCodecs.BOOL, SubGroup::visibleToTheAutocrafterManager,
@@ -22,7 +24,7 @@ public record AutocrafterManagerData(List<Group> groups, boolean active) {
     public static final StreamCodec<RegistryFriendlyByteBuf, AutocrafterManagerData> STREAM_CODEC = StreamCodec
         .composite(
             ByteBufCodecs.collection(ArrayList::new, GROUP_STREAM_CODEC), AutocrafterManagerData::groups,
-            ByteBufCodecs.BOOL, AutocrafterManagerData::active,
+            PlatformUtil.enumStreamCodec(AutocrafterManagerStatus.values()), AutocrafterManagerData::status,
             AutocrafterManagerData::new
         );
 

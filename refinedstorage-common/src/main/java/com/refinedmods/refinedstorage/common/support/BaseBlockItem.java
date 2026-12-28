@@ -39,6 +39,11 @@ public class BaseBlockItem extends BlockItem {
         return block.getName();
     }
 
+    @Nullable
+    protected final Component getHelpText() {
+        return helpText;
+    }
+
     @Override
     public Optional<TooltipComponent> getTooltipImage(final ItemStack stack) {
         if (helpText == null) {

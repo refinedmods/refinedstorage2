@@ -1,4 +1,4 @@
-# Ignored: develop → release/2.0.12
+# Ignored: develop → release/2.0.15
 
 Commits the maintainers decided not to backport (or forward-port) between these two branches. Never report them as
 missing again. Match on the commit hash.
@@ -102,3 +102,27 @@ missing again. Match on the commit hash.
 | `2bbec8cb0` | fix: enchanted book upgrade recipes not showing in jei on fabric | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
 | `15f5e89c4` | fix: silk touch upgrade not being craftable | GH-1419 | v3.0.x | Bug specific to 26.1.2. |
 | `45405b379` | fix: restore SimpleNetworkNode for addon compatibility | – | – | Not needed on v2: `SimpleNetworkNode` was never renamed there. |
+| `1629cac8a` | fix: restore compat with recipe mod integrations | – | – | Forward-port direction: on 26.1.2 the recipe mod integrations are fixed upstream, so no change in Refined Storage is needed. |
+| `97ccb3e19` | feat: show why a network monitor is inactive | GH-1298 | none | Part of the network monitor (GH-81), which is v3 only. |
+| `c66c89f54` | feat: disk drive progress bar per storage type | GH-370 | none | Implemented only for Minecraft 26.1.2, as it relies on quite a bit of GUI code that is only present on that version. |
+| `eda3b3024` | fix: scaling and y offset issues on pin and autocraftable tooltip | – | – | Backported as `7426b78ee`, without the pin part, because pins are v3 only. |
+| `7426b78ee` | fix: scaling issues on autocraftable tooltip | – | – | Forward-ported as `eda3b3024`. |
+| `8ba90e793` | fix: show the stored amount of a dismantled storage block | – | – | Too complicated for minimal gain: the bug is only visual and a real edge case. |
+| `584c37c6c` | feat: api for addons to attach something to cables | – | – | 26.1.2 only, as it is an extensive API addition. |
+| `d6834d12e` | fix: keep the custom name of a dismantled device | – | – | The bug does not exist on 1.21.1. |
+| `d8ac81c93` | feat: show the configuration of a dismantled importer in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `338ec9610` | feat: show the configuration of a dismantled exporter in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `22ebb2fa8` | feat: show the configuration of a dismantled constructor in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `1df0df085` | feat: show the configuration of a dismantled destructor in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `ad15f1016` | feat: show the configuration of a dismantled wireless transmitter in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `c72676c06` | feat: show the configuration of a dismantled interface in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `58a272726` | feat: show the configuration of a dismantled detector in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `b5e1f4db5` | feat: show the configuration of a dismantled disk interface in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `912141754` | feat: show the configuration of a dismantled disk drive in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `a322b0436` | feat: show the configuration of a dismantled external storage in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `37b86a3fa` | feat: show the configuration of a dismantled relay in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `d4a8b22e0` | feat: show the configuration of a dismantled autocrafter in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `30e68fe11` | feat: show the configuration of a dismantled network transmitter in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `d9d7cc294` | feat: show the configuration of a dismantled security manager in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `56c74ac0c` | feat: show the configuration of a dismantled storage monitor in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `4cc48e3e1` | feat: show the configuration of a dismantled storage block in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |

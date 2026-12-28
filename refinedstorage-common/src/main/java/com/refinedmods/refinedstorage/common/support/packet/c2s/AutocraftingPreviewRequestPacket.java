@@ -32,7 +32,7 @@ public record AutocraftingPreviewRequestPacket(UUID id,
         StreamCodec
             .composite(
                 UUIDUtil.STREAM_CODEC, AutocraftingPreviewRequestPacket::id,
-                ResourceCodecs.STREAM_CODEC, AutocraftingPreviewRequestPacket::resource,
+                ResourceCodecs.UNTRUSTED_STREAM_CODEC, AutocraftingPreviewRequestPacket::resource,
                 ByteBufCodecs.VAR_LONG, AutocraftingPreviewRequestPacket::amount,
                 enumStreamCodec(AutocraftingPreviewStyle.values()), AutocraftingPreviewRequestPacket::style,
                 AutocraftingPreviewRequestPacket::new

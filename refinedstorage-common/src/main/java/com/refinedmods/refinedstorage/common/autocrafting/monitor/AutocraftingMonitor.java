@@ -7,5 +7,5 @@ interface AutocraftingMonitor extends TaskStatusProvider {
 
     void removeWatcher(AutocraftingMonitorWatcher watcher);
 
-    boolean isAutocraftingMonitorActive();
+    AutocraftingMonitorStatus getStatus();
 }

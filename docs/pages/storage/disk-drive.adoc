@@ -8,6 +8,8 @@ The Disk Drive stores xref:index.adoc#_storage_disks[storage disks] and xref:ind
 
 By inserting storage disks, the {doctitle} expands the storage capacity of the storage network. The total available storage depends on the number and type of disks inside. Removing a disk will make its stored contents temporarily inaccessible until reinserted.
 
+The {doctitle} shows a bar for each storage type in its disks, like items and fluids, with how much is stored and how much fits.
+
 include::../../partials/storage-filter.adoc[]
 
 include::../../partials/access-mode.adoc[]
@@ -19,3 +21,9 @@ include::../../partials/storage-void-excess-resources.adoc[]
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Comparator output
+
+A comparator next to the {doctitle} gives a signal from 0 to 15 depending on how full its disks are, counted together. It gives no signal when the disks are empty, and at least 1 as soon as anything is stored.
+
+xref:creative-storage-disk.adoc[] and xref:creative-fluid-storage-disk.adoc[] don't count, as they have no limit.

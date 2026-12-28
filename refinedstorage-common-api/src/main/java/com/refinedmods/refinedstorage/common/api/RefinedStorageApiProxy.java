@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.common.api.grid.strategy.GridScrollingStra
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResourceType;
 import com.refinedmods.refinedstorage.common.api.importer.ImporterTransferStrategyFactory;
+import com.refinedmods.refinedstorage.common.api.networking.CableAttachmentType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceCategory;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkMonitorDeviceType;
 import com.refinedmods.refinedstorage.common.api.networking.NetworkNodeDetailsBuilder;
@@ -271,6 +272,11 @@ public class RefinedStorageApiProxy implements RefinedStorageApi {
     @Override
     public void addGridScrollingStrategyFactory(final GridScrollingStrategyFactory scrollingStrategyFactory) {
         ensureLoaded().addGridScrollingStrategyFactory(scrollingStrategyFactory);
+    }
+
+    @Override
+    public PlatformRegistry<CableAttachmentType<?>> getCableAttachmentTypeRegistry() {
+        return ensureLoaded().getCableAttachmentTypeRegistry();
     }
 
     @Override

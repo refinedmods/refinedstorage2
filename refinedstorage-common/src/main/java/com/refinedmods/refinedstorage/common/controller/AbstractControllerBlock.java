@@ -6,6 +6,7 @@ import com.refinedmods.refinedstorage.common.support.BlockItemProvider;
 import com.refinedmods.refinedstorage.common.support.ColorableBlock;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
@@ -66,6 +67,21 @@ public abstract class AbstractControllerBlock<I extends BlockItem>
     @Override
     public BlockEntity newBlockEntity(final BlockPos pos, final BlockState state) {
         return new ControllerBlockEntity(type, pos, state);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(final BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(final BlockState state,
+                                        final Level level,
+                                        final BlockPos pos,
+                                        final Direction direction) {
+        return level.getBlockEntity(pos) instanceof ControllerBlockEntity controller
+            ? controller.getAnalogOutputSignal()
+            : 0;
     }
 
     @Override

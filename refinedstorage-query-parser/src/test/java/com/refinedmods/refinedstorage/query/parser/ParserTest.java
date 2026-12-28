@@ -179,6 +179,41 @@ class ParserTest {
     }
 
     @Test
+    void testBinaryOperatorUsableAsUnary() {
+        // Act
+        final List<Node> nodes = builder
+            .token("-", TokenType.BIN_OP)
+            .token("1", TokenType.INTEGER_NUMBER)
+            .token("-", TokenType.BIN_OP)
+            .token("2", TokenType.INTEGER_NUMBER)
+            .token("*", TokenType.BIN_OP)
+            .token("-", TokenType.BIN_OP)
+            .token("(", TokenType.PAREN_OPEN)
+            .token("3", TokenType.INTEGER_NUMBER)
+            .token(")", TokenType.PAREN_CLOSE)
+            .getNodes();
+
+        // Assert
+        assertThat(nodes).hasSize(1);
+        assertThat(nodes.getFirst()).hasToString("(-1 - (2 * -(3)))");
+    }
+
+    @Test
+    void testBinaryOperatorNotUsableAsUnary() {
+        // Arrange
+        builder
+            .token("+", TokenType.BIN_OP)
+            .token("1", TokenType.INTEGER_NUMBER);
+
+        // Act
+        final ParserException e = assertThrows(ParserException.class, () -> builder.getNodes());
+
+        // Assert
+        assertThat(e.getMessage()).isEqualTo("Unexpected token +");
+        assertThat(e.getToken().content()).isEqualTo("+");
+    }
+
+    @Test
     void testUnaryOperatorWithNoTarget() {
         // Arrange
         builder.token("!", TokenType.UNARY_OP);

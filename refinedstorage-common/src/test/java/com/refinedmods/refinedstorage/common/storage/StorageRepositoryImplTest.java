@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.RefinedStorageApiTest;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
+import com.refinedmods.refinedstorage.common.api.storage.StorageInfo;
 import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
@@ -225,6 +226,29 @@ class StorageRepositoryImplTest {
         // Assert
         assertThat(sut.get(ITEM_STORAGE_ID)).isEmpty();
         assertThat(sut.get(FLUID_STORAGE_ID).orElseThrow().getAll()).containsExactly(new ResourceAmount(WATER, 3));
+    }
+
+    @Test
+    void shouldRetrieveInfoWithStorageType() {
+        // Arrange
+        final StorageRepositoryImpl sut = new StorageRepositoryImpl();
+        final SerializableStorage itemStorage = itemType().create(64L, sut::markAsChanged);
+        itemStorage.insert(DIRT, 32, Action.EXECUTE, Actor.EMPTY);
+        sut.set(ITEM_STORAGE_ID, itemStorage);
+        final SerializableStorage fluidStorage = fluidType().create((Long) null, sut::markAsChanged);
+        fluidStorage.insert(WATER, 2000, Action.EXECUTE, Actor.EMPTY);
+        sut.set(FLUID_STORAGE_ID, fluidStorage);
+
+        // Act
+        final StorageInfo itemInfo = sut.getInfo(ITEM_STORAGE_ID);
+        final StorageInfo fluidInfo = sut.getInfo(FLUID_STORAGE_ID);
+        final StorageInfo unknownInfo = sut.getInfo(UUID.randomUUID());
+
+        // Assert
+        assertThat(itemInfo).isEqualTo(new StorageInfo(32, 64, itemType()));
+        assertThat(fluidInfo).isEqualTo(new StorageInfo(2000, 0, fluidType()));
+        assertThat(unknownInfo).isEqualTo(StorageInfo.UNKNOWN);
+        assertThat(unknownInfo.type()).isNull();
     }
 
     private static StorageType itemType() {

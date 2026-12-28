@@ -22,7 +22,7 @@ public record CraftingGridRecipeTransferPacket(List<List<ItemResource>> recipe) 
     public static final StreamCodec<RegistryFriendlyByteBuf, CraftingGridRecipeTransferPacket> STREAM_CODEC =
         StreamCodec.composite(
             ByteBufCodecs.collection(ArrayList::new,
-                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.ITEM_STREAM_CODEC)),
+                ByteBufCodecs.collection(ArrayList::new, ResourceCodecs.UNTRUSTED_ITEM_STREAM_CODEC)),
             CraftingGridRecipeTransferPacket::recipe,
             CraftingGridRecipeTransferPacket::new
         );

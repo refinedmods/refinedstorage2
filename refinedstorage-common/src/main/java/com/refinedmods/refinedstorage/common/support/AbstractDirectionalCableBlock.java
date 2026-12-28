@@ -107,13 +107,16 @@ public abstract class AbstractDirectionalCableBlock extends AbstractDirectionalB
         final CableConnections connections = cable.getConnections();
         final Direction direction = getDirection(state);
         if (direction == null) {
-            return CableShapes.getShape(connections);
+            return cable.addAttachmentsToShape(state, CableShapes.getShape(connections));
         }
         final DirectionalCacheShapeCacheKey directionalCacheKey = new DirectionalCacheShapeCacheKey(
             connections,
             direction
         );
-        return shapeCache.computeIfAbsent(directionalCacheKey, this::computeShape);
+        return cable.addAttachmentsToShape(
+            state,
+            shapeCache.computeIfAbsent(directionalCacheKey, this::computeShape)
+        );
     }
 
     private VoxelShape computeShape(final DirectionalCacheShapeCacheKey cacheKey) {
@@ -148,6 +151,26 @@ public abstract class AbstractDirectionalCableBlock extends AbstractDirectionalB
     }
 
     protected abstract VoxelShape getExtensionShape(Direction direction);
+
+    public final VoxelShape getDeviceShape(final Direction direction) {
+        return getExtensionShape(direction);
+    }
+
+    @Override
+    protected BlockState getRotatedBlockState(final BlockState state, final Level level, final BlockPos pos) {
+        BlockState rotated = super.getRotatedBlockState(state, level, pos);
+        while (!rotated.equals(state) && isFrontBlockedByAttachment(rotated, level, pos)) {
+            rotated = super.getRotatedBlockState(rotated, level, pos);
+        }
+        return rotated;
+    }
+
+    private boolean isFrontBlockedByAttachment(final BlockState state, final Level level, final BlockPos pos) {
+        final Direction direction = getDirection(state);
+        return direction != null
+            && level.getBlockEntity(pos) instanceof AbstractCableLikeBlockEntity<?> cable
+            && cable.isConnectionBlocked(direction);
+    }
 
     protected record DirectionalCacheShapeCacheKey(CableConnections connections, Direction direction) {
     }

@@ -32,7 +32,7 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
     private AutocraftingMonitorListener listener;
     @Nullable
     private TaskId currentTaskId;
-    private boolean active;
+    private AutocraftingMonitorStatus monitorStatus;
 
     protected AbstractAutocraftingMonitorContainerMenu(final MenuType<?> menuType,
                                                        final int syncId,
@@ -47,7 +47,7 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
         this.tasks = Collections.unmodifiableList(modifiableTasks);
         this.currentTaskId = data.statuses().isEmpty() ? null : data.statuses().getFirst().info().id();
         this.autocraftingMonitor = null;
-        this.active = data.active();
+        this.monitorStatus = data.status();
         this.player = playerInventory.player;
     }
 
@@ -61,6 +61,7 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
         this.tasks = Collections.emptyList();
         this.currentTaskId = null;
         this.autocraftingMonitor = autocraftingMonitor;
+        this.monitorStatus = autocraftingMonitor.getStatus();
         this.player = player;
         this.autocraftingMonitor.addListener(this);
         this.autocraftingMonitor.addWatcher(this);
@@ -180,15 +181,36 @@ public abstract class AbstractAutocraftingMonitorContainerMenu extends AbstractB
 
     @Override
     public void activeChanged(final boolean newActive) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            S2CPackets.sendAutocraftingMonitorActive(serverPlayer, newActive);
-        } else {
-            this.active = newActive;
-            loadCurrentTask();
+        updateStatus();
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        updateStatus();
+    }
+
+    private void updateStatus() {
+        if (autocraftingMonitor == null || !(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+        final AutocraftingMonitorStatus newStatus = autocraftingMonitor.getStatus();
+        if (newStatus != monitorStatus) {
+            this.monitorStatus = newStatus;
+            S2CPackets.sendAutocraftingMonitorStatus(serverPlayer, newStatus);
         }
     }
 
+    public void onStatusChanged(final AutocraftingMonitorStatus newStatus) {
+        this.monitorStatus = newStatus;
+        loadCurrentTask();
+    }
+
     boolean isActive() {
-        return active;
+        return monitorStatus == AutocraftingMonitorStatus.ACTIVE;
+    }
+
+    AutocraftingMonitorStatus getStatus() {
+        return monitorStatus;
     }
 }

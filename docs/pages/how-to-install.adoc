@@ -58,6 +58,7 @@ By default, energy is enabled. If you keep this setting, you'll need another mod
 
 === Other integrations
 
+- xref:addons/jade.adoc[]
 - xref:addons/curios.adoc[]
 - xref:addons/trinkets.adoc[]
 - xref:addons/fabric-ecosystem.adoc[]

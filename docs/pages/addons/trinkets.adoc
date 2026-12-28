@@ -1,11 +1,15 @@
 = Trinkets integration
 
-An optional integration mod adds support for Trinkets on Fabric, providing two dedicated Trinket slots for the following tools:
+An optional integration mod adds support for Trinkets on NeoForge and Fabric, providing two dedicated Trinket slots for the following tools:
 
 - xref:../wireless-networking/wireless-grid.adoc[]
 - xref:../wireless-networking/creative-wireless-grid.adoc[]
 - xref:../wireless-networking/wireless-crafting-grid.adoc[]
 - xref:../wireless-networking/creative-wireless-crafting-grid.adoc[]
+- xref:../wireless-networking/wireless-autocrafting-monitor.adoc[]
+- xref:../wireless-networking/creative-wireless-autocrafting-monitor.adoc[]
+- xref:../wireless-networking/wireless-network-monitor.adoc[]
+- xref:../wireless-networking/creative-wireless-network-monitor.adoc[]
 - xref:../viewing-resources/portable-grid.adoc[]
 - xref:../viewing-resources/creative-portable-grid.adoc[]
 

@@ -28,6 +28,7 @@ import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
 import com.refinedmods.refinedstorage.common.storage.ItemStorageVariant;
+import com.refinedmods.refinedstorage.common.storage.StorageContainerItemEntityLifetime;
 import com.refinedmods.refinedstorage.common.storage.diskinterface.AbstractDiskInterfaceBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridBlockItem;
 import com.refinedmods.refinedstorage.common.storage.portablegrid.PortableGridType;
@@ -66,9 +67,9 @@ import com.refinedmods.refinedstorage.common.support.packet.c2s.SingleAmountChan
 import com.refinedmods.refinedstorage.common.support.packet.c2s.StorageInfoRequestPacket;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.UseSlotReferencedItemPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -80,14 +81,13 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTasksUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
@@ -95,6 +95,7 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDe
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
@@ -175,6 +176,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -281,6 +283,7 @@ public class ModInitializer extends AbstractModInitializer {
         NeoForge.EVENT_BUS.addListener(this::registerWrenchingEvent);
         NeoForge.EVENT_BUS.addListener(this::registerRecipeSync);
         NeoForge.EVENT_BUS.addListener(this::registerSecurityBlockBreakEvent);
+        NeoForge.EVENT_BUS.addListener(this::registerStorageContainerItemEntityLifetime);
     }
 
     private void registerGridResourceTypes() {
@@ -713,6 +716,10 @@ public class ModInitializer extends AbstractModInitializer {
             Registries.LOOT_FUNCTION_TYPE,
             _ -> registerLootFunctions(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_FUNCTION_TYPE))
         );
+        e.register(
+            Registries.LOOT_POOL_ENTRY_TYPE,
+            _ -> registerLootPoolEntries(new DirectRegistryCallback<>(BuiltInRegistries.LOOT_POOL_ENTRY_TYPE))
+        );
         e.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(
             RefinedStorageApi.INSTANCE.getCreativeModeTabId(),
             CreativeModeTab.builder()
@@ -780,6 +787,14 @@ public class ModInitializer extends AbstractModInitializer {
     }
 
     @SubscribeEvent
+    public void registerStorageContainerItemEntityLifetime(final EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide()) {
+            return;
+        }
+        StorageContainerItemEntityLifetime.onEntityJoin(e.getEntity());
+    }
+
+    @SubscribeEvent
     public void registerPackets(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar(modVersion);
         registerServerToClientPackets(registrar);
@@ -793,14 +808,14 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(EnergyInfoPacket::handle)
         );
         registrar.playToClient(
-            GridActivePacket.PACKET_TYPE,
-            GridActivePacket.STREAM_CODEC,
-            wrapHandler(GridActivePacket::handle)
+            GridStatusPacket.PACKET_TYPE,
+            GridStatusPacket.STREAM_CODEC,
+            wrapHandler(GridStatusPacket::handle)
         );
         registrar.playToClient(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            AutocrafterManagerActivePacket.STREAM_CODEC,
-            wrapHandler(AutocrafterManagerActivePacket::handle)
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            AutocrafterManagerStatusPacket.STREAM_CODEC,
+            wrapHandler(AutocrafterManagerStatusPacket::handle)
         );
         registrar.playToClient(
             GridClearPacket.PACKET_TYPE,
@@ -893,9 +908,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(AutocraftingMonitorTaskStatusChangedPacket::handle)
         );
         registrar.playToClient(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            AutocraftingMonitorActivePacket.STREAM_CODEC,
-            wrapHandler(AutocraftingMonitorActivePacket::handle)
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            AutocraftingMonitorStatusPacket.STREAM_CODEC,
+            wrapHandler(AutocraftingMonitorStatusPacket::handle)
         );
         registrar.playToClient(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
@@ -938,9 +953,9 @@ public class ModInitializer extends AbstractModInitializer {
             wrapHandler(NetworkMonitorDeviceUpdatedPacket::handle)
         );
         registrar.playToClient(
-            NetworkMonitorActivePacket.PACKET_TYPE,
-            NetworkMonitorActivePacket.STREAM_CODEC,
-            wrapHandler(NetworkMonitorActivePacket::handle)
+            NetworkMonitorStatusPacket.PACKET_TYPE,
+            NetworkMonitorStatusPacket.STREAM_CODEC,
+            wrapHandler(NetworkMonitorStatusPacket::handle)
         );
         registrar.playToClient(
             NetworkMonitorDetailsUpdatePacket.PACKET_TYPE,

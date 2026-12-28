@@ -20,7 +20,7 @@ public final class Colors {
     public static int searchSyntaxParenthesis;
     public static int searchSyntaxNumber;
 
-    public static int gridSlotDisabled;
+    public static int gridInactiveBackground;
     public static int gridSlotUnavailable;
     public static int gridSlotAutocraftable;
     public static int gridSlotPatternInInventory;
@@ -30,6 +30,7 @@ public final class Colors {
 
     public static int autocrafterManagerInactiveBackground;
 
+    public static int autocraftingMonitorInactiveBackground;
     public static int autocraftingMonitorItem;
     public static int autocraftingMonitorItemHover;
     public static int autocraftingMonitorProcessing;
@@ -38,6 +39,8 @@ public final class Colors {
     public static int autocraftingMonitorScheduledHover;
     public static int autocraftingMonitorCrafting;
     public static int autocraftingMonitorCraftingHover;
+    public static int autocraftingMonitorProgress;
+    public static int autocraftingMonitorProgressBackground;
 
     public static int autocraftingPreviewItem;
     public static int autocraftingPreviewItemHover;
@@ -56,6 +59,7 @@ public final class Colors {
     public static int autocraftingPreviewTreeLine;
     public static int autocraftingPreviewTreeLineInactive;
 
+    public static int networkMonitorInactiveBackground;
     public static int networkMonitorTreeLine;
 
     public static int diskLedInactive;
@@ -77,7 +81,7 @@ public final class Colors {
         Map.entry("search_syntax_operator", color -> searchSyntaxOperator = color),
         Map.entry("search_syntax_parenthesis", color -> searchSyntaxParenthesis = color),
         Map.entry("search_syntax_number", color -> searchSyntaxNumber = color),
-        Map.entry("grid_slot_disabled", color -> gridSlotDisabled = color),
+        Map.entry("grid_inactive_background", color -> gridInactiveBackground = color),
         Map.entry("grid_slot_unavailable", color -> gridSlotUnavailable = color),
         Map.entry("grid_slot_autocraftable", color -> gridSlotAutocraftable = color),
         Map.entry("grid_slot_pattern_in_inventory", color -> gridSlotPatternInInventory = color),
@@ -85,6 +89,8 @@ public final class Colors {
         Map.entry("grid_slot_dragged_pin_overlay", color -> gridSlotDraggedPinOverlay = color),
         Map.entry("pattern_grid_alternative_row_background", color -> patternGridAlternativeRowBackground = color),
         Map.entry("autocrafter_manager_inactive_background", color -> autocrafterManagerInactiveBackground = color),
+        Map.entry("autocrafting_monitor_inactive_background",
+            color -> autocraftingMonitorInactiveBackground = color),
         Map.entry("autocrafting_monitor_item", color -> autocraftingMonitorItem = color),
         Map.entry("autocrafting_monitor_item_hover", color -> autocraftingMonitorItemHover = color),
         Map.entry("autocrafting_monitor_processing", color -> autocraftingMonitorProcessing = color),
@@ -93,6 +99,9 @@ public final class Colors {
         Map.entry("autocrafting_monitor_scheduled_hover", color -> autocraftingMonitorScheduledHover = color),
         Map.entry("autocrafting_monitor_crafting", color -> autocraftingMonitorCrafting = color),
         Map.entry("autocrafting_monitor_crafting_hover", color -> autocraftingMonitorCraftingHover = color),
+        Map.entry("autocrafting_monitor_progress", color -> autocraftingMonitorProgress = color),
+        Map.entry("autocrafting_monitor_progress_background",
+            color -> autocraftingMonitorProgressBackground = color),
         Map.entry("autocrafting_preview_item", color -> autocraftingPreviewItem = color),
         Map.entry("autocrafting_preview_item_hover", color -> autocraftingPreviewItemHover = color),
         Map.entry("autocrafting_preview_to_craft", color -> autocraftingPreviewToCraft = color),
@@ -111,6 +120,7 @@ public final class Colors {
             color -> autocraftingPreviewTreeNodeInactiveOverlay = color),
         Map.entry("autocrafting_preview_tree_line", color -> autocraftingPreviewTreeLine = color),
         Map.entry("autocrafting_preview_tree_line_inactive", color -> autocraftingPreviewTreeLineInactive = color),
+        Map.entry("network_monitor_inactive_background", color -> networkMonitorInactiveBackground = color),
         Map.entry("network_monitor_tree_line", color -> networkMonitorTreeLine = color),
         Map.entry("disk_led_inactive", color -> diskLedInactive = color),
         Map.entry("disk_led_normal", color -> diskLedNormal = color),

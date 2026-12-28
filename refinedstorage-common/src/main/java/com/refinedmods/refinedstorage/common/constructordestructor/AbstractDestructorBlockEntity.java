@@ -17,6 +17,7 @@ import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
@@ -41,11 +42,14 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
+
 public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlockEntity<DestructorNetworkNode>
     implements Clearable, NetworkNodeExtendedMenuProvider<ResourceContainerData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_FILTER_MODE = "fim";
     private static final String TAG_PICKUP_ITEMS = "pi";
     private static final String TAG_UPGRADES = "upgr";
+    private static final Component PICKUP_ITEMS = createTranslation("misc", "configuration.destructor.pickup_items");
 
     private final FilterWithFuzzyMode filterWithFuzzyMode;
     private final UpgradeContainer upgradeContainer;
@@ -94,6 +98,16 @@ public abstract class AbstractDestructorBlockEntity extends AbstractCableLikeBlo
         if (level instanceof ServerLevel serverLevel) {
             initialize(serverLevel);
         }
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        builder.filterMode(FilterModeSettings.getFilterMode(input.getIntOr(TAG_FILTER_MODE, 0)));
+        if (input.getBooleanOr(TAG_PICKUP_ITEMS, false)) {
+            builder.text(PICKUP_ITEMS);
+        }
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(builder::upgrades);
     }
 
     void setFilters(final Set<ResourceKey> filters) {

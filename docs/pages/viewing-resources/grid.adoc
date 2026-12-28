@@ -6,6 +6,19 @@ The {doctitle} allows access to the resources stored in the storage network.
 
 You can insert and extract resources in the storage network within the {doctitle}.
 
+[#_inactive]
+== When the {doctitle} doesn't work
+
+If the {doctitle} can't be used, it shows why, for example:
+
+- The network is out of energy. Provide more energy, or add more xref:../networking/controller.adoc[Controllers] to meet the energy demand.
+- The xref:../wireless-networking/wireless-grid.adoc[] isn't bound to a network yet.
+- The network can't be reached because its chunk isn't loaded (for the xref:../wireless-networking/wireless-grid.adoc[]).
+- You are out of range of a xref:../wireless-networking/wireless-transmitter.adoc[] (for the xref:../wireless-networking/wireless-grid.adoc[]).
+- The {doctitle} itself is out of energy (for the xref:../wireless-networking/wireless-grid.adoc[] and the xref:portable-grid.adoc[]).
+- There's no disk in the xref:portable-grid.adoc[].
+- The {doctitle} is turned off by its redstone mode.
+
 [#_controls]
 == Controls
 
@@ -21,7 +34,8 @@ You can insert and extract resources in the storage network within the {doctitle
 | Right-clicking with an empty hand in the {doctitle} | Takes half of the maximum stacking size of a resource
 | Left-clicking with a resource in hand in the {doctitle} | Inserts the resource into the {doctitle}.
 | Right-clicking with a resource in hand in the {doctitle} | Inserts a single resource into the {doctitle}.
-| Right-clicking with a resource container in hand in the {doctitle} | Empties the resource container into the {doctitle}.
+| Right-clicking with a resource container in hand in the {doctitle} | Inserts a single bucket from the resource container into the {doctitle}.
+| SHIFT + right-clicking with a resource container in hand in the {doctitle} | Empties the resource container into the {doctitle}.
 | SHIFT clicking a resource in the player inventory | Inserts the resource into the {doctitle}.
 | CTRL/CMD + clicking with an empty hand in the {doctitle} | Forces the autocrafting request window to open *even if the resource is available*.
 | Right click on search bar | Clears the search query.
@@ -52,6 +66,11 @@ In the preview, you can:
 - Click **Max** to craft the maximum possible amount.
 - Enable **Notify** to receive a notification when the task is complete.
 - Toggle between a list view and a tree view.
+
+The amount can be a calculation, such as `8*26` or `(3+5)*64`.
+You can also write `k`, `m`, `g` or `t` after a number for thousands, millions, billions or trillions, such as `1.5k` for 1500.
+The result is shown below the field.
+This works in every amount field, not only in the preview.
 
 == Searching
 

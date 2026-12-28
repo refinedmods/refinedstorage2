@@ -10,7 +10,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
 public enum GridSortingTypes {
-    QUANTITY(_ -> view -> Comparator.comparingLong(value -> value.getAmount(view))),
+    QUANTITY(_ -> view -> Comparator.comparingDouble(value -> value.getSortAmount(view))),
     NAME(_ -> _ -> Comparator.comparing(GridResource::getSortName)),
     ID(_ -> _ -> Comparator.comparingInt(GridResource::getRegistryId)),
     LAST_MODIFIED(trp -> _ -> (a, b) -> {

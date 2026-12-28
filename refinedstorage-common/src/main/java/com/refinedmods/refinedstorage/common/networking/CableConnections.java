@@ -1,7 +1,13 @@
 package com.refinedmods.refinedstorage.common.networking;
 
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -24,6 +30,21 @@ public record CableConnections(boolean north, boolean east, boolean south, boole
             case UP -> up;
             case DOWN -> down;
         };
+    }
+
+    public CableConnections transform(final Mirror mirror, final Rotation rotation) {
+        final Set<Direction> transformed = Arrays.stream(Direction.values())
+            .filter(this::isConnected)
+            .map(direction -> rotation.rotate(mirror.mirror(direction)))
+            .collect(Collectors.toSet());
+        return new CableConnections(
+            transformed.contains(Direction.NORTH),
+            transformed.contains(Direction.EAST),
+            transformed.contains(Direction.SOUTH),
+            transformed.contains(Direction.WEST),
+            transformed.contains(Direction.UP),
+            transformed.contains(Direction.DOWN)
+        );
     }
 
     public static CableConnections load(final ValueInput input) {

@@ -20,9 +20,9 @@ import com.refinedmods.refinedstorage.common.support.ColorsReloadListener;
 import com.refinedmods.refinedstorage.common.support.network.item.NetworkBoundItemModelProperty;
 import com.refinedmods.refinedstorage.common.support.packet.PacketHandler;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterLockedUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterManagerStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocrafterNameUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorActivePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingMonitorTaskStatusChangedPacket;
@@ -34,14 +34,13 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTask
 import com.refinedmods.refinedstorage.common.support.packet.s2c.AutocraftingTreePreviewResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.EnergyInfoPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ExportingIndicatorUpdatePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.GridActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskAddedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTaskRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridAutocraftingTasksUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridClearPacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.GridStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.GridUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.MessagePacket;
-import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorActivePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsEnergyUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsResourceUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDetailsUpdatePacket;
@@ -49,12 +48,15 @@ import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDe
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceRemovedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorDeviceUpdatedPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorNetworkStatisticsUpdatePacket;
+import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkMonitorStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.NetworkTransmitterStatusPacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.PatternGridAllowedAlternativesUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.ResourceSlotUpdatePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.StorageInfoResponsePacket;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.WirelessTransmitterDataPacket;
 import com.refinedmods.refinedstorage.common.support.tooltip.CompositeClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipComponent;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
 import com.refinedmods.refinedstorage.common.upgrade.RegulatorUpgradeItem;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinationClientTooltipComponent;
@@ -149,12 +151,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler((_, ctx) -> GridClearPacket.handle(ctx))
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            GridActivePacket.PACKET_TYPE,
-            wrapHandler(GridActivePacket::handle)
+            GridStatusPacket.PACKET_TYPE,
+            wrapHandler(GridStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            AutocrafterManagerActivePacket.PACKET_TYPE,
-            wrapHandler(AutocrafterManagerActivePacket::handle)
+            AutocrafterManagerStatusPacket.PACKET_TYPE,
+            wrapHandler(AutocrafterManagerStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             EnergyInfoPacket.PACKET_TYPE,
@@ -221,8 +223,8 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler(AutocraftingMonitorTaskStatusChangedPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            AutocraftingMonitorActivePacket.PACKET_TYPE,
-            wrapHandler(AutocraftingMonitorActivePacket::handle)
+            AutocraftingMonitorStatusPacket.PACKET_TYPE,
+            wrapHandler(AutocraftingMonitorStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             AutocraftingTaskCompletedPacket.PACKET_TYPE,
@@ -269,8 +271,8 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             wrapHandler(NetworkMonitorDetailsEnergyUpdatePacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
-            NetworkMonitorActivePacket.PACKET_TYPE,
-            wrapHandler(NetworkMonitorActivePacket::handle)
+            NetworkMonitorStatusPacket.PACKET_TYPE,
+            wrapHandler(NetworkMonitorStatusPacket::handle)
         );
         ClientPlayNetworking.registerGlobalReceiver(
             NetworkMonitorNetworkStatisticsUpdatePacket.PACKET_TYPE,
@@ -350,6 +352,12 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             }
             return null;
         });
+        ClientTooltipComponentCallback.EVENT.register(data -> {
+            if (data instanceof ConfigurationTooltipComponent component) {
+                return ConfigurationClientTooltipComponent.create(component);
+            }
+            return null;
+        });
         ClientTooltipComponentCallback.EVENT.register(data -> switch (data) {
             case PatternItem.CraftingPatternTooltipComponent component -> PatternTooltipCache.getComponent(component);
             case PatternItem.ProcessingPatternTooltipComponent component -> PatternTooltipCache.getComponent(component);
@@ -368,6 +376,20 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
             ContentNames.FOCUS_SEARCH_BAR_TRANSLATION_KEY,
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_TAB,
+            category
+        )));
+        // Unbound by default: unlike NeoForge, Fabric has no key modifiers, so the Ctrl+X default isn't possible,
+        // and a plain key would clear the matrix while typing in the search box.
+        KeyMappings.INSTANCE.setClearCraftingGridMatrixToNetwork(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            ContentNames.CLEAR_CRAFTING_MATRIX_TO_NETWORK_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
+            category
+        )));
+        KeyMappings.INSTANCE.setClearCraftingGridMatrixToInventory(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            ContentNames.CLEAR_CRAFTING_MATRIX_TO_INVENTORY_TRANSLATION_KEY,
+            InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(),
             category
         )));
         KeyMappings.INSTANCE.setOpenWirelessGrid(KeyMappingHelper.registerKeyMapping(new KeyMapping(

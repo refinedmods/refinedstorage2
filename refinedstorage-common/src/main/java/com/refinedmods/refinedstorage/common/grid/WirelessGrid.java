@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.security.PlatformSecurityNetworkComponent;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.storage.root.FuzzyRootStorage;
@@ -93,11 +94,30 @@ class WirelessGrid implements Grid {
 
     @Override
     public boolean isGridActive() {
-        final boolean networkActive = context.resolveNetwork()
-            .map(network -> !RefinedStorageApi.INSTANCE.isEnergyRequired()
-                || network.getComponent(EnergyNetworkComponent.class).getStored() > 0)
-            .orElse(false);
-        return networkActive && context.isActive();
+        return getStatus() == GridStatus.ACTIVE;
+    }
+
+    @Override
+    public GridStatus getStatus() {
+        if (!context.isBound()) {
+            return GridStatus.UNBOUND;
+        }
+        if (!context.isActive()) {
+            return GridStatus.OUT_OF_ENERGY;
+        }
+        return context.resolveNetwork()
+            .map(WirelessGrid::getNetworkStatus)
+            .orElseGet(() -> context.isOutOfRange()
+                ? GridStatus.NETWORK_OUT_OF_RANGE
+                : GridStatus.NETWORK_UNREACHABLE);
+    }
+
+    private static GridStatus getNetworkStatus(final Network network) {
+        if (!RefinedStorageApi.INSTANCE.isEnergyRequired()) {
+            return GridStatus.ACTIVE;
+        }
+        final long stored = network.getComponent(EnergyNetworkComponent.class).getStored();
+        return stored > 0 ? GridStatus.ACTIVE : GridStatus.NETWORK_OUT_OF_ENERGY;
     }
 
     @Override

@@ -30,6 +30,15 @@ For a xref:relay.adoc[], you can see whether it is passing through. When pass-th
 
 Select a group of devices to see combined information for all devices in that group.
 
+[#_inactive]
+== When the {doctitle} doesn't work
+
+If the {doctitle} can't be used, it shows why, for example:
+
+- The network is out of energy. Provide more energy, or add more xref:controller.adoc[Controllers] to meet the energy demand.
+- The {doctitle} is turned off by its redstone mode.
+- For the xref:../wireless-networking/wireless-network-monitor.adoc[]: it isn't bound to a network yet, it's out of energy, you are out of range of a xref:../wireless-networking/wireless-transmitter.adoc[], or the network can't be reached because its chunk isn't loaded.
+
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]

@@ -5,13 +5,17 @@ import com.refinedmods.refinedstorage.api.network.node.MergedNetworkNodeDetails;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.AccessMode;
+import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorage;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.storage.AbstractDiskContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.storage.MergedStorageContentsElement;
 import com.refinedmods.refinedstorage.common.storage.StorageConfigurationContainerImpl;
+import com.refinedmods.refinedstorage.common.support.AnalogOutputSignal;
+import com.refinedmods.refinedstorage.common.support.FilterWithFuzzyMode;
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
 import java.util.Set;
 import java.util.function.UnaryOperator;
@@ -30,6 +34,11 @@ public abstract class AbstractDiskDriveBlockEntity extends AbstractDiskContainer
     static final int AMOUNT_OF_DISKS = 8;
 
     private final StorageConfigurationContainerImpl configContainer;
+    private final AnalogOutputSignal analogOutputSignal = new AnalogOutputSignal(
+        this,
+        () -> mainNetworkNode.getStored(LimitedStorage.class::isInstance),
+        () -> mainNetworkNode.getCapacity(LimitedStorage.class::isInstance)
+    );
 
     protected AbstractDiskDriveBlockEntity(final BlockPos pos, final BlockState state) {
         super(BlockEntities.INSTANCE.getDiskDrive(), pos, state, new StorageNetworkNode(
@@ -45,6 +54,14 @@ public abstract class AbstractDiskDriveBlockEntity extends AbstractDiskContainer
             this::getRedstoneMode,
             this::setRedstoneMode
         );
+    }
+
+    void updateAnalogOutputSignalIfNecessary() {
+        analogOutputSignal.updateIfNecessary();
+    }
+
+    int getAnalogOutputSignal() {
+        return analogOutputSignal.get();
     }
 
     @Override
@@ -80,6 +97,13 @@ public abstract class AbstractDiskDriveBlockEntity extends AbstractDiskContainer
 
     void setExtractPriority(final int priority) {
         mainNetworkNode.getStorageConfiguration().setExtractPriority(priority);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        StorageConfigurationContainerImpl.addToTooltip(input, builder);
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        addDisksToTooltip(input, builder);
     }
 
     @Override

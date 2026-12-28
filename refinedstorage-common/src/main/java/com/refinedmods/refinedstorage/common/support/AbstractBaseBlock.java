@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.common.support;
 
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.networking.CableAttachment;
 import com.refinedmods.refinedstorage.common.api.support.network.NetworkNodeContainerProvider;
 import com.refinedmods.refinedstorage.common.content.BlockColorMap;
 import com.refinedmods.refinedstorage.common.content.Sounds;
@@ -13,6 +14,7 @@ import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +22,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -29,12 +33,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -138,7 +144,7 @@ public abstract class AbstractBaseBlock extends Block {
         if (!isWrenchingOwnBlock) {
             return Optional.empty();
         }
-        if (player instanceof ServerPlayer serverPlayer) {
+        if (player instanceof ServerPlayer serverPlayer && !tryUseWrenchOnAttachment(level, hitResult, serverPlayer)) {
             final boolean success = dismantleOrRotate(state, level, hitResult, serverPlayer);
             if (success) {
                 level.playSound(
@@ -152,6 +158,13 @@ public abstract class AbstractBaseBlock extends Block {
             }
         }
         return Optional.of(InteractionResult.SUCCESS);
+    }
+
+    private boolean tryUseWrenchOnAttachment(final Level level,
+                                             final BlockHitResult hitResult,
+                                             final ServerPlayer player) {
+        return level.getBlockEntity(hitResult.getBlockPos()) instanceof AbstractCableLikeBlockEntity<?> cable
+            && cable.getAttachments().stream().anyMatch(attachment -> attachment.useWrench(player, hitResult));
     }
 
     private boolean dismantleOrRotate(final BlockState state,
@@ -211,10 +224,11 @@ public abstract class AbstractBaseBlock extends Block {
         final BlockEntity blockEntity = level.getBlockEntity(hitResult.getBlockPos());
         final ItemStack stack = Platform.INSTANCE.getCloneItemStack(state, level, hitResult, player);
         if (blockEntity != null) {
+            if (blockEntity instanceof AbstractCableLikeBlockEntity<?> cable) {
+                Containers.dropContents(level, hitResult.getBlockPos(), cable.getAttachmentDrops());
+            }
             if (!(blockEntity instanceof AbstractCableBlockEntity)) {
-                final CompoundTag tag = blockEntity.saveWithoutMetadata(level.registryAccess());
-                CableConnections.stripTag(tag);
-                stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(blockEntity.getType(), tag));
+                saveToStack(blockEntity, stack, level.registryAccess());
             }
             // Ensure that we don't drop items
             level.removeBlockEntity(hitResult.getBlockPos());
@@ -228,6 +242,36 @@ public abstract class AbstractBaseBlock extends Block {
             stack
         ));
         return true;
+    }
+
+    @SuppressWarnings("unused")
+    public BlockState getAppearance(final BlockState state,
+                                    final BlockAndLightGetter level,
+                                    final BlockPos pos,
+                                    final Direction side,
+                                    @Nullable final BlockState queryState,
+                                    @Nullable final BlockPos queryPos) {
+        BlockState appearance = state;
+        if (level.getBlockEntity(pos) instanceof AbstractCableLikeBlockEntity<?> cable) {
+            for (final CableAttachment<?> attachment : cable.getAttachments()) {
+                appearance = attachment.getAppearance(appearance, side, queryPos);
+            }
+        }
+        return appearance;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void saveToStack(final BlockEntity blockEntity,
+                                    final ItemStack stack,
+                                    final HolderLookup.Provider registries) {
+        final TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+        blockEntity.saveWithoutMetadata(output);
+        blockEntity.removeComponentsFromTag(output);
+        final CompoundTag tag = output.buildResult();
+        CableConnections.stripTag(tag);
+        tag.remove(AbstractCableLikeBlockEntity.TAG_ATTACHMENTS);
+        stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(blockEntity.getType(), tag));
+        stack.applyComponents(blockEntity.collectComponents());
     }
 
     public final Optional<InteractionResult> tryUpdateColor(final BlockState state,

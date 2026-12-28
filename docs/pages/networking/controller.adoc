@@ -22,6 +22,10 @@ If the {doctitle} runs out of energy, the network will attempt to draw power fro
 
 > Breaking the {doctitle} retains its stored energy.
 
+== Comparator output
+
+A comparator next to the {doctitle} gives a signal from 0 to 15 depending on how much energy it has stored. It gives no signal when it's empty, and at least 1 as soon as any energy is stored.
+
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/connections-all.adoc[]

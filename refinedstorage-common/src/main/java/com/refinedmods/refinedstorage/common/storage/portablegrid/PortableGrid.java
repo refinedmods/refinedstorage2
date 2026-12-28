@@ -25,6 +25,7 @@ import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
+import com.refinedmods.refinedstorage.common.api.grid.GridStatus;
 import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceType;
@@ -88,6 +89,14 @@ class PortableGrid implements Grid {
         return storage.getState();
     }
 
+    long getStored() {
+        return storage != null ? storage.getStored() : 0;
+    }
+
+    long getCapacity() {
+        return storage != null ? storage.getCapacity() : 0;
+    }
+
     @Override
     public void addWatcher(final GridWatcher watcher, final Class<? extends Actor> actorType) {
         energyStorage.extract(Platform.INSTANCE.getConfig().getPortableGrid().getOpenEnergyUsage(), Action.EXECUTE);
@@ -114,7 +123,18 @@ class PortableGrid implements Grid {
 
     @Override
     public boolean isGridActive() {
-        return storage != null && (energyStorage.getStored() > 0 || !RefinedStorageApi.INSTANCE.isEnergyRequired());
+        return getStatus() == GridStatus.ACTIVE;
+    }
+
+    @Override
+    public GridStatus getStatus() {
+        if (storage == null) {
+            return GridStatus.DISK_MISSING;
+        }
+        if (RefinedStorageApi.INSTANCE.isEnergyRequired() && energyStorage.getStored() <= 0) {
+            return GridStatus.OUT_OF_ENERGY;
+        }
+        return GridStatus.ACTIVE;
     }
 
     @Override

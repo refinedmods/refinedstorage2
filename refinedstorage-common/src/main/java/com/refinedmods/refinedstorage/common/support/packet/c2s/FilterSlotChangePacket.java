@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.common.support.packet.c2s;
 
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
+import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -18,7 +19,7 @@ public record FilterSlotChangePacket(int slotIndex, ItemStack stack) implements 
     public static final StreamCodec<RegistryFriendlyByteBuf, FilterSlotChangePacket> STREAM_CODEC = StreamCodec
         .composite(
             ByteBufCodecs.INT, FilterSlotChangePacket::slotIndex,
-            ItemStack.STREAM_CODEC, FilterSlotChangePacket::stack,
+            ResourceCodecs.UNTRUSTED_ITEM_STACK_STREAM_CODEC, FilterSlotChangePacket::stack,
             FilterSlotChangePacket::new
         );
 

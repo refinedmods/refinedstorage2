@@ -27,7 +27,9 @@ import com.refinedmods.refinedstorage.common.support.network.AbstractBaseNetwork
 import com.refinedmods.refinedstorage.common.support.network.PlatformNetworkNodeTypes;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
+import com.refinedmods.refinedstorage.common.support.tooltip.ConfigurationTooltipBuilder;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +41,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,6 +54,7 @@ import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.common.networking.NetworkNodeDetailsBuilderImpl.createDetailsTranslation;
 import static com.refinedmods.refinedstorage.common.support.AbstractDirectionalBlock.tryExtractDirection;
+import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static java.util.Objects.requireNonNull;
 
 public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntity<RelayInputNetworkNode>
@@ -400,6 +404,36 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         mainNetworkNode.setInsertPriority(insertPriority);
         extractPriority = input.getIntOr(TAG_EXTRACT_PRIORITY, 0);
         mainNetworkNode.setExtractPriority(extractPriority);
+    }
+
+    static void addConfigurationToTooltip(final ValueInput input, final ConfigurationTooltipBuilder builder) {
+        addRedstoneModeToTooltip(input, builder);
+        if (input.getBooleanOr(TAG_PASS_THROUGH, true)) {
+            return;
+        }
+        builder.text(createTranslation("misc", "configuration.relay.pass_through_off"));
+        final List<Component> passed = new ArrayList<>();
+        addPassedComponentType(input, TAG_PASS_ENERGY, "energy", passed);
+        addPassedComponentType(input, TAG_PASS_STORAGE, "storage", passed);
+        addPassedComponentType(input, TAG_PASS_SECURITY, "security", passed);
+        addPassedComponentType(input, TAG_PASS_AUTOCRAFTING, "autocrafting", passed);
+        if (!passed.isEmpty()) {
+            builder.text(createTranslation("misc", "configuration.relay.passes",
+                ComponentUtils.formatList(passed, Component.literal(", "))));
+        }
+        builder.filterMode(FilterModeSettings.getFilterMode(input.getIntOr(TAG_FILTER_MODE, 0)));
+        FilterWithFuzzyMode.addToTooltip(input, builder);
+        input.getInt(TAG_ACCESS_MODE).map(AccessModeSettings::getAccessMode).ifPresent(builder::accessMode);
+        builder.priority(input.getIntOr(TAG_INSERT_PRIORITY, 0), input.getIntOr(TAG_EXTRACT_PRIORITY, 0));
+    }
+
+    private static void addPassedComponentType(final ValueInput input,
+                                               final String tag,
+                                               final String name,
+                                               final List<Component> passed) {
+        if (input.getBooleanOr(tag, false)) {
+            passed.add(createDetailsTranslation("relay." + name));
+        }
     }
 
     private Set<RelayComponentType<?>> getComponentTypes(final ValueInput input) {

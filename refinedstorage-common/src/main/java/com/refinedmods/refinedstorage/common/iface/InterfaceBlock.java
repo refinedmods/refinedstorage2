@@ -63,6 +63,11 @@ public class InterfaceBlock extends AbstractBaseBlock implements EntityBlock {
     }
 
     public BlockItem createBlockItem() {
-        return new NetworkNodeBlockItem(ContentIds.INTERFACE, this, HELP);
+        return new NetworkNodeBlockItem(
+            ContentIds.INTERFACE,
+            this,
+            HELP,
+            InterfaceBlockEntity::addConfigurationToTooltip
+        );
     }
 }
