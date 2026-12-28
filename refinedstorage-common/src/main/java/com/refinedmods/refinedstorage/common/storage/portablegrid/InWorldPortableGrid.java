@@ -10,7 +10,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-class InWorldPortableGrid extends PortableGrid {
+class InWorldPortableGrid extends AbstractPortableGrid {
     private final AbstractPortableGridBlockEntity blockEntity;
 
     InWorldPortableGrid(final EnergyStorage energyStorage,

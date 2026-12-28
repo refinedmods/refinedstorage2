@@ -71,7 +71,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
     private final DiskStateChangeListener diskStateListener = new DiskStateChangeListener(this);
     private final EnergyStorage energyStorage;
     private final RateLimiter activenessChangeRateLimiter = RateLimiter.create(1);
-    private final PortableGrid grid;
+    private final AbstractPortableGrid grid;
     private final PortableGridType type;
     private final AnalogOutputSignal analogOutputSignal;
 

@@ -52,7 +52,7 @@ public class WirelessGridItem extends AbstractNetworkEnergyItem {
             RefinedStorageApi.INSTANCE.sendNoPermissionToOpenMessage(player, ContentNames.WIRELESS_GRID);
             return;
         }
-        final Grid grid = new WirelessGrid(context);
+        final Grid grid = new WirelessGrid(context, slotReference);
         final Component correctedName = requireNonNullElse(
             name,
             creative ? ContentNames.CREATIVE_WIRELESS_GRID : ContentNames.WIRELESS_GRID

@@ -7,6 +7,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
+- The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Security Card, Fallback Security Card and Regulator
+  Upgrade staying open after being moved out of their slot.
+
 ## [2.0.14] - 2026-12-28
 
 ### Added
