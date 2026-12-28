@@ -10,18 +10,26 @@ import com.refinedmods.refinedstorage.common.api.storage.SerializableStorage;
 import com.refinedmods.refinedstorage.common.api.storage.StorageContents;
 import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 import com.refinedmods.refinedstorage.common.support.ErrorHandlingListCodec;
+import com.refinedmods.refinedstorage.common.support.resource.ItemDataLimits;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.Encoder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
 public class ResourceStorageType implements StorageType {
+    private static final int MAX_LOADABLE_NBT_DEPTH = 512;
+    private static final int STORAGE_FILE_LEVELS_ABOVE_RESOURCE = 4;
+    private static final int MAX_RESOURCE_NBT_DEPTH = MAX_LOADABLE_NBT_DEPTH - STORAGE_FILE_LEVELS_ABOVE_RESOURCE;
     private static final String DESERIALIZE_ERROR_MESSAGE = """
         Refined Storage could not load a resource in storage.
         This could be because the resource no longer exists after a mod update, or if the data format of the
@@ -59,7 +67,7 @@ public class ResourceStorageType implements StorageType {
 
         this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.optionalField("capacity", Codec.LONG, false).forGetter(StorageContents::capacity),
-            new ErrorHandlingListCodec<>(storedCodec, DESERIALIZE_ERROR_MESSAGE)
+            new ErrorHandlingListCodec<>(skipIfTooDeepToLoad(storedCodec), DESERIALIZE_ERROR_MESSAGE)
                 .fieldOf("resources").forGetter(StorageContents::stored)
         ).apply(instance, (capacity, stored) -> new StorageContents(this, capacity, stored)));
     }
@@ -110,6 +118,22 @@ public class ResourceStorageType implements StorageType {
         }).orElseGet(() -> new PlatformStorage(tracked, this, trackingRepository, listener));
         contents.stored().forEach(storage::load);
         return storage;
+    }
+
+    private static <A> Codec<A> skipIfTooDeepToLoad(final Codec<A> codec) {
+        final Encoder<A> encoder = new Encoder<>() {
+            @Override
+            public <T> DataResult<T> encode(final A input, final DynamicOps<T> ops, final T prefix) {
+                return codec.encode(input, ops, prefix).flatMap(encoded -> isTooDeepToLoad(encoded)
+                    ? DataResult.error(() -> "Resource is nested too deeply to be loaded again")
+                    : DataResult.success(encoded));
+            }
+        };
+        return Codec.of(encoder, codec);
+    }
+
+    private static boolean isTooDeepToLoad(final Object encoded) {
+        return encoded instanceof Tag tag && ItemDataLimits.isExceeded(tag, Long.MAX_VALUE, MAX_RESOURCE_NBT_DEPTH);
     }
 
     private StorageContents createEmptyStorageContents(@Nullable final Long capacity) {
