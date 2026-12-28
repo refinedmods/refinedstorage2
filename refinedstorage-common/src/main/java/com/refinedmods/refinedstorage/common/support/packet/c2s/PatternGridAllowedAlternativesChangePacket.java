@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.packet.c2s;
 
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
 
 import java.util.HashSet;
@@ -28,7 +28,7 @@ public record PatternGridAllowedAlternativesChangePacket(int slotIndex, Set<Iden
         );
 
     public static void handle(final PatternGridAllowedAlternativesChangePacket packet, final PacketContext ctx) {
-        if (ctx.getPlayer().containerMenu instanceof PatternGridContainerMenu containerMenu) {
+        if (ctx.getPlayer().containerMenu instanceof AbstractPatternGridContainerMenu containerMenu) {
             containerMenu.handleAllowedAlternativesUpdate(packet.slotIndex(), packet.ids());
         }
     }

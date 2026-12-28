@@ -21,4 +21,14 @@ public record PatternGridData(GridData gridData,
         ByteBufCodecs.INT, PatternGridData::stonecutterSelectedRecipe,
         PatternGridData::new
     );
+
+    public static PatternGridData of(final PatternGrid patternGrid) {
+        return new PatternGridData(
+            GridData.of(patternGrid),
+            patternGrid.getPatternType(),
+            ProcessingInputData.of(patternGrid.getProcessingInput()),
+            ResourceContainerData.of(patternGrid.getProcessingOutput()),
+            patternGrid.getStonecutterSelectedRecipe()
+        );
+    }
 }

@@ -18,7 +18,7 @@ import java.util.function.ToLongFunction;
 import com.mojang.serialization.Codec;
 import net.minecraft.resources.Identifier;
 
-class ProcessingMatrixInputResourceContainer extends ResourceContainerImpl {
+class ProcessingMatrixInputResourceContainer extends ResourceContainerImpl implements ProcessingInputContainer {
     private static final Codec<Set<Identifier>> IDENTIFIER_SET_CODEC = Identifier.CODEC.listOf().xmap(
         LinkedHashSet::new,
         ArrayList::new
@@ -58,11 +58,13 @@ class ProcessingMatrixInputResourceContainer extends ResourceContainerImpl {
         return Collections.unmodifiableList(allowedTagIds);
     }
 
-    Set<Identifier> getAllowedTagIds(final int index) {
+    @Override
+    public Set<Identifier> getAllowedTagIds(final int index) {
         return Collections.unmodifiableSet(allowedTagIds.get(index));
     }
 
-    void setAllowedTagIds(final int index, final Set<Identifier> ids) {
+    @Override
+    public void setAllowedTagIds(final int index, final Set<Identifier> ids) {
         if (index < 0 || index >= allowedTagIds.size()) {
             return;
         }

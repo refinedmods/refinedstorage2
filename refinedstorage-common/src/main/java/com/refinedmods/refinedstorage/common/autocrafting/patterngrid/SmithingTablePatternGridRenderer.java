@@ -51,7 +51,7 @@ class SmithingTablePatternGridRenderer implements PatternGridRenderer {
         (new Quaternionf()).rotationXYZ(0.43633232F, 0.0F, 3.1415927F);
     private static final Identifier SPRITE = createIdentifier("pattern_grid/smithing_table");
 
-    private final PatternGridContainerMenu menu;
+    private final AbstractPatternGridContainerMenu menu;
     private final int leftPos;
     private final int topPos;
     private final int x;
@@ -63,7 +63,7 @@ class SmithingTablePatternGridRenderer implements PatternGridRenderer {
 
     private ItemStack result = ItemStack.EMPTY;
 
-    SmithingTablePatternGridRenderer(final PatternGridContainerMenu menu,
+    SmithingTablePatternGridRenderer(final AbstractPatternGridContainerMenu menu,
                                      final int leftPos,
                                      final int topPos,
                                      final int x,

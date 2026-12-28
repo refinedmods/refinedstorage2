@@ -28,12 +28,15 @@ class CraftingPatternGridRenderer implements PatternGridRenderer {
     @Nullable
     private CheckboxWidget fuzzyModeCheckbox;
 
-    private final PatternGridContainerMenu menu;
+    private final AbstractPatternGridContainerMenu menu;
     private final int leftPos;
     private final int x;
     private final int y;
 
-    CraftingPatternGridRenderer(final PatternGridContainerMenu menu, final int leftPos, final int x, final int y) {
+    CraftingPatternGridRenderer(final AbstractPatternGridContainerMenu menu,
+                                final int leftPos,
+                                final int x,
+                                final int y) {
         this.menu = menu;
         this.leftPos = leftPos;
         this.x = x;

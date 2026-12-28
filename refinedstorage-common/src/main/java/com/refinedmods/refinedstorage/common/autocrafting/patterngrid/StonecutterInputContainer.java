@@ -9,30 +9,30 @@ import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-class StonecutterInputContainer extends SimpleContainer {
+public class StonecutterInputContainer extends SimpleContainer {
     private SelectableRecipe.SingleInputSet<StonecutterRecipe> recipes;
     private final Supplier<@Nullable Level> levelSupplier;
     private int selectedRecipe = -1;
 
-    StonecutterInputContainer(final Supplier<@Nullable Level> levelSupplier) {
+    public StonecutterInputContainer(final Supplier<@Nullable Level> levelSupplier) {
         super(1);
         this.levelSupplier = levelSupplier;
         this.recipes = SelectableRecipe.SingleInputSet.empty();
     }
 
-    SelectableRecipe.SingleInputSet<StonecutterRecipe> getRecipes() {
+    public SelectableRecipe.SingleInputSet<StonecutterRecipe> getRecipes() {
         return recipes;
     }
 
-    int getSelectedRecipe() {
+    public int getSelectedRecipe() {
         return selectedRecipe;
     }
 
-    boolean hasSelectedRecipe() {
+    public boolean hasSelectedRecipe() {
         return selectedRecipe >= 0;
     }
 
-    void setSelectedRecipe(final int idx) {
+    public void setSelectedRecipe(final int idx) {
         this.selectedRecipe = idx;
     }
 
@@ -47,7 +47,7 @@ class StonecutterInputContainer extends SimpleContainer {
         this.updateRecipes(level);
     }
 
-    void updateRecipes(final Level level) {
+    public void updateRecipes(final Level level) {
         final ItemStack input = getItem(0);
         if (input.isEmpty()) {
             recipes = SelectableRecipe.SingleInputSet.empty();
