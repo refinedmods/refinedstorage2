@@ -103,10 +103,75 @@ td p {
   max-width: 600px;
 }
 
+.main-content {
+  display: flow-root;
+}
+
 .main-content img {
   margin-bottom: 15px;
 }
 
 #preamble {
   font-size: 1.25rem;
+}
+
+.admonitionblock {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--admonition-border);
+  border-left-width: 4px;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--admonition-bg);
+  color: var(--admonition-color);
+}
+
+.admonitionblock table,
+.admonitionblock tr,
+.admonitionblock td {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+
+.admonitionblock td.icon .title {
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+.admonitionblock td.icon .title::before {
+  font-family: "bootstrap-icons";
+  margin-right: .4rem;
+  vertical-align: -.125em;
+}
+
+.admonitionblock.note, .admonitionblock.tip {
+  --admonition-bg: var(--bs-info-bg-subtle);
+  --admonition-border: var(--bs-info-border-subtle);
+  --admonition-color: var(--bs-info-text-emphasis);
+}
+
+.admonitionblock.note td.icon .title::before {
+  content: "\F431";
+}
+
+.admonitionblock.tip td.icon .title::before {
+  content: "\F46B";
+}
+
+.admonitionblock.warning, .admonitionblock.important {
+  --admonition-bg: var(--bs-warning-bg-subtle);
+  --admonition-border: var(--bs-warning-border-subtle);
+  --admonition-color: var(--bs-warning-text-emphasis);
+}
+
+.admonitionblock.caution {
+  --admonition-bg: var(--bs-danger-bg-subtle);
+  --admonition-border: var(--bs-danger-border-subtle);
+  --admonition-color: var(--bs-danger-text-emphasis);
+}
+
+.admonitionblock.warning td.icon .title::before,
+.admonitionblock.important td.icon .title::before,
+.admonitionblock.caution td.icon .title::before {
+  content: "\F33B";
 }
