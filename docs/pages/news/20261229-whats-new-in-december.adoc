@@ -19,6 +19,17 @@ Most changes are in both versions.
 Changes that are only in one of them are marked with _(26.1.2 only)_ or
 _(1.21.1 only)_.
 
+== Addons
+
+When Refined Storage 2 was released, there were 9 community addons.
+Today, there are *69*.
+
+There's an addon for almost anything: bigger and infinite Storage Disks, tiered devices, wireless upgrades, extra Grids and terminals, and bridges to Create, Mekanism, ProjectE, Replication, Sophisticated Backpacks, MineColonies and many more.
+
+36 of them already support Refined Storage 3 on Minecraft 26.1.2.
+
+Browse them all on the xref:../addons/community-addons.adoc[community addons page].
+
 == New features
 
 === Network Monitor _(26.1.2 only)_
