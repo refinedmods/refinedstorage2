@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.15] - 2026-12-29
+
 ### Fixed
 
 - Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
