@@ -1,0 +1,219 @@
+= What's new in December
+:type: article
+:description: An overview of everything that changed in Refined Storage this December
+:date: 2026-12-29
+
+== December in numbers
+
+We started December with 42 open issues on GitHub, and closed 34: 18 enhancements and 16 bugs.
+
+Only 8 issues remain, and none of them is a bug. *There are no open bugs left!*
+
+Never in the history of Refined Storage have there been so few open issues.
+
+== Releases
+
+We released Refined Storage 3.3.0 up to 3.6.1 for Minecraft 26.1.2, and Refined Storage 2.0.10 up to 2.0.15 for Minecraft 1.21.1.
+
+Most changes are in both versions.
+Changes that are only in one of them are marked with _(26.1.2 only)_ or
+_(1.21.1 only)_.
+
+== New features
+
+=== Network Monitor _(26.1.2 only)_
+
+In Refined Storage 1, right-clicking the Controller showed you what was going on in your network: which devices were connected and how much energy they used.
+In Refined Storage 2, a network can have multiple Controllers, so the Controller's screen only shows the energy of that one Controller. That network overview was one of the things Refined Storage 2 still needed to match Refined Storage 1.
+
+The new xref:../networking/network-monitor.adoc[Network Monitor] brings it back, and goes *way* beyond anything Refined Storage 1 ever had.
+It shows your energy, your devices and your storage at a glance, and lets you dig into every device in your network.
+It's built to show your network however you like: list every device on its own, or group, sort and filter them to see the bigger picture.
+
+image::../../assets/news/whats-new-in-december/network-monitor.png["Screenshot showing the Network Monitor with an overview of the energy, devices and storage of a network"]
+
+- Network Monitor, a block that gives an overview of your storage network: stored and used energy, connected devices and used storage space.
+- The Network Monitor lists all devices in the network, and you can search them by name.
+** *Group* them by device type (all your Importers, all your Disk Drives), by device category (everything for input and output, all your storage), or not at all.
+** *Sort* them by name, energy usage, insert priority or extract priority, in ascending or descending order.
+** *Show* all devices, or only one category: networking, storage, monitoring, input and output, wireless, autocrafting, security or other.
+
+image::../../assets/news/whats-new-in-december/network-monitor-grouped-by-type.png["Screenshot showing the Network Monitor with devices grouped by device type, with the Storage Blocks selected"]
+
+- Select a device or a group of devices in the Network Monitor to see more information, such as its activeness, energy usage, configuration and stored resources.
+
+image::../../assets/news/whats-new-in-december/network-monitor-device-details.png["Screenshot showing the Network Monitor with the filters, scheduling mode and upgrades of an Exporter"]
+
+This also makes Relays a lot easier to debug: you can see what is passed to the output network, and browse the storage that is exposed to it.
+
+image::../../assets/news/whats-new-in-december/network-monitor-relay.png["Screenshot showing the Network Monitor with the details of a Relay, and the storage it exposes to the output network"]
+
+- Wireless Network Monitor and Creative Wireless Network Monitor.
+- API for addons to add their own pages to the Network Monitor. The link:https://www.curseforge.com/minecraft/mc-mods/refined-flow-analytics[Refined Flow Analytics] addon by Ultramega already uses this to add its own page to the Network Monitor.
+
+image::../../assets/news/whats-new-in-december/refined-flow-analytics.png["Screenshot showing the Refined Flow Analytics page in the Network Monitor"]
+
+The screenshot below is taken outside the Network Monitor, and shows the general UI of the addon in its Flow Grid:
+
+image::../../assets/news/whats-new-in-december/refined-flow-analytics-flow-grid.png["Screenshot showing the inflow and outflow of a resource in the Flow Grid of Refined Flow Analytics"]
+
+=== Covers
+
+Covers are back, with the link:https://www.curseforge.com/minecraft/mc-mods/refined-covers[Refined Covers] addon by Ultramega, for Minecraft 26.1.2 on NeoForge and Fabric.
+
+image::../../assets/news/whats-new-in-december/covers.png["Screenshot showing cables with covers next to a Controller"]
+
+- A Cover hides one side of a cable and stops anything from connecting through it, so you can run two networks side by side without them joining.
+- A Hollow Cover hides one side of a cable, but cables can still connect through it.
+- Covers work on cables, Importers, Exporters, External Storages, Constructors and Destructors of every color.
+- Covers now support connected textures.
+
+=== Grid
+
+- A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you have none of.
+- The Grid now shows why it can't be used, such as the network being out of energy, the network not being reachable because its chunk isn't loaded, or being out of range of a Wireless Transmitter.
+
+image::../../assets/news/whats-new-in-december/grid-inactive-reason.png["Screenshot showing the Grid explaining that the network is out of energy"]
+
+- The Autocrafting Monitor, Wireless Autocrafting Monitor, Autocrafter Manager and Network Monitor now show why they can't be used, in the same way as the Grid.
+- Shift + right-clicking the Grid while holding a fluid container, like a tank, now empties the whole container into storage instead of a single bucket.
+- A `manualPins` config option for the Grid.
+Turn it off to stop resources from being pinned by dragging them.
+You can still unpin existing pins. It must also be noted that the sensitivity of dragging a pin has been lowered,
+so that it happens accidentally way less. _(26.1.2 only)_
+- An `automaticAutocraftingPins` config option for the Grid.
+Turn it off to stop autocrafting tasks from being pinned automatically. _(26.1.2 only)_
+- On Fabric, there are now keybindings to clear the Crafting Grid matrix to the network or to your inventory just like
+on NeoForge. They are unbound by default.
+
+**Did you know? The Grid has pins _(26.1.2 only)_**
+
+This isn't new this month, but it's worth knowing: you can xref:../viewing-resources/grid.adoc#_pins[pin resources] to the top of the Grid, so they're always in view.
+
+- Drag a resource into the pinned row to pin it.
+- Drag a pinned resource out of the pinned row to unpin it.
+
+image::../../assets/news/whats-new-in-december/grid-pins.png["Screenshot showing pinned resources at the top of the Grid, with a tooltip explaining how to pin"]
+
+Pins work together with autocrafting.
+When you start an autocrafting task, its output is pinned automatically.
+If you already pinned that resource, the pin shows the crafting progress instead of adding a second one.
+Hover over it to see how far along the task is.
+
+Once the task is done, the pin stays until you open the Grid again.
+Then autocrafting pins are removed, while the resources you pinned yourself stay pinned.
+
+link:https://www.youtube.com/watch?v=ox617IecWD8[Watch a video showing how pins work].
+
+=== Autocrafting
+
+- Each task now shows a progress bar on the task's button in the Autocrafting Monitor.
+
+image::../../assets/news/whats-new-in-december/autocrafting-monitor-progress-bar.png["Screenshot showing a task in the Autocrafting Monitor with a progress bar at 75%"]
+
+- Amount fields, such as the one in the autocrafting preview, now accept calculations like `8*26`, and shorthands like
+`1.5k` for 1500 or `2m` for 2 million.
+The result is shown below the field.
+
+image::../../assets/news/whats-new-in-december/amount-calculation.png["Screenshot showing the autocrafting preview with the calculation 32*(1k-1) and its result of 31,968"]
+
+=== Other
+
+- A new xref:../addons/jade.adoc[Jade] addon shows extra information about the device you're looking at, such as whether it's active, its energy usage and its upgrades.
+
+image::../../assets/addons/jade.png["Screenshot showing Jade overlay for a Refined Storage device"]
+
+- The Disk Drive, Storage Blocks, Fluid Storage Blocks and the Portable Grid (when placed as a block) now give a comparator signal based on how full they are, and the Controller based on how much energy it has stored.
+- Dropped Storage Disks, Fluid Storage Disks, Storage Blocks and Fluid Storage Blocks no longer despawn.
+- Devices dismantled with a Wrench now show their configuration in their tooltip, such as their filters and upgrades.
+_(26.1.2 only)_
+
+image::../../assets/news/whats-new-in-december/dismantled-device-tooltip.png["Screenshot showing the tooltip of a dismantled Exporter with its filters and upgrades"]
+
+- Recipes that use Quartz Enriched Iron or Quartz Enriched Copper now also accept those ingots from other mods.
+_(26.1.2 only)_
+- Resource packs can now change the colors that Refined Storage draws itself, such as the highlights in the Grid, the cells in the autocrafting preview and the lights on disks. See the xref:../guides/changing-colors-with-a-resource-pack.adoc[guide on changing colors with a resource pack].
+
+== Changed
+
+- Sorting by quantity in the Grid now counts fluids in buckets, the same unit the Grid shows, so fluids are no longer ranked above items with a higher displayed amount.
+- The Disk Drive now shows a separate bar for each storage type, like items and fluids, with how much is stored and how much fits, instead of a single bar that adds them together.
+Fluids are shown in buckets. _(26.1.2 only)_
+
+image::../../assets/news/whats-new-in-december/disk-drive-bars.png["Screenshot showing the Disk Drive with a separate bar for items and fluids"]
+
+== Fixed
+
+=== Grid
+
+- Clicking a resource in the Grid could pin it instead of taking it out when the mouse moved slightly during the click. _(26.1.2 only)_
+- Grid extracting a different variant of an item, with an "inaccurate extraction" warning, when the clicked item couldn't be extracted from its storage, for example from an External Storage set to "Insert only".
+- Grid extracting a different variant of an item as well, with an "inaccurate extraction" warning, when clicking an item quickly several times while holding Shift.
+- Grid taking half of a stack onto the cursor when it was opened by right-clicking it and the right mouse button was released over an item. _(26.1.2 only)_
+- Grid showing a resource with an amount of 0 instead of removing it, after scrolling over the Grid with the mouse wheel.
+- Fluids not being extractable from the Grid into buckets or other fluid containers when more than 2,147,483,647 mB of that fluid is stored.
+- Showing pins even if the Grid is inactive. _(26.1.2 only)_
+- "Craft" text in Grid going out of bounds in certain languages.
+- Slow Grid searching and opening on networks with many different resources.
+
+=== Portable and wireless items
+
+- Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
+- The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Wireless Network Monitor, Security Card, Fallback Security Card and Regulator Upgrade staying open after being moved out of their slot.
+
+=== Autocrafting
+
+- Error messages in the autocrafting preview, such as when a cycle is detected or the request is too large, not being shown. _(26.1.2 only)_
+- Resources that will be crafted being hard to spot in the autocrafting preview.
+They are now highlighted in orange in both the list and the tree view, matching how the Grid shows autocraftable resources.
+
+image::../../assets/news/whats-new-in-december/autocrafting-preview-colors.png["Screenshot showing the tree view of the autocrafting preview, with resources to craft in orange and missing resources in red"]
+
+- Missing resources in the autocrafting preview being hard to tell apart from available resources.
+They are now shown in a darker red.
+- The completion percentage of an autocrafting task staying at 0% while waiting for a processing pattern to give back its outputs.
+- Autocrafting preview being slow or timing out after reloading the world in some cases.
+- Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
+- The game crashing when opening the alternatives screen of the Pattern Grid. _(26.1.2 only)_
+
+=== Networks and energy
+
+- The Controller now stores 4000 energy instead of 1000, so large networks need fewer Controllers.
+Existing configs keep their current value.
+- Importer, Exporter, Constructor, Destructor and Disk Interface using less energy than shown when they had fewer than 4 Speed Upgrades.
+- Other mods seeing a negative amount of stored energy in a Creative Controller on NeoForge. _(1.21.1 only)_
+- The server freezing or lagging when a network spans chunks that are still loading.
+- Part of a network sometimes staying disconnected after walking away and coming back, until a block in the network was changed.
+- Game crashing when a device was added to or removed from the network while the Network Monitor was open, for example when the last device of a type was broken. _(26.1.2 only)_
+- Detector emitting an incorrect redstone signal for a brief moment on chunk load, because network storages weren't fully initialized yet.
+The Detector now only changes its redstone signal after the change has been stable for 1 second.
+- Fixed the Relay being placeable on a network protected by a Security Manager without permission to build.
+
+=== Storage
+
+- Storage not saving when it contained an item with broken data from another mod.
+That item is now skipped instead.
+- Server crashing when a network stored an extremely large amount of a single resource, for example with infinite storage disks from addons.
+- External Storage not showing some resources of a storage with multiple slots, such as a locked Functional Storage drawer, when a slot before them was empty. _(26.1.2 only)_
+- Crash when another mod tries to extract zero amount out of an Interface, on Fabric.
+
+=== Blocks, items and recipes
+
+- Blocks facing the wrong way after being rotated or mirrored by structures, schematics or other mods. This means that
+Refined Storage is now fully compatible with Sable and Create Aeronautics.
+- Items in Refined Storage blocks, such as disks and upgrades, being dropped when the blocks were moved by other mods, such as Sable.
+- The torches on the Detector and the Wireless Transmitter now match the new look of the Redstone Torch. _(26.1.2 only)_
+- Devices dismantled with a Wrench not showing the name they were given in an anvil. _(26.1.2 only)_
+- Storage Blocks and Fluid Storage Blocks dismantled with a Wrench not showing how much they store. _(26.1.2 only)_
+- Silk Touch Upgrade not being craftable. _(26.1.2 only)_
+- Recipes for the Fortune and Silk Touch Upgrades, and for upgrading Storage Disks and Storage Blocks, not showing up in JEI on Fabric. _(26.1.2 only)_
+- Fortune and Silk Touch Upgrade recipes showing any Enchanted Book as an ingredient, instead of the one with the right enchantment. _(26.1.2 only)_
+- Action buttons in amount screens going out of bounds in certain languages.
+
+== Security
+
+- Fixed players with a modified game being able to corrupt parts of a server's world through filters and the Pattern Grid.
+- Fixed players being able to corrupt parts of a server's world, or make it lag, by putting items inside each other many times, for example a pattern inside a pattern.
+Items that are nested too deeply or hold too much data can no longer be used as a filter or in the Pattern Grid, the Pattern Grid no longer creates such patterns, and devices holding them can no longer be dismantled with a Wrench.
+- Fixed all storages in a world being emptied after a restart when one of them held an item that was nested too deeply.
+Such an item is now left out when saving, so that the other items and storages are kept.

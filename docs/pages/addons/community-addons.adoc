@@ -227,6 +227,16 @@ Adds channel limits to cables, a 7x7x7 Controller multiblock and new cable types
 | *Download* | link:https://www.curseforge.com/minecraft/mc-mods/rs-channels[CurseForge]
 |===
 
+== Refined Covers
+
+Adds covers that hide one side of a cable. A Cover stops cables from connecting through it, so two networks can run side by side, and a Hollow Cover still lets cables connect.
+
+[cols="1,3"]
+|===
+| *Supports* | Refined Storage v3 on Minecraft 26.1.2
+| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/refined-covers[CurseForge]
+|===
+
 == rs2multifilter
 
 Brings back the Filter Upgrade from Refined Storage 1.
