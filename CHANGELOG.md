@@ -308,6 +308,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct the torch model for detectors.
 
+## [2.0.15] - 2026-12-29
+
+### Fixed
+
+- Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
+- The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Security Card, Fallback Security Card and Regulator
+  Upgrade staying open after being moved out of their slot.
+
+### Security
+
+- Fixed players being able to corrupt parts of a server's world, or make it lag, by putting items inside each other
+  many times, for example a pattern inside a pattern. Items that are nested too deeply or hold too much data can no
+  longer be used as a filter or in the Pattern Grid, the Pattern Grid no longer creates such patterns, and devices
+  holding them can no longer be dismantled with a Wrench.
+- Fixed all storages in a world being emptied after a restart when one of them held an item that was nested too
+  deeply. Such an item is now left out when saving, so that the other items and storages are kept.
+
 ## [2.0.14] - 2026-12-28
 
 ### Added
@@ -1607,6 +1624,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [3.0.0-beta.3]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.2...v3.0.0-beta.3
 [3.0.0-beta.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
+[2.0.15]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.14...v2.0.15
 [2.0.14]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.13...v2.0.14
 [2.0.13]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.12...v2.0.13
 [2.0.12]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.11...v2.0.12
