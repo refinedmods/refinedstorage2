@@ -41,9 +41,10 @@ The new xref:../networking/network-monitor.adoc[Network Monitor] brings it back,
 It shows your energy, your devices and your storage at a glance, and lets you dig into every device in your network.
 It's built to show your network however you like: list every device on its own, or group, sort and filter them to see the bigger picture.
 
+The network overview gives you the stored and used energy, the connected devices and the used storage space.
+
 image::../../assets/news/whats-new-in-december/network-monitor.png["Screenshot showing the Network Monitor with an overview of the energy, devices and storage of a network"]
 
-- Network Monitor, a block that gives an overview of your storage network: stored and used energy, connected devices and used storage space.
 - The Network Monitor lists all devices in the network, and you can search them by name.
 ** *Group* them by device type (all your Importers, all your Disk Drives), by device category (everything for input and output, all your storage), or not at all.
 ** *Sort* them by name, energy usage, insert priority or extract priority, in ascending or descending order.
@@ -55,7 +56,7 @@ image::../../assets/news/whats-new-in-december/network-monitor-grouped-by-type.p
 
 image::../../assets/news/whats-new-in-december/network-monitor-device-details.png["Screenshot showing the Network Monitor with the filters, scheduling mode and upgrades of an Exporter"]
 
-This also makes Relays a lot easier to debug: you can see what is passed to the output network, and browse the storage that is exposed to it.
+This also makes subnetworks a lot easier to debug. Select a xref:../networking/relay.adoc[Relay] to see what it passes to the subnetwork behind it, and browse the storage that it exposes to that subnetwork.
 
 image::../../assets/news/whats-new-in-december/network-monitor-relay.png["Screenshot showing the Network Monitor with the details of a Relay, and the storage it exposes to the output network"]
 
