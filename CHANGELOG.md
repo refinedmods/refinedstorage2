@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-29
+
 ### Fixed
 
 - Clicking a resource in the Grid could pin it instead of taking it out when the mouse moved slightly during the
@@ -1580,7 +1582,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.1...HEAD
+[3.6.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.2...v3.4.0
