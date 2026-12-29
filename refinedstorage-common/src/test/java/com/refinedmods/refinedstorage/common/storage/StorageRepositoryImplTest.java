@@ -15,6 +15,9 @@ import com.refinedmods.refinedstorage.common.api.storage.StorageType;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.Comparator;
 import java.util.UUID;
 
@@ -23,10 +26,13 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.material.Fluids;
 import org.junit.jupiter.api.Test;
 
@@ -48,6 +54,9 @@ class StorageRepositoryImplTest {
         DataComponentPatch.builder().set(DataComponents.MAX_STACK_SIZE, 100).build()
     );
     private static final FluidResource WATER = new FluidResource(Fluids.WATER);
+    private static final int MAX_LOADABLE_NBT_DEPTH = 512;
+    private static final int STORAGE_FILE_LEVELS_ABOVE_CUSTOM_DATA = 7;
+    private static final int MAX_CUSTOM_DATA_DEPTH = MAX_LOADABLE_NBT_DEPTH - STORAGE_FILE_LEVELS_ABOVE_CUSTOM_DATA;
 
     private static final String SAVED = """
         {
@@ -191,6 +200,51 @@ class StorageRepositoryImplTest {
     }
 
     @Test
+    void shouldSkipResourceThatIsNestedTooDeeplyToLoad() throws IOException {
+        // Arrange
+        final ItemResource deeplyNestedStone = stoneWithCustomDataOfDepth(MAX_CUSTOM_DATA_DEPTH + 1);
+        final StorageRepositoryImpl sut = new StorageRepositoryImpl();
+        final SerializableStorage itemStorage = itemType().create((Long) null, sut::markAsChanged);
+        itemStorage.insert(DIRT, 1, Action.EXECUTE, Actor.EMPTY);
+        itemStorage.insert(deeplyNestedStone, 2, Action.EXECUTE, Actor.EMPTY);
+        sut.set(ITEM_STORAGE_ID, itemStorage);
+        final SerializableStorage fluidStorage = fluidType().create((Long) null, sut::markAsChanged);
+        fluidStorage.insert(WATER, 3, Action.EXECUTE, Actor.EMPTY);
+        sut.set(FLUID_STORAGE_ID, fluidStorage);
+
+        // Act
+        final StorageRepositoryImpl loaded = saveToFileAndLoad(sut);
+
+        // Assert
+        assertThat(loaded.get(ITEM_STORAGE_ID).orElseThrow().getAll()).containsExactly(new ResourceAmount(DIRT, 1));
+        assertThat(loaded.get(FLUID_STORAGE_ID).orElseThrow().getAll()).containsExactly(new ResourceAmount(WATER, 3));
+        assertThat(itemStorage.getAll()).containsExactlyInAnyOrder(
+            new ResourceAmount(DIRT, 1),
+            new ResourceAmount(deeplyNestedStone, 2)
+        );
+    }
+
+    @Test
+    void shouldKeepResourceAtMaximumLoadableDepth() throws IOException {
+        // Arrange
+        final ItemResource deeplyNestedStone = stoneWithCustomDataOfDepth(MAX_CUSTOM_DATA_DEPTH);
+        final StorageRepositoryImpl sut = new StorageRepositoryImpl();
+        final SerializableStorage itemStorage = itemType().create((Long) null, sut::markAsChanged);
+        itemStorage.insert(DIRT, 1, Action.EXECUTE, Actor.EMPTY);
+        itemStorage.insert(deeplyNestedStone, 2, Action.EXECUTE, Actor.EMPTY);
+        sut.set(ITEM_STORAGE_ID, itemStorage);
+
+        // Act
+        final StorageRepositoryImpl loaded = saveToFileAndLoad(sut);
+
+        // Assert
+        assertThat(loaded.get(ITEM_STORAGE_ID).orElseThrow().getAll()).containsExactlyInAnyOrder(
+            new ResourceAmount(DIRT, 1),
+            new ResourceAmount(deeplyNestedStone, 2)
+        );
+    }
+
+    @Test
     void shouldSkipResourceThatCannotBeLoaded() {
         // Act
         final StorageRepositoryImpl sut = load("""
@@ -265,6 +319,37 @@ class StorageRepositoryImplTest {
 
     private static Tag save(final StorageRepositoryImpl repository) {
         return StorageRepositoryImpl.TYPE.codec().encodeStart(NbtOps.INSTANCE, repository).getOrThrow();
+    }
+
+    private static StorageRepositoryImpl saveToFileAndLoad(final StorageRepositoryImpl repository)
+        throws IOException {
+        final CompoundTag file = new CompoundTag();
+        file.put("data", save(repository));
+        final ByteArrayOutputStream written = new ByteArrayOutputStream();
+        NbtIo.writeCompressed(file, written);
+        final CompoundTag read = NbtIo.readCompressed(
+            new ByteArrayInputStream(written.toByteArray()),
+            NbtAccounter.unlimitedHeap()
+        );
+        return StorageRepositoryImpl.TYPE.codec().parse(NbtOps.INSTANCE, read.get("data")).getOrThrow();
+    }
+
+    private static ItemResource stoneWithCustomDataOfDepth(final int depth) {
+        return new ItemResource(
+            Items.STONE,
+            DataComponentPatch.builder().set(DataComponents.CUSTOM_DATA, CustomData.of(nestedTag(depth))).build()
+        );
+    }
+
+    private static CompoundTag nestedTag(final int depth) {
+        final CompoundTag root = new CompoundTag();
+        CompoundTag current = root;
+        for (int i = 1; i < depth; ++i) {
+            final CompoundTag child = new CompoundTag();
+            current.put("child", child);
+            current = child;
+        }
+        return root;
     }
 
     private static void assertSaved(final Tag saved, final String expected) {

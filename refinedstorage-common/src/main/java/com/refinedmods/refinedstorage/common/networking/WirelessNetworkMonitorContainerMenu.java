@@ -12,6 +12,6 @@ public class WirelessNetworkMonitorContainerMenu extends NetworkMonitorContainer
     WirelessNetworkMonitorContainerMenu(final int syncId,
                                         final Player player,
                                         final NetworkMonitor networkMonitor) {
-        super(Menus.INSTANCE.getWirelessNetworkMonitor(), syncId, player, networkMonitor, p -> true);
+        super(Menus.INSTANCE.getWirelessNetworkMonitor(), syncId, player, networkMonitor);
     }
 }

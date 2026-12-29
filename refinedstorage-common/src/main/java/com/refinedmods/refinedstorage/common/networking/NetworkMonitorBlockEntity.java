@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamEncoder;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -91,6 +92,11 @@ public class NetworkMonitorBlockEntity extends AbstractBaseNetworkNodeContainerB
     @Override
     public NetworkMonitorNetworkStatistics getNetworkStatistics() {
         return NetworkMonitorNetworkStatistics.of(mainNetworkNode.getState());
+    }
+
+    @Override
+    public boolean canMenuStayOpen(final Player player) {
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override

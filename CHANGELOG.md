@@ -7,6 +7,25 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-29
+
+### Fixed
+
+- Clicking a resource in the Grid could pin it instead of taking it out when the mouse moved slightly during the
+  click.
+- Storage Disks in the Portable Grid being duplicated if the Portable Grid is moved out of its slot while it is open.
+- The Wireless Grid, Portable Grid, Wireless Autocrafting Monitor, Wireless Network Monitor, Security Card, Fallback
+  Security Card and Regulator Upgrade staying open after being moved out of their slot.
+
+### Security
+
+- Fixed players being able to corrupt parts of a server's world, or make it lag, by putting items inside each other
+  many times, for example a pattern inside a pattern. Items that are nested too deeply or hold too much data can no
+  longer be used as a filter or in the Pattern Grid, the Pattern Grid no longer creates such patterns, and devices
+  holding them can no longer be dismantled with a Wrench.
+- Fixed all storages in a world being emptied after a restart when one of them held an item that was nested too
+  deeply. Such an item is now left out when saving, so that the other items and storages are kept.
+
 ## [3.6.0] - 2026-12-28
 
 ### Added
@@ -1563,7 +1582,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.1...HEAD
+[3.6.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.3.2...v3.4.0

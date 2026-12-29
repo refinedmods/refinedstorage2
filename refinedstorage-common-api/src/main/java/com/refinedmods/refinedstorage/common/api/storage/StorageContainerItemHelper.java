@@ -44,8 +44,20 @@ public interface StorageContainerItemHelper {
                          LongFunction<String> amountFormatter,
                          @Nullable Long capacity);
 
+    /**
+     * @deprecated The storage should be transferred from the item to the block entity by reading the storage
+     *     reference component in {@code BlockEntity#applyImplicitComponents}. To be removed when porting to
+     *     a new Minecraft version.
+     */
+    @Deprecated(since = "3.6.1")
     void transferToBlockEntity(ItemStack stack, StorageBlockEntity blockEntity);
 
+    /**
+     * @deprecated The storage should be transferred from the block entity to the dropped item by writing the storage
+     *     reference component in {@code BlockEntity#collectImplicitComponents}, and copying it in the loot table with
+     *     {@code copy_components}. To be removed when porting to a new Minecraft version.
+     */
+    @Deprecated(since = "3.6.1")
     void transferFromBlockEntity(ItemStack stack, StorageBlockEntity blockEntity);
 
     void markAsToTransfer(ItemStack from, ItemStack to);

@@ -5,21 +5,27 @@ import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.monitor.MonitorState;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemContext;
+import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlotReference;
 
 import java.util.List;
 
+import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 
 class WirelessNetworkMonitor implements NetworkMonitor {
     private final MonitorState state = new MonitorState();
     private final NetworkMonitorDeviceMapper deviceMapper = new NetworkMonitorDeviceMapper(state);
     private final NetworkItemContext context;
+    private final PlayerSlotReference playerSlotReference;
     @Nullable
     private final Network network;
 
-    WirelessNetworkMonitor(@Nullable final Network network, final NetworkItemContext context) {
+    WirelessNetworkMonitor(@Nullable final Network network,
+                           final NetworkItemContext context,
+                           final PlayerSlotReference playerSlotReference) {
         this.network = network;
         this.context = context;
+        this.playerSlotReference = playerSlotReference;
         this.state.setNetwork(network);
     }
 
@@ -61,6 +67,11 @@ class WirelessNetworkMonitor implements NetworkMonitor {
     @Override
     public NetworkMonitorNetworkStatistics getNetworkStatistics() {
         return NetworkMonitorNetworkStatistics.of(state);
+    }
+
+    @Override
+    public boolean canMenuStayOpen(final Player player) {
+        return playerSlotReference.get(player).getItem() instanceof WirelessNetworkMonitorItem;
     }
 
     @Override

@@ -21,6 +21,6 @@ public class FallbackSecurityCardContainerMenu extends AbstractSecurityCardConta
 
     @Override
     public boolean stillValid(final Player player) {
-        return true;
+        return disabledSlot != null && disabledSlot.get(player).getItem() instanceof FallbackSecurityCardItem;
     }
 }
