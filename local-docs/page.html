@@ -5,7 +5,7 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <nav aria-label="Table of contents" th:if="${#lists.size(toc) > 0}" class="float-end px-3 toc">
+    <nav aria-label="Table of contents" th:if="${#lists.size(toc) > 0}" class="float-lg-end px-3 mb-3 toc">
         <b class="text-body-secondary">On this page</b>
         <ol class="border-start border-3 mt-2">
             <li th:each="item : ${toc}">
