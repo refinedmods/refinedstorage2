@@ -154,8 +154,11 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Sl
         final DiskInventoryListenerImpl listener = new DiskInventoryListenerImpl(stack, level.registryAccess());
         final DiskInventory diskInventory = createDiskInventory(stack, listener, level.registryAccess());
         diskInventory.setStorageRepository(RefinedStorageApi.INSTANCE.getStorageRepository(level));
-        final PortableGrid portableGrid = new PortableGrid(energyStorage, diskInventory, () -> {
-        });
+        final AbstractPortableGrid portableGrid = new ItemPortableGrid(
+            energyStorage,
+            diskInventory,
+            slotReference
+        );
         listener.portableGrid = portableGrid;
         energyStorage.portableGrid = portableGrid;
         portableGrid.updateStorage();
@@ -196,7 +199,7 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Sl
         private final ItemStack portableGridStack;
         private final HolderLookup.Provider provider;
         @Nullable
-        private PortableGrid portableGrid;
+        private AbstractPortableGrid portableGrid;
 
         private DiskInventoryListenerImpl(final ItemStack portableGridStack, final HolderLookup.Provider provider) {
             this.portableGridStack = portableGridStack;
@@ -221,7 +224,7 @@ public class PortableGridBlockItem extends AbstractEnergyBlockItem implements Sl
 
     private static class PortableGridEnergyStorage extends AbstractProxyEnergyStorage {
         @Nullable
-        private PortableGrid portableGrid;
+        private AbstractPortableGrid portableGrid;
 
         private PortableGridEnergyStorage(final EnergyStorage energyStorage) {
             super(energyStorage);

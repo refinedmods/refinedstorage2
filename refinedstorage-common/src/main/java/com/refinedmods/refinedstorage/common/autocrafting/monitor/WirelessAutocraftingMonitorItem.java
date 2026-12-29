@@ -60,7 +60,11 @@ public class WirelessAutocraftingMonitorItem extends AbstractNetworkEnergyItem {
             name,
             creative ? ContentNames.CREATIVE_WIRELESS_AUTOCRAFTING_MONITOR : ContentNames.WIRELESS_AUTOCRAFTING_MONITOR
         );
-        final var provider = new WirelessAutocraftingMonitorExtendedMenuProvider(correctedName, autocraftingMonitor);
+        final var provider = new WirelessAutocraftingMonitorExtendedMenuProvider(
+            correctedName,
+            autocraftingMonitor,
+            slotReference
+        );
         Platform.INSTANCE.getMenuOpener().openMenu(player, provider);
     }
 }

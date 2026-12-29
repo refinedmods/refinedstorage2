@@ -29,6 +29,7 @@ import com.refinedmods.refinedstorage.common.api.storage.root.FuzzyRootStorage;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemContext;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceType;
+import com.refinedmods.refinedstorage.common.api.support.slotreference.SlotReference;
 
 import java.util.Collections;
 import java.util.List;
@@ -42,10 +43,12 @@ import net.minecraft.world.entity.player.Player;
 
 class WirelessGrid implements Grid {
     private final NetworkItemContext context;
+    private final SlotReference slotReference;
     private final GridWatcherManager watchers = new GridWatcherManagerImpl();
 
-    WirelessGrid(final NetworkItemContext context) {
+    WirelessGrid(final NetworkItemContext context, final SlotReference slotReference) {
         this.context = context;
+        this.slotReference = slotReference;
     }
 
     private Optional<StorageNetworkComponent> getStorage() {
@@ -137,7 +140,9 @@ class WirelessGrid implements Grid {
 
     @Override
     public boolean canMenuStayOpen(final Player player) {
-        return true;
+        return slotReference.resolve(player)
+            .map(stack -> stack.getItem() instanceof WirelessGridItem)
+            .orElse(false);
     }
 
     private GridOperations createGridOperations(final ResourceType resourceType,

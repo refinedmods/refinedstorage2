@@ -27,6 +27,7 @@ import com.refinedmods.refinedstorage.common.support.RecipeMatrix;
 import com.refinedmods.refinedstorage.common.support.RecipeMatrixContainer;
 import com.refinedmods.refinedstorage.common.support.containermenu.NetworkNodeExtendedMenuProvider;
 import com.refinedmods.refinedstorage.common.support.network.ResourceSorters;
+import com.refinedmods.refinedstorage.common.support.resource.ItemDataLimits;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerData;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
@@ -292,7 +293,7 @@ public class PatternGridBlockEntity extends AbstractGridBlockEntity implements C
             case STONECUTTER -> createStonecutterPattern();
             case SMITHING_TABLE -> createSmithingTablePattern();
         };
-        if (result != null) {
+        if (result != null && !ItemDataLimits.isExceeded(result, level.registryAccess())) {
             final boolean shouldExtractInputPattern = patternOutput.getItem(0).isEmpty();
             if (shouldExtractInputPattern) {
                 patternInput.removeItem(0, 1);

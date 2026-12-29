@@ -70,6 +70,8 @@ public class SecurityCardContainerMenu extends AbstractSecurityCardContainerMenu
 
     @Override
     public boolean stillValid(final Player player) {
-        return true;
+        return disabledSlot != null && disabledSlot.resolve(player)
+            .map(stack -> stack.getItem() instanceof SecurityCardItem)
+            .orElse(false);
     }
 }

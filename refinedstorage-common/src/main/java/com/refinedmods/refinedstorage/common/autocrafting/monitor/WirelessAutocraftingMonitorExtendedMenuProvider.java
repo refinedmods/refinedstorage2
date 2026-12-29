@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.common.autocrafting.monitor;
 
+import com.refinedmods.refinedstorage.common.api.support.slotreference.SlotReference;
 import com.refinedmods.refinedstorage.common.support.containermenu.ExtendedMenuProvider;
 
 import javax.annotation.Nullable;
@@ -14,11 +15,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 class WirelessAutocraftingMonitorExtendedMenuProvider implements ExtendedMenuProvider<AutocraftingMonitorData> {
     private final Component name;
     private final AutocraftingMonitor autocraftingMonitor;
+    private final SlotReference slotReference;
 
     WirelessAutocraftingMonitorExtendedMenuProvider(final Component name,
-                                                    final AutocraftingMonitor autocraftingMonitor) {
+                                                    final AutocraftingMonitor autocraftingMonitor,
+                                                    final SlotReference slotReference) {
         this.name = name;
         this.autocraftingMonitor = autocraftingMonitor;
+        this.slotReference = slotReference;
     }
 
     @Override
@@ -42,6 +46,11 @@ class WirelessAutocraftingMonitorExtendedMenuProvider implements ExtendedMenuPro
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
-        return new WirelessAutocraftingMonitorContainerMenu(syncId, inventory, autocraftingMonitor);
+        return new WirelessAutocraftingMonitorContainerMenu(
+            syncId,
+            inventory,
+            autocraftingMonitor,
+            slotReference
+        );
     }
 }
