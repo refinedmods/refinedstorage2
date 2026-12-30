@@ -154,12 +154,37 @@ The project uses [Gitflow](https://www.atlassian.com/git/tutorials/comparing-wor
 2. Update `CHANGELOG.md` with the version number and release date.
 3. Open a pull request into `main`. Merging it triggers the "Publish release" workflow.
 
+### Support release
+
+A support branch keeps releasing an older major version, for example `support/2.x` for 2.x releases.
+
+1. Create the support branch, for example `support/2.x`, off the last release of that major version. On that branch,
+   change `.github/workflows/publish-release.yml` so it triggers on pull requests into the support branch instead of
+   `main`:
+
+   ```yaml
+   name: Publish release
+   on:
+     pull_request:
+       branches:
+         - support/2.x
+       types:
+         - closed
+   ```
+
+2. Create a release branch off the support branch, for example `release/2.0.10`.
+3. Push the commits for the release to that branch, for example by cherry-picking them from `develop`.
+4. In `CHANGELOG.md`, move the entries from `## [Unreleased]` to a new version heading with the release date, for
+   example `## [2.0.10] - 2026-12-30`. The "Publish release" workflow reads the release notes from that heading.
+5. Open a pull request into the support branch. Merging it triggers the "Publish release" workflow.
+
 ## Workflows
 
 - **Build** (pull requests, pushes to `develop` and `main`): builds, runs the tests and gametests, Checkstyle, Pitest
   and SonarQube analysis. Pull requests from forks aren't analyzed by SonarQube.
 - **Draft release** (manual): starts a release.
-- **Publish release** (pull request merged into `main`): publishes a release or hotfix.
+- **Publish release** (pull request merged into `main`, or into a support branch): publishes a release, hotfix or
+  support release.
 - **Validate changelog** (pull requests): checks that `CHANGELOG.md` is valid and updated.
 - **Validate commit messages** (pull requests): checks commits against Conventional Commits.
 - **Validate branch names** (pull requests): checks the branch name format.
