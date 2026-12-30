@@ -15,3 +15,9 @@ jobs:
       curseforge: true
       modrinth: true
       mutation-testing: false
+  notify-docs:
+    needs: publish-release
+    if: github.event.pull_request.merged == true &&
+      (startsWith(github.event.pull_request.head.ref, 'release/') || startsWith(github.event.pull_request.head.ref, 'hotfix/'))
+    uses: ./.github/workflows/notify-docs.yml
+    secrets: inherit
