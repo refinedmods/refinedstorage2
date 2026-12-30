@@ -5,7 +5,6 @@ plugins {
 refinedarchitect {
     testing()
     mutationTesting()
-    javadoc()
     publishing {
         maven = true
     }

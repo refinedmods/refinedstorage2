@@ -23,7 +23,6 @@ outside this repository instead.
 
 ## Code
 
-- **Javadoc**: only in modules ending in `-api`, as addons consume those. Nowhere else.
 - **Comments**: none, in any module. Use clear names, or extract a well-named method or variable instead. The exception
   is tests, which are split into `// Arrange`, `// Act` and `// Assert`.
 - **API annotations**: public types in `-api` modules are annotated with

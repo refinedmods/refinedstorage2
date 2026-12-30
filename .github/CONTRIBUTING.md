@@ -109,7 +109,6 @@ The API modules need at least 80% line coverage (checked by
   [Refined Sites](https://github.com/refinedmods/refinedsites). Run `local-docs/build-docs.sh` to build it into
   `local-docs/output/`. It is published on [refinedmods.com](https://refinedmods.com) through
   [refinedmods.github.io](https://github.com/refinedmods/refinedmods.github.io).
-- **Javadoc** is published on every release at https://refinedmods.com/javadoc/refinedstorage2/.
 - **Architecture Decision Records** are in [docs/architecture/decision](../docs/architecture/decision).
 
 ## Modules
@@ -146,7 +145,7 @@ The project uses [Gitflow](https://www.atlassian.com/git/tutorials/comparing-wor
 2. Run the "Draft release" workflow and pick the release type (major, minor or patch). It bumps the latest version in
    `CHANGELOG.md`, creates a release branch, updates the changelog and opens a pull request into `main`.
 3. Review and merge that pull request. The "Publish release" workflow then builds and publishes the release (GitHub
-   releases, Maven, CurseForge, Modrinth and Javadoc), announces it, and opens a pull request that merges `main` back
+   releases, Maven, CurseForge, Modrinth), announces it, and opens a pull request that merges `main` back
    into `develop`.
 
 ### Hotfix

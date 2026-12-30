@@ -3,7 +3,6 @@ plugins {
 }
 
 refinedarchitect {
-    javadoc()
     publishing {
         maven = true
     }
