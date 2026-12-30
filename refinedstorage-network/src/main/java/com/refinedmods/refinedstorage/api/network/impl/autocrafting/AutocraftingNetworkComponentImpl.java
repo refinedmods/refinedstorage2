@@ -185,30 +185,43 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
         if (currentlyCrafting >= amount) {
             return EnsureResult.TASK_ALREADY_RUNNING;
         }
-        final RootStorage rootStorage = rootStorageProvider.get();
-        final long correctedAmount = amount - currentlyCrafting;
-        final CraftingCalculatorImpl calculator = new CraftingCalculatorImpl(patternRepository, rootStorage);
-        return calculatePlan(calculator, resource, correctedAmount, cancellationToken)
-            .map(plan -> addTask(resource, correctedAmount, actor, plan, false))
+        return startTaskForCraftableAmount(resource, amount - currentlyCrafting, actor, cancellationToken)
             .map(_ -> EnsureResult.TASK_CREATED)
-            .orElseGet(() -> ensureTaskForCraftableAmount(resource, actor, correctedAmount, calculator,
-                cancellationToken));
+            .orElse(EnsureResult.MISSING_RESOURCES);
     }
 
-    private EnsureResult ensureTaskForCraftableAmount(final ResourceKey resource, final Actor actor,
-                                                      final long amount, final CraftingCalculator calculator,
-                                                      final CancellationToken cancellationToken) {
+    @Override
+    public Optional<TaskId> startTaskForCraftableAmount(final ResourceKey resource,
+                                                        final long amount,
+                                                        final Actor actor,
+                                                        final CancellationToken cancellationToken) {
+        ResourceAmount.validate(resource, amount);
+        final RootStorage rootStorage = rootStorageProvider.get();
+        final CraftingCalculatorImpl calculator = new CraftingCalculatorImpl(patternRepository, rootStorage);
+        return calculatePlan(calculator, resource, amount, cancellationToken)
+            .map(plan -> addTask(resource, amount, actor, plan, false))
+            .or(() -> startTaskForMaxCraftableAmount(resource, actor, amount, calculator, cancellationToken));
+    }
+
+    private Optional<TaskId> startTaskForMaxCraftableAmount(final ResourceKey resource,
+                                                            final Actor actor,
+                                                            final long amount,
+                                                            final CraftingCalculator calculator,
+                                                            final CancellationToken cancellationToken) {
         final long correctedAmount = Math.min(
             binarySearchMaxAmount(calculator, resource, CancellationToken.NONE),
             amount
         );
         if (correctedAmount <= 0) {
-            return EnsureResult.MISSING_RESOURCES;
+            return Optional.empty();
         }
         return calculatePlan(calculator, resource, correctedAmount, cancellationToken)
-            .map(plan -> addTask(resource, correctedAmount, actor, plan, false))
-            .map(_ -> EnsureResult.TASK_CREATED)
-            .orElse(EnsureResult.MISSING_RESOURCES);
+            .map(plan -> addTask(resource, correctedAmount, actor, plan, false));
+    }
+
+    @Override
+    public boolean hasTask(final TaskId taskId) {
+        return providerByTaskId.containsKey(taskId);
     }
 
     private TaskId addTask(final ResourceKey resource,

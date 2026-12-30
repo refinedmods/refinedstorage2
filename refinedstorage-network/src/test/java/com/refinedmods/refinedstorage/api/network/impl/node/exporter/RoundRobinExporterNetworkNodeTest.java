@@ -260,25 +260,25 @@ class RoundRobinExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest 
         assertThat(sut.getLastResult(1)).isNull();
 
         sut.doWork();
-        assertThat(sut.getLastResult(0)).isEqualTo(ExporterTransferStrategy.Result.EXPORTED);
+        assertThat(sut.getLastResult(0)).isEqualTo(ExporterNetworkNode.Result.EXPORTED);
         assertThat(sut.getLastResult(1)).isNull();
 
         sut.doWork();
-        assertThat(sut.getLastResult(0)).isEqualTo(ExporterTransferStrategy.Result.EXPORTED);
-        assertThat(sut.getLastResult(1)).isEqualTo(ExporterTransferStrategy.Result.RESOURCE_MISSING);
+        assertThat(sut.getLastResult(0)).isEqualTo(ExporterNetworkNode.Result.EXPORTED);
+        assertThat(sut.getLastResult(1)).isEqualTo(ExporterNetworkNode.Result.RESOURCE_MISSING);
 
         sut.setFilters(List.of(A, B, C));
-        assertThat(sut.getLastResult(0)).isEqualTo(ExporterTransferStrategy.Result.EXPORTED);
-        assertThat(sut.getLastResult(1)).isEqualTo(ExporterTransferStrategy.Result.RESOURCE_MISSING);
+        assertThat(sut.getLastResult(0)).isEqualTo(ExporterNetworkNode.Result.EXPORTED);
+        assertThat(sut.getLastResult(1)).isEqualTo(ExporterNetworkNode.Result.RESOURCE_MISSING);
         assertThat(sut.getLastResult(2)).isNull();
 
         sut.setFilters(List.of(A, D, C));
-        assertThat(sut.getLastResult(0)).isEqualTo(ExporterTransferStrategy.Result.EXPORTED);
+        assertThat(sut.getLastResult(0)).isEqualTo(ExporterNetworkNode.Result.EXPORTED);
         assertThat(sut.getLastResult(1)).isNull();
         assertThat(sut.getLastResult(2)).isNull();
 
         sut.setFilters(List.of(A));
-        assertThat(sut.getLastResult(0)).isEqualTo(ExporterTransferStrategy.Result.EXPORTED);
+        assertThat(sut.getLastResult(0)).isEqualTo(ExporterNetworkNode.Result.EXPORTED);
 
         sut.setFilters(List.of(D));
         assertThat(sut.getLastResult(0)).isNull();

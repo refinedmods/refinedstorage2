@@ -7,6 +7,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Multiple Exporters with an Autocrafting Upgrade that need the same resource now each start their own autocrafting
+  task, instead of only one of them.
+- The resources crafted for an Exporter with an Autocrafting Upgrade now go straight into its connected inventory,
+  instead of into the storage network where other Exporters or devices could take them first.
+
 ## [3.6.2] - 2026-12-30
 
 ### Fixed

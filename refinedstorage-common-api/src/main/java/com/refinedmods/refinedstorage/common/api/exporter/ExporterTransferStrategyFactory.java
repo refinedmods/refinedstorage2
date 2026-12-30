@@ -13,9 +13,6 @@ import org.apiguardian.api.API;
 public interface ExporterTransferStrategyFactory {
     Class<? extends ResourceKey> getResourceType();
 
-    ExporterTransferStrategy create(ServerLevel level,
-                                    BlockPos pos,
-                                    Direction direction,
-                                    UpgradeState upgradeState,
-                                    boolean fuzzyMode);
+    @API(status = API.Status.STABLE, since = "3.7.0")
+    ExporterTransferStrategy create(ServerLevel level, BlockPos pos, Direction direction, UpgradeState upgradeState);
 }

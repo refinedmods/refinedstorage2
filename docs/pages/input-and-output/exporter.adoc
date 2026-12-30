@@ -50,6 +50,7 @@ Exports a random resource from the filter.
 * Increases transfer amount per tick.
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the exported resource is missing and space is available in the connected inventory.
+Each Exporter starts its own task, and the crafted resources go straight into the connected inventory.
 - xref:../upgrades/regulator-upgrade.adoc[] (4)
 * Maintains a maximum amount of a resource in the connected inventory.
 
