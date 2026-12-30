@@ -1,6 +1,6 @@
 = A week of modding
 :type: article
-:description: A week of modding for Refined Storage 1.x, Refined Storage Addons, and Ranged Pumps.
+:description: A week of modding for Refined Storage 1.x, Refined Storage Addons, and Ranged Pumps
 :date: 2023-07-07
 
 This week was an important one for Refined Storage 1.x, Refined Storage Addons, and Ranged Pumps:

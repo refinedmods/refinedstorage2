@@ -1,6 +1,6 @@
 = Refined Storage 2 - milestone 2 completed!
 :type: article
-:description: Milestone 2 for Refined Storage 2 has been completed.
+:description: Milestone 2 for Refined Storage 2 has been completed
 :date: 2023-08-19
 
 Today, *milestone 2* for Refined Storage 2 has been completed!

@@ -1,6 +1,6 @@
 = Refined Storage 2 - milestone 3 completed!
 :type: article
-:description: Milestone 3 for Refined Storage 2 has been completed.
+:description: Milestone 3 for Refined Storage 2 has been completed
 :date: 2024-06-28
 
 image::../../assets/news/20240628-refined-storage-2-milestone-3-completed-header.png[Screenshot showing some in-game features that were finished for milestone 3]

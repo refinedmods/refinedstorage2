@@ -1,6 +1,6 @@
 = Refined Storage 2 released
 :type: article
-:description: A major milestone in the evolution of Refined Storage.
+:description: A major milestone in the evolution of Refined Storage
 :date: 2025-09-27
 
 Five years after the very first commit for Refined Storage 2, it has left beta and is now officially released for Minecraft 1.21.1.
