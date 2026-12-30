@@ -4,6 +4,10 @@
 
 The {doctitle} is a wireless version of the xref:../viewing-resources/grid.adoc[].
 
+== Recipe
+
+recipes::refinedstorage:wireless_grid[]
+
 == Usage
 
 To use the {doctitle}:

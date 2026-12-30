@@ -4,6 +4,10 @@
 
 The {doctitle} destroys blocks in front of it and stores the drops in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:destructor[]
+
 == Filter
 
 The top row of the {doctitle} configures which blocks can or cannot be destroyed.
@@ -27,4 +31,3 @@ The {doctitle} can also pick up items in the world instead of breaking blocks.
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
-

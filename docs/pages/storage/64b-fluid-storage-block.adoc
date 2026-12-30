@@ -4,6 +4,10 @@
 
 include::../../partials/fluid-storage-block.adoc[]
 
+== Recipe
+
+recipes::refinedstorage:64b_fluid_storage_block[]
+
 == Storage capacity
 
 The {doctitle} can store 64 buckets of any fluid.

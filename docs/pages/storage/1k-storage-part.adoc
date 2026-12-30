@@ -3,3 +3,7 @@
 :from: v0.3.0-alpha
 
 The {doctitle} is used to craft the xref:1k-storage-block.adoc[].
+
+== Recipe
+
+recipes::refinedstorage:1k_storage_part[]

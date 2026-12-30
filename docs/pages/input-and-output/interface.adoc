@@ -6,6 +6,10 @@ The Interface combines the functions of the xref:importer.adoc[] and xref:export
 
 It provides intermediate storage slots for importing and exporting resources, but does not automatically interact with external inventories.
 
+== Recipe
+
+recipes::refinedstorage:interface[]
+
 == Exporting
 
 The top row configures which resources are exported from the storage network to the _intermediate storage slots_ below.

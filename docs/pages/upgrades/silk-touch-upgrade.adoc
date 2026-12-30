@@ -4,6 +4,10 @@
 
 The {doctitle} allows the xref:../input-and-output/destructor.adoc[] to apply silk touch when breaking blocks.
 
+== Recipe
+
+recipes::refinedstorage:silk_touch_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../input-and-output/destructor.adoc[] (1)

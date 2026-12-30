@@ -8,6 +8,10 @@ To define permissions for players that do not have a matching xref:security-card
 
 To reset all permissions, press SHIFT and use the {doctitle}.
 
+== Recipe
+
+recipes::refinedstorage:fallback_security_card[]
+
 == Size
 
 include::../../partials/size.adoc[]

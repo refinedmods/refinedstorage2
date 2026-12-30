@@ -4,6 +4,10 @@
 
 The {doctitle} provides the storage network with storage from the connected external inventory.
 
+== Recipe
+
+recipes::refinedstorage:external_storage[]
+
 include::../../partials/storage-filter.adoc[]
 
 include::../../partials/access-mode.adoc[]

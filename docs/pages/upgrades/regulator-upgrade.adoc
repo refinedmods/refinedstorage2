@@ -4,6 +4,10 @@
 
 The {doctitle} is an upgrade for the xref:../input-and-output/exporter.adoc[] and xref:../input-and-output/importer.adoc[] that maintains a set amount of resources in the connected inventory.
 
+== Recipe
+
+recipes::refinedstorage:regulator_upgrade[]
+
 == Configuration
 
 Before inserting the {doctitle} into a device, configure the resource and amount to be stocked by using the {doctitle} in your hand.

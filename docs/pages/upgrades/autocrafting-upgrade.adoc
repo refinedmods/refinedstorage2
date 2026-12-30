@@ -4,6 +4,10 @@
 
 The {doctitle} will schedule an autocrafting task when a resource that is required by a storage network device is needed, but not available.
 
+== Recipe
+
+recipes::refinedstorage:autocrafting_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../input-and-output/exporter.adoc[] (1)

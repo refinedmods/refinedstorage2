@@ -4,6 +4,10 @@
 
 The {doctitle} increases the range of the xref:../wireless-networking/wireless-transmitter.adoc[].
 
+== Recipe
+
+recipes::refinedstorage:range_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../wireless-networking/wireless-transmitter.adoc[] (4)

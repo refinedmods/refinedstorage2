@@ -4,6 +4,10 @@
 
 include::../../partials/storage-block.adoc[]
 
+== Recipes
+
+recipes::refinedstorage:4k_storage_block[]
+
 == Storage capacity
 
 The {doctitle} can store 4096 items.

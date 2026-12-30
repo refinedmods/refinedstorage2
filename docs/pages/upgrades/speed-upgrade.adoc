@@ -6,6 +6,10 @@ The {doctitle} increases the transfer speed of the device it is installed in.
 
 It can be combined with a xref:stack-upgrade.adoc[] to increase the transfer amount per tick.
 
+== Recipe
+
+recipes::refinedstorage:speed_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../input-and-output/importer.adoc[] (4)

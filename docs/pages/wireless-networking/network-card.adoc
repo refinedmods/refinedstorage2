@@ -4,6 +4,10 @@
 
 The {doctitle} enables wireless connections between storage networks by linking a xref:network-receiver.adoc[] to a xref:network-transmitter.adoc[].
 
+== Recipe
+
+recipes::refinedstorage:network_card[]
+
 == Usage
 
 To use the {doctitle}:

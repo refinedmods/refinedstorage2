@@ -4,6 +4,10 @@
 
 include::../../partials/fluid-storage-block.adoc[]
 
+== Recipes
+
+recipes::refinedstorage:256b_fluid_storage_block[]
+
 == Storage capacity
 
 The {doctitle} can store 256 buckets of any fluid.

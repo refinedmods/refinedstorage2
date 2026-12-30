@@ -3,3 +3,7 @@
 :from: v0.9.0-beta
 
 The {doctitle} is used to craft the xref:4096b-fluid-storage-disk.adoc[] and xref:4096b-fluid-storage-block.adoc[].
+
+== Recipe
+
+recipes::refinedstorage:4096b_fluid_storage_part[]

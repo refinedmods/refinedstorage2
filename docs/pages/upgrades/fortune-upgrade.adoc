@@ -4,6 +4,12 @@
 
 The {doctitle} allows the xref:../input-and-output/destructor.adoc[] to apply a fortune level when breaking blocks. The level depends on the upgrade used.
 
+== Recipes
+
+recipes::refinedstorage:fortune_1_upgrade[]
+recipes::refinedstorage:fortune_2_upgrade[]
+recipes::refinedstorage:fortune_3_upgrade[]
+
 == Tiers
 
 This upgrade comes in three tiers:

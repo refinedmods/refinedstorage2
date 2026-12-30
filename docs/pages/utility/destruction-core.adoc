@@ -3,3 +3,7 @@
 :icon: destruction-core.png
 
 include::../../partials/crafting-item.adoc[]
+
+== Recipe
+
+recipes::refinedstorage:destruction_core[]

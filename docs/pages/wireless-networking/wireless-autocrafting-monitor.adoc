@@ -4,6 +4,10 @@
 
 The {doctitle} is a wireless version of the xref:../autocrafting/autocrafting-monitor.adoc[]
 
+== Recipe
+
+recipes::refinedstorage:wireless_autocrafting_monitor[]
+
 == Usage
 
 To use the {doctitle}:

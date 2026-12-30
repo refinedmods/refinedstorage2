@@ -5,3 +5,7 @@
 include::../../partials/crafting-item.adoc[]
 
 {doctitle} can be obtained by smelting Nether Quartz.
+
+== Recipe
+
+recipes::refinedstorage:silicon[]

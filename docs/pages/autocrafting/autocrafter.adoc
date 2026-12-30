@@ -4,6 +4,10 @@
 
 The {doctitle} executes autocrafting tasks using xref:pattern.adoc[patterns] inserted into it or available in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:autocrafter[]
+
 == Processing patterns
 
 When a xref:pattern.adoc#_processing_patterns[processing pattern] is inserted, the {doctitle} attempts to insert the required input resources from the storage network into the connected machine.

@@ -4,6 +4,10 @@
 
 The {doctitle} displays the current amount of a specified resource in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:storage_monitor[]
+
 == Configuration
 
 SHIFT + Right-click the {doctitle} to set the displayed resource.

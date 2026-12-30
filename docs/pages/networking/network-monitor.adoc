@@ -4,6 +4,10 @@
 
 The {doctitle} gives you an overview of your storage network.
 
+== Recipe
+
+recipes::refinedstorage:network_monitor[]
+
 == Network overview
 
 By default, the {doctitle} shows an overview of your storage network:

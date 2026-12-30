@@ -6,6 +6,10 @@ The {doctitle} places resources from the storage network into the block space in
 
 > The {doctitle} requires an empty space in front of it to function.
 
+== Recipe
+
+recipes::refinedstorage:constructor[]
+
 == Filter
 
 The top row of the {doctitle} specifies which resources should be placed. If no resources are set, it will not function.
@@ -59,4 +63,3 @@ The {doctitle} can drop items into the world instead of placing blocks.
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
-
