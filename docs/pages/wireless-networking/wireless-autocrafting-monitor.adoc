@@ -19,3 +19,23 @@ To use the {doctitle}:
 == Keybinding
 
 An unbound keybinding is available to open the {doctitle}.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy capacity
+| var:config.wirelessAutocraftingMonitor.energyCapacity[]
+
+| Energy used to open
+| var:config.wirelessAutocraftingMonitor.openEnergyUsage[]
+
+| Energy used to cancel a task
+| var:config.wirelessAutocraftingMonitor.cancelEnergyUsage[]
+
+| Energy used to cancel all tasks
+| var:config.wirelessAutocraftingMonitor.cancelAllEnergyUsage[]
+|===

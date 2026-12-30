@@ -11,3 +11,17 @@ recipes::refinedstorage:range_upgrade[]
 == Applicable storage network devices
 
 - xref:../wireless-networking/wireless-transmitter.adoc[] (4)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.upgrade.rangeUpgradeEnergyUsage[]
+
+| Range added
+| var:config.upgrade.rangeUpgradeRange[]
+|===

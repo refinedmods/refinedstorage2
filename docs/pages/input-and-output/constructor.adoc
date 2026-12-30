@@ -63,3 +63,14 @@ The {doctitle} can drop items into the world instead of placing blocks.
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.constructor.energyUsage[]
+|===

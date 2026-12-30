@@ -35,3 +35,17 @@ include::../../partials/redstone-mode.adoc[]
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy required
+| var:config.requireEnergy[]
+
+| Energy capacity
+| var:config.controller.energyCapacity[]
+|===

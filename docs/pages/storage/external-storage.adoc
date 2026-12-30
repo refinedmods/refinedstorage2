@@ -19,3 +19,14 @@ include::../../partials/storage-void-excess-resources.adoc[]
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.externalStorage.energyUsage[]
+|===

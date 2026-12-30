@@ -11,3 +11,14 @@ recipes::refinedstorage:1024b_fluid_storage_block[]
 == Storage capacity
 
 The {doctitle} can store 1024 buckets of any fluid.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.fluidStorageBlock.1024bEnergyUsage[]
+|===

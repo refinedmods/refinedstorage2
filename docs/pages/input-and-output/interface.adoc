@@ -61,3 +61,14 @@ include::../../partials/redstone-mode.adoc[]
 
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the exported resource is missing.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.interface.energyUsage[]
+|===

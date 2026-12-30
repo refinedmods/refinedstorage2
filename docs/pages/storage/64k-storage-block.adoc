@@ -11,3 +11,14 @@ recipes::refinedstorage:64k_storage_block[]
 == Storage capacity
 
 The {doctitle} can store 65536 items.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.storageBlock.64kEnergyUsage[]
+|===

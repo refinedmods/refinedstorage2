@@ -31,3 +31,14 @@ The {doctitle} can also pick up items in the world instead of breaking blocks.
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.destructor.energyUsage[]
+|===

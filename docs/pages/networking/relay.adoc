@@ -89,3 +89,17 @@ You can use following strategies to troubleshoot pass-through issues:
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick on the input network
+| var:config.relay.inputNetworkEnergyUsage[]
+
+| Energy usage per tick on the output network
+| var:config.relay.outputNetworkEnergyUsage[]
+|===

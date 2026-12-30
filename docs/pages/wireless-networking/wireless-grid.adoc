@@ -19,3 +19,23 @@ To use the {doctitle}:
 == Keybinding
 
 An unbound keybinding is available to open the {doctitle}.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy capacity
+| var:config.wirelessGrid.energyCapacity[]
+
+| Energy used to open
+| var:config.wirelessGrid.openEnergyUsage[]
+
+| Energy used to insert
+| var:config.wirelessGrid.insertEnergyUsage[]
+
+| Energy used to extract
+| var:config.wirelessGrid.extractEnergyUsage[]
+|===

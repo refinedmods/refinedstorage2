@@ -31,3 +31,17 @@ include::../../partials/redstone-mode.adoc[]
 A comparator next to the {doctitle} gives a signal from 0 to 15 depending on how full its disks are, counted together. It gives no signal when the disks are empty, and at least 1 as soon as anything is stored.
 
 xref:creative-storage-disk.adoc[] and xref:creative-fluid-storage-disk.adoc[] don't count, as they have no limit.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.diskDrive.energyUsage[]
+
+| Energy usage per tick per disk
+| var:config.diskDrive.energyUsagePerDisk[]
+|===

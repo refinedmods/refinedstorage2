@@ -36,3 +36,14 @@ If a resource is no longer available, you can start an autocrafting task for it 
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/connections-uncolored.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.storageMonitor.energyUsage[]
+|===

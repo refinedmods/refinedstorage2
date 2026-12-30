@@ -27,3 +27,23 @@ include::../../partials/redstone-mode.adoc[]
 When placed as a block, a comparator next to the {doctitle} gives a signal from 0 to 15 depending on how full its disk is. It gives no signal when there is no disk or the disk is empty, and at least 1 as soon as anything is stored.
 
 xref:../storage/creative-storage-disk.adoc[] and xref:../storage/creative-fluid-storage-disk.adoc[] give no signal, as they have no limit.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy capacity
+| var:config.portableGrid.energyCapacity[]
+
+| Energy used to open
+| var:config.portableGrid.openEnergyUsage[]
+
+| Energy used to insert
+| var:config.portableGrid.insertEnergyUsage[]
+
+| Energy used to extract
+| var:config.portableGrid.extractEnergyUsage[]
+|===

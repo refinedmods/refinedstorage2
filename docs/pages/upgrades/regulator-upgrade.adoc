@@ -30,3 +30,14 @@ When used in an xref:../input-and-output/importer.adoc[], the {doctitle} ensures
 
 - xref:../input-and-output/importer.adoc[] (4)
 - xref:../input-and-output/exporter.adoc[] (4)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.upgrade.regulatorUpgradeEnergyUsage[]
+|===
