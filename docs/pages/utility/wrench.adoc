@@ -4,7 +4,7 @@
 
 The {doctitle} is a tool that can dismantle or rotate Refined Storage blocks.
 
-> Any tool that has the `c:tools/wrench` tag can be used as a wrench on Refined Storage blocks.
+TIP: Any tool that has the `c:tools/wrench` tag can be used as a wrench on Refined Storage blocks.
 
 == Recipe
 

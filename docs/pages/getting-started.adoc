@@ -44,13 +44,15 @@ You may also want to check out the xref:how-to-install.adoc#_optional_dependenci
 
 === Crafting the Controller
 
-> You only need to create a xref:networking/controller.adoc[] if Refined Storage is configured to require energy.
+NOTE: You only need to create a xref:networking/controller.adoc[] if Refined Storage is configured to require energy.
 If Refined Storage is configured to not require energy, networks function without it.
 
 The xref:networking/controller.adoc[] is the **power source** for your storage network.
 
 1. Craft a xref:networking/controller.adoc[].
 2. Place it down and **connect it to an energy source from another mod**.
+
+recipes::refinedstorage:controller[]
 
 Once powered, your storage network is ready to be expanded.
 
@@ -72,7 +74,15 @@ Higher-tier disks offer more storage.
 4. Connect the Disk Drive and Grid to the Controller using xref:networking/cable.adoc[].
 If placed directly next to each other, cables are not needed.
 
-> Instead of xref:storage/index.adoc#_storage_disks[storage disks], you can also use xref:storage/index.adoc#_storage_blocks[storage blocks].
+recipes::refinedstorage:disk_drive[]
+
+recipes::refinedstorage:1k_storage_disk[]
+
+recipes::refinedstorage:grid[]
+
+recipes::refinedstorage:cable[]
+
+TIP: Instead of xref:storage/index.adoc#_storage_disks[storage disks], you can also use xref:storage/index.adoc#_storage_blocks[storage blocks].
 These function similarly but are placed as physical blocks in the world and don't need a xref:storage/disk-drive.adoc[].
 
 === Viewing your storage

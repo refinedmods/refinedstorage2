@@ -15,4 +15,4 @@ To use the {doctitle}:
 
 An unbound keybinding is available to open the {doctitle}.
 
-> The {doctitle} is part of xref:../addons/quartz-arsenal.adoc[].
+NOTE: The {doctitle} is part of xref:../addons/quartz-arsenal.adoc[].

@@ -10,7 +10,7 @@ recipes::refinedstorage:network_receiver[]
 
 == Troubleshooting
 
-> In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
+IMPORTANT: In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
 
 Read more:
 

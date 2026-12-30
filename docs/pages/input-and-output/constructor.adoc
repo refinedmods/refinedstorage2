@@ -4,7 +4,7 @@
 
 The {doctitle} places resources from the storage network into the block space in front of it.
 
-> The {doctitle} requires an empty space in front of it to function.
+IMPORTANT: The {doctitle} requires an empty space in front of it to function.
 
 == Recipe
 
@@ -49,7 +49,7 @@ The {doctitle} can launch firework rockets into the air.
 
 The {doctitle} can drop items into the world instead of placing blocks.
 
-> With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
+TIP: With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
 
 == Applicable upgrades
 

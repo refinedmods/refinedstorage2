@@ -6,7 +6,7 @@ By default, the {doctitle} is in _blocklist_ mode, meaning resources in the filt
 
 You can switch to _allowlist_ mode, where only listed resources will be allowed. If no resources are configured in allowlist mode, nothing will be allowed.
 
-> Changing the filters does not affect the contents of the storage or the contents available in the storage network.
+NOTE: Changing the filters does not affect the contents of the storage or the contents available in the storage network.
 
 === Fuzzy mode
 

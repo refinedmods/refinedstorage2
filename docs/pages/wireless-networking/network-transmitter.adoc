@@ -11,7 +11,7 @@ recipes::refinedstorage:network_transmitter[]
 
 == Troubleshooting
 
-> In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
+IMPORTANT: In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
 
 If the xref:network-receiver.adoc[] cannot be reached, because it no longer exists or the chunk is not loaded, the {doctitle} will go into an error state and will keep retrying to connect with the xref:network-receiver.adoc[].
 

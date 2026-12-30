@@ -120,7 +120,7 @@ The resources in a {doctitle} can be sorted in a ascending or descending manner 
 - By ID
 - Last modified
 
-> The sorting type applies to all {doctitle}s and is stored on the client for each player.
+NOTE: The sorting type applies to all {doctitle}s and is stored on the client for each player.
 
 == Display
 
@@ -136,7 +136,7 @@ The {doctitle} can be configured to only show autocraftable resources or only sh
 
 It can also be configured to only show stored resources. This hides autocraftable resources that you have none of.
 
-> The view type applies to all {doctitle}s and is stored on the client for each player.
+NOTE: The view type applies to all {doctitle}s and is stored on the client for each player.
 
 === Resource type
 
