@@ -69,6 +69,33 @@ the whole export: every file ends up in the published site.
 
 When a recipe changes, run datagen, then add any new item IDs to `items.json` with their icons.
 
+## Default values
+
+Pages show the default config values of their block or item in a `== Default values` table at the end
+of the page, with the `var:<path>[]` inline macro:
+
+```asciidoc
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.diskDrive.energyUsage[]
+|===
+```
+
+`docs/variables.json` is generated: don't edit it. Datagen (`VariablesDocsProvider`) writes the
+defaults of the NeoForge config under `config`, nested like the config file, so the path is the
+config key with dots. True and false show as Yes and No. The build fails on a path that doesn't
+exist or that points to an object.
+
+Energy has no unit in Refined Storage: write "Energy usage per tick", "Energy capacity" or "Energy
+used to <action>", like the in-game texts. When a config value is added, add it to the table of
+its page.
+
 ## Icons
 
 Icons are exported in-game with the

@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.neoforge.datagen;
 
+import com.refinedmods.refinedstorage.neoforge.ConfigImpl;
 import com.refinedmods.refinedstorage.neoforge.datagen.loot.LootTableProviderImpl;
 import com.refinedmods.refinedstorage.neoforge.datagen.model.ModelProviders;
 import com.refinedmods.refinedstorage.neoforge.datagen.recipe.MainRecipeProvider;
@@ -49,6 +50,10 @@ public class DataGenerators {
             e.getResourceManager(PackType.SERVER_DATA),
             e.getResourceManager(PackType.CLIENT_RESOURCES),
             getDocsPath(output).resolve("recipes.json")
+        ));
+        pack.addProvider(output -> new VariablesDocsProvider(
+            new ConfigImpl().getSpec(),
+            getDocsPath(output).resolve("variables.json")
         ));
     }
 
