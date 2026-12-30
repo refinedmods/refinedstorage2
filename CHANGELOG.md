@@ -13,6 +13,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   task, instead of only one of them.
 - The resources crafted for an Exporter with an Autocrafting Upgrade now go straight into its connected inventory,
   instead of into the storage network where other Exporters or devices could take them first.
+- An Interface with an Autocrafting Upgrade now starts its own autocrafting task, even if another task is already
+  crafting the same resource.
+- The resources crafted for an Interface with an Autocrafting Upgrade now go straight into the Interface, instead of
+  into the storage network where other devices could take them first.
 
 ## [3.6.2] - 2026-12-30
 
