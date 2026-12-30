@@ -821,16 +821,17 @@ class TaskImplTest {
 
         storage.insert(SMOOTH_STONE, 4, Action.EXECUTE, Actor.EMPTY);
         assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
-        assertThat(copyInternalStorage(task)).isEmpty();
+        assertThat(copyInternalStorage(task)).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(SMOOTH_STONE, 4)
+        );
         assertThat(cobblestoneSink.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
             new ResourceAmount(COBBLESTONE, 4)
         );
         assertThat(stoneSink.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
             new ResourceAmount(STONE, 4)
         );
-        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
-            new ResourceAmount(COBBLESTONE, 60),
-            new ResourceAmount(SMOOTH_STONE, 4)
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(COBBLESTONE, 60)
         );
 
         assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
@@ -942,6 +943,152 @@ class TaskImplTest {
         // iteration, leaving task2 short by 2 ingots and unable to complete.
         assertThat(task1.getState()).isEqualTo(TaskState.RUNNING);
         assertThat(task2.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(copyInternalStorage(task1))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(IRON_ORE, 1));
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 4)
+        );
+    }
+
+    @Test
+    void shouldReturnExternalPatternRootOutputsIntoStorageOnNextStep() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 2));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_INGOT, 2);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+
+        // Act & assert
+        assertThat(storage.insert(IRON_INGOT, 1, Action.EXECUTE, Actor.EMPTY)).isEqualTo(1);
+        assertThat(storage.getAll()).isEmpty();
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(IRON_INGOT, 1));
+
+        assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 1)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+
+        assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isFalse();
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+
+        storage.insert(IRON_INGOT, 1, Action.EXECUTE, Actor.EMPTY);
+        assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 2)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
+    void shouldPartiallyReturnExternalPatternRootOutputs() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 3));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_INGOT, 3);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        storage.insert(IRON_INGOT, 3, Action.EXECUTE, Actor.EMPTY);
+
+        final RootStorage returnStorage = new RootStorageImpl();
+        returnStorage.addSource(new LimitedStorageImpl(2));
+
+        // Act & assert
+        assertThat(task.step(returnStorage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(task.getState()).isEqualTo(TaskState.RETURNING_INTERNAL_STORAGE);
+        assertThat(returnStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 2)
+        );
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(IRON_INGOT, 1));
+
+        assertThat(task.step(returnStorage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isFalse();
+        assertThat(task.getState()).isEqualTo(TaskState.RETURNING_INTERNAL_STORAGE);
+
+        final RootStorage finalReturnStorage = new RootStorageImpl();
+        finalReturnStorage.addSource(new StorageImpl());
+
+        assertThat(task.step(finalReturnStorage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(task.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(finalReturnStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 1)
+        );
+        assertThat(copyInternalStorage(task)).isEmpty();
+    }
+
+    @Test
+    void shouldReturnExternalPatternRootOutputsOnceStorageAcceptsThemWhileStillWaitingForOtherOutputs() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 3));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_INGOT, 3);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        storage.insert(IRON_INGOT, 2, Action.EXECUTE, Actor.EMPTY);
+
+        final RootStorage fullStorage = new RootStorageImpl();
+
+        // Act & assert
+        assertThat(task.step(fullStorage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(IRON_INGOT, 2));
+
+        assertThat(task.step(fullStorage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isFalse();
+        assertThat(copyInternalStorage(task))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(IRON_INGOT, 2));
+
+        assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isTrue();
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+        assertThat(copyInternalStorage(task)).isEmpty();
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 2)
+        );
+
+        assertThat(task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY)).isFalse();
+    }
+
+    @Test
+    void shouldReturnExternalPatternRootOutputsAfterRestoringFromSnapshot() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 2));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_INGOT, 2);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        storage.insert(IRON_INGOT, 2, Action.EXECUTE, Actor.EMPTY);
+        storage.removeListener(task);
+
+        // Act
+        final Task restoredTask = new TaskImpl(((TaskImpl) task).createSnapshot());
+        storage.addListener(restoredTask);
+        final boolean changed = restoredTask.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+
+        // Assert
+        assertThat(changed).isTrue();
+        assertThat(restoredTask.getState()).isEqualTo(TaskState.COMPLETED);
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(IRON_INGOT, 2)
+        );
+        assertThat(copyInternalStorage(restoredTask)).isEmpty();
     }
 
     @Test

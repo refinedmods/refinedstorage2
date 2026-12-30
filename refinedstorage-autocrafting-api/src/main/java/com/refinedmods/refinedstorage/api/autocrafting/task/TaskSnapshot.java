@@ -56,6 +56,7 @@ public record TaskSnapshot(
 
     public record ExternalPatternSnapshot(
         ResourceList expectedOutputs,
+        ResourceList outputsToReturn,
         ResourceList simulatedIterationInputs,
         long originalIterationsToSendToSink,
         long iterationsToSendToSink,
@@ -69,6 +70,12 @@ public record TaskSnapshot(
         MutableResourceList copyExpectedOutputs() {
             final MutableResourceList copy = MutableResourceListImpl.create();
             expectedOutputs.getAll().forEach(key -> copy.add(key, expectedOutputs.get(key)));
+            return copy;
+        }
+
+        MutableResourceList copyOutputsToReturn() {
+            final MutableResourceList copy = MutableResourceListImpl.create();
+            outputsToReturn.getAll().forEach(key -> copy.add(key, outputsToReturn.get(key)));
             return copy;
         }
     }

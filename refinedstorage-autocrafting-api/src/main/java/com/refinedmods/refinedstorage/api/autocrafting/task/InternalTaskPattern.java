@@ -40,7 +40,8 @@ class InternalTaskPattern extends AbstractTaskPattern {
     PatternStepResult step(final MutableResourceList internalStorage,
                            final RootStorage rootStorage,
                            final ExternalPatternSinkProvider sinkProvider,
-                           final TaskListener listener) {
+                           final TaskListener listener,
+                           final Actor actor) {
         final ResourceList iterationInputsSimulated = calculateIterationInputs(Action.SIMULATE);
         if (!extractAll(iterationInputsSimulated, internalStorage, Action.SIMULATE)) {
             return PatternStepResult.IDLE;
@@ -48,17 +49,20 @@ class InternalTaskPattern extends AbstractTaskPattern {
         LOGGER.debug("Stepping {}", pattern);
         final ResourceList iterationInputs = calculateIterationInputs(Action.EXECUTE);
         extractAll(iterationInputs, internalStorage, Action.EXECUTE);
-        pattern.layout().outputs().forEach(output -> returnOutput(internalStorage, rootStorage, output));
-        pattern.layout().byproducts().forEach(byproduct -> returnOutput(internalStorage, rootStorage, byproduct));
+        pattern.layout().outputs().forEach(output -> returnOutput(internalStorage, rootStorage, output, actor));
+        pattern.layout().byproducts().forEach(
+            byproduct -> returnOutput(internalStorage, rootStorage, byproduct, actor)
+        );
         return useIteration();
     }
 
     private void returnOutput(final MutableResourceList internalStorage,
                               final RootStorage rootStorage,
-                              final ResourceAmount output) {
+                              final ResourceAmount output,
+                              final Actor actor) {
         if (root) {
             LOGGER.debug("Inserting {}x {} into root storage", output.amount(), output.resource());
-            final long inserted = rootStorage.insert(output.resource(), output.amount(), Action.EXECUTE, Actor.EMPTY);
+            final long inserted = rootStorage.insert(output.resource(), output.amount(), Action.EXECUTE, actor);
             if (inserted != output.amount()) {
                 final long remainder = output.amount() - inserted;
                 LOGGER.debug("Inserting overflow {}x {} into internal storage", remainder, output.resource());

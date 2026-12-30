@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.api.storage.root;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.list.listenable.ResourceListListener;
+import com.refinedmods.refinedstorage.api.storage.Actor;
 
 import org.apiguardian.api.API;
 
@@ -13,9 +14,11 @@ public interface RootStorageListener extends ResourceListListener {
      *
      * @param resource the resource
      * @param amount   the amount
+     * @param actor    the actor inserting the resource
      * @return the amount intercepted that will not be passed to other before insert listeners and the storage
      */
-    default long beforeInsert(final ResourceKey resource, final long amount) {
+    @API(status = API.Status.STABLE, since = "3.7.0")
+    default long beforeInsert(final ResourceKey resource, final long amount, final Actor actor) {
         return 0;
     }
 

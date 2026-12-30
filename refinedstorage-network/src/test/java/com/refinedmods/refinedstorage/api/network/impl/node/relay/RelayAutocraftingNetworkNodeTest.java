@@ -19,7 +19,9 @@ import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponen
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
 import com.refinedmods.refinedstorage.api.storage.Actor;
+import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.api.storage.StorageImpl;
+import com.refinedmods.refinedstorage.api.storage.composite.PriorityStorage;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkAutocraftingComponent;
@@ -43,6 +45,7 @@ import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtu
 import static com.refinedmods.refinedstorage.network.test.fixtures.ResourceFixtures.D;
 import static com.refinedmods.refinedstorage.network.test.nodefactory.AbstractNetworkNodeFactory.PROPERTY_ACTIVE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -657,12 +660,71 @@ class RelayAutocraftingNetworkNodeTest {
             new ResourceAmount(A, 1)
         );
 
-        // Act
+        // Act & assert
         inputStorage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
-        output.doWork();
+        assertThat(inputStorage.getAll()).isEmpty();
+        assertThat(output.getTaskStatuses())
+            .flatExtracting(TaskStatus::items)
+            .extracting(TaskStatus.Item::resource, TaskStatus.Item::stored)
+            .containsExactly(tuple(B, 1L));
 
-        // Assert
+        output.doWork();
         assertThat(output.getTasks()).isEmpty();
+        assertThat(inputStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(B, 1)
+        );
+    }
+
+    @Test
+    void shouldReturnExternalPatternOutputDeliveredIntoMainNetworkStorageIntoStorageOfOutputNetwork(
+        @InjectNetworkAutocraftingComponent(networkId = "input") final AutocraftingNetworkComponent inputAutocrafting,
+        @InjectNetworkAutocraftingComponent(networkId = "output") final AutocraftingNetworkComponent outputAutocrafting,
+        @InjectNetworkStorageComponent(networkId = "input") final StorageNetworkComponent inputStorage,
+        @InjectNetworkStorageComponent(networkId = "output") final StorageNetworkComponent outputStorage
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        inputStorage.addSource(new StorageImpl());
+        final Storage outputNetworkDisk = PriorityStorage.of(new StorageImpl(), 1, 0);
+        outputStorage.addSource(outputNetworkDisk);
+
+        final PatternProviderNetworkNode patternProvider = createPatternProvider();
+        patternProvider.tryUpdatePattern(0, pattern(PatternType.EXTERNAL)
+            .ingredient(A, 1)
+            .output(B, 1)
+            .build());
+        final PatternProviderExternalPatternSinkImpl sink = new PatternProviderExternalPatternSinkImpl();
+        patternProvider.setSink(sink);
+        inputAutocrafting.onContainerAdded(() -> patternProvider);
+
+        inputStorage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
+
+        input.setComponentTypes(Set.of(RelayComponentType.AUTOCRAFTING, RelayComponentType.STORAGE));
+
+        assertThat(outputAutocrafting.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
+
+        output.doWork();
+        output.doWork();
+        assertThat(output.getTasks()).hasSize(1);
+        assertThat(sink.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 1)
+        );
+
+        // Act & assert
+        inputStorage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
+        assertThat(inputStorage.getAll()).isEmpty();
+        assertThat(output.getTaskStatuses())
+            .flatExtracting(TaskStatus::items)
+            .extracting(TaskStatus.Item::resource, TaskStatus.Item::stored)
+            .containsExactly(tuple(B, 1L));
+
+        output.doWork();
+        assertThat(output.getTasks()).isEmpty();
+        assertThat(inputStorage.getAll()).isEmpty();
+        assertThat(outputNetworkDisk.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(B, 1)
+        );
     }
 
     @Nested
@@ -735,6 +797,12 @@ class RelayAutocraftingNetworkNodeTest {
             outputStorage2.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
             output.doWork();
             assertThat(output.getTasks()).isEmpty();
+            assertThat(outputStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+                new ResourceAmount(B, 2)
+            );
+            assertThat(outputStorage2.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+                new ResourceAmount(B, 1)
+            );
         }
 
         @Test

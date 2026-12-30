@@ -85,6 +85,8 @@ final class TaskSnapshotCodecs {
         RecordCodecBuilder.create(instance -> instance.group(
             RESOURCE_LIST_CODEC.fieldOf("expectedOutputs")
                 .forGetter(TaskSnapshot.ExternalPatternSnapshot::expectedOutputs),
+            RESOURCE_LIST_CODEC.optionalFieldOf("outputsToReturn", MutableResourceListImpl.create())
+                .forGetter(TaskSnapshot.ExternalPatternSnapshot::outputsToReturn),
             RESOURCE_LIST_CODEC.fieldOf("simulatedIterationInputs")
                 .forGetter(TaskSnapshot.ExternalPatternSnapshot::simulatedIterationInputs),
             Codec.LONG.fieldOf("originalIterationsToSendToSink")
@@ -107,11 +109,13 @@ final class TaskSnapshotCodecs {
             UUIDUtil.CODEC.listOf().fieldOf("pendingSinkIds").forGetter(ts -> ts.pendingSinkIds().stream()
                 .map(ExternalPatternSinkId::id)
                 .toList())
-        ).apply(instance, (expectedOutputs, simulatedIterationInputs, originalIterationsToSendToSink,
+        ).apply(instance, (expectedOutputs, outputsToReturn, simulatedIterationInputs,
+                           originalIterationsToSendToSink,
                            iterationsToSendToSink, iterationsReceived, interceptedAnythingSinceLastStep,
                            lastSinkResult, lastSinkResultKey, pendingSinks) ->
             new TaskSnapshot.ExternalPatternSnapshot(
                 expectedOutputs,
+                outputsToReturn,
                 simulatedIterationInputs,
                 originalIterationsToSendToSink,
                 iterationsToSendToSink,

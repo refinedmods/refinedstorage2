@@ -543,10 +543,8 @@ class PatternProviderNetworkNodeTest {
         assertThat(sut.getTasks()).hasSize(1);
         assertThat(copyInternalStorage(sut.getTasks().getFirst()))
             .usingRecursiveFieldByFieldElementComparator()
-            .containsExactlyInAnyOrder(new ResourceAmount(A, 3));
-        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
-            new ResourceAmount(B, 3)
-        );
+            .containsExactlyInAnyOrder(new ResourceAmount(A, 3), new ResourceAmount(B, 3));
+        assertThat(storage.getAll()).isEmpty();
         verify(listener, never()).receivedExternalIteration();
 
         sut.doWork();
@@ -559,9 +557,11 @@ class PatternProviderNetworkNodeTest {
 
         storage.insert(B, 3, Action.EXECUTE, Actor.EMPTY);
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(copyInternalStorage(sut.getTasks().getFirst()))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(B, 3));
         assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
-            new ResourceAmount(B, 6)
+            new ResourceAmount(B, 3)
         );
         verify(listener, never()).receivedExternalIteration();
 
@@ -584,9 +584,11 @@ class PatternProviderNetworkNodeTest {
 
         storage.insert(B, 5, Action.EXECUTE, Actor.EMPTY);
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(copyInternalStorage(sut.getTasks().getFirst()))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(B, 4));
         assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
-            new ResourceAmount(B, 11)
+            new ResourceAmount(B, 7)
         );
         verify(listener, never()).receivedExternalIteration();
 
@@ -600,7 +602,7 @@ class PatternProviderNetworkNodeTest {
     }
 
     @Test
-    void shouldNotReserveNetworkInsertionsWhenWaitingForExternalPatternRootOutputsAndNetworkDoesNotAcceptResource(
+    void shouldKeepExternalPatternRootOutputsInTaskWhenNetworkDoesNotAcceptResource(
         @InjectNetworkStorageComponent final StorageNetworkComponent storage,
         @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
     ) {
@@ -637,13 +639,25 @@ class PatternProviderNetworkNodeTest {
 
         storage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(copyInternalStorage(sut.getTasks().getFirst()))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(A, 1));
         assertThat(storage.getAll()).isEmpty();
 
         sut.doWork();
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(sut.getTasks().getFirst().getState()).isEqualTo(TaskState.RETURNING_INTERNAL_STORAGE);
+        assertThat(copyInternalStorage(sut.getTasks().getFirst()))
+            .usingRecursiveFieldByFieldElementComparator()
+            .containsExactly(new ResourceAmount(A, 1));
         assertThat(storage.getAll()).isEmpty();
+
+        storage.addSource(new StorageImpl());
+        sut.doWork();
+        assertThat(sut.getTasks()).isEmpty();
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 1)
+        );
     }
 
     @Test
@@ -872,10 +886,9 @@ class PatternProviderNetworkNodeTest {
         storage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
         taskShouldNotBeMarkedAsChanged(listener);
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(copyInternalStorage(sut.getTasks().getFirst())).containsExactly(new ResourceAmount(B, 1));
         assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
-            new ResourceAmount(A, 8),
-            new ResourceAmount(B, 1)
+            new ResourceAmount(A, 8)
         );
 
         sut.doWork();
@@ -899,16 +912,20 @@ class PatternProviderNetworkNodeTest {
         storage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
         taskShouldNotBeMarkedAsChanged(listener);
         assertThat(sut.getTasks()).hasSize(1);
-        assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+        assertThat(copyInternalStorage(sut.getTasks().getFirst())).containsExactly(new ResourceAmount(B, 1));
         assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
             new ResourceAmount(A, 8),
-            new ResourceAmount(B, 2)
+            new ResourceAmount(B, 1)
         );
 
         sut.doWork();
         taskShouldNotBeMarkedAsChanged(listener);
         verify(listener, times(1)).taskRemoved(any());
         assertThat(sut.getTasks()).isEmpty();
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(A, 8),
+            new ResourceAmount(B, 2)
+        );
     }
 
     @Test
@@ -1596,18 +1613,23 @@ class PatternProviderNetworkNodeTest {
 
             otherStorage.insert(A, 3, Action.EXECUTE, Actor.EMPTY);
             assertThat(sut.getTasks()).hasSize(1);
-            assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
+            assertThat(copyInternalStorage(sut.getTasks().getFirst()))
+                .usingRecursiveFieldByFieldElementComparator()
+                .containsExactly(new ResourceAmount(A, 3));
             assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
                 new ResourceAmount(A, 3),
                 new ResourceAmount(C, 7),
                 new ResourceAmount(B, 3)
             );
-            assertThat(otherStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
-                new ResourceAmount(A, 3)
-            );
+            assertThat(otherStorage.getAll()).isEmpty();
 
             sut.doWork();
             assertThat(sut.getTasks()).isEmpty();
+            assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+                new ResourceAmount(A, 3),
+                new ResourceAmount(C, 7),
+                new ResourceAmount(B, 3)
+            );
             assertThat(otherStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
                 new ResourceAmount(A, 3)
             );
