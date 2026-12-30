@@ -42,6 +42,33 @@ The {doctitle} ...
 - Update the section's `index.adoc` and `nav.json`. Check `nav.json` still parses:
   `python3 -m json.tool docs/nav.json > /dev/null`.
 
+## Recipes
+
+Pages show recipes with the `recipes::<item id>[]` block macro, under a `== Recipe` (or
+`== Recipes`) section after the page's introduction:
+
+```asciidoc
+== Recipe
+
+recipes::refinedstorage:controller[]
+```
+
+It renders every recipe that produces that item. Two files in `docs/` feed it:
+
+- `docs/recipes.json` is generated: don't edit it. `./gradlew :refinedstorage-neoforge:runData`
+  writes it (`RecipeDocsProvider`) with every recipe from `MainRecipeProvider`, tags expanded to
+  the Minecraft and Refined Storage items in them, and the English name of each item.
+- `docs/items.json` is maintained by hand. It maps every item ID in `recipes.json` to an `icon`
+  (relative to `docs/assets/`) and either a `page` (relative to `docs/pages/`) or a `url` (Minecraft
+  items link to `https://minecraft.wiki/w/<Name>`). An item without an icon shows a question mark.
+
+Every item uses a 32x32 IconExporter export (`/iconexporter export 32`, in
+`run/icon-exports-x32-<namespace>/`) copied to `docs/assets/recipe-icons/<namespace>/<path>.png`, also
+when the item has a 64x64 page icon. Only copy the icons `items.json` refers to, never
+the whole export: every file ends up in the published site.
+
+When a recipe changes, run datagen, then add any new item IDs to `items.json` with their icons.
+
 ## Icons
 
 Icons are exported in-game with the

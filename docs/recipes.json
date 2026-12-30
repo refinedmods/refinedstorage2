@@ -1,0 +1,6647 @@
+{
+  "items": {
+    "minecraft:andesite": {
+      "name": "Andesite"
+    },
+    "minecraft:black_stained_glass": {
+      "name": "Black Stained Glass"
+    },
+    "minecraft:blue_stained_glass": {
+      "name": "Blue Stained Glass"
+    },
+    "minecraft:bookshelf": {
+      "name": "Bookshelf"
+    },
+    "minecraft:brown_stained_glass": {
+      "name": "Brown Stained Glass"
+    },
+    "minecraft:bucket": {
+      "name": "Bucket"
+    },
+    "minecraft:chest": {
+      "name": "Chest"
+    },
+    "minecraft:comparator": {
+      "name": "Redstone Comparator"
+    },
+    "minecraft:copper_chest": {
+      "name": "Copper Chest"
+    },
+    "minecraft:copper_ingot": {
+      "name": "Copper Ingot"
+    },
+    "minecraft:crafting_table": {
+      "name": "Crafting Table"
+    },
+    "minecraft:cyan_stained_glass": {
+      "name": "Cyan Stained Glass"
+    },
+    "minecraft:deepslate": {
+      "name": "Deepslate"
+    },
+    "minecraft:diamond": {
+      "name": "Diamond"
+    },
+    "minecraft:diorite": {
+      "name": "Diorite"
+    },
+    "minecraft:enchanted_book": {
+      "name": "Enchanted Book"
+    },
+    "minecraft:ender_chest": {
+      "name": "Ender Chest"
+    },
+    "minecraft:ender_pearl": {
+      "name": "Ender Pearl"
+    },
+    "minecraft:furnace": {
+      "name": "Furnace"
+    },
+    "minecraft:glass": {
+      "name": "Glass"
+    },
+    "minecraft:glowstone_dust": {
+      "name": "Glowstone Dust"
+    },
+    "minecraft:gold_ingot": {
+      "name": "Gold Ingot"
+    },
+    "minecraft:granite": {
+      "name": "Granite"
+    },
+    "minecraft:gray_stained_glass": {
+      "name": "Gray Stained Glass"
+    },
+    "minecraft:green_stained_glass": {
+      "name": "Green Stained Glass"
+    },
+    "minecraft:iron_ingot": {
+      "name": "Iron Ingot"
+    },
+    "minecraft:light_blue_stained_glass": {
+      "name": "Light Blue Stained Glass"
+    },
+    "minecraft:light_gray_stained_glass": {
+      "name": "Light Gray Stained Glass"
+    },
+    "minecraft:lime_stained_glass": {
+      "name": "Lime Stained Glass"
+    },
+    "minecraft:magenta_stained_glass": {
+      "name": "Magenta Stained Glass"
+    },
+    "minecraft:netherite_ingot": {
+      "name": "Netherite Ingot"
+    },
+    "minecraft:orange_stained_glass": {
+      "name": "Orange Stained Glass"
+    },
+    "minecraft:paper": {
+      "name": "Paper"
+    },
+    "minecraft:pink_stained_glass": {
+      "name": "Pink Stained Glass"
+    },
+    "minecraft:purple_stained_glass": {
+      "name": "Purple Stained Glass"
+    },
+    "minecraft:quartz": {
+      "name": "Nether Quartz"
+    },
+    "minecraft:red_stained_glass": {
+      "name": "Red Stained Glass"
+    },
+    "minecraft:redstone": {
+      "name": "Redstone Dust"
+    },
+    "minecraft:redstone_torch": {
+      "name": "Redstone Torch"
+    },
+    "minecraft:slime_ball": {
+      "name": "Slimeball"
+    },
+    "minecraft:stone": {
+      "name": "Stone"
+    },
+    "minecraft:string": {
+      "name": "String"
+    },
+    "minecraft:sugar": {
+      "name": "Sugar"
+    },
+    "minecraft:tinted_glass": {
+      "name": "Tinted Glass"
+    },
+    "minecraft:trapped_chest": {
+      "name": "Trapped Chest"
+    },
+    "minecraft:tuff": {
+      "name": "Tuff"
+    },
+    "minecraft:white_stained_glass": {
+      "name": "White Stained Glass"
+    },
+    "minecraft:yellow_stained_glass": {
+      "name": "Yellow Stained Glass"
+    },
+    "refinedstorage:1024b_fluid_storage_block": {
+      "name": "1024B Fluid Storage Block"
+    },
+    "refinedstorage:1024b_fluid_storage_disk": {
+      "name": "1024B Fluid Storage Disk"
+    },
+    "refinedstorage:1024b_fluid_storage_part": {
+      "name": "1024B Fluid Storage Part"
+    },
+    "refinedstorage:16k_storage_block": {
+      "name": "16k Storage Block"
+    },
+    "refinedstorage:16k_storage_disk": {
+      "name": "16k Storage Disk"
+    },
+    "refinedstorage:16k_storage_part": {
+      "name": "16k Storage Part"
+    },
+    "refinedstorage:1k_storage_block": {
+      "name": "1k Storage Block"
+    },
+    "refinedstorage:1k_storage_disk": {
+      "name": "1k Storage Disk"
+    },
+    "refinedstorage:1k_storage_part": {
+      "name": "1k Storage Part"
+    },
+    "refinedstorage:256b_fluid_storage_block": {
+      "name": "256B Fluid Storage Block"
+    },
+    "refinedstorage:256b_fluid_storage_disk": {
+      "name": "256B Fluid Storage Disk"
+    },
+    "refinedstorage:256b_fluid_storage_part": {
+      "name": "256B Fluid Storage Part"
+    },
+    "refinedstorage:4096b_fluid_storage_block": {
+      "name": "4096B Fluid Storage Block"
+    },
+    "refinedstorage:4096b_fluid_storage_disk": {
+      "name": "4096B Fluid Storage Disk"
+    },
+    "refinedstorage:4096b_fluid_storage_part": {
+      "name": "4096B Fluid Storage Part"
+    },
+    "refinedstorage:4k_storage_block": {
+      "name": "4k Storage Block"
+    },
+    "refinedstorage:4k_storage_disk": {
+      "name": "4k Storage Disk"
+    },
+    "refinedstorage:4k_storage_part": {
+      "name": "4k Storage Part"
+    },
+    "refinedstorage:64b_fluid_storage_block": {
+      "name": "64B Fluid Storage Block"
+    },
+    "refinedstorage:64b_fluid_storage_disk": {
+      "name": "64B Fluid Storage Disk"
+    },
+    "refinedstorage:64b_fluid_storage_part": {
+      "name": "64B Fluid Storage Part"
+    },
+    "refinedstorage:64k_storage_block": {
+      "name": "64k Storage Block"
+    },
+    "refinedstorage:64k_storage_disk": {
+      "name": "64k Storage Disk"
+    },
+    "refinedstorage:64k_storage_part": {
+      "name": "64k Storage Part"
+    },
+    "refinedstorage:advanced_processor": {
+      "name": "Advanced Processor"
+    },
+    "refinedstorage:autocrafter": {
+      "name": "Autocrafter"
+    },
+    "refinedstorage:autocrafter_manager": {
+      "name": "Autocrafter Manager"
+    },
+    "refinedstorage:autocrafting_monitor": {
+      "name": "Autocrafting Monitor"
+    },
+    "refinedstorage:autocrafting_upgrade": {
+      "name": "Autocrafting Upgrade"
+    },
+    "refinedstorage:basic_processor": {
+      "name": "Basic Processor"
+    },
+    "refinedstorage:black_autocrafter": {
+      "name": "Black Autocrafter"
+    },
+    "refinedstorage:black_autocrafting_monitor": {
+      "name": "Black Autocrafting Monitor"
+    },
+    "refinedstorage:black_controller": {
+      "name": "Black Controller"
+    },
+    "refinedstorage:black_grid": {
+      "name": "Black Grid"
+    },
+    "refinedstorage:black_network_monitor": {
+      "name": "Black Network Monitor"
+    },
+    "refinedstorage:blue_autocrafter": {
+      "name": "Blue Autocrafter"
+    },
+    "refinedstorage:blue_autocrafting_monitor": {
+      "name": "Blue Autocrafting Monitor"
+    },
+    "refinedstorage:blue_controller": {
+      "name": "Blue Controller"
+    },
+    "refinedstorage:blue_grid": {
+      "name": "Blue Grid"
+    },
+    "refinedstorage:blue_network_monitor": {
+      "name": "Blue Network Monitor"
+    },
+    "refinedstorage:brown_autocrafter": {
+      "name": "Brown Autocrafter"
+    },
+    "refinedstorage:brown_autocrafting_monitor": {
+      "name": "Brown Autocrafting Monitor"
+    },
+    "refinedstorage:brown_controller": {
+      "name": "Brown Controller"
+    },
+    "refinedstorage:brown_grid": {
+      "name": "Brown Grid"
+    },
+    "refinedstorage:brown_network_monitor": {
+      "name": "Brown Network Monitor"
+    },
+    "refinedstorage:cable": {
+      "name": "Cable"
+    },
+    "refinedstorage:configuration_card": {
+      "name": "Configuration Card"
+    },
+    "refinedstorage:construction_core": {
+      "name": "Construction Core"
+    },
+    "refinedstorage:constructor": {
+      "name": "Constructor"
+    },
+    "refinedstorage:controller": {
+      "name": "Controller"
+    },
+    "refinedstorage:crafting_grid": {
+      "name": "Crafting Grid"
+    },
+    "refinedstorage:cyan_autocrafter": {
+      "name": "Cyan Autocrafter"
+    },
+    "refinedstorage:cyan_autocrafting_monitor": {
+      "name": "Cyan Autocrafting Monitor"
+    },
+    "refinedstorage:cyan_controller": {
+      "name": "Cyan Controller"
+    },
+    "refinedstorage:cyan_grid": {
+      "name": "Cyan Grid"
+    },
+    "refinedstorage:cyan_network_monitor": {
+      "name": "Cyan Network Monitor"
+    },
+    "refinedstorage:destruction_core": {
+      "name": "Destruction Core"
+    },
+    "refinedstorage:destructor": {
+      "name": "Destructor"
+    },
+    "refinedstorage:detector": {
+      "name": "Detector"
+    },
+    "refinedstorage:disk_drive": {
+      "name": "Disk Drive"
+    },
+    "refinedstorage:disk_interface": {
+      "name": "Disk Interface"
+    },
+    "refinedstorage:exporter": {
+      "name": "Exporter"
+    },
+    "refinedstorage:external_storage": {
+      "name": "External Storage"
+    },
+    "refinedstorage:fallback_security_card": {
+      "name": "Fallback Security Card"
+    },
+    "refinedstorage:fortune_1_upgrade": {
+      "name": "Fortune I Upgrade"
+    },
+    "refinedstorage:fortune_2_upgrade": {
+      "name": "Fortune II Upgrade"
+    },
+    "refinedstorage:fortune_3_upgrade": {
+      "name": "Fortune III Upgrade"
+    },
+    "refinedstorage:gray_autocrafter": {
+      "name": "Gray Autocrafter"
+    },
+    "refinedstorage:gray_autocrafting_monitor": {
+      "name": "Gray Autocrafting Monitor"
+    },
+    "refinedstorage:gray_controller": {
+      "name": "Gray Controller"
+    },
+    "refinedstorage:gray_grid": {
+      "name": "Gray Grid"
+    },
+    "refinedstorage:gray_network_monitor": {
+      "name": "Gray Network Monitor"
+    },
+    "refinedstorage:green_autocrafter": {
+      "name": "Green Autocrafter"
+    },
+    "refinedstorage:green_autocrafting_monitor": {
+      "name": "Green Autocrafting Monitor"
+    },
+    "refinedstorage:green_controller": {
+      "name": "Green Controller"
+    },
+    "refinedstorage:green_grid": {
+      "name": "Green Grid"
+    },
+    "refinedstorage:green_network_monitor": {
+      "name": "Green Network Monitor"
+    },
+    "refinedstorage:grid": {
+      "name": "Grid"
+    },
+    "refinedstorage:importer": {
+      "name": "Importer"
+    },
+    "refinedstorage:improved_processor": {
+      "name": "Improved Processor"
+    },
+    "refinedstorage:interface": {
+      "name": "Interface"
+    },
+    "refinedstorage:light_gray_autocrafter": {
+      "name": "Light Gray Autocrafter"
+    },
+    "refinedstorage:light_gray_autocrafting_monitor": {
+      "name": "Light Gray Autocrafting Monitor"
+    },
+    "refinedstorage:light_gray_controller": {
+      "name": "Light Gray Controller"
+    },
+    "refinedstorage:light_gray_grid": {
+      "name": "Light Gray Grid"
+    },
+    "refinedstorage:light_gray_network_monitor": {
+      "name": "Light Gray Network Monitor"
+    },
+    "refinedstorage:lime_autocrafter": {
+      "name": "Lime Autocrafter"
+    },
+    "refinedstorage:lime_autocrafting_monitor": {
+      "name": "Lime Autocrafting Monitor"
+    },
+    "refinedstorage:lime_controller": {
+      "name": "Lime Controller"
+    },
+    "refinedstorage:lime_grid": {
+      "name": "Lime Grid"
+    },
+    "refinedstorage:lime_network_monitor": {
+      "name": "Lime Network Monitor"
+    },
+    "refinedstorage:machine_casing": {
+      "name": "Machine Casing"
+    },
+    "refinedstorage:magenta_autocrafter": {
+      "name": "Magenta Autocrafter"
+    },
+    "refinedstorage:magenta_autocrafting_monitor": {
+      "name": "Magenta Autocrafting Monitor"
+    },
+    "refinedstorage:magenta_controller": {
+      "name": "Magenta Controller"
+    },
+    "refinedstorage:magenta_grid": {
+      "name": "Magenta Grid"
+    },
+    "refinedstorage:magenta_network_monitor": {
+      "name": "Magenta Network Monitor"
+    },
+    "refinedstorage:network_card": {
+      "name": "Network Card"
+    },
+    "refinedstorage:network_monitor": {
+      "name": "Network Monitor"
+    },
+    "refinedstorage:network_receiver": {
+      "name": "Network Receiver"
+    },
+    "refinedstorage:network_transmitter": {
+      "name": "Network Transmitter"
+    },
+    "refinedstorage:orange_autocrafter": {
+      "name": "Orange Autocrafter"
+    },
+    "refinedstorage:orange_autocrafting_monitor": {
+      "name": "Orange Autocrafting Monitor"
+    },
+    "refinedstorage:orange_controller": {
+      "name": "Orange Controller"
+    },
+    "refinedstorage:orange_grid": {
+      "name": "Orange Grid"
+    },
+    "refinedstorage:orange_network_monitor": {
+      "name": "Orange Network Monitor"
+    },
+    "refinedstorage:pattern": {
+      "name": "Pattern"
+    },
+    "refinedstorage:pattern_grid": {
+      "name": "Pattern Grid"
+    },
+    "refinedstorage:pink_autocrafter": {
+      "name": "Pink Autocrafter"
+    },
+    "refinedstorage:pink_autocrafting_monitor": {
+      "name": "Pink Autocrafting Monitor"
+    },
+    "refinedstorage:pink_controller": {
+      "name": "Pink Controller"
+    },
+    "refinedstorage:pink_grid": {
+      "name": "Pink Grid"
+    },
+    "refinedstorage:pink_network_monitor": {
+      "name": "Pink Network Monitor"
+    },
+    "refinedstorage:portable_grid": {
+      "name": "Portable Grid"
+    },
+    "refinedstorage:processor_binding": {
+      "name": "Processor Binding"
+    },
+    "refinedstorage:purple_autocrafter": {
+      "name": "Purple Autocrafter"
+    },
+    "refinedstorage:purple_autocrafting_monitor": {
+      "name": "Purple Autocrafting Monitor"
+    },
+    "refinedstorage:purple_controller": {
+      "name": "Purple Controller"
+    },
+    "refinedstorage:purple_grid": {
+      "name": "Purple Grid"
+    },
+    "refinedstorage:purple_network_monitor": {
+      "name": "Purple Network Monitor"
+    },
+    "refinedstorage:quartz_enriched_copper": {
+      "name": "Quartz Enriched Copper"
+    },
+    "refinedstorage:quartz_enriched_iron": {
+      "name": "Quartz Enriched Iron"
+    },
+    "refinedstorage:range_upgrade": {
+      "name": "Range Upgrade"
+    },
+    "refinedstorage:raw_advanced_processor": {
+      "name": "Raw Advanced Processor"
+    },
+    "refinedstorage:raw_basic_processor": {
+      "name": "Raw Basic Processor"
+    },
+    "refinedstorage:raw_improved_processor": {
+      "name": "Raw Improved Processor"
+    },
+    "refinedstorage:red_autocrafter": {
+      "name": "Red Autocrafter"
+    },
+    "refinedstorage:red_autocrafting_monitor": {
+      "name": "Red Autocrafting Monitor"
+    },
+    "refinedstorage:red_controller": {
+      "name": "Red Controller"
+    },
+    "refinedstorage:red_grid": {
+      "name": "Red Grid"
+    },
+    "refinedstorage:red_network_monitor": {
+      "name": "Red Network Monitor"
+    },
+    "refinedstorage:regulator_upgrade": {
+      "name": "Regulator Upgrade"
+    },
+    "refinedstorage:relay": {
+      "name": "Relay"
+    },
+    "refinedstorage:security_card": {
+      "name": "Security Card"
+    },
+    "refinedstorage:security_manager": {
+      "name": "Security Manager"
+    },
+    "refinedstorage:silicon": {
+      "name": "Silicon"
+    },
+    "refinedstorage:silk_touch_upgrade": {
+      "name": "Silk Touch Upgrade"
+    },
+    "refinedstorage:speed_upgrade": {
+      "name": "Speed Upgrade"
+    },
+    "refinedstorage:stack_upgrade": {
+      "name": "Stack Upgrade"
+    },
+    "refinedstorage:storage_housing": {
+      "name": "Storage Housing"
+    },
+    "refinedstorage:storage_monitor": {
+      "name": "Storage Monitor"
+    },
+    "refinedstorage:upgrade": {
+      "name": "Upgrade"
+    },
+    "refinedstorage:white_autocrafter": {
+      "name": "White Autocrafter"
+    },
+    "refinedstorage:white_autocrafting_monitor": {
+      "name": "White Autocrafting Monitor"
+    },
+    "refinedstorage:white_controller": {
+      "name": "White Controller"
+    },
+    "refinedstorage:white_grid": {
+      "name": "White Grid"
+    },
+    "refinedstorage:white_network_monitor": {
+      "name": "White Network Monitor"
+    },
+    "refinedstorage:wireless_autocrafting_monitor": {
+      "name": "Wireless Autocrafting Monitor"
+    },
+    "refinedstorage:wireless_grid": {
+      "name": "Wireless Grid"
+    },
+    "refinedstorage:wireless_network_monitor": {
+      "name": "Wireless Network Monitor"
+    },
+    "refinedstorage:wireless_transmitter": {
+      "name": "Wireless Transmitter"
+    },
+    "refinedstorage:wrench": {
+      "name": "Wrench"
+    },
+    "refinedstorage:yellow_autocrafter": {
+      "name": "Yellow Autocrafter"
+    },
+    "refinedstorage:yellow_autocrafting_monitor": {
+      "name": "Yellow Autocrafting Monitor"
+    },
+    "refinedstorage:yellow_controller": {
+      "name": "Yellow Controller"
+    },
+    "refinedstorage:yellow_grid": {
+      "name": "Yellow Grid"
+    },
+    "refinedstorage:yellow_network_monitor": {
+      "name": "Yellow Network Monitor"
+    }
+  },
+  "recipes": [
+    {
+      "id": "refinedstorage:1024b_fluid_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1024b_fluid_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_block",
+            "refinedstorage:256b_fluid_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1024b_fluid_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1024b_fluid_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1024b_fluid_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_disk",
+            "refinedstorage:256b_fluid_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1024b_fluid_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bucket"
+          ],
+          "tag": "c:buckets/empty"
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1024b_fluid_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_block",
+            "refinedstorage:4k_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_disk",
+            "refinedstorage:4k_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:16k_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:16k_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1k_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1k_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1k_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:1k_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:1k_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:256b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:256b_fluid_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bucket"
+          ],
+          "tag": "c:buckets/empty"
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:256b_fluid_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:4096b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_block",
+            "refinedstorage:256b_fluid_storage_block",
+            "refinedstorage:1024b_fluid_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4096b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:4096b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4096b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_disk",
+            "refinedstorage:256b_fluid_storage_disk",
+            "refinedstorage:1024b_fluid_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4096b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4096b_fluid_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bucket"
+          ],
+          "tag": "c:buckets/empty"
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1024b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4096b_fluid_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:4k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:4k_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:1k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:4k_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64b_fluid_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64b_fluid_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64b_fluid_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64b_fluid_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64b_fluid_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64b_fluid_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64b_fluid_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:bucket"
+          ],
+          "tag": "c:buckets/empty"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64b_fluid_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_block",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:64k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_block_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_block",
+            "refinedstorage:4k_storage_block",
+            "refinedstorage:16k_storage_block"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_block"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_disk",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:64k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_disk_from_storage_housing",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_disk_upgrade",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:1k_storage_disk",
+            "refinedstorage:4k_storage_disk",
+            "refinedstorage:16k_storage_disk"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:64k_storage_part"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_disk"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:64k_storage_part",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:16k_storage_part"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:64k_storage_part"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:advanced_processor",
+      "type": "cooking",
+      "station": "minecraft:furnace",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:raw_advanced_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:advanced_processor"
+        ]
+      },
+      "cookingTime": 200,
+      "experience": 0.5
+    },
+    {
+      "id": "refinedstorage:autocrafter",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:autocrafter"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:autocrafter_manager",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:white_autocrafter",
+            "refinedstorage:orange_autocrafter",
+            "refinedstorage:magenta_autocrafter",
+            "refinedstorage:autocrafter",
+            "refinedstorage:yellow_autocrafter",
+            "refinedstorage:lime_autocrafter",
+            "refinedstorage:pink_autocrafter",
+            "refinedstorage:gray_autocrafter",
+            "refinedstorage:light_gray_autocrafter",
+            "refinedstorage:cyan_autocrafter",
+            "refinedstorage:purple_autocrafter",
+            "refinedstorage:blue_autocrafter",
+            "refinedstorage:brown_autocrafter",
+            "refinedstorage:green_autocrafter",
+            "refinedstorage:red_autocrafter",
+            "refinedstorage:black_autocrafter"
+          ],
+          "tag": "refinedstorage:autocrafters"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:white_autocrafter",
+            "refinedstorage:orange_autocrafter",
+            "refinedstorage:magenta_autocrafter",
+            "refinedstorage:autocrafter",
+            "refinedstorage:yellow_autocrafter",
+            "refinedstorage:lime_autocrafter",
+            "refinedstorage:pink_autocrafter",
+            "refinedstorage:gray_autocrafter",
+            "refinedstorage:light_gray_autocrafter",
+            "refinedstorage:cyan_autocrafter",
+            "refinedstorage:purple_autocrafter",
+            "refinedstorage:blue_autocrafter",
+            "refinedstorage:brown_autocrafter",
+            "refinedstorage:green_autocrafter",
+            "refinedstorage:red_autocrafter",
+            "refinedstorage:black_autocrafter"
+          ],
+          "tag": "refinedstorage:autocrafters"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:autocrafter_manager"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:autocrafting_monitor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:pattern"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:pattern"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:autocrafting_monitor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:autocrafting_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:crafting_table"
+          ],
+          "tag": "c:player_workstations/crafting_tables"
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:crafting_table"
+          ],
+          "tag": "c:player_workstations/crafting_tables"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:autocrafting_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:basic_processor",
+      "type": "cooking",
+      "station": "minecraft:furnace",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:raw_basic_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:basic_processor"
+        ]
+      },
+      "cookingTime": 200,
+      "experience": 0.5
+    },
+    {
+      "id": "refinedstorage:cable",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_copper"
+          ],
+          "tag": "c:ingots/quartz_enriched_copper"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:cable"
+        ],
+        "count": 12
+      }
+    },
+    {
+      "id": "refinedstorage:configuration_card",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:paper"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:paper"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:configuration_card"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:construction_core",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glowstone_dust"
+          ],
+          "tag": "c:dusts/glowstone"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:construction_core"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:constructor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:diamond"
+          ],
+          "tag": "c:gems/diamond"
+        },
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:diamond"
+          ],
+          "tag": "c:gems/diamond"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:constructor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:controller",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:controller"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:crafting_grid",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:grid"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:crafting_table"
+          ],
+          "tag": "c:player_workstations/crafting_tables"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:crafting_grid"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:destruction_core",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:quartz"
+          ],
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:destruction_core"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:destructor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:diamond"
+          ],
+          "tag": "c:gems/diamond"
+        },
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:diamond"
+          ],
+          "tag": "c:gems/diamond"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:destructor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:detector",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone_torch"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:comparator"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:comparator"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:detector"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:disk_drive",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:copper_chest",
+            "minecraft:ender_chest",
+            "minecraft:trapped_chest",
+            "minecraft:chest"
+          ],
+          "tag": "c:chests"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:disk_drive"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:disk_interface",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:storage_housing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:disk_interface"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:exporter",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:exporter"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:external_storage",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:copper_chest",
+            "minecraft:ender_chest",
+            "minecraft:trapped_chest",
+            "minecraft:chest"
+          ],
+          "tag": "c:chests"
+        },
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:copper_chest",
+            "minecraft:ender_chest",
+            "minecraft:trapped_chest",
+            "minecraft:chest"
+          ],
+          "tag": "c:chests"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:external_storage"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:fallback_security_card",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:security_card"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:paper"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:fallback_security_card"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:fortune_1_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:enchanted_book"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:fortune_1_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:fortune_2_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:enchanted_book"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:fortune_2_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:fortune_3_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:enchanted_book"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:fortune_3_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:grid",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:grid"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:importer",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:importer"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:improved_processor",
+      "type": "cooking",
+      "station": "minecraft:furnace",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:raw_improved_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:improved_processor"
+        ]
+      },
+      "cookingTime": 200,
+      "experience": 0.5
+    },
+    {
+      "id": "refinedstorage:interface",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:importer"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:exporter"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:interface"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:machine_casing",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:andesite",
+            "minecraft:diorite",
+            "minecraft:granite",
+            "minecraft:stone",
+            "minecraft:deepslate",
+            "minecraft:tuff"
+          ],
+          "tag": "c:stones"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:machine_casing"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:network_card",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:paper"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:paper"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:network_card"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:network_monitor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:comparator"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:comparator"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:network_monitor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:network_receiver",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:netherite_ingot"
+          ],
+          "tag": "c:ingots/netherite"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:network_receiver"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:network_transmitter",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:netherite_ingot"
+          ],
+          "tag": "c:ingots/netherite"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:network_transmitter"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:pattern",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:pattern"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:pattern_grid",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:grid"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:pattern"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:pattern_grid"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:portable_grid",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:white_grid",
+            "refinedstorage:orange_grid",
+            "refinedstorage:magenta_grid",
+            "refinedstorage:grid",
+            "refinedstorage:yellow_grid",
+            "refinedstorage:lime_grid",
+            "refinedstorage:pink_grid",
+            "refinedstorage:gray_grid",
+            "refinedstorage:light_gray_grid",
+            "refinedstorage:cyan_grid",
+            "refinedstorage:purple_grid",
+            "refinedstorage:blue_grid",
+            "refinedstorage:brown_grid",
+            "refinedstorage:green_grid",
+            "refinedstorage:red_grid",
+            "refinedstorage:black_grid"
+          ],
+          "tag": "refinedstorage:grids"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:controller",
+            "refinedstorage:yellow_controller",
+            "refinedstorage:lime_controller",
+            "refinedstorage:pink_controller",
+            "refinedstorage:gray_controller",
+            "refinedstorage:light_gray_controller",
+            "refinedstorage:cyan_controller",
+            "refinedstorage:purple_controller",
+            "refinedstorage:blue_controller",
+            "refinedstorage:brown_controller",
+            "refinedstorage:green_controller",
+            "refinedstorage:red_controller",
+            "refinedstorage:black_controller",
+            "refinedstorage:white_controller",
+            "refinedstorage:orange_controller",
+            "refinedstorage:magenta_controller"
+          ],
+          "tag": "refinedstorage:controllers"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:white_grid",
+            "refinedstorage:orange_grid",
+            "refinedstorage:magenta_grid",
+            "refinedstorage:grid",
+            "refinedstorage:yellow_grid",
+            "refinedstorage:lime_grid",
+            "refinedstorage:pink_grid",
+            "refinedstorage:gray_grid",
+            "refinedstorage:light_gray_grid",
+            "refinedstorage:cyan_grid",
+            "refinedstorage:purple_grid",
+            "refinedstorage:blue_grid",
+            "refinedstorage:brown_grid",
+            "refinedstorage:green_grid",
+            "refinedstorage:red_grid",
+            "refinedstorage:black_grid"
+          ],
+          "tag": "refinedstorage:grids"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:portable_grid"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:processor_binding",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 1,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:string"
+          ],
+          "tag": "c:strings"
+        },
+        {
+          "items": [
+            "minecraft:slime_ball"
+          ],
+          "tag": "c:slime_balls"
+        },
+        {
+          "items": [
+            "minecraft:string"
+          ],
+          "tag": "c:strings"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:processor_binding"
+        ],
+        "count": 8
+      }
+    },
+    {
+      "id": "refinedstorage:quartz_enriched_copper",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 2,
+      "height": 2,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:copper_ingot"
+          ],
+          "tag": "c:ingots/copper"
+        },
+        {
+          "items": [
+            "minecraft:copper_ingot"
+          ],
+          "tag": "c:ingots/copper"
+        },
+        {
+          "items": [
+            "minecraft:copper_ingot"
+          ],
+          "tag": "c:ingots/copper"
+        },
+        {
+          "items": [
+            "minecraft:quartz"
+          ],
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:quartz_enriched_copper"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "id": "refinedstorage:quartz_enriched_iron",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 2,
+      "height": 2,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:iron_ingot"
+          ],
+          "tag": "c:ingots/iron"
+        },
+        {
+          "items": [
+            "minecraft:iron_ingot"
+          ],
+          "tag": "c:ingots/iron"
+        },
+        {
+          "items": [
+            "minecraft:iron_ingot"
+          ],
+          "tag": "c:ingots/iron"
+        },
+        {
+          "items": [
+            "minecraft:quartz"
+          ],
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:quartz_enriched_iron"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "id": "refinedstorage:range_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:range_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:raw_advanced_processor",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:processor_binding"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:diamond"
+          ],
+          "tag": "c:gems/diamond"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:raw_advanced_processor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:raw_basic_processor",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:processor_binding"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:iron_ingot"
+          ],
+          "tag": "c:ingots/iron"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:raw_basic_processor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:raw_improved_processor",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:processor_binding"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:gold_ingot"
+          ],
+          "tag": "c:ingots/gold"
+        },
+        {
+          "items": [
+            "refinedstorage:silicon"
+          ],
+          "tag": "c:silicon"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:raw_improved_processor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:regulator_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:comparator"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:regulator_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:relay",
+      "type": "shapeless",
+      "station": "minecraft:crafting_table",
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:cable"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:redstone_torch"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:relay"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:security_card",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:network_card"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:network_card"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:security_card"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:security_manager",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:copper_chest",
+            "minecraft:ender_chest",
+            "minecraft:trapped_chest",
+            "minecraft:chest"
+          ],
+          "tag": "c:chests"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:security_card"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:security_card"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:fallback_security_card"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:security_manager"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:silicon",
+      "type": "cooking",
+      "station": "minecraft:furnace",
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:quartz"
+          ],
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:silicon"
+        ]
+      },
+      "cookingTime": 200,
+      "experience": 0.5
+    },
+    {
+      "id": "refinedstorage:silk_touch_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:enchanted_book"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:bookshelf"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:silk_touch_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:speed_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:speed_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:stack_upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:speed_upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:speed_upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:speed_upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:speed_upgrade"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:sugar"
+          ]
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:stack_upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:storage_housing",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        null,
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "tag": "c:dusts/redstone"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:storage_housing"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:storage_monitor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:construction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:destruction_core"
+          ]
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:storage_monitor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:upgrade",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:improved_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:glass",
+            "minecraft:white_stained_glass",
+            "minecraft:orange_stained_glass",
+            "minecraft:magenta_stained_glass",
+            "minecraft:light_blue_stained_glass",
+            "minecraft:yellow_stained_glass",
+            "minecraft:lime_stained_glass",
+            "minecraft:pink_stained_glass",
+            "minecraft:gray_stained_glass",
+            "minecraft:light_gray_stained_glass",
+            "minecraft:cyan_stained_glass",
+            "minecraft:purple_stained_glass",
+            "minecraft:blue_stained_glass",
+            "minecraft:brown_stained_glass",
+            "minecraft:green_stained_glass",
+            "minecraft:red_stained_glass",
+            "minecraft:black_stained_glass",
+            "minecraft:tinted_glass"
+          ],
+          "tag": "c:glass_blocks"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:upgrade"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:wireless_autocrafting_monitor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:white_autocrafting_monitor",
+            "refinedstorage:orange_autocrafting_monitor",
+            "refinedstorage:magenta_autocrafting_monitor",
+            "refinedstorage:autocrafting_monitor",
+            "refinedstorage:yellow_autocrafting_monitor",
+            "refinedstorage:lime_autocrafting_monitor",
+            "refinedstorage:pink_autocrafting_monitor",
+            "refinedstorage:gray_autocrafting_monitor",
+            "refinedstorage:light_gray_autocrafting_monitor",
+            "refinedstorage:cyan_autocrafting_monitor",
+            "refinedstorage:purple_autocrafting_monitor",
+            "refinedstorage:blue_autocrafting_monitor",
+            "refinedstorage:brown_autocrafting_monitor",
+            "refinedstorage:green_autocrafting_monitor",
+            "refinedstorage:red_autocrafting_monitor",
+            "refinedstorage:black_autocrafting_monitor"
+          ],
+          "tag": "refinedstorage:autocrafting_monitors"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:wireless_autocrafting_monitor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:wireless_grid",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:white_grid",
+            "refinedstorage:orange_grid",
+            "refinedstorage:magenta_grid",
+            "refinedstorage:grid",
+            "refinedstorage:yellow_grid",
+            "refinedstorage:lime_grid",
+            "refinedstorage:pink_grid",
+            "refinedstorage:gray_grid",
+            "refinedstorage:light_gray_grid",
+            "refinedstorage:cyan_grid",
+            "refinedstorage:purple_grid",
+            "refinedstorage:blue_grid",
+            "refinedstorage:brown_grid",
+            "refinedstorage:green_grid",
+            "refinedstorage:red_grid",
+            "refinedstorage:black_grid"
+          ],
+          "tag": "refinedstorage:grids"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:wireless_grid"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:wireless_network_monitor",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:white_network_monitor",
+            "refinedstorage:orange_network_monitor",
+            "refinedstorage:magenta_network_monitor",
+            "refinedstorage:network_monitor",
+            "refinedstorage:yellow_network_monitor",
+            "refinedstorage:lime_network_monitor",
+            "refinedstorage:pink_network_monitor",
+            "refinedstorage:gray_network_monitor",
+            "refinedstorage:light_gray_network_monitor",
+            "refinedstorage:cyan_network_monitor",
+            "refinedstorage:purple_network_monitor",
+            "refinedstorage:blue_network_monitor",
+            "refinedstorage:brown_network_monitor",
+            "refinedstorage:green_network_monitor",
+            "refinedstorage:red_network_monitor",
+            "refinedstorage:black_network_monitor"
+          ],
+          "tag": "refinedstorage:network_monitors"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:wireless_network_monitor"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:wireless_transmitter",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "minecraft:ender_pearl"
+          ],
+          "tag": "c:ender_pearls"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:machine_casing"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:advanced_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        }
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:wireless_transmitter"
+        ]
+      }
+    },
+    {
+      "id": "refinedstorage:wrench",
+      "type": "shaped",
+      "station": "minecraft:crafting_table",
+      "width": 3,
+      "height": 3,
+      "ingredients": [
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:basic_processor"
+          ]
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        null,
+        {
+          "items": [
+            "refinedstorage:quartz_enriched_iron"
+          ],
+          "tag": "c:ingots/quartz_enriched_iron"
+        },
+        null
+      ],
+      "result": {
+        "items": [
+          "refinedstorage:wrench"
+        ]
+      }
+    }
+  ]
+}
