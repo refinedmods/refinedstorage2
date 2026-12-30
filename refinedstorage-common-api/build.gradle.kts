@@ -4,7 +4,6 @@ plugins {
 
 refinedarchitect {
     common()
-    javadoc()
     publishing {
         maven = true
     }

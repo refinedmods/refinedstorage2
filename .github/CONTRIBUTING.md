@@ -103,10 +103,6 @@ documentation on [refinedmods.com](https://refinedmods.com).
 You can build the documentation standalone by running the `docs/build-docs.sh` script. The generated output will be
 available in the `docs/output/` directory.
 
-### Javadoc
-
-Javadoc is available after every release on https://refinedmods.com/javadoc/refinedstorage2/.
-
 ### API annotations
 
 Public APIs must be annotated with an `@API` annotation
@@ -269,7 +265,6 @@ The workflow takes care of the following:
 - Running a build.
 - Publishing on [GitHub packages](https://github.com/refinedmods/refinedstorage2/packages) and
   CreeperHost Maven.
-- Publishing Javadoc on [GitHub pages](https://github.com/refinedmods/javadoc).
 - Deploying on [GitHub releases](https://github.com/refinedmods/refinedstorage2/releases).
 - Announcing the release on Discord and Twitter.
 - Creating a PR that merges `main` back into `develop` to get the changes to `CHANGELOG.md` and `build.gradle`
