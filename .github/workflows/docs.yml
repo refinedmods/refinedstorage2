@@ -22,8 +22,8 @@ jobs:
       - name: Build docs
         run: ./build-docs.sh
         working-directory: local-docs
-  notify-docs:
+  notify-website:
     needs: build
     if: github.event_name == 'push'
-    uses: ./.github/workflows/notify-docs.yml
+    uses: refinedmods/refinedarchitect/.github/workflows/notify-website.yml@v1.9.0
     secrets: inherit
