@@ -52,9 +52,9 @@ These mods help view recipes for items and blocks:
 
 === Energy generation
 
-You can configure whether Refined Storage uses energy.
+By default, Refined Storage uses energy. You'll need another mod that can generate power to run your Refined Storage system.
 
-By default, energy is enabled. If you keep this setting, you'll need another mod that can generate power to run your Refined Storage system.
+If you don't want to use energy, set `requireEnergy` to `false` in the config. Your network then works without a xref:networking/controller.adoc[].
 
 === Other integrations
 
