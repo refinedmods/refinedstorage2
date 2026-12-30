@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Reduced log spam related to Grid autocrafting subscriptions.
+
 ## [3.6.1] - 2026-12-29
 
 ### Fixed
