@@ -1,11 +1,10 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.exporter;
 
-import com.refinedmods.refinedstorage.api.autocrafting.task.TaskActor;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TimeoutableCancellationToken;
+import com.refinedmods.refinedstorage.api.network.impl.autocrafting.OwnedAutocraftingTasks;
 import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
@@ -13,16 +12,13 @@ import com.refinedmods.refinedstorage.api.network.node.SchedulingMode;
 import com.refinedmods.refinedstorage.api.network.node.exporter.ExporterTransferStrategy;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
-import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.TransferHelper;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
-import com.refinedmods.refinedstorage.api.storage.root.RootStorageListener;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -32,17 +28,14 @@ import org.jspecify.annotations.Nullable;
 public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
     private final List<ExporterTask> tasks = new ArrayList<>();
-    private final Map<TaskId, ResourceKey> autocraftingTasks = new LinkedHashMap<>();
-    private final AutocraftingOutputListener autocraftingOutputListener = new AutocraftingOutputListener();
-    private Runnable autocraftingTasksListener = () -> {
-    };
+    private final OwnedAutocraftingTasks<ResourceKey> autocraftingTasks =
+        new OwnedAutocraftingTasks<>(this::insertAutocraftingOutput);
     private BiFunction<RootStorage, ResourceKey, Collection<ResourceKey>> expander =
         (_, resource) -> Collections.singletonList(resource);
     @Nullable
     private ExporterTransferStrategy transferStrategy;
     @Nullable
     private SchedulingMode schedulingMode;
-    private boolean autocrafting;
 
     public ExporterNetworkNode(final NetworkNodeType type, final long energyUsage) {
         super(type, energyUsage);
@@ -50,13 +43,8 @@ public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
 
     @Override
     public void setNetwork(@Nullable final Network network) {
-        if (this.network != null) {
-            this.network.getComponent(StorageNetworkComponent.class).removeListener(autocraftingOutputListener);
-        }
         super.setNetwork(network);
-        if (this.network != null) {
-            this.network.getComponent(StorageNetworkComponent.class).addListener(autocraftingOutputListener);
-        }
+        autocraftingTasks.setNetwork(network);
     }
 
     public void setTransferStrategy(final ExporterTransferStrategy transferStrategy) {
@@ -72,20 +60,33 @@ public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
     }
 
     public void setAutocrafting(final boolean autocrafting) {
-        this.autocrafting = autocrafting;
+        autocraftingTasks.setEnabled(autocrafting);
     }
 
     public Map<TaskId, ResourceKey> getAutocraftingTasks() {
-        return Collections.unmodifiableMap(autocraftingTasks);
+        return autocraftingTasks.getAll();
     }
 
     public void setAutocraftingTasks(final Map<TaskId, ResourceKey> autocraftingTasks) {
-        this.autocraftingTasks.clear();
-        this.autocraftingTasks.putAll(autocraftingTasks);
+        this.autocraftingTasks.setAll(autocraftingTasks);
     }
 
     public void setAutocraftingTasksListener(final Runnable autocraftingTasksListener) {
-        this.autocraftingTasksListener = autocraftingTasksListener;
+        this.autocraftingTasks.setChangeListener(autocraftingTasksListener);
+    }
+
+    private long insertAutocraftingOutput(final ResourceKey filter, final ResourceKey resource, final long amount) {
+        if (transferStrategy == null || !isActive()) {
+            return 0;
+        }
+        if (!resource.equals(filter) || !isFiltered(filter)) {
+            return 0;
+        }
+        final long neededAmount = Math.min(amount, transferStrategy.getAutocraftingAmount(resource));
+        if (neededAmount <= 0) {
+            return 0;
+        }
+        return transferStrategy.insert(resource, neededAmount, Action.EXECUTE, actor);
     }
 
     private boolean isFiltered(final ResourceKey resource) {
@@ -168,31 +169,17 @@ public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
         }
 
         private Result autocraft(final ExporterTransferStrategy strategy, final Network network) {
-            final AutocraftingNetworkComponent autocraftingComponent =
-                network.getComponent(AutocraftingNetworkComponent.class);
-            if (!autocrafting || autocraftingComponent.getPatternsByOutput(filter).isEmpty()) {
+            if (!autocraftingTasks.isEnabled() || network.getComponent(AutocraftingNetworkComponent.class)
+                .getPatternsByOutput(filter).isEmpty()) {
                 return Result.RESOURCE_MISSING;
             }
             final long acceptedAmount = getAcceptedAmount(strategy, strategy.getAutocraftingAmount(filter));
             if (acceptedAmount <= 0) {
                 return Result.DESTINATION_DOES_NOT_ACCEPT;
             }
-            if (autocraftingTasks.keySet().removeIf(taskId -> !autocraftingComponent.hasTask(taskId))) {
-                autocraftingTasksListener.run();
-            }
-            if (autocraftingTasks.containsValue(filter)) {
-                return Result.AUTOCRAFTING_STARTED;
-            }
-            return autocraftingComponent.startTaskForCraftableAmount(
-                filter,
-                acceptedAmount,
-                actor,
-                new TimeoutableCancellationToken()
-            ).map(taskId -> {
-                autocraftingTasks.put(taskId, filter);
-                autocraftingTasksListener.run();
-                return Result.AUTOCRAFTING_STARTED;
-            }).orElse(Result.AUTOCRAFTING_MISSING_RESOURCES);
+            return autocraftingTasks.ensureRunning(network, filter, acceptedAmount, actor, filter)
+                ? Result.AUTOCRAFTING_STARTED
+                : Result.AUTOCRAFTING_MISSING_RESOURCES;
         }
 
         private long getAcceptedAmount(final ExporterTransferStrategy strategy, final long amount) {
@@ -200,35 +187,6 @@ public class ExporterNetworkNode extends ConfigurableEnergyNetworkNode {
                 return 0;
             }
             return strategy.insert(filter, amount, Action.SIMULATE, actor);
-        }
-    }
-
-    private class AutocraftingOutputListener implements RootStorageListener {
-        @Override
-        public long beforeInsert(final ResourceKey resource, final long amount, final Actor insertingActor) {
-            if (transferStrategy == null || !isActive() || !autocrafting) {
-                return 0;
-            }
-            if (!(insertingActor instanceof TaskActor(final TaskId taskId))
-                || !resource.equals(autocraftingTasks.get(taskId))
-                || !isFiltered(resource)) {
-                return 0;
-            }
-            return insertIntoDestination(transferStrategy, resource, amount);
-        }
-
-        private long insertIntoDestination(final ExporterTransferStrategy strategy,
-                                           final ResourceKey resource,
-                                           final long amount) {
-            final long neededAmount = Math.min(amount, strategy.getAutocraftingAmount(resource));
-            if (neededAmount <= 0) {
-                return 0;
-            }
-            return strategy.insert(resource, neededAmount, Action.EXECUTE, actor);
-        }
-
-        @Override
-        public void changed(final MutableResourceList.OperationResult change) {
         }
     }
 

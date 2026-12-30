@@ -504,6 +504,33 @@ class AutocraftingInterfaceNetworkNodeTest {
     }
 
     @Test
+    void shouldNotTakeOutputOfAutocraftingTaskWhenAutocraftingIsDisabled(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage
+    ) {
+        // Arrange
+        sut.setAutocrafting(true);
+        patternProvider.tryUpdatePattern(1, pattern().output(A, 1).ingredient(C, 1).build());
+
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 100, Action.EXECUTE, Actor.EMPTY);
+
+        exportState.setRequestedResource(0, A, 4);
+        sut.doWork();
+
+        // Act
+        sut.setAutocrafting(false);
+        completeTasks();
+
+        // Assert
+        assertThat(patternProvider.getTasks()).isEmpty();
+        assertThat(exportState.getExportedResource(0)).isNull();
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
+            new ResourceAmount(A, 4),
+            new ResourceAmount(C, 96)
+        );
+    }
+
+    @Test
     void shouldNotTakeOutputOfAutocraftingTaskAfterLeavingNetwork(
         @InjectNetworkStorageComponent final StorageNetworkComponent storage
     ) {
@@ -546,6 +573,7 @@ class AutocraftingInterfaceNetworkNodeTest {
         final Map<TaskId, InterfaceAutocraftingTask> tasks = Map.copyOf(sut.getAutocraftingTasks());
 
         // Act
+        otherInterface.setAutocrafting(true);
         otherInterface.setExportState(exportState);
         otherInterface.setAutocraftingTasks(tasks);
         sut.setAutocraftingTasks(Map.of());

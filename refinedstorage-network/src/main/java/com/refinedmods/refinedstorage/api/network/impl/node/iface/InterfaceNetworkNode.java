@@ -1,11 +1,10 @@
 package com.refinedmods.refinedstorage.api.network.impl.node.iface;
 
-import com.refinedmods.refinedstorage.api.autocrafting.task.TaskActor;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
-import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TimeoutableCancellationToken;
+import com.refinedmods.refinedstorage.api.network.impl.autocrafting.OwnedAutocraftingTasks;
 import com.refinedmods.refinedstorage.api.network.impl.node.ConfigurableEnergyNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.externalstorage.ExposedExternalStorage;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProvider;
@@ -13,15 +12,11 @@ import com.refinedmods.refinedstorage.api.network.node.NetworkNodeActor;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNodeType;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
-import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.Storage;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
-import com.refinedmods.refinedstorage.api.storage.root.RootStorageListener;
 
 import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.ToLongFunction;
 
@@ -29,16 +24,13 @@ import org.jspecify.annotations.Nullable;
 
 public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     private final Actor actor = new NetworkNodeActor(this);
-    private final Map<TaskId, InterfaceAutocraftingTask> autocraftingTasks = new LinkedHashMap<>();
-    private final AutocraftingOutputListener autocraftingOutputListener = new AutocraftingOutputListener();
-    private Runnable autocraftingTasksListener = () -> {
-    };
+    private final OwnedAutocraftingTasks<InterfaceAutocraftingTask> autocraftingTasks =
+        new OwnedAutocraftingTasks<>(this::insertAutocraftingOutput);
     @Nullable
     private InterfaceExportState exportState;
     @Nullable
     private InterfaceTransferResult @Nullable [] lastResults;
     private ToLongFunction<ResourceKey> transferQuotaProvider = _ -> Long.MAX_VALUE;
-    private boolean autocrafting;
 
     public InterfaceNetworkNode(final NetworkNodeType type, final long energyUsage) {
         super(type, energyUsage);
@@ -46,13 +38,8 @@ public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
 
     @Override
     public void setNetwork(@Nullable final Network network) {
-        if (this.network != null) {
-            this.network.getComponent(StorageNetworkComponent.class).removeListener(autocraftingOutputListener);
-        }
         super.setNetwork(network);
-        if (this.network != null) {
-            this.network.getComponent(StorageNetworkComponent.class).addListener(autocraftingOutputListener);
-        }
+        autocraftingTasks.setNetwork(network);
     }
 
     public void onFiltersChanged() {
@@ -68,20 +55,19 @@ public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     }
 
     public void setAutocrafting(final boolean autocrafting) {
-        this.autocrafting = autocrafting;
+        autocraftingTasks.setEnabled(autocrafting);
     }
 
     public Map<TaskId, InterfaceAutocraftingTask> getAutocraftingTasks() {
-        return Collections.unmodifiableMap(autocraftingTasks);
+        return autocraftingTasks.getAll();
     }
 
     public void setAutocraftingTasks(final Map<TaskId, InterfaceAutocraftingTask> autocraftingTasks) {
-        this.autocraftingTasks.clear();
-        this.autocraftingTasks.putAll(autocraftingTasks);
+        this.autocraftingTasks.setAll(autocraftingTasks);
     }
 
     public void setAutocraftingTasksListener(final Runnable autocraftingTasksListener) {
-        this.autocraftingTasksListener = autocraftingTasksListener;
+        this.autocraftingTasks.setChangeListener(autocraftingTasksListener);
     }
 
     public boolean isActingAsExternalStorage() {
@@ -241,68 +227,44 @@ public class InterfaceNetworkNode extends ConfigurableEnergyNetworkNode {
     }
 
     private InterfaceTransferResult autocraft(final int slot, final ResourceKey resource, final long amount) {
-        if (!autocrafting || network == null) {
+        if (!autocraftingTasks.isEnabled() || network == null) {
             return InterfaceTransferResult.RESOURCE_MISSING;
         }
-        final AutocraftingNetworkComponent component = network.getComponent(AutocraftingNetworkComponent.class);
-        if (component.getPatternsByOutput(resource).isEmpty()) {
+        if (network.getComponent(AutocraftingNetworkComponent.class).getPatternsByOutput(resource).isEmpty()) {
             return InterfaceTransferResult.RESOURCE_MISSING;
-        }
-        if (autocraftingTasks.keySet().removeIf(taskId -> !component.hasTask(taskId))) {
-            autocraftingTasksListener.run();
         }
         final InterfaceAutocraftingTask task = new InterfaceAutocraftingTask(slot, resource);
-        if (autocraftingTasks.containsValue(task)) {
-            return InterfaceTransferResult.AUTOCRAFTING_STARTED;
-        }
-        return component.startTaskForCraftableAmount(resource, amount, actor, new TimeoutableCancellationToken())
-            .map(taskId -> {
-                autocraftingTasks.put(taskId, task);
-                autocraftingTasksListener.run();
-                return InterfaceTransferResult.AUTOCRAFTING_STARTED;
-            })
-            .orElse(InterfaceTransferResult.AUTOCRAFTING_MISSING_RESOURCES);
+        return autocraftingTasks.ensureRunning(network, resource, amount, actor, task)
+            ? InterfaceTransferResult.AUTOCRAFTING_STARTED
+            : InterfaceTransferResult.AUTOCRAFTING_MISSING_RESOURCES;
     }
 
-    private class AutocraftingOutputListener implements RootStorageListener {
-        @Override
-        public long beforeInsert(final ResourceKey resource, final long amount, final Actor insertingActor) {
-            if (exportState == null
-                || !isActive()
-                || !(insertingActor instanceof TaskActor(final TaskId taskId))) {
-                return 0;
-            }
-            final InterfaceAutocraftingTask task = autocraftingTasks.get(taskId);
-            if (task == null || !task.resource().equals(resource) || task.slot() >= exportState.getSlots()) {
-                return 0;
-            }
-            return insertIntoSlot(exportState, task.slot(), resource, amount);
+    private long insertAutocraftingOutput(final InterfaceAutocraftingTask task,
+                                          final ResourceKey resource,
+                                          final long amount) {
+        if (exportState == null
+            || !isActive()
+            || !task.resource().equals(resource)
+            || task.slot() >= exportState.getSlots()) {
+            return 0;
         }
-
-        private long insertIntoSlot(final InterfaceExportState state,
-                                    final int slot,
-                                    final ResourceKey resource,
-                                    final long amount) {
-            final ResourceKey exported = state.getExportedResource(slot);
-            if (!resource.equals(state.getRequestedResource(slot))
-                || (exported != null && !exported.equals(resource))) {
-                return 0;
-            }
-            final long inserted = Math.min(amount, state.getRequestedAmount(slot) - state.getExportedAmount(slot));
-            if (inserted <= 0) {
-                return 0;
-            }
-            if (exported == null) {
-                state.setExportSlot(slot, resource, inserted);
-            } else {
-                state.growExportedAmount(slot, inserted);
-            }
-            updateResult(slot, InterfaceTransferResult.EXPORTED);
-            return inserted;
+        final int slot = task.slot();
+        final ResourceKey exported = exportState.getExportedResource(slot);
+        if (!resource.equals(exportState.getRequestedResource(slot))
+            || (exported != null && !exported.equals(resource))) {
+            return 0;
         }
-
-        @Override
-        public void changed(final MutableResourceList.OperationResult change) {
+        final long neededAmount = exportState.getRequestedAmount(slot) - exportState.getExportedAmount(slot);
+        final long inserted = Math.min(amount, neededAmount);
+        if (inserted <= 0) {
+            return 0;
         }
+        if (exported == null) {
+            exportState.setExportSlot(slot, resource, inserted);
+        } else {
+            exportState.growExportedAmount(slot, inserted);
+        }
+        updateResult(slot, InterfaceTransferResult.EXPORTED);
+        return inserted;
     }
 }

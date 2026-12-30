@@ -4,6 +4,7 @@ import com.refinedmods.refinedstorage.api.autocrafting.Pattern;
 import com.refinedmods.refinedstorage.api.autocrafting.task.StepBehavior;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.core.Action;
+import com.refinedmods.refinedstorage.api.network.Network;
 import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.task.DefaultSchedulingMode;
@@ -21,6 +22,7 @@ import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorageImpl;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedStorageImpl;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
+import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkAutocraftingComponent;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent;
 
@@ -1027,6 +1029,38 @@ class DefaultExporterNetworkNodeTest extends AbstractExporterNetworkNodeTest {
         assertThat(destination.getAll()).isEmpty();
         assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactlyInAnyOrder(
             new ResourceAmount(A, 1),
+            new ResourceAmount(C, 99)
+        );
+    }
+
+    @Test
+    void shouldTakeOutputOfAutocraftingTaskAfterRejoiningNetwork(
+        @InjectNetwork final Network network,
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage
+    ) {
+        // Arrange
+        patternProvider.tryUpdatePattern(1, pattern().output(A, 1).ingredient(C, 1).build());
+
+        storage.addSource(new StorageImpl());
+        storage.insert(C, 100, Action.EXECUTE, Actor.EMPTY);
+
+        final Storage destination = new StorageImpl();
+        sut.setTransferStrategy(new ExporterTransferStrategyImpl(destination, _ -> 10, _ -> 1));
+        sut.setAutocrafting(true);
+        sut.setFilters(List.of(A));
+        sut.doWork();
+
+        // Act
+        sut.setNetwork(null);
+        sut.setNetwork(network);
+        patternProvider.doWork();
+        patternProvider.doWork();
+
+        // Assert
+        assertThat(destination.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 1)
+        );
+        assertThat(storage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
             new ResourceAmount(C, 99)
         );
     }
