@@ -3,3 +3,7 @@
 :icon: construction-core.png
 
 include::../../partials/crafting-item.adoc[]
+
+== Recipe
+
+recipes::refinedstorage:construction_core[]

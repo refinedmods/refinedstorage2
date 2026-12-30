@@ -5,6 +5,10 @@
 In order to connect storage networks to each other wirelessly, a {doctitle} must be used on the transmitting end.
 It sends a wireless signal to a xref:network-receiver.adoc[] via a xref:network-card.adoc[].
 
+== Recipe
+
+recipes::refinedstorage:network_transmitter[]
+
 == Troubleshooting
 
 > In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
@@ -20,3 +24,14 @@ Read more:
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.networkTransmitter.energyUsage[]
+|===

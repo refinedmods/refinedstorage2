@@ -6,6 +6,10 @@ The {doctitle} extracts resources from the storage network and inserts them into
 
 > Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for exporting.
 
+== Recipe
+
+recipes::refinedstorage:exporter[]
+
 == Filter
 
 In the top row of the {doctitle}, specify which resources should be exported. If no resources are set, the {doctitle} will not function.
@@ -53,3 +57,13 @@ include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
 
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.exporter.energyUsage[]
+|===

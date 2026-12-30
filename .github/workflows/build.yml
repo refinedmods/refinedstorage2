@@ -4,11 +4,14 @@ on:
     branches:
       - develop
       - main
+    paths-ignore:
+      - 'docs/**'
+      - 'local-docs/**'
   pull_request:
     types: [ opened, synchronize, reopened ]
 jobs:
   build:
-    uses: refinedmods/refinedarchitect/.github/workflows/build.yml@v1.8.2
+    uses: refinedmods/refinedarchitect/.github/workflows/build.yml@v1.9.0
     with:
       gametests: true
     secrets: inherit

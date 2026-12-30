@@ -4,6 +4,10 @@
 
 In order to connect storage networks to each other wirelessly, a {doctitle} must be used on the receiving end. It receives a wireless signal from a xref:network-transmitter.adoc[].
 
+== Recipe
+
+recipes::refinedstorage:network_receiver[]
+
 == Troubleshooting
 
 > In order for the {doctitle} to work reliably the {doctitle} has to be placed in a loaded chunk.
@@ -13,3 +17,14 @@ Read more:
 - xref:../guides/networks-over-long-distances.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.networkReceiver.energyUsage[]
+|===

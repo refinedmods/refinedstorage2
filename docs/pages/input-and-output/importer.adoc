@@ -6,6 +6,10 @@ The {doctitle} extracts resources from a connected external inventory and insert
 
 > Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for importing.
 
+== Recipe
+
+recipes::refinedstorage:importer[]
+
 == Behavior
 
 Each tick, it extracts as much of a single resource type as allowed by its per-tick quota. It cannot extract multiple resource types at once.
@@ -34,3 +38,14 @@ Fuzzy mode, off by default, determines whether the filter considers additional a
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.importer.energyUsage[]
+|===

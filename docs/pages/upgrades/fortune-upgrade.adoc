@@ -4,6 +4,12 @@
 
 The {doctitle} allows the xref:../input-and-output/destructor.adoc[] to apply a fortune level when breaking blocks. The level depends on the upgrade used.
 
+== Recipes
+
+recipes::refinedstorage:fortune_1_upgrade[]
+recipes::refinedstorage:fortune_2_upgrade[]
+recipes::refinedstorage:fortune_3_upgrade[]
+
 == Tiers
 
 This upgrade comes in three tiers:
@@ -15,3 +21,20 @@ This upgrade comes in three tiers:
 == Applicable storage network devices
 
 - xref:../input-and-output/destructor.adoc[] (1)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Fortune I Upgrade energy usage per tick
+| var:config.upgrade.fortune1UpgradeEnergyUsage[]
+
+| Fortune II Upgrade energy usage per tick
+| var:config.upgrade.fortune2UpgradeEnergyUsage[]
+
+| Fortune III Upgrade energy usage per tick
+| var:config.upgrade.fortune3UpgradeEnergyUsage[]
+|===

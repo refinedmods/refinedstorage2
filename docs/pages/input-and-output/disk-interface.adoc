@@ -6,6 +6,10 @@ The {doctitle} transfers resources between xref:../storage/index.adoc#_storage_d
 
 > The {doctitle} was formerly known as "Disk Manipulator".
 
+== Recipe
+
+recipes::refinedstorage:disk_interface[]
+
 == Transfer modes
 
 - **Insert into network** – Moves resources from the storage disks into the storage network.
@@ -36,3 +40,17 @@ include::../../partials/connections-all.adoc[]
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.diskInterface.energyUsage[]
+
+| Energy usage per tick per disk
+| var:config.diskInterface.energyUsagePerDisk[]
+|===

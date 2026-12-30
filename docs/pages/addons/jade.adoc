@@ -1,4 +1,4 @@
-= Jade
+= Jade integration
 
 Refined Storage has an optional integration mod for Jade, showing extra information about the device you're looking at.
 

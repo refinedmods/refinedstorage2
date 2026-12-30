@@ -553,7 +553,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     }
 
     public void setSubscribedAutocraftingTaskIds(final Set<TaskId> taskIds) {
-        LOGGER.info("Subscribed to autocrafting tasks: {}", taskIds);
+        LOGGER.debug("Subscribed to autocrafting tasks: {}", taskIds);
         this.subscribedAutocraftingTaskIds = taskIds;
         if (grid != null && player instanceof ServerPlayer serverPlayer) {
             S2CPackets.sendGridAutocraftingTasksUpdate(serverPlayer, grid.getAutocraftingTaskStatuses(taskIds));
@@ -563,7 +563,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     public void trySubscribeToAutocraftingTasks(@Nullable final Pin pin) {
         final Set<TaskId> taskIds = getAutocraftingTaskIds(pin);
         if (!taskIds.equals(subscribedAutocraftingTaskIds)) {
-            LOGGER.info("Subscribing to autocrafting tasks: {}", taskIds);
+            LOGGER.debug("Subscribing to autocrafting tasks: {}", taskIds);
             this.subscribedAutocraftingTaskIds = new HashSet<>(taskIds);
             C2SPackets.sendGridAutocraftingTasksSubscription(subscribedAutocraftingTaskIds);
         }

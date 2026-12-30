@@ -9,3 +9,14 @@ It can only be obtained in creative mode.
 == Applicable storage network devices
 
 - xref:../wireless-networking/wireless-transmitter.adoc[] (1)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.upgrade.creativeRangeUpgradeEnergyUsage[]
+|===

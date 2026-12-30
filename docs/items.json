@@ -1,0 +1,822 @@
+{
+  "minecraft:andesite": {
+    "icon": "recipe-icons/minecraft/andesite.png",
+    "url": "https://minecraft.wiki/w/Andesite"
+  },
+  "minecraft:black_stained_glass": {
+    "icon": "recipe-icons/minecraft/black_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Black_Stained_Glass"
+  },
+  "minecraft:blue_stained_glass": {
+    "icon": "recipe-icons/minecraft/blue_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Blue_Stained_Glass"
+  },
+  "minecraft:bookshelf": {
+    "icon": "recipe-icons/minecraft/bookshelf.png",
+    "url": "https://minecraft.wiki/w/Bookshelf"
+  },
+  "minecraft:brown_stained_glass": {
+    "icon": "recipe-icons/minecraft/brown_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Brown_Stained_Glass"
+  },
+  "minecraft:bucket": {
+    "icon": "recipe-icons/minecraft/bucket.png",
+    "url": "https://minecraft.wiki/w/Bucket"
+  },
+  "minecraft:chest": {
+    "icon": "recipe-icons/minecraft/chest.png",
+    "url": "https://minecraft.wiki/w/Chest"
+  },
+  "minecraft:comparator": {
+    "icon": "recipe-icons/minecraft/comparator.png",
+    "url": "https://minecraft.wiki/w/Redstone_Comparator"
+  },
+  "minecraft:copper_chest": {
+    "icon": "recipe-icons/minecraft/copper_chest.png",
+    "url": "https://minecraft.wiki/w/Copper_Chest"
+  },
+  "minecraft:copper_ingot": {
+    "icon": "recipe-icons/minecraft/copper_ingot.png",
+    "url": "https://minecraft.wiki/w/Copper_Ingot"
+  },
+  "minecraft:crafting_table": {
+    "icon": "recipe-icons/minecraft/crafting_table.png",
+    "url": "https://minecraft.wiki/w/Crafting_Table"
+  },
+  "minecraft:cyan_stained_glass": {
+    "icon": "recipe-icons/minecraft/cyan_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Cyan_Stained_Glass"
+  },
+  "minecraft:deepslate": {
+    "icon": "recipe-icons/minecraft/deepslate.png",
+    "url": "https://minecraft.wiki/w/Deepslate"
+  },
+  "minecraft:diamond": {
+    "icon": "recipe-icons/minecraft/diamond.png",
+    "url": "https://minecraft.wiki/w/Diamond"
+  },
+  "minecraft:diorite": {
+    "icon": "recipe-icons/minecraft/diorite.png",
+    "url": "https://minecraft.wiki/w/Diorite"
+  },
+  "minecraft:enchanted_book": {
+    "icon": "recipe-icons/minecraft/enchanted_book.png",
+    "url": "https://minecraft.wiki/w/Enchanted_Book"
+  },
+  "minecraft:ender_chest": {
+    "icon": "recipe-icons/minecraft/ender_chest.png",
+    "url": "https://minecraft.wiki/w/Ender_Chest"
+  },
+  "minecraft:ender_pearl": {
+    "icon": "recipe-icons/minecraft/ender_pearl.png",
+    "url": "https://minecraft.wiki/w/Ender_Pearl"
+  },
+  "minecraft:furnace": {
+    "icon": "recipe-icons/minecraft/furnace.png",
+    "url": "https://minecraft.wiki/w/Furnace"
+  },
+  "minecraft:glass": {
+    "icon": "recipe-icons/minecraft/glass.png",
+    "url": "https://minecraft.wiki/w/Glass"
+  },
+  "minecraft:glowstone_dust": {
+    "icon": "recipe-icons/minecraft/glowstone_dust.png",
+    "url": "https://minecraft.wiki/w/Glowstone_Dust"
+  },
+  "minecraft:gold_ingot": {
+    "icon": "recipe-icons/minecraft/gold_ingot.png",
+    "url": "https://minecraft.wiki/w/Gold_Ingot"
+  },
+  "minecraft:granite": {
+    "icon": "recipe-icons/minecraft/granite.png",
+    "url": "https://minecraft.wiki/w/Granite"
+  },
+  "minecraft:gray_stained_glass": {
+    "icon": "recipe-icons/minecraft/gray_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Gray_Stained_Glass"
+  },
+  "minecraft:green_stained_glass": {
+    "icon": "recipe-icons/minecraft/green_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Green_Stained_Glass"
+  },
+  "minecraft:iron_ingot": {
+    "icon": "recipe-icons/minecraft/iron_ingot.png",
+    "url": "https://minecraft.wiki/w/Iron_Ingot"
+  },
+  "minecraft:light_blue_stained_glass": {
+    "icon": "recipe-icons/minecraft/light_blue_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Light_Blue_Stained_Glass"
+  },
+  "minecraft:light_gray_stained_glass": {
+    "icon": "recipe-icons/minecraft/light_gray_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Light_Gray_Stained_Glass"
+  },
+  "minecraft:lime_stained_glass": {
+    "icon": "recipe-icons/minecraft/lime_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Lime_Stained_Glass"
+  },
+  "minecraft:magenta_stained_glass": {
+    "icon": "recipe-icons/minecraft/magenta_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Magenta_Stained_Glass"
+  },
+  "minecraft:netherite_ingot": {
+    "icon": "recipe-icons/minecraft/netherite_ingot.png",
+    "url": "https://minecraft.wiki/w/Netherite_Ingot"
+  },
+  "minecraft:orange_stained_glass": {
+    "icon": "recipe-icons/minecraft/orange_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Orange_Stained_Glass"
+  },
+  "minecraft:paper": {
+    "icon": "recipe-icons/minecraft/paper.png",
+    "url": "https://minecraft.wiki/w/Paper"
+  },
+  "minecraft:pink_stained_glass": {
+    "icon": "recipe-icons/minecraft/pink_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Pink_Stained_Glass"
+  },
+  "minecraft:purple_stained_glass": {
+    "icon": "recipe-icons/minecraft/purple_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Purple_Stained_Glass"
+  },
+  "minecraft:quartz": {
+    "icon": "recipe-icons/minecraft/quartz.png",
+    "url": "https://minecraft.wiki/w/Nether_Quartz"
+  },
+  "minecraft:red_stained_glass": {
+    "icon": "recipe-icons/minecraft/red_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Red_Stained_Glass"
+  },
+  "minecraft:redstone": {
+    "icon": "recipe-icons/minecraft/redstone.png",
+    "url": "https://minecraft.wiki/w/Redstone_Dust"
+  },
+  "minecraft:redstone_torch": {
+    "icon": "recipe-icons/minecraft/redstone_torch.png",
+    "url": "https://minecraft.wiki/w/Redstone_Torch"
+  },
+  "minecraft:slime_ball": {
+    "icon": "recipe-icons/minecraft/slime_ball.png",
+    "url": "https://minecraft.wiki/w/Slimeball"
+  },
+  "minecraft:stone": {
+    "icon": "recipe-icons/minecraft/stone.png",
+    "url": "https://minecraft.wiki/w/Stone"
+  },
+  "minecraft:string": {
+    "icon": "recipe-icons/minecraft/string.png",
+    "url": "https://minecraft.wiki/w/String"
+  },
+  "minecraft:sugar": {
+    "icon": "recipe-icons/minecraft/sugar.png",
+    "url": "https://minecraft.wiki/w/Sugar"
+  },
+  "minecraft:tinted_glass": {
+    "icon": "recipe-icons/minecraft/tinted_glass.png",
+    "url": "https://minecraft.wiki/w/Tinted_Glass"
+  },
+  "minecraft:trapped_chest": {
+    "icon": "recipe-icons/minecraft/trapped_chest.png",
+    "url": "https://minecraft.wiki/w/Trapped_Chest"
+  },
+  "minecraft:tuff": {
+    "icon": "recipe-icons/minecraft/tuff.png",
+    "url": "https://minecraft.wiki/w/Tuff"
+  },
+  "minecraft:white_stained_glass": {
+    "icon": "recipe-icons/minecraft/white_stained_glass.png",
+    "url": "https://minecraft.wiki/w/White_Stained_Glass"
+  },
+  "minecraft:yellow_stained_glass": {
+    "icon": "recipe-icons/minecraft/yellow_stained_glass.png",
+    "url": "https://minecraft.wiki/w/Yellow_Stained_Glass"
+  },
+  "refinedstorage:1024b_fluid_storage_block": {
+    "icon": "recipe-icons/refinedstorage/1024b_fluid_storage_block.png",
+    "page": "storage/1024b-fluid-storage-block.adoc"
+  },
+  "refinedstorage:1024b_fluid_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/1024b_fluid_storage_disk.png",
+    "page": "storage/1024b-fluid-storage-disk.adoc"
+  },
+  "refinedstorage:1024b_fluid_storage_part": {
+    "icon": "recipe-icons/refinedstorage/1024b_fluid_storage_part.png",
+    "page": "storage/1024b-fluid-storage-part.adoc"
+  },
+  "refinedstorage:16k_storage_block": {
+    "icon": "recipe-icons/refinedstorage/16k_storage_block.png",
+    "page": "storage/16k-storage-block.adoc"
+  },
+  "refinedstorage:16k_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/16k_storage_disk.png",
+    "page": "storage/16k-storage-disk.adoc"
+  },
+  "refinedstorage:16k_storage_part": {
+    "icon": "recipe-icons/refinedstorage/16k_storage_part.png",
+    "page": "storage/16k-storage-part.adoc"
+  },
+  "refinedstorage:1k_storage_block": {
+    "icon": "recipe-icons/refinedstorage/1k_storage_block.png",
+    "page": "storage/1k-storage-block.adoc"
+  },
+  "refinedstorage:1k_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/1k_storage_disk.png",
+    "page": "storage/1k-storage-disk.adoc"
+  },
+  "refinedstorage:1k_storage_part": {
+    "icon": "recipe-icons/refinedstorage/1k_storage_part.png",
+    "page": "storage/1k-storage-part.adoc"
+  },
+  "refinedstorage:256b_fluid_storage_block": {
+    "icon": "recipe-icons/refinedstorage/256b_fluid_storage_block.png",
+    "page": "storage/256b-fluid-storage-block.adoc"
+  },
+  "refinedstorage:256b_fluid_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/256b_fluid_storage_disk.png",
+    "page": "storage/256b-fluid-storage-disk.adoc"
+  },
+  "refinedstorage:256b_fluid_storage_part": {
+    "icon": "recipe-icons/refinedstorage/256b_fluid_storage_part.png",
+    "page": "storage/256b-fluid-storage-part.adoc"
+  },
+  "refinedstorage:4096b_fluid_storage_block": {
+    "icon": "recipe-icons/refinedstorage/4096b_fluid_storage_block.png",
+    "page": "storage/4096b-fluid-storage-block.adoc"
+  },
+  "refinedstorage:4096b_fluid_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/4096b_fluid_storage_disk.png",
+    "page": "storage/4096b-fluid-storage-disk.adoc"
+  },
+  "refinedstorage:4096b_fluid_storage_part": {
+    "icon": "recipe-icons/refinedstorage/4096b_fluid_storage_part.png",
+    "page": "storage/4096b-fluid-storage-part.adoc"
+  },
+  "refinedstorage:4k_storage_block": {
+    "icon": "recipe-icons/refinedstorage/4k_storage_block.png",
+    "page": "storage/4k-storage-block.adoc"
+  },
+  "refinedstorage:4k_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/4k_storage_disk.png",
+    "page": "storage/4k-storage-disk.adoc"
+  },
+  "refinedstorage:4k_storage_part": {
+    "icon": "recipe-icons/refinedstorage/4k_storage_part.png",
+    "page": "storage/4k-storage-part.adoc"
+  },
+  "refinedstorage:64b_fluid_storage_block": {
+    "icon": "recipe-icons/refinedstorage/64b_fluid_storage_block.png",
+    "page": "storage/64b-fluid-storage-block.adoc"
+  },
+  "refinedstorage:64b_fluid_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/64b_fluid_storage_disk.png",
+    "page": "storage/64b-fluid-storage-disk.adoc"
+  },
+  "refinedstorage:64b_fluid_storage_part": {
+    "icon": "recipe-icons/refinedstorage/64b_fluid_storage_part.png",
+    "page": "storage/64b-fluid-storage-part.adoc"
+  },
+  "refinedstorage:64k_storage_block": {
+    "icon": "recipe-icons/refinedstorage/64k_storage_block.png",
+    "page": "storage/64k-storage-block.adoc"
+  },
+  "refinedstorage:64k_storage_disk": {
+    "icon": "recipe-icons/refinedstorage/64k_storage_disk.png",
+    "page": "storage/64k-storage-disk.adoc"
+  },
+  "refinedstorage:64k_storage_part": {
+    "icon": "recipe-icons/refinedstorage/64k_storage_part.png",
+    "page": "storage/64k-storage-part.adoc"
+  },
+  "refinedstorage:advanced_processor": {
+    "icon": "recipe-icons/refinedstorage/advanced_processor.png",
+    "page": "utility/advanced-processor.adoc"
+  },
+  "refinedstorage:autocrafter": {
+    "icon": "recipe-icons/refinedstorage/autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:autocrafter_manager": {
+    "icon": "recipe-icons/refinedstorage/autocrafter_manager.png",
+    "page": "autocrafting/autocrafter-manager.adoc"
+  },
+  "refinedstorage:autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:autocrafting_upgrade": {
+    "icon": "recipe-icons/refinedstorage/autocrafting_upgrade.png",
+    "page": "upgrades/autocrafting-upgrade.adoc"
+  },
+  "refinedstorage:basic_processor": {
+    "icon": "recipe-icons/refinedstorage/basic_processor.png",
+    "page": "utility/basic-processor.adoc"
+  },
+  "refinedstorage:black_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/black_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:black_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/black_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:black_controller": {
+    "icon": "recipe-icons/refinedstorage/black_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:black_grid": {
+    "icon": "recipe-icons/refinedstorage/black_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:black_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/black_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:blue_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/blue_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:blue_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/blue_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:blue_controller": {
+    "icon": "recipe-icons/refinedstorage/blue_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:blue_grid": {
+    "icon": "recipe-icons/refinedstorage/blue_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:blue_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/blue_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:brown_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/brown_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:brown_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/brown_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:brown_controller": {
+    "icon": "recipe-icons/refinedstorage/brown_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:brown_grid": {
+    "icon": "recipe-icons/refinedstorage/brown_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:brown_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/brown_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:cable": {
+    "icon": "recipe-icons/refinedstorage/cable.png",
+    "page": "networking/cable.adoc"
+  },
+  "refinedstorage:configuration_card": {
+    "icon": "recipe-icons/refinedstorage/configuration_card.png",
+    "page": "utility/configuration-card.adoc"
+  },
+  "refinedstorage:construction_core": {
+    "icon": "recipe-icons/refinedstorage/construction_core.png",
+    "page": "utility/construction-core.adoc"
+  },
+  "refinedstorage:constructor": {
+    "icon": "recipe-icons/refinedstorage/constructor.png",
+    "page": "input-and-output/constructor.adoc"
+  },
+  "refinedstorage:controller": {
+    "icon": "recipe-icons/refinedstorage/controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:crafting_grid": {
+    "icon": "recipe-icons/refinedstorage/crafting_grid.png",
+    "page": "viewing-resources/crafting-grid.adoc"
+  },
+  "refinedstorage:cyan_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/cyan_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:cyan_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/cyan_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:cyan_controller": {
+    "icon": "recipe-icons/refinedstorage/cyan_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:cyan_grid": {
+    "icon": "recipe-icons/refinedstorage/cyan_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:cyan_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/cyan_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:destruction_core": {
+    "icon": "recipe-icons/refinedstorage/destruction_core.png",
+    "page": "utility/destruction-core.adoc"
+  },
+  "refinedstorage:destructor": {
+    "icon": "recipe-icons/refinedstorage/destructor.png",
+    "page": "input-and-output/destructor.adoc"
+  },
+  "refinedstorage:detector": {
+    "icon": "recipe-icons/refinedstorage/detector.png",
+    "page": "networking/detector.adoc"
+  },
+  "refinedstorage:disk_drive": {
+    "icon": "recipe-icons/refinedstorage/disk_drive.png",
+    "page": "storage/disk-drive.adoc"
+  },
+  "refinedstorage:disk_interface": {
+    "icon": "recipe-icons/refinedstorage/disk_interface.png",
+    "page": "input-and-output/disk-interface.adoc"
+  },
+  "refinedstorage:exporter": {
+    "icon": "recipe-icons/refinedstorage/exporter.png",
+    "page": "input-and-output/exporter.adoc"
+  },
+  "refinedstorage:external_storage": {
+    "icon": "recipe-icons/refinedstorage/external_storage.png",
+    "page": "storage/external-storage.adoc"
+  },
+  "refinedstorage:fallback_security_card": {
+    "icon": "recipe-icons/refinedstorage/fallback_security_card.png",
+    "page": "security/fallback-security-card.adoc"
+  },
+  "refinedstorage:fortune_1_upgrade": {
+    "icon": "recipe-icons/refinedstorage/fortune_1_upgrade.png",
+    "page": "upgrades/fortune-upgrade.adoc"
+  },
+  "refinedstorage:fortune_2_upgrade": {
+    "icon": "recipe-icons/refinedstorage/fortune_2_upgrade.png",
+    "page": "upgrades/fortune-upgrade.adoc"
+  },
+  "refinedstorage:fortune_3_upgrade": {
+    "icon": "recipe-icons/refinedstorage/fortune_3_upgrade.png",
+    "page": "upgrades/fortune-upgrade.adoc"
+  },
+  "refinedstorage:gray_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/gray_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:gray_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/gray_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:gray_controller": {
+    "icon": "recipe-icons/refinedstorage/gray_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:gray_grid": {
+    "icon": "recipe-icons/refinedstorage/gray_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:gray_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/gray_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:green_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/green_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:green_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/green_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:green_controller": {
+    "icon": "recipe-icons/refinedstorage/green_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:green_grid": {
+    "icon": "recipe-icons/refinedstorage/green_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:green_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/green_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:grid": {
+    "icon": "recipe-icons/refinedstorage/grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:importer": {
+    "icon": "recipe-icons/refinedstorage/importer.png",
+    "page": "input-and-output/importer.adoc"
+  },
+  "refinedstorage:improved_processor": {
+    "icon": "recipe-icons/refinedstorage/improved_processor.png",
+    "page": "utility/improved-processor.adoc"
+  },
+  "refinedstorage:interface": {
+    "icon": "recipe-icons/refinedstorage/interface.png",
+    "page": "input-and-output/interface.adoc"
+  },
+  "refinedstorage:light_gray_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/light_gray_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:light_gray_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/light_gray_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:light_gray_controller": {
+    "icon": "recipe-icons/refinedstorage/light_gray_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:light_gray_grid": {
+    "icon": "recipe-icons/refinedstorage/light_gray_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:light_gray_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/light_gray_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:lime_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/lime_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:lime_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/lime_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:lime_controller": {
+    "icon": "recipe-icons/refinedstorage/lime_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:lime_grid": {
+    "icon": "recipe-icons/refinedstorage/lime_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:lime_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/lime_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:machine_casing": {
+    "icon": "recipe-icons/refinedstorage/machine_casing.png",
+    "page": "utility/machine-casing.adoc"
+  },
+  "refinedstorage:magenta_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/magenta_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:magenta_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/magenta_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:magenta_controller": {
+    "icon": "recipe-icons/refinedstorage/magenta_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:magenta_grid": {
+    "icon": "recipe-icons/refinedstorage/magenta_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:magenta_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/magenta_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:network_card": {
+    "icon": "recipe-icons/refinedstorage/network_card.png",
+    "page": "wireless-networking/network-card.adoc"
+  },
+  "refinedstorage:network_monitor": {
+    "icon": "recipe-icons/refinedstorage/network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:network_receiver": {
+    "icon": "recipe-icons/refinedstorage/network_receiver.png",
+    "page": "wireless-networking/network-receiver.adoc"
+  },
+  "refinedstorage:network_transmitter": {
+    "icon": "recipe-icons/refinedstorage/network_transmitter.png",
+    "page": "wireless-networking/network-transmitter.adoc"
+  },
+  "refinedstorage:orange_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/orange_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:orange_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/orange_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:orange_controller": {
+    "icon": "recipe-icons/refinedstorage/orange_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:orange_grid": {
+    "icon": "recipe-icons/refinedstorage/orange_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:orange_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/orange_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:pattern": {
+    "icon": "recipe-icons/refinedstorage/pattern.png",
+    "page": "autocrafting/pattern.adoc"
+  },
+  "refinedstorage:pattern_grid": {
+    "icon": "recipe-icons/refinedstorage/pattern_grid.png",
+    "page": "autocrafting/pattern-grid.adoc"
+  },
+  "refinedstorage:pink_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/pink_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:pink_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/pink_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:pink_controller": {
+    "icon": "recipe-icons/refinedstorage/pink_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:pink_grid": {
+    "icon": "recipe-icons/refinedstorage/pink_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:pink_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/pink_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:portable_grid": {
+    "icon": "recipe-icons/refinedstorage/portable_grid.png",
+    "page": "viewing-resources/portable-grid.adoc"
+  },
+  "refinedstorage:processor_binding": {
+    "icon": "recipe-icons/refinedstorage/processor_binding.png",
+    "page": "utility/processor-binding.adoc"
+  },
+  "refinedstorage:purple_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/purple_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:purple_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/purple_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:purple_controller": {
+    "icon": "recipe-icons/refinedstorage/purple_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:purple_grid": {
+    "icon": "recipe-icons/refinedstorage/purple_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:purple_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/purple_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:quartz_enriched_copper": {
+    "icon": "recipe-icons/refinedstorage/quartz_enriched_copper.png",
+    "page": "utility/quartz-enriched-copper.adoc"
+  },
+  "refinedstorage:quartz_enriched_iron": {
+    "icon": "recipe-icons/refinedstorage/quartz_enriched_iron.png",
+    "page": "utility/quartz-enriched-iron.adoc"
+  },
+  "refinedstorage:range_upgrade": {
+    "icon": "recipe-icons/refinedstorage/range_upgrade.png",
+    "page": "upgrades/range-upgrade.adoc"
+  },
+  "refinedstorage:raw_advanced_processor": {
+    "icon": "recipe-icons/refinedstorage/raw_advanced_processor.png",
+    "page": "utility/raw-advanced-processor.adoc"
+  },
+  "refinedstorage:raw_basic_processor": {
+    "icon": "recipe-icons/refinedstorage/raw_basic_processor.png",
+    "page": "utility/raw-basic-processor.adoc"
+  },
+  "refinedstorage:raw_improved_processor": {
+    "icon": "recipe-icons/refinedstorage/raw_improved_processor.png",
+    "page": "utility/raw-improved-processor.adoc"
+  },
+  "refinedstorage:red_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/red_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:red_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/red_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:red_controller": {
+    "icon": "recipe-icons/refinedstorage/red_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:red_grid": {
+    "icon": "recipe-icons/refinedstorage/red_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:red_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/red_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:regulator_upgrade": {
+    "icon": "recipe-icons/refinedstorage/regulator_upgrade.png",
+    "page": "upgrades/regulator-upgrade.adoc"
+  },
+  "refinedstorage:relay": {
+    "icon": "recipe-icons/refinedstorage/relay.png",
+    "page": "networking/relay.adoc"
+  },
+  "refinedstorage:security_card": {
+    "icon": "recipe-icons/refinedstorage/security_card.png",
+    "page": "security/security-card.adoc"
+  },
+  "refinedstorage:security_manager": {
+    "icon": "recipe-icons/refinedstorage/security_manager.png",
+    "page": "security/security-manager.adoc"
+  },
+  "refinedstorage:silicon": {
+    "icon": "recipe-icons/refinedstorage/silicon.png",
+    "page": "utility/silicon.adoc"
+  },
+  "refinedstorage:silk_touch_upgrade": {
+    "icon": "recipe-icons/refinedstorage/silk_touch_upgrade.png",
+    "page": "upgrades/silk-touch-upgrade.adoc"
+  },
+  "refinedstorage:speed_upgrade": {
+    "icon": "recipe-icons/refinedstorage/speed_upgrade.png",
+    "page": "upgrades/speed-upgrade.adoc"
+  },
+  "refinedstorage:stack_upgrade": {
+    "icon": "recipe-icons/refinedstorage/stack_upgrade.png",
+    "page": "upgrades/stack-upgrade.adoc"
+  },
+  "refinedstorage:storage_housing": {
+    "icon": "recipe-icons/refinedstorage/storage_housing.png",
+    "page": "storage/storage-housing.adoc"
+  },
+  "refinedstorage:storage_monitor": {
+    "icon": "recipe-icons/refinedstorage/storage_monitor.png",
+    "page": "viewing-resources/storage-monitor.adoc"
+  },
+  "refinedstorage:upgrade": {
+    "icon": "recipe-icons/refinedstorage/upgrade.png",
+    "page": "upgrades/upgrade.adoc"
+  },
+  "refinedstorage:white_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/white_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:white_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/white_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:white_controller": {
+    "icon": "recipe-icons/refinedstorage/white_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:white_grid": {
+    "icon": "recipe-icons/refinedstorage/white_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:white_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/white_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  },
+  "refinedstorage:wireless_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/wireless_autocrafting_monitor.png",
+    "page": "wireless-networking/wireless-autocrafting-monitor.adoc"
+  },
+  "refinedstorage:wireless_grid": {
+    "icon": "recipe-icons/refinedstorage/wireless_grid.png",
+    "page": "wireless-networking/wireless-grid.adoc"
+  },
+  "refinedstorage:wireless_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/wireless_network_monitor.png",
+    "page": "wireless-networking/wireless-network-monitor.adoc"
+  },
+  "refinedstorage:wireless_transmitter": {
+    "icon": "recipe-icons/refinedstorage/wireless_transmitter.png",
+    "page": "wireless-networking/wireless-transmitter.adoc"
+  },
+  "refinedstorage:wrench": {
+    "icon": "recipe-icons/refinedstorage/wrench.png",
+    "page": "utility/wrench.adoc"
+  },
+  "refinedstorage:yellow_autocrafter": {
+    "icon": "recipe-icons/refinedstorage/yellow_autocrafter.png",
+    "page": "autocrafting/autocrafter.adoc"
+  },
+  "refinedstorage:yellow_autocrafting_monitor": {
+    "icon": "recipe-icons/refinedstorage/yellow_autocrafting_monitor.png",
+    "page": "autocrafting/autocrafting-monitor.adoc"
+  },
+  "refinedstorage:yellow_controller": {
+    "icon": "recipe-icons/refinedstorage/yellow_controller.png",
+    "page": "networking/controller.adoc"
+  },
+  "refinedstorage:yellow_grid": {
+    "icon": "recipe-icons/refinedstorage/yellow_grid.png",
+    "page": "viewing-resources/grid.adoc"
+  },
+  "refinedstorage:yellow_network_monitor": {
+    "icon": "recipe-icons/refinedstorage/yellow_network_monitor.png",
+    "page": "networking/network-monitor.adoc"
+  }
+}

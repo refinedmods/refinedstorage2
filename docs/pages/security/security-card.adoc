@@ -4,6 +4,10 @@
 
 The {doctitle} is used to configure player permissions in a storage network.
 
+== Recipe
+
+recipes::refinedstorage:security_card[]
+
 == Setting permissions
 
 To set permissions, use the {doctitle} in your hand. If it isn't bound to a player yet, it will automatically bind to you.
@@ -17,3 +21,14 @@ To reset all permissions, press SHIFT and use the {doctitle}.
 == Size
 
 include::../../partials/size.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.securityCard.energyUsage[]
+|===

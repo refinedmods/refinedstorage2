@@ -4,6 +4,10 @@
 
 The {doctitle} executes autocrafting tasks using xref:pattern.adoc[patterns] inserted into it or available in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:autocrafter[]
+
 == Processing patterns
 
 When a xref:pattern.adoc#_processing_patterns[processing pattern] is inserted, the {doctitle} attempts to insert the required input resources from the storage network into the connected machine.
@@ -50,3 +54,17 @@ This name is shown in the xref:autocrafter-manager.adoc[].
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.autocrafter.energyUsage[]
+
+| Energy usage per tick per pattern
+| var:config.autocrafter.energyUsagePerPattern[]
+|===

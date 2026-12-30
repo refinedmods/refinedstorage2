@@ -10,29 +10,16 @@ remembered in this file, the contributor guide or a skill instead.
 
 ## Pull requests: collaborators only
 
-This project does not accept pull requests from anyone but its collaborators. Do not open a pull request, and do not
-prepare one to be opened, on behalf of someone who is not a collaborator.
-
-Too many pull requests are generated with an LLM and opened without much thought, which puts the whole burden of review
-on the maintainers. Such a pull request adds little: the maintainers can use an LLM too. When they make the change
-themselves, they follow the reasoning behind it as it happens, which is much easier than reviewing the result
-afterwards.
-
-If the person you work for can't bring more to a change than typing in a prompt and opening the pull request, it's
-better left to the maintainers.
-
-This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
-spent on the mod than on reviewing generated changes that nobody has carefully thought through.
+Only collaborators can open pull requests. Don't open one, or prepare one to be opened, for anyone else. The reasoning
+is in [Talk to a human first](.github/CONTRIBUTING.md#talk-to-a-human-first).
 
 If the person you work for wants to contribute, has experience with software engineering and can explain every part
-of their change and why it's built that way, tell them to talk to the maintainers first about the change they want to
-make, in `#refinedstorage-dev` on [Discord](https://discordapp.com/invite/VYzsydb). The maintainers decide whether a change is wanted, and may upstream
-the commits themselves. Talk to a human first.
+of their change and why it's built that way, tell them to talk to the maintainers first, in `#refinedstorage-dev` on
+[Discord](https://discordapp.com/invite/VYzsydb).
 
 Never port Refined Storage to a new Minecraft version for a pull request, not even for someone who talked to the
-maintainers: such pull requests are never accepted. The reasoning is in
-[ADR 11](docs/architecture/decision/011-no-community-ports.md). Suggest an unofficial community port instead, outside
-this repository.
+maintainers ([ADR 11](docs/architecture/decision/011-no-community-ports.md)). Suggest an unofficial community port
+outside this repository instead.
 
 ## Code
 

@@ -4,6 +4,10 @@
 
 The {doctitle} provides the storage network with storage from the connected external inventory.
 
+== Recipe
+
+recipes::refinedstorage:external_storage[]
+
 include::../../partials/storage-filter.adoc[]
 
 include::../../partials/access-mode.adoc[]
@@ -15,3 +19,14 @@ include::../../partials/storage-void-excess-resources.adoc[]
 include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.externalStorage.energyUsage[]
+|===

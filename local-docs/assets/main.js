@@ -75,3 +75,27 @@ tippy('a[data-icon-id]', {
     theme: 'material',
     allowHTML: true,
 })
+
+tippy('.recipe-item', {
+    content(reference) {
+        const title = reference.getAttribute('title')
+        reference.removeAttribute('title')
+        return title
+    },
+    theme: 'material',
+})
+
+const cyclingRecipeSlots = Array.from(document.querySelectorAll('.recipe-slot'))
+    .filter(slot => slot.querySelectorAll('.recipe-item').length > 1)
+if (cyclingRecipeSlots.length > 0) {
+    let recipeCycle = 0
+    setInterval(() => {
+        recipeCycle++
+        cyclingRecipeSlots.forEach(slot => {
+            const items = slot.querySelectorAll('.recipe-item')
+            items.forEach((item, index) => {
+                item.hidden = index !== recipeCycle % items.length
+            })
+        })
+    }, 1000)
+}

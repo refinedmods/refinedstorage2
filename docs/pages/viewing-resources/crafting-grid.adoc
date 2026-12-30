@@ -4,6 +4,10 @@
 
 The {doctitle} functions like a regular xref:grid.adoc[] but includes a crafting inventory.
 
+== Recipe
+
+recipes::refinedstorage:crafting_grid[]
+
 == Controls
 
 Additional controls xref:grid.adoc#_controls[on top of the existing Grid controls]:
@@ -41,3 +45,14 @@ include::../../partials/connections-all.adoc[]
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.craftingGrid.energyUsage[]
+|===

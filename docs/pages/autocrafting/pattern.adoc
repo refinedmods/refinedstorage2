@@ -5,6 +5,10 @@
 The {doctitle} stores inputs and outputs for an autocrafting recipe. Recipes are assigned using a xref:pattern-grid.adoc[].
 
 [#_crafting_patterns]
+== Recipe
+
+recipes::refinedstorage:pattern[]
+
 == Crafting patterns
 
 A pattern can represent a standard crafting recipe.

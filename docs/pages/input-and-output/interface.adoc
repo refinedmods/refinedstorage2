@@ -6,6 +6,10 @@ The Interface combines the functions of the xref:importer.adoc[] and xref:export
 
 It provides intermediate storage slots for importing and exporting resources, but does not automatically interact with external inventories.
 
+== Recipe
+
+recipes::refinedstorage:interface[]
+
 == Exporting
 
 The top row configures which resources are exported from the storage network to the _intermediate storage slots_ below.
@@ -57,3 +61,14 @@ include::../../partials/redstone-mode.adoc[]
 
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the exported resource is missing.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.interface.energyUsage[]
+|===

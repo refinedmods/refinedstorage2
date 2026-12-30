@@ -7,6 +7,10 @@ The {doctitle} allows access to the resources stored in the storage network.
 You can insert and extract resources in the storage network within the {doctitle}.
 
 [#_inactive]
+== Recipe
+
+recipes::refinedstorage:grid[]
+
 == When the {doctitle} doesn't work
 
 If the {doctitle} can't be used, it shows why, for example:
@@ -189,3 +193,14 @@ include::../../partials/redstone-mode.adoc[]
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.grid.energyUsage[]
+|===

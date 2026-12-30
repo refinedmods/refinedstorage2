@@ -4,6 +4,10 @@
 
 The {doctitle} gives you an overview of your storage network.
 
+== Recipe
+
+recipes::refinedstorage:network_monitor[]
+
 == Network overview
 
 By default, the {doctitle} shows an overview of your storage network:
@@ -42,3 +46,14 @@ If the {doctitle} can't be used, it shows why, for example:
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.networkMonitor.energyUsage[]
+|===

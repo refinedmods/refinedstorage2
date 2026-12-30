@@ -4,6 +4,10 @@
 
 The {doctitle} acts as a connection buffer within a storage network. It has input sides and an output side and can conditionally transmit a network signal from the input sides to the output side.
 
+== Recipe
+
+recipes::refinedstorage:relay[]
+
 == Pass-through
 
 By default, the {doctitle} is in pass-through mode. This allows the network signal to flow directly from the input sides to the output side.
@@ -85,3 +89,17 @@ You can use following strategies to troubleshoot pass-through issues:
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick on the input network
+| var:config.relay.inputNetworkEnergyUsage[]
+
+| Energy usage per tick on the output network
+| var:config.relay.outputNetworkEnergyUsage[]
+|===

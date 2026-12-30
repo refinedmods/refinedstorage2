@@ -4,6 +4,10 @@
 
 The {doctitle} emits a redstone signal based on the amount of a specified resource in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:detector[]
+
 == Filter
 
 You can configure the resource and amount to monitor.
@@ -23,3 +27,14 @@ The {doctitle} can emit a redstone signal under the following conditions:
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.detector.energyUsage[]
+|===

@@ -6,6 +6,10 @@ The {doctitle} places resources from the storage network into the block space in
 
 > The {doctitle} requires an empty space in front of it to function.
 
+== Recipe
+
+recipes::refinedstorage:constructor[]
+
 == Filter
 
 The top row of the {doctitle} specifies which resources should be placed. If no resources are set, it will not function.
@@ -60,3 +64,13 @@ include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
 
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.constructor.energyUsage[]
+|===

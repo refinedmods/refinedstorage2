@@ -4,6 +4,10 @@
 
 To use wireless tools, the storage network must be accessible wirelessly by installing {doctitle}s in the network.
 
+== Recipe
+
+recipes::refinedstorage:wireless_transmitter[]
+
 == Range
 
 The default range is 16 blocks but can be extended with xref:../upgrades/range-upgrade.adoc[range upgrades].
@@ -28,3 +32,17 @@ Since the wireless signal originates from the {doctitle}'s position, adjacent tr
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.wirelessTransmitter.energyUsage[]
+
+| Range
+| var:config.wirelessTransmitter.baseRange[]
+|===

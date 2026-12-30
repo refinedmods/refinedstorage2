@@ -1,4 +1,4 @@
-# Ignored: develop → release/2.0.15
+# Ignored: develop → release/2.0.16
 
 Commits the maintainers decided not to backport (or forward-port) between these two branches. Never report them as
 missing again. Match on the commit hash.
@@ -126,3 +126,5 @@ missing again. Match on the commit hash.
 | `d9d7cc294` | feat: show the configuration of a dismantled security manager in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
 | `56c74ac0c` | feat: show the configuration of a dismantled storage monitor in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
 | `4cc48e3e1` | feat: show the configuration of a dismantled storage block in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
+| `7e501930b` | fix: only start dragging a grid resource after moving a few pixels | – | – | Part of grid pinning (GH-1203, GH-954), which is v3 only: dragging a resource is how it gets pinned, and v2 has no drag code in the grid. |
+| `c56bfc6cb` | refactor: deprecate storage transfer between item and block entity | – | – | Code cleanup: it only deprecates API methods as a note for the next port. |

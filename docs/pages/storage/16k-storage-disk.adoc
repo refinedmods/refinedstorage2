@@ -4,6 +4,10 @@
 
 include::../../partials/storage-disk.adoc[]
 
+== Recipes
+
+recipes::refinedstorage:16k_storage_disk[]
+
 == Storage capacity
 
 The {doctitle} can store 16384 items.

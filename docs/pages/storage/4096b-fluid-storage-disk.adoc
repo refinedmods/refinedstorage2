@@ -4,6 +4,10 @@
 
 include::../../partials/fluid-storage-disk.adoc[]
 
+== Recipes
+
+recipes::refinedstorage:4096b_fluid_storage_disk[]
+
 == Storage capacity
 
 The {doctitle} can store 4096 buckets of any fluid.

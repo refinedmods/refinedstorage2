@@ -6,6 +6,10 @@ The {doctitle} increases the transfer speed of the device it is installed in.
 
 It can be combined with a xref:stack-upgrade.adoc[] to increase the transfer amount per tick.
 
+== Recipe
+
+recipes::refinedstorage:speed_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../input-and-output/importer.adoc[] (4)
@@ -14,3 +18,14 @@ It can be combined with a xref:stack-upgrade.adoc[] to increase the transfer amo
 - xref:../input-and-output/destructor.adoc[] (4)
 - xref:../input-and-output/disk-interface.adoc[] (4)
 - xref:../autocrafting/autocrafter.adoc[] (4)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.upgrade.speedUpgradeEnergyUsage[]
+|===

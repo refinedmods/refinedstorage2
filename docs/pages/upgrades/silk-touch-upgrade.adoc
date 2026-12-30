@@ -4,6 +4,21 @@
 
 The {doctitle} allows the xref:../input-and-output/destructor.adoc[] to apply silk touch when breaking blocks.
 
+== Recipe
+
+recipes::refinedstorage:silk_touch_upgrade[]
+
 == Applicable storage network devices
 
 - xref:../input-and-output/destructor.adoc[] (1)
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.upgrade.silkTouchUpgradeEnergyUsage[]
+|===

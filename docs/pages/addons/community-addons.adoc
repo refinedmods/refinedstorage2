@@ -162,6 +162,16 @@ Adds a searchable sidebar with your network's contents to inventory screens.
 | *Download* | link:https://www.curseforge.com/minecraft/mc-mods/better-refined-storage[CurseForge]
 |===
 
+== RS Inventory Integration
+
+Shows your xref:../wireless-networking/wireless-grid.adoc[] inside your inventory screen.
+
+[cols="1,3"]
+|===
+| *Supports* | Refined Storage v3 on Minecraft 26.1.2
+| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/rs-inventory-integration[CurseForge]
+|===
+
 == Advanced Peripherals
 
 Adds powerful extensions to CC:Tweaked (Computercraft), with Refined Storage integration.
@@ -225,6 +235,16 @@ Adds channel limits to cables, a 7x7x7 Controller multiblock and new cable types
 |===
 | *Supports* | Refined Storage v2 on Minecraft 1.21.1, Refined Storage v3 on Minecraft 26.1.2
 | *Download* | link:https://www.curseforge.com/minecraft/mc-mods/rs-channels[CurseForge]
+|===
+
+== Refined Covers
+
+Adds covers that hide one side of a cable. A Cover stops cables from connecting through it, so two networks can run side by side, and a Hollow Cover still lets cables connect.
+
+[cols="1,3"]
+|===
+| *Supports* | Refined Storage v3 on Minecraft 26.1.2
+| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/refined-covers[CurseForge]
 |===
 
 == rs2multifilter
@@ -378,7 +398,7 @@ Adds an automatic pattern crafter that works with Refined Storage and Applied En
 [cols="1,3"]
 |===
 | *Supports* | Refined Storage v2 on Minecraft 1.21.1
-| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/easypatterns[CurseForge]
+| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/easypatterns[CurseForge], link:https://modrinth.com/mod/easypatterns[Modrinth]
 |===
 
 == QIO Integrations
@@ -539,7 +559,7 @@ Lets maids from Maid Restaurant use ingredients from your Refined Storage networ
 [cols="1,3"]
 |===
 | *Supports* | Refined Storage v2 on Minecraft 1.21.1
-| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/maid-restaurant-storage[CurseForge]
+| *Download* | link:https://www.curseforge.com/minecraft/mc-mods/maid-restaurant-storage[CurseForge], link:https://modrinth.com/mod/maid-restaruant-storage[Modrinth]
 |===
 
 == Refined Delight

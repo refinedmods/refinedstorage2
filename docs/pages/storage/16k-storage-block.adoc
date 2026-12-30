@@ -4,6 +4,21 @@
 
 include::../../partials/storage-block.adoc[]
 
+== Recipes
+
+recipes::refinedstorage:16k_storage_block[]
+
 == Storage capacity
 
 The {doctitle} can store 16384 items.
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.storageBlock.16kEnergyUsage[]
+|===

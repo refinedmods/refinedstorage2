@@ -4,6 +4,10 @@
 
 The {doctitle} displays the status of all active autocrafting tasks.
 
+== Recipe
+
+recipes::refinedstorage:autocrafting_monitor[]
+
 == Tasks
 
 The tasks are displayed in the sidebar. For each task, the state is displayed:
@@ -45,3 +49,14 @@ include::../../partials/connections-all.adoc[]
 include::../../partials/redstone-mode.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.autocraftingMonitor.energyUsage[]
+|===

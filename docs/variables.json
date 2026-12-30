@@ -1,0 +1,162 @@
+{
+  "config": {
+    "autocrafter": {
+      "energyUsage": 4,
+      "energyUsagePerPattern": 2
+    },
+    "autocrafterManager": {
+      "energyUsage": 16,
+      "searchMode": "ALL",
+      "viewType": "VISIBLE"
+    },
+    "autocraftingMonitor": {
+      "energyUsage": 16
+    },
+    "autocraftingNotification": true,
+    "autocraftingPreviewStyle": "LIST",
+    "cable": {
+      "energyUsage": 0
+    },
+    "constructor": {
+      "energyUsage": 3
+    },
+    "controller": {
+      "energyCapacity": 4000
+    },
+    "craftingGrid": {
+      "craftingMatrixCloseBehavior": "NONE",
+      "energyUsage": 14
+    },
+    "debug": false,
+    "destructor": {
+      "energyUsage": 3
+    },
+    "detector": {
+      "energyUsage": 2
+    },
+    "diskDrive": {
+      "energyUsage": 10,
+      "energyUsagePerDisk": 4
+    },
+    "diskInterface": {
+      "energyUsage": 6,
+      "energyUsagePerDisk": 4
+    },
+    "exporter": {
+      "energyUsage": 2
+    },
+    "externalStorage": {
+      "energyUsage": 6
+    },
+    "fallbackSecurityCard": {
+      "energyUsage": 4
+    },
+    "fluidStorageBlock": {
+      "1024bEnergyUsage": 6,
+      "256bEnergyUsage": 4,
+      "4096bEnergyUsage": 8,
+      "64bEnergyUsage": 2,
+      "creativeEnergyUsage": 16
+    },
+    "grid": {
+      "automaticAutocraftingPins": true,
+      "detailedTooltip": true,
+      "energyUsage": 10,
+      "largeFont": false,
+      "manualPins": true,
+      "preventSortingWhileShiftIsDown": true,
+      "rememberSearchQuery": false,
+      "resourceType": "",
+      "sortingDirection": "ASCENDING",
+      "sortingType": "QUANTITY",
+      "synchronizer": "",
+      "viewType": "ALL"
+    },
+    "importer": {
+      "energyUsage": 2
+    },
+    "interface": {
+      "energyUsage": 4
+    },
+    "maxRowsStretch": 256,
+    "networkMonitor": {
+      "energyUsage": 10,
+      "groupType": "DEVICE_TYPE",
+      "sortingDirection": "DESCENDING",
+      "sortingType": "ENERGY_USAGE",
+      "viewType": ""
+    },
+    "networkReceiver": {
+      "energyUsage": 8
+    },
+    "networkTransmitter": {
+      "energyUsage": 32
+    },
+    "patternGrid": {
+      "energyUsage": 14
+    },
+    "portableGrid": {
+      "energyCapacity": 1000,
+      "extractEnergyUsage": 5,
+      "insertEnergyUsage": 5,
+      "openEnergyUsage": 5
+    },
+    "relay": {
+      "inputNetworkEnergyUsage": 8,
+      "outputNetworkEnergyUsage": 8
+    },
+    "requireEnergy": true,
+    "screenSize": "STRETCH",
+    "searchFieldAutoSelected": false,
+    "securityCard": {
+      "energyUsage": 2
+    },
+    "securityManager": {
+      "energyUsage": 16
+    },
+    "smoothScrolling": true,
+    "storageBlock": {
+      "16kEnergyUsage": 6,
+      "1kEnergyUsage": 2,
+      "4kEnergyUsage": 4,
+      "64kEnergyUsage": 8,
+      "creativeEnergyUsage": 16
+    },
+    "storageMonitor": {
+      "energyUsage": 4
+    },
+    "upgrade": {
+      "autocraftingUpgradeUsage": 8,
+      "creativeRangeUpgradeEnergyUsage": 0,
+      "fortune1UpgradeEnergyUsage": 10,
+      "fortune2UpgradeEnergyUsage": 12,
+      "fortune3UpgradeEnergyUsage": 14,
+      "rangeUpgradeEnergyUsage": 8,
+      "rangeUpgradeRange": 8,
+      "regulatorUpgradeEnergyUsage": 16,
+      "silkTouchUpgradeEnergyUsage": 16,
+      "speedUpgradeEnergyUsage": 4,
+      "stackUpgradeEnergyUsage": 16
+    },
+    "wirelessAutocraftingMonitor": {
+      "cancelAllEnergyUsage": 5,
+      "cancelEnergyUsage": 5,
+      "energyCapacity": 1000,
+      "openEnergyUsage": 5
+    },
+    "wirelessGrid": {
+      "energyCapacity": 1000,
+      "extractEnergyUsage": 5,
+      "insertEnergyUsage": 5,
+      "openEnergyUsage": 5
+    },
+    "wirelessNetworkMonitor": {
+      "energyCapacity": 1000,
+      "openEnergyUsage": 5
+    },
+    "wirelessTransmitter": {
+      "baseRange": 16,
+      "energyUsage": 16
+    }
+  }
+}

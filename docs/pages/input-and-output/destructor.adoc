@@ -4,6 +4,10 @@
 
 The {doctitle} destroys blocks in front of it and stores the drops in the storage network.
 
+== Recipe
+
+recipes::refinedstorage:destructor[]
+
 == Filter
 
 The top row of the {doctitle} configures which blocks can or cannot be destroyed.
@@ -28,3 +32,13 @@ include::../../partials/connections.adoc[]
 
 include::../../partials/redstone-mode.adoc[]
 
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.destructor.energyUsage[]
+|===

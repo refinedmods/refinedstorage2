@@ -3,3 +3,7 @@
 :from: v0.3.0-alpha
 
 {doctitle} is used to craft an xref:improved-processor.adoc[].
+
+== Recipe
+
+recipes::refinedstorage:raw_improved_processor[]

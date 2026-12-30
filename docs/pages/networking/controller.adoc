@@ -9,6 +9,10 @@ Each network requires at least one {doctitle} to stay active. Multiple {doctitle
 > You only need a {doctitle} if Refined Storage is configured to require energy.
 If Refined Storage is configured to not require energy, networks function without it.
 
+== Recipe
+
+recipes::refinedstorage:controller[]
+
 == Generating energy
 
 The {doctitle} does not generate energy on its own. It must be powered by an external energy source from another mod.
@@ -31,3 +35,17 @@ include::../../partials/redstone-mode.adoc[]
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy required
+| var:config.requireEnergy[]
+
+| Energy capacity
+| var:config.controller.energyCapacity[]
+|===

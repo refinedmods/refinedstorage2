@@ -7,3 +7,7 @@ The {doctitle} copies and applies configurations and xref:../upgrades/index.adoc
 - **Copy a configuration:** SHIFT + Right-click a device.
 - **Apply a configuration:** SHIFT + Right-click another device of the same type.
 - **Clear a stored configuration:** SHIFT + Right-click in the air.
+
+== Recipe
+
+recipes::refinedstorage:configuration_card[]

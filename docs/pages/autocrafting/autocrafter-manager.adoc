@@ -4,6 +4,10 @@
 
 The {doctitle} provides an overview of all xref:pattern.adoc[patterns] stored in connected xref:autocrafter.adoc[autocrafters].
 
+== Recipe
+
+recipes::refinedstorage:autocrafter_manager[]
+
 == Grouping
 
 Patterns are grouped based on the xref:autocrafter.adoc#_naming[name of the autocrafter] they belong to.
@@ -48,3 +52,14 @@ include::../../partials/redstone-mode.adoc[]
 include::../../partials/connections-all.adoc[]
 
 include::../../partials/recoloring.adoc[]
+
+== Default values
+
+These are the default values. They can be changed in the Refined Storage config.
+
+|===
+| Setting | Default
+
+| Energy usage per tick
+| var:config.autocrafterManager.energyUsage[]
+|===

@@ -2,7 +2,7 @@
 
 set -e
 
-refinedSitesVersion="0.6.4"
+refinedSitesVersion="1.2.0"
 
 rm -rf output 2>/dev/null
 

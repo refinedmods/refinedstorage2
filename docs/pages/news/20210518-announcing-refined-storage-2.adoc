@@ -1,6 +1,6 @@
 = Announcing Refined Storage 2
 :type: article
-:description: A new major version of Refined Storage is in the works.
+:description: A new major version of Refined Storage is in the works
 :date: 2021-05-18
 
 Since October 2020 I've silently been working on and off on a new major version of Refined Storage. This version is a complete rewrite with an extra focus on quality.

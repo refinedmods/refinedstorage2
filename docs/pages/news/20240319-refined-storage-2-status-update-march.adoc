@@ -1,6 +1,6 @@
 = Refined Storage 2 status update - March 2024
 :type: article
-:description: A status update on the development of Refined Storage 2.
+:description: A status update on the development of Refined Storage 2
 :date: 2024-03-19
 
 I'm starting a regular series of Refined Storage 2 status updates.

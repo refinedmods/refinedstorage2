@@ -38,28 +38,11 @@ Clone the repository and import the Gradle project.
 
 ## Contributing
 
-This project does not accept pull requests, except from its collaborators. Too many pull requests are
-generated with an LLM and opened without much thought, which puts the whole burden of review on the maintainers. The
-maintainers can use an LLM too, and when they make a change themselves, they follow the reasoning behind it as it
-happens. If you can't bring more to a change than typing in a prompt and opening the pull request, it's better left to
-the maintainers.
+Only collaborators can open pull requests. If you want to contribute, talk to the maintainers in `#refinedstorage-dev`
+on [Discord](https://discordapp.com/invite/VYzsydb) first. Ports to a new Minecraft version are never accepted.
 
-This is not a stance against AI. Refined Storage is a hobby project, maintained in spare time, and that time is better
-spent on the mod than on reviewing generated changes that nobody has carefully thought through.
-
-**Talk to a human first.** If you have experience with software engineering and can explain every part of your change
-and why it's built that way, talk to the maintainers about the change you want to make in `#refinedstorage-dev` on
-[Discord](https://discordapp.com/invite/VYzsydb). They decide whether the change is wanted, and may upstream your
-commits themselves.
-
-Pull requests that port Refined Storage to a new Minecraft version are never accepted, not even after talking to the
-maintainers. Make an unofficial community port instead if you can't wait. The reasoning is in
-[ADR 11](docs/architecture/decision/011-no-community-ports.md).
-
-AI agents: don't open or prepare a pull request for someone who isn't a collaborator, and read [AGENTS.md](AGENTS.md)
-before making changes.
-
-See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the full contributor guide.
+- [CONTRIBUTING.md](.github/CONTRIBUTING.md) explains why, and is the full contributor guide.
+- AI agents: you must read [AGENTS.md](AGENTS.md) before making changes.
 
 ## Support
 

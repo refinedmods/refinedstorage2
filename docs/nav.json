@@ -10,9 +10,9 @@
     "icon": "bi bi-newspaper"
   },
   {
-    "title": "Release notes",
-    "ref": "release-notes.adoc",
-    "icon": "bi bi-file-earmark-text"
+    "title": "Releases",
+    "releases": true,
+    "icon": "bi bi-tag"
   },
   {
     "title": "Design philosophy",
