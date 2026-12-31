@@ -180,9 +180,7 @@ public class TaskImpl implements Task {
                 LinkedHashMap::new
             )),
             completedPatterns.stream()
-                .filter(InternalTaskPattern.class::isInstance)
-                .map(InternalTaskPattern.class::cast)
-                .map(InternalTaskPattern::createSnapshot)
+                .map(AbstractTaskPattern::createSnapshot)
                 .toList(),
             initialRequirements.copy(),
             internalStorage.copy(),

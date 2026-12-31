@@ -14,6 +14,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The progress of autocrafting tasks is no longer sometimes lost when the world is reloaded.
 - An Autocrafter set to lock until all outputs are received no longer sometimes stays locked after the world is
   reloaded.
+- The progress of an autocrafting task in the Autocrafting Monitor no longer goes back after the world is reloaded.
 
 ## [2.0.15] - 2026-12-29
 
