@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
+  reloaded.
+
 ## [2.0.15] - 2026-12-29
 
 ### Fixed
