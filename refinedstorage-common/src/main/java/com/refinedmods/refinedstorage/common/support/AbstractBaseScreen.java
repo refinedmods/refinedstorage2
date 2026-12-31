@@ -159,7 +159,9 @@ public abstract class AbstractBaseScreen<T extends AbstractContainerMenu> extend
             return;
         }
         for (final ResourceSlot slot : resourceContainerMenu.getResourceSlots()) {
-            ResourceSlotRendering.render(graphics, slot);
+            if (slot.isActive()) {
+                ResourceSlotRendering.render(graphics, slot);
+            }
         }
     }
 

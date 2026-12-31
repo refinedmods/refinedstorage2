@@ -18,6 +18,8 @@
   "grid_slot_pattern_in_inventory": "#3FFFA500",
   "grid_slot_pin": "#80FAC0C2",
   "grid_slot_dragged_pin_overlay": "#80555555",
+  "grid_filter_active": "#50FFD800",
+  "grid_filter_query": "#FF6F6F6F",
   "pattern_grid_alternative_row_background": "#FFC6C6C6",
   "autocrafter_manager_inactive_background": "#FF5B5B5B",
   "autocrafting_monitor_inactive_background": "#FF5B5B5B",
