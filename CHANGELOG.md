@@ -17,6 +17,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A Constructor with an Autocrafting Upgrade and a Stack Upgrade that drops items now crafts a whole stack at once,
   instead of one item at a time.
 - A Constructor whose position is already taken by a block no longer stops its other filters from being used.
+- Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
+  reloaded.
 
 ## [3.6.2] - 2026-12-30
 
