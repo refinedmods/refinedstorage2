@@ -90,6 +90,7 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         this.outputNode = new RelayOutputNetworkNode(
             Platform.INSTANCE.getConfig().getRelay().getOutputNetworkEnergyUsage()
         );
+        this.outputNode.setTaskContainerListener(this::setChanged);
         this.mainNetworkNode.setOutputNode(outputNode);
         this.filter = FilterWithFuzzyMode.createAndListenForUniqueFilters(
             ResourceContainerImpl.createForFilter(),
