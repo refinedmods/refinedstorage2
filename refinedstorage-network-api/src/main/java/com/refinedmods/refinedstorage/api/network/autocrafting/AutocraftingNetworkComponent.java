@@ -39,8 +39,6 @@ public interface AutocraftingNetworkComponent
     @Nullable
     PatternProvider getProviderById(ExternalPatternSinkId id);
 
-    EnsureResult ensureTask(ResourceKey resource, long amount, Actor actor, CancellationToken cancellationToken);
-
     @API(status = API.Status.STABLE, since = "3.7.0")
     Optional<TaskId> startTaskForCraftableAmount(ResourceKey resource,
                                                  long amount,
@@ -49,10 +47,4 @@ public interface AutocraftingNetworkComponent
 
     @API(status = API.Status.STABLE, since = "3.7.0")
     boolean hasTask(TaskId taskId);
-
-    enum EnsureResult {
-        MISSING_RESOURCES,
-        TASK_ALREADY_RUNNING,
-        TASK_CREATED
-    }
 }

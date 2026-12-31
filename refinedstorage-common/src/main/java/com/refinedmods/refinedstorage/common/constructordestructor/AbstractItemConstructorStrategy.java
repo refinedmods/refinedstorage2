@@ -1,11 +1,7 @@
 package com.refinedmods.refinedstorage.common.constructordestructor;
 
-import com.refinedmods.refinedstorage.api.core.Action;
-import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.storage.Actor;
-import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategy;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
@@ -31,33 +27,25 @@ abstract class AbstractItemConstructorStrategy implements ConstructorStrategy {
     }
 
     @Override
-    public final Result apply(
-        final ResourceKey resource,
-        final Actor actor,
-        final Player player,
-        final Network network
-    ) {
-        if (!level.isLoaded(pos) || !(resource instanceof ItemResource itemResource)) {
-            return Result.SKIPPED;
+    public final long getTransferQuota(final ResourceKey resource) {
+        if (!level.isLoaded(pos) || !(resource instanceof ItemResource itemResource) || !accepts(itemResource)
+            || !hasWork()) {
+            return 0;
         }
-        if (!hasWork()) {
-            return Result.SUCCESS;
-        }
-        final RootStorage rootStorage = network.getComponent(StorageNetworkComponent.class);
-        final long amount = getTransferAmount();
-        final long extractedAmount = rootStorage.extract(itemResource, amount, Action.SIMULATE, actor);
-        if (extractedAmount == 0) {
-            return Result.RESOURCE_MISSING;
-        }
-        final ItemStack itemStack = itemResource.toItemStack(extractedAmount);
-        final boolean success = apply(itemStack, actor, player);
-        if (success) {
-            rootStorage.extract(itemResource, extractedAmount, Action.EXECUTE, actor);
-        }
-        return success ? Result.SUCCESS : Result.SKIPPED;
+        return getTransferAmount();
     }
 
-    protected abstract boolean apply(ItemStack itemStack, Actor actor, Player actingPlayer);
+    @Override
+    public final long apply(final ResourceKey resource, final long amount, final Actor actor, final Player player) {
+        if (!(resource instanceof ItemResource itemResource) || !accepts(itemResource)) {
+            return 0;
+        }
+        return construct(itemResource.toItemStack(amount), actor, player) ? amount : 0;
+    }
+
+    protected abstract boolean accepts(ItemResource resource);
+
+    protected abstract boolean construct(ItemStack itemStack, Actor actor, Player actingPlayer);
 
     protected abstract boolean hasWork();
 

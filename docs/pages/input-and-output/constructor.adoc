@@ -59,6 +59,7 @@ TIP: With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
 * Drops stacks instead of individual items when in drop mode.
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the configured resource is missing and a block can be placed.
+Each Constructor starts its own task, and uses the crafted resources straight away.
 
 include::../../partials/connections.adoc[]
 

@@ -9,14 +9,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Multiple Exporters with an Autocrafting Upgrade that need the same resource now each start their own autocrafting
-  task, instead of only one of them.
-- The resources crafted for an Exporter with an Autocrafting Upgrade now go straight into its connected inventory,
-  instead of into the storage network where other Exporters or devices could take them first.
-- An Interface with an Autocrafting Upgrade now starts its own autocrafting task, even if another task is already
-  crafting the same resource.
-- The resources crafted for an Interface with an Autocrafting Upgrade now go straight into the Interface, instead of
-  into the storage network where other devices could take them first.
+- Exporters, Interfaces and Constructors with an Autocrafting Upgrade now each start their own autocrafting task,
+  even if another task is already crafting the same resource.
+- The resources crafted for an Exporter, Interface or Constructor with an Autocrafting Upgrade now go straight to it,
+  instead of into the storage network where other devices could take them first.
+- A Constructor with an Autocrafting Upgrade no longer starts autocrafting for an item that it can't place or drop.
+- A Constructor with an Autocrafting Upgrade and a Stack Upgrade that drops items now crafts a whole stack at once,
+  instead of one item at a time.
+- A Constructor whose position is already taken by a block no longer stops its other filters from being used.
 
 ## [3.6.2] - 2026-12-30
 

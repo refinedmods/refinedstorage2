@@ -14,7 +14,6 @@ import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskState;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.autocrafting.AutocraftingNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.impl.NetworkImpl;
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.container.NetworkNodeContainer;
@@ -377,7 +376,7 @@ class AutocraftingNetworkComponentImplTest {
     }
 
     @Test
-    void shouldEnsureTask() {
+    void shouldStartTaskForCraftableAmount() {
         // Arrange
         rootStorage.addSource(new StorageImpl());
         rootStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
@@ -386,21 +385,26 @@ class AutocraftingNetworkComponentImplTest {
         provider.tryUpdatePattern(1, pattern().ingredient(A, 1).output(B, 1).build());
         sut.onContainerAdded(() -> provider);
 
-        // Act & assert
-        assertThat(sut.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
-        final var result = sut.ensureTask(B, 10, Actor.EMPTY, CancellationToken.NONE);
-        assertThat(result).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_CREATED);
-        final var result2 = sut.ensureTask(B, 10, Actor.EMPTY, CancellationToken.NONE);
-        assertThat(result2).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_ALREADY_RUNNING);
-        final var result3 = sut.ensureTask(B, 9, Actor.EMPTY, CancellationToken.NONE);
-        assertThat(result3).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_ALREADY_RUNNING);
-        assertThat(provider.getTasks()).hasSize(2)
-            .anyMatch(t -> t.getAmount() == 9)
-            .anyMatch(t -> t.getAmount() == 1);
+        // Act
+        final Optional<TaskId> taskId = sut.startTaskForCraftableAmount(B, 10, Actor.EMPTY, CancellationToken.NONE);
+
+        // Assert
+        assertThat(taskId).isPresent();
+        assertThat(sut.hasTask(taskId.get())).isTrue();
+        assertThat(provider.getTasks()).hasSize(1).allMatch(t -> t.getAmount() == 10);
     }
 
     @Test
-    void shouldNotEnsureTaskIfCancelled() {
+    void shouldNotHaveTaskThatDoesNotExist() {
+        // Act
+        final boolean hasTask = sut.hasTask(TaskId.create());
+
+        // Assert
+        assertThat(hasTask).isFalse();
+    }
+
+    @Test
+    void shouldNotStartTaskForCraftableAmountIfCancelled() {
         // Arrange
         rootStorage.addSource(new StorageImpl());
         rootStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
@@ -409,15 +413,20 @@ class AutocraftingNetworkComponentImplTest {
         provider.tryUpdatePattern(1, pattern().ingredient(A, 1).output(B, 1).build());
         sut.onContainerAdded(() -> provider);
 
-        // Act & assert
-        assertThat(sut.startTask(B, 1, Actor.EMPTY, false, new CancelledCancellationToken())).isEmpty();
+        // Act
+        final Optional<TaskId> taskId = sut.startTaskForCraftableAmount(B, 1, Actor.EMPTY,
+            new CancelledCancellationToken());
+
+        // Assert
+        assertThat(taskId).isEmpty();
+        assertThat(provider.getTasks()).isEmpty();
     }
 
     @Test
     @SuppressWarnings("ConstantConditions")
-    void shouldNotEnsureTaskForInvalidResource() {
+    void shouldNotStartTaskForCraftableAmountForInvalidResource() {
         // Act
-        final ThrowableAssert.ThrowingCallable action = () -> sut.ensureTask(null, 1, Actor.EMPTY,
+        final ThrowableAssert.ThrowingCallable action = () -> sut.startTaskForCraftableAmount(null, 1, Actor.EMPTY,
             CancellationToken.NONE);
 
         // Act & assert
@@ -426,32 +435,32 @@ class AutocraftingNetworkComponentImplTest {
 
     @ParameterizedTest
     @ValueSource(longs = {0, -1})
-    void shouldNotEnsureTaskForInvalidAmount(final long amount) {
+    void shouldNotStartTaskForCraftableAmountForInvalidAmount(final long amount) {
         // Act
-        final ThrowableAssert.ThrowingCallable action = () -> sut.ensureTask(B, amount, Actor.EMPTY,
-            CancellationToken.NONE);
+        final ThrowableAssert.ThrowingCallable action = () -> sut.startTaskForCraftableAmount(B, amount,
+            Actor.EMPTY, CancellationToken.NONE);
 
         // Act & assert
         assertThatThrownBy(action).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    void shouldNotEnsureTaskWhenWeDontHaveEnoughResources() {
+    void shouldNotStartTaskForCraftableAmountWhenWeDontHaveEnoughResources() {
         // Arrange
         final PatternProviderNetworkNode provider = createPatternProvider();
         provider.tryUpdatePattern(1, pattern().ingredient(A, 1).output(B, 1).build());
         sut.onContainerAdded(() -> provider);
 
         // Act
-        final var result = sut.ensureTask(B, 1, Actor.EMPTY, CancellationToken.NONE);
+        final Optional<TaskId> taskId = sut.startTaskForCraftableAmount(B, 1, Actor.EMPTY, CancellationToken.NONE);
 
         // Assert
-        assertThat(result).isEqualTo(AutocraftingNetworkComponent.EnsureResult.MISSING_RESOURCES);
+        assertThat(taskId).isEmpty();
         assertThat(provider.getTasks()).isEmpty();
     }
 
     @Test
-    void shouldEnsureTaskEvenIfWeDontHaveEnoughResourcesForTheRequestedAmount() {
+    void shouldStartTaskForMaximumCraftableAmountIfWeDontHaveEnoughResourcesForTheRequestedAmount() {
         // Arrange
         rootStorage.addSource(new StorageImpl());
         rootStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
@@ -461,15 +470,15 @@ class AutocraftingNetworkComponentImplTest {
         sut.onContainerAdded(() -> provider);
 
         // Act
-        final var result = sut.ensureTask(B, 11, Actor.EMPTY, CancellationToken.NONE);
+        final Optional<TaskId> taskId = sut.startTaskForCraftableAmount(B, 11, Actor.EMPTY, CancellationToken.NONE);
 
         // Assert
-        assertThat(result).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_CREATED);
+        assertThat(taskId).isPresent();
         assertThat(provider.getTasks()).hasSize(1).allMatch(t -> t.getAmount() == 10);
     }
 
     @Test
-    void shouldEnsureTaskEvenIfWeCouldTheoreticallyRequestMore() {
+    void shouldStartTaskForRequestedAmountEvenIfWeCouldTheoreticallyRequestMore() {
         // Arrange
         rootStorage.addSource(new StorageImpl());
         rootStorage.insert(A, 20, Action.EXECUTE, Actor.EMPTY);
@@ -479,31 +488,11 @@ class AutocraftingNetworkComponentImplTest {
         sut.onContainerAdded(() -> provider);
 
         // Act
-        final var result = sut.ensureTask(B, 11, Actor.EMPTY, CancellationToken.NONE);
+        final Optional<TaskId> taskId = sut.startTaskForCraftableAmount(B, 11, Actor.EMPTY, CancellationToken.NONE);
 
         // Assert
-        assertThat(result).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_CREATED);
+        assertThat(taskId).isPresent();
         assertThat(provider.getTasks()).hasSize(1).allMatch(t -> t.getAmount() == 11);
-    }
-
-    @Test
-    void shouldEnsureTaskWhenATaskIsAlreadyRunning() {
-        // Arrange
-        rootStorage.addSource(new StorageImpl());
-        rootStorage.insert(A, 10, Action.EXECUTE, Actor.EMPTY);
-
-        final PatternProviderNetworkNode provider = createPatternProvider();
-        provider.tryUpdatePattern(1, pattern().ingredient(A, 3).output(B, 1).build());
-        final NetworkNodeContainer container = () -> provider;
-        sut.onContainerAdded(container);
-
-        sut.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE);
-
-        // Act
-        final var result = sut.ensureTask(B, 1, Actor.EMPTY, CancellationToken.NONE);
-
-        // Assert
-        assertThat(result).isEqualTo(AutocraftingNetworkComponent.EnsureResult.TASK_ALREADY_RUNNING);
     }
 
     @Test

@@ -176,21 +176,6 @@ public class AutocraftingNetworkComponentImpl implements AutocraftingNetworkComp
     }
 
     @Override
-    public EnsureResult ensureTask(final ResourceKey resource, final long amount, final Actor actor,
-                                   final CancellationToken cancellationToken) {
-        ResourceAmount.validate(resource, amount);
-        final long currentlyCrafting = providers.stream()
-            .mapToLong(provider -> provider.getAmount(resource))
-            .sum();
-        if (currentlyCrafting >= amount) {
-            return EnsureResult.TASK_ALREADY_RUNNING;
-        }
-        return startTaskForCraftableAmount(resource, amount - currentlyCrafting, actor, cancellationToken)
-            .map(_ -> EnsureResult.TASK_CREATED)
-            .orElse(EnsureResult.MISSING_RESOURCES);
-    }
-
-    @Override
     public Optional<TaskId> startTaskForCraftableAmount(final ResourceKey resource,
                                                         final long amount,
                                                         final Actor actor,

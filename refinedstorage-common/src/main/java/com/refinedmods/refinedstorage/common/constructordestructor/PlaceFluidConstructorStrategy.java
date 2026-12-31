@@ -1,11 +1,7 @@
 package com.refinedmods.refinedstorage.common.constructordestructor;
 
-import com.refinedmods.refinedstorage.api.core.Action;
-import com.refinedmods.refinedstorage.api.network.Network;
-import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.storage.Actor;
-import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategy;
 import com.refinedmods.refinedstorage.common.support.resource.FluidResource;
@@ -27,33 +23,19 @@ public class PlaceFluidConstructorStrategy implements ConstructorStrategy {
     }
 
     @Override
-    public Result apply(
-        final ResourceKey resource,
-        final Actor actor,
-        final Player player,
-        final Network network
-    ) {
-        if (!level.isLoaded(pos)) {
-            return Result.SKIPPED;
+    public long getTransferQuota(final ResourceKey resource) {
+        if (!level.isLoaded(pos) || !(resource instanceof FluidResource)) {
+            return 0;
         }
-        if (!(resource instanceof FluidResource fluidResource)) {
-            return Result.SKIPPED;
-        }
-        final RootStorage rootStorage = network.getComponent(StorageNetworkComponent.class);
+        return Platform.INSTANCE.getBucketAmount();
+    }
+
+    @Override
+    public long apply(final ResourceKey resource, final long amount, final Actor actor, final Player player) {
         final long bucketAmount = Platform.INSTANCE.getBucketAmount();
-        final long extractedAmount = rootStorage.extract(
-            fluidResource,
-            bucketAmount,
-            Action.SIMULATE,
-            actor
-        );
-        if (bucketAmount != extractedAmount) {
-            return Result.RESOURCE_MISSING;
+        if (!(resource instanceof FluidResource fluidResource) || amount < bucketAmount) {
+            return 0;
         }
-        final boolean success = Platform.INSTANCE.placeFluid(level, pos, direction, player, fluidResource);
-        if (success) {
-            rootStorage.extract(fluidResource, bucketAmount, Action.EXECUTE, actor);
-        }
-        return success ? Result.SUCCESS : Result.SKIPPED;
+        return Platform.INSTANCE.placeFluid(level, pos, direction, player, fluidResource) ? bucketAmount : 0;
     }
 }
