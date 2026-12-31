@@ -1118,6 +1118,40 @@ class TaskImplTest {
     }
 
     @Test
+    void shouldKeepProgressOfCompletedExternalPatternAfterRestoringFromSnapshot() {
+        // Arrange
+        final RootStorage storage = storage(
+            new ResourceAmount(STICKS, 2),
+            new ResourceAmount(IRON_ORE, 3)
+        );
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN, IRON_PICKAXE_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_PICKAXE, 1);
+        for (int i = 0; i < 3; ++i) {
+            task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        }
+        storage.insert(IRON_INGOT, 3, Action.EXECUTE, Actor.EMPTY);
+        final StepBehavior onlyStepIronIngotPattern = new StepBehavior() {
+            @Override
+            public boolean canStep(final Pattern pattern) {
+                return pattern.equals(IRON_INGOT_PATTERN);
+            }
+        };
+        task.step(storage, sinkProvider, onlyStepIronIngotPattern, TaskListener.EMPTY);
+        storage.removeListener(task);
+
+        assertThat(task.getState()).isEqualTo(TaskState.RUNNING);
+        assertThat(task.getStatus().percentageCompleted()).isEqualTo(0.75);
+
+        // Act
+        final Task restoredTask = new TaskImpl(((TaskImpl) task).createSnapshot());
+
+        // Assert
+        assertThat(restoredTask.getStatus().percentageCompleted()).isEqualTo(0.75);
+    }
+
+    @Test
     void shouldNotCompleteTaskWithExternalPatternIfSinkDoesNotAcceptResources() {
         // Arrange
         final RootStorage storage = storage(
