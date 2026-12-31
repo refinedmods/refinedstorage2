@@ -9,5 +9,6 @@ public enum GridResourceAttributeKeys implements GridResourceAttributeKey {
     MOD_ID,
     MOD_NAME,
     TAGS,
-    TOOLTIP
+    TOOLTIP,
+    PROPERTIES
 }

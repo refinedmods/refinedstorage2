@@ -19,6 +19,9 @@ import com.refinedmods.refinedstorage.common.grid.AutocraftableResourceHint;
 import com.refinedmods.refinedstorage.common.grid.NoopGridSynchronizer;
 import com.refinedmods.refinedstorage.common.grid.screen.autocrafting.AutocraftableClientTooltipComponent;
 import com.refinedmods.refinedstorage.common.grid.screen.autocrafting.AutocraftingTaskStatusClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.grid.screen.filter.GridFilterButton;
+import com.refinedmods.refinedstorage.common.grid.screen.filter.GridFiltersPanel;
+import com.refinedmods.refinedstorage.common.grid.screen.filter.SaveGridFilterScreen;
 import com.refinedmods.refinedstorage.common.grid.view.ItemGridResource;
 import com.refinedmods.refinedstorage.common.grid.view.pin.Pin;
 import com.refinedmods.refinedstorage.common.support.ResourceSlotRendering;
@@ -50,6 +53,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -93,6 +97,8 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         .append(createTranslation("gui", "grid.search_help.tooltip_search").withStyle(ChatFormatting.GRAY));
     private static final Component PIN_HELP = createTranslation("gui", "grid.pin_help");
     private static final double DRAG_START_DISTANCE = 4;
+    private static final int FILTER_BUTTON_X = 174;
+    private static final int FILTER_BUTTON_Y = 5;
 
     protected final int bottomHeight;
 
@@ -101,6 +107,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
 
     @Nullable
     private ResourceTypeSideButtonWidget resourceTypeSideButtonWidget;
+    @Nullable
+    private GridFilterButton filterButton;
+    private final GridFiltersPanel filtersPanel;
 
     private int totalRows;
     private int currentGridSlotIndex;
@@ -131,11 +140,14 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                                  final int height) {
         super(menu, playerInventory, new TextMarquee(title, 70), width, height);
         this.bottomHeight = bottomHeight;
+        this.filtersPanel = new GridFiltersPanel(menu, Minecraft.getInstance().font);
     }
 
     @Override
     protected void initStretching(final int rows, final int topHeight) {
         LOGGER.debug("Initializing grid screen - this shouldn't happen too much!");
+
+        releaseOfOpeningClickPending = true;
 
         this.pinRows = calculatePinRows(rows);
 
@@ -174,6 +186,13 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             searchField
         ));
 
+        filterButton = addRenderableWidget(new GridFilterButton(
+            leftPos + FILTER_BUTTON_X,
+            topPos + FILTER_BUTTON_Y,
+            getMenu()::hasActiveFilter,
+            this::filterButtonPressed
+        ));
+
         final boolean onlyHasNoopSynchronizer = RefinedStorageApi.INSTANCE.getGridSynchronizerRegistry()
             .getAll()
             .stream()
@@ -182,6 +201,61 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
             addSideButton(new SynchronizationModeSideButtonWidget(getMenu()));
             searchField.addListener(this::trySynchronizeFromGrid);
         }
+    }
+
+    private void filterButtonPressed() {
+        if (getMenu().tryClearActiveFilter()) {
+            return;
+        }
+        final LocalPlayer player = minecraft.player;
+        if (player == null) {
+            return;
+        }
+        final String query = searchField != null ? searchField.getValue() : "";
+        minecraft.setScreen(new SaveGridFilterScreen(this, getMenu(), player.getInventory(), query, () -> {
+            if (searchField != null) {
+                searchField.setValue("");
+            }
+        }));
+    }
+
+    @Override
+    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+                                   final float partialTicks) {
+        if (filterButton == null) {
+            super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            return;
+        }
+        filtersPanel.update(
+            mouseX,
+            mouseY,
+            filterButton.isMouseOver(mouseX, mouseY),
+            filterButton.getX(),
+            filterButton.getY() + filterButton.getHeight(),
+            width
+        );
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        if (isHoveringResourceWithTooltip()) {
+            filtersPanel.tryClose();
+        }
+        filtersPanel.render(graphics, mouseX, mouseY, partialTicks);
+    }
+
+    private boolean isHoveringResourceWithTooltip() {
+        final boolean hoveringInventoryItem = hoveredSlot != null && hoveredSlot.hasItem();
+        return hoveringInventoryItem || getCurrentGridResource() != null || getCurrentPinnedResource() != null;
+    }
+
+    @Override
+    protected boolean isHovering(final int x, final int y, final int width, final int height, final double mouseX,
+                                 final double mouseY) {
+        return !filtersPanel.isMouseOver(mouseX, mouseY) && super.isHovering(x, y, width, height, mouseX, mouseY);
+    }
+
+    private boolean isHoveringGridSlot(final int slotX, final int slotY, final int mouseX, final int mouseY) {
+        final boolean inX = mouseX >= slotX && mouseX <= slotX + 16;
+        final boolean inY = mouseY >= slotY && mouseY <= slotY + 16;
+        return inX && inY && !filtersPanel.isMouseOver(mouseX, mouseY);
     }
 
     private void trySynchronizeFromGrid(final String text) {
@@ -342,10 +416,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         final int slotX = rowX + 1 + (column * ROW_SIZE);
         final int slotY = rowY + 1;
         final int idx = (row * COLUMNS) + column;
-        final boolean hovering = mouseX >= slotX
-            && mouseY >= slotY
-            && mouseX <= slotX + 16
-            && mouseY <= slotY + 16;
+        final boolean hovering = isHoveringGridSlot(slotX, slotY, mouseX, mouseY);
         if (hovering) {
             ClientPlatformUtil.renderSlotHighlightBack(graphics, slotX, slotY);
         }
@@ -436,10 +507,7 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
                             final int slotX,
                             final int slotY,
                             final float partialTicks) {
-        final boolean hovering = mouseX >= slotX
-            && mouseY >= slotY
-            && mouseX <= slotX + 16
-            && mouseY <= slotY + 16;
+        final boolean hovering = isHoveringGridSlot(slotX, slotY, mouseX, mouseY);
         final boolean interact = hovering && isOverStorageArea(mouseX, mouseY);
         if (interact) {
             ClientPlatformUtil.renderSlotHighlightBack(graphics, slotX, slotY);
@@ -791,7 +859,16 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     }
 
     @Override
+    public void mouseMoved(final double mouseX, final double mouseY) {
+        filtersPanel.mouseMoved(mouseX, mouseY);
+        super.mouseMoved(mouseX, mouseY);
+    }
+
+    @Override
     public boolean mouseDragged(final MouseButtonEvent e, final double dx, final double dy) {
+        if (filtersPanel.mouseDragged(e)) {
+            return true;
+        }
         final boolean canDrag = isFarEnoughFromPressedPosition(e.x(), e.y());
         final boolean nothingOnCursor = getMenu().getCarried().isEmpty() && draggedPin == null;
         if (e.button() == 0 && nothingOnCursor && canDrag && startDraggingPinnedResource()) {
@@ -845,6 +922,10 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     @Override
     public boolean mouseReleased(final MouseButtonEvent e) {
         clearPressed();
+        if (filtersPanel.isOpen() && filtersPanel.mouseReleased(e)) {
+            releaseOfOpeningClickPending = false;
+            return true;
+        }
         if (releaseOfOpeningClickPending) {
             releaseOfOpeningClickPending = false;
             return super.mouseReleased(e);
@@ -899,6 +980,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
     @Override
     public boolean mouseClicked(final MouseButtonEvent e, final boolean doubleClick) {
         releaseOfOpeningClickPending = false;
+        if (filtersPanel.isOpen() && filtersPanel.mouseClicked(e, doubleClick)) {
+            return true;
+        }
         if (searchField != null && searchField.mouseClicked(e, doubleClick)) {
             return true;
         }
@@ -969,6 +1053,9 @@ public abstract class AbstractGridScreen<T extends AbstractGridContainerMenu> ex
         // On Mac, when holding shift, the vertical scroll becomes a horizontal scroll.
         final double scroll = scrollX != 0 ? scrollX : scrollY;
         final boolean up = scroll < 0;
+        if (filtersPanel.isOpen() && filtersPanel.mouseScrolled(x, y, scrollY)) {
+            return true;
+        }
         if (isOverStorageArea((int) x, (int) y)) {
             final GridResource resource = getCurrentGridResource();
             if (resource != null) {

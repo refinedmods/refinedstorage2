@@ -37,6 +37,9 @@ import com.refinedmods.refinedstorage.common.api.storage.PlayerActor;
 import com.refinedmods.refinedstorage.common.api.support.registry.PlatformRegistry;
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.autocrafting.PendingAutocraftingRequests;
+import com.refinedmods.refinedstorage.common.grid.filter.FileGridFilterRepository;
+import com.refinedmods.refinedstorage.common.grid.filter.GridFilter;
+import com.refinedmods.refinedstorage.common.grid.filter.GridFilterManager;
 import com.refinedmods.refinedstorage.common.grid.query.GridQueryParser;
 import com.refinedmods.refinedstorage.common.grid.query.GridQueryParserException;
 import com.refinedmods.refinedstorage.common.grid.strategy.ClientGridExtractionStrategy;
@@ -46,8 +49,10 @@ import com.refinedmods.refinedstorage.common.grid.view.pin.FilePinRepository;
 import com.refinedmods.refinedstorage.common.grid.view.pin.Pin;
 import com.refinedmods.refinedstorage.common.grid.view.pin.PinManager;
 import com.refinedmods.refinedstorage.common.support.containermenu.AbstractResourceContainerMenu;
+import com.refinedmods.refinedstorage.common.support.containermenu.HiddenSlot;
 import com.refinedmods.refinedstorage.common.support.packet.c2s.C2SPackets;
 import com.refinedmods.refinedstorage.common.support.packet.s2c.S2CPackets;
+import com.refinedmods.refinedstorage.common.support.resource.ResourceContainerImpl;
 import com.refinedmods.refinedstorage.common.support.stretching.ScreenSizeListener;
 import com.refinedmods.refinedstorage.query.lexer.LexerTokenMappings;
 import com.refinedmods.refinedstorage.query.parser.ParserOperatorMappings;
@@ -88,6 +93,12 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
         () -> Platform.INSTANCE.getConfig().getGrid().isManualPinsEnabled(),
         () -> Platform.INSTANCE.getConfig().getGrid().isAutomaticAutocraftingPinsEnabled()
     );
+    private static final GridFilterManager FILTERS = new GridFilterManager(
+        FileGridFilterRepository.create()
+    );
+
+    private static final int GRID_FILTER_ICON_X = 152;
+    private static final int GRID_FILTER_ICON_Y = 28;
 
     private static String lastSearchQuery = "";
 
@@ -114,6 +125,14 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     private boolean emptyResourceTypeWarningVisible;
     @Nullable
     private PendingGridUpdates pendingUpdates;
+    private String searchText = "";
+    private final GridFilterIconSlot filterIconSlot = new GridFilterIconSlot(
+        ResourceContainerImpl.createForFilter(1),
+        GRID_FILTER_ICON_X,
+        GRID_FILTER_ICON_Y,
+        () -> this.editingFilter
+    );
+    private boolean editingFilter;
 
     protected AbstractGridContainerMenu(
         final MenuType<? extends AbstractGridContainerMenu> menuType,
@@ -144,7 +163,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
             Platform.INSTANCE.getConfig().getGrid().getSortingType().apply(this).apply(repository),
             Platform.INSTANCE.getConfig().getGrid().getSortingDirection()
         );
-        this.repository.setFilterAndSort(createBaseFilter());
+        this.repository.setFilterAndSort(andFilter(createBaseFilter(), createSavedFilter()));
 
         this.synchronizer = loadSynchronizer();
         this.resourceTypeFilter = loadResourceType();
@@ -262,13 +281,102 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
     }
 
     private boolean onSearchTextChanged(final String text) {
+        searchText = text;
+        return setFilterAndSort();
+    }
+
+    private boolean setFilterAndSort() {
         try {
-            repository.setFilterAndSort(andFilter(QUERY_PARSER.parse(text), createBaseFilter()));
+            repository.setFilterAndSort(andFilter(
+                QUERY_PARSER.parse(searchText),
+                andFilter(createBaseFilter(), createSavedFilter())
+            ));
             return true;
         } catch (GridQueryParserException e) {
             repository.setFilterAndSort((_, _) -> false);
             return false;
         }
+    }
+
+    private static ResourceRepositoryFilter<GridResource> createSavedFilter() {
+        final GridFilter active = FILTERS.getActive();
+        if (active == null) {
+            return (_, _) -> true;
+        }
+        try {
+            return QUERY_PARSER.parse(active.query());
+        } catch (GridQueryParserException e) {
+            return (_, _) -> false;
+        }
+    }
+
+    public static boolean isValidQuery(final String query) {
+        try {
+            QUERY_PARSER.parse(query);
+            return true;
+        } catch (GridQueryParserException e) {
+            return false;
+        }
+    }
+
+    public List<GridFilter> getFilters() {
+        return FILTERS.getAll();
+    }
+
+    public boolean hasActiveFilter() {
+        return FILTERS.hasActive();
+    }
+
+    public boolean isFilterActive(final int index) {
+        return FILTERS.isActive(index);
+    }
+
+    public void addFilter(final String name, final String query) {
+        FILTERS.addAndActivate(name, query, filterIconSlot.getResource());
+        setFilterAndSort();
+    }
+
+    public void editFilter(final int playerInventoryY) {
+        editingFilter = true;
+        resized(playerInventoryY, 0, 0);
+        if (!filterIconSlot.isEmpty() && getCarried().isEmpty()) {
+            sendResourceSlotChange(filterIconSlot.index, false);
+        }
+    }
+
+    public void stopEditingFilter() {
+        editingFilter = false;
+    }
+
+    @Override
+    protected Slot addSlot(final Slot slot) {
+        if (editingFilter && slot.container != playerInventory && slot != filterIconSlot) {
+            return super.addSlot(new HiddenSlot(slot));
+        }
+        return super.addSlot(slot);
+    }
+
+    public void toggleFilter(final int index) {
+        FILTERS.toggle(index);
+        setFilterAndSort();
+    }
+
+    public boolean tryClearActiveFilter() {
+        if (!FILTERS.hasActive()) {
+            return false;
+        }
+        FILTERS.clearActive();
+        setFilterAndSort();
+        return true;
+    }
+
+    public void removeFilter(final int index) {
+        FILTERS.remove(index);
+        setFilterAndSort();
+    }
+
+    public void moveFilter(final int from, final int to) {
+        FILTERS.move(from, to);
     }
 
     private static ResourceRepositoryFilter<GridResource> createBaseFilter() {
@@ -321,6 +429,7 @@ public abstract class AbstractGridContainerMenu extends AbstractResourceContaine
                 playerInventoryPatterns.add(afterPattern, 0);
             }
         });
+        addSlot(filterIconSlot);
     }
 
     public ResourceRepository<GridResource> getRepository() {

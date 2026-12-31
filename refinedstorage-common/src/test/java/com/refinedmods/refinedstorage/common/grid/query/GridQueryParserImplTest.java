@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepositoryImpl;
 import com.refinedmods.refinedstorage.api.storage.tracked.TrackedResource;
+import com.refinedmods.refinedstorage.common.RefinedStorageApiTest;
 import com.refinedmods.refinedstorage.common.api.grid.GridResourceAttributeKeys;
 import com.refinedmods.refinedstorage.common.api.grid.GridScrollMode;
 import com.refinedmods.refinedstorage.common.api.grid.strategy.GridExtractionStrategy;
@@ -40,6 +41,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+@RefinedStorageApiTest
 class GridQueryParserImplTest {
     private final GridQueryParser sut = new GridQueryParser(
         LexerTokenMappings.DEFAULT_MAPPINGS,
@@ -110,6 +112,36 @@ class GridQueryParserImplTest {
         assertThat(predicate.test(repository,
             new R("Sponge", 1, "mc", "Minecraft", Set.of("underwater", "unrelated")))).isTrue();
         assertThat(predicate.test(repository, new R("Dirt", 1, "mc", "Minecraft", Set.of("transparent")))).isFalse();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/enchanted", "/EnChAnTeD", "/ench"})
+    void testPropertyQuery(final String query) throws GridQueryParserException {
+        // Act
+        final var predicate = sut.parse(query);
+
+        // Assert
+        assertThat(predicate.test(repository, new R("Sword", Map.of(
+            GridResourceAttributeKeys.PROPERTIES, Set.of("enchanted", "damaged")
+        )))).isTrue();
+        assertThat(predicate.test(repository, new R("Bow", Map.of(
+            GridResourceAttributeKeys.PROPERTIES, Set.of("damaged")
+        )))).isFalse();
+        assertThat(predicate.test(repository, new R("Dirt"))).isFalse();
+    }
+
+    @Test
+    void testNegatedPropertyQuery() throws GridQueryParserException {
+        // Act
+        final var predicate = sut.parse("!/damaged");
+
+        // Assert
+        assertThat(predicate.test(repository, new R("Sword", Map.of(
+            GridResourceAttributeKeys.PROPERTIES, Set.of("enchanted")
+        )))).isTrue();
+        assertThat(predicate.test(repository, new R("Bow", Map.of(
+            GridResourceAttributeKeys.PROPERTIES, Set.of("damaged")
+        )))).isFalse();
     }
 
     @Test
@@ -313,6 +345,13 @@ class GridQueryParserImplTest {
 
         R(final String sortName, final long amount) {
             this(sortName, Set.of(sortName), amount);
+        }
+
+        R(final String sortName, final Map<GridResourceAttributeKey, Set<String>> attributes) {
+            this.sortName = sortName;
+            this.searchableNames = Set.of(sortName);
+            this.amount = 1;
+            this.attributes = attributes;
         }
 
         R(final String sortName, final Set<String> searchableNames, final long amount) {

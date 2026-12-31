@@ -26,6 +26,8 @@ public final class Colors {
     public static int gridSlotPatternInInventory;
     public static int gridSlotPin;
     public static int gridSlotDraggedPinOverlay;
+    public static int gridFilterActive;
+    public static int gridFilterQuery;
     public static int patternGridAlternativeRowBackground;
 
     public static int autocrafterManagerInactiveBackground;
@@ -87,6 +89,8 @@ public final class Colors {
         Map.entry("grid_slot_pattern_in_inventory", color -> gridSlotPatternInInventory = color),
         Map.entry("grid_slot_pin", color -> gridSlotPin = color),
         Map.entry("grid_slot_dragged_pin_overlay", color -> gridSlotDraggedPinOverlay = color),
+        Map.entry("grid_filter_active", color -> gridFilterActive = color),
+        Map.entry("grid_filter_query", color -> gridFilterQuery = color),
         Map.entry("pattern_grid_alternative_row_background", color -> patternGridAlternativeRowBackground = color),
         Map.entry("autocrafter_manager_inactive_background", color -> autocrafterManagerInactiveBackground = color),
         Map.entry("autocrafting_monitor_inactive_background",

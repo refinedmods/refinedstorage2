@@ -66,6 +66,7 @@ public class PatternGridContainerMenu extends AbstractGridContainerMenu {
     private PatternGridBlockEntity patternGrid;
     @Nullable
     private Slot patternOutputSlot;
+    private int firstSmithingTableSlotIndex;
 
     public PatternGridContainerMenu(final int syncId,
                                     final Inventory playerInventory,
@@ -191,7 +192,8 @@ public class PatternGridContainerMenu extends AbstractGridContainerMenu {
     public void resized(final int playerInventoryY, final int topYStart, final int topYEnd) {
         super.resized(playerInventoryY, topYStart, topYEnd);
         transferManager.clear();
-        addSmithingTableSlots(playerInventoryY); // these must be always first for the smithing table helpers
+        firstSmithingTableSlotIndex = slots.size();
+        addSmithingTableSlots(playerInventoryY);
         addPatternSlots(playerInventoryY);
         addCraftingMatrixSlots(playerInventoryY);
         addProcessingMatrixSlots(playerInventoryY);
@@ -199,7 +201,7 @@ public class PatternGridContainerMenu extends AbstractGridContainerMenu {
     }
 
     int getFirstSmithingTableSlotIndex() {
-        return 9 * 3 + 9;
+        return firstSmithingTableSlotIndex;
     }
 
     private void addPatternSlots(final int playerInventoryY) {

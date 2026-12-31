@@ -56,7 +56,8 @@ public abstract class AbstractItemGridResourceType implements GridResourceType {
             GridResourceAttributeKeys.MOD_ID, Suppliers.ofInstance(Set.of(modId)),
             GridResourceAttributeKeys.MOD_NAME, Suppliers.ofInstance(Set.of(modName)),
             GridResourceAttributeKeys.TAGS, Suppliers.memoize(() -> getTags(item)),
-            GridResourceAttributeKeys.TOOLTIP, Suppliers.memoize(() -> Set.of(getTooltip(itemStack)))
+            GridResourceAttributeKeys.TOOLTIP, Suppliers.memoize(() -> Set.of(getTooltip(itemStack))),
+            GridResourceAttributeKeys.PROPERTIES, Suppliers.memoize(() -> ItemGridResourceProperties.of(itemStack))
         );
         return new ItemGridResource(
             itemResource,
