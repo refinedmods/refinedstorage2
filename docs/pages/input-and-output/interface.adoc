@@ -61,6 +61,7 @@ include::../../partials/redstone-mode.adoc[]
 
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the exported resource is missing.
+Each Interface starts its own task, and the crafted resources go straight into the Interface.
 
 == Default values
 

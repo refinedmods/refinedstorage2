@@ -7,6 +7,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Exporters, Interfaces and Constructors with an Autocrafting Upgrade now each start their own autocrafting task,
+  even if another task is already crafting the same resource.
+- The resources crafted for an Exporter, Interface or Constructor with an Autocrafting Upgrade now go straight to it,
+  instead of into the storage network where other devices could take them first.
+- A Constructor with an Autocrafting Upgrade no longer starts autocrafting for an item that it can't place or drop.
+- A Constructor with an Autocrafting Upgrade and a Stack Upgrade that drops items now crafts a whole stack at once,
+  instead of one item at a time.
+- A Constructor whose position is already taken by a block no longer stops its other filters from being used.
+- Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
+  reloaded.
+- The progress of autocrafting tasks is no longer sometimes lost when the world is reloaded.
+- An Autocrafter set to lock until all outputs are received no longer sometimes stays locked after the world is
+  reloaded.
+- The progress of an autocrafting task in the Autocrafting Monitor no longer goes back after the world is reloaded.
+
 ## [3.6.2] - 2026-12-30
 
 ### Fixed

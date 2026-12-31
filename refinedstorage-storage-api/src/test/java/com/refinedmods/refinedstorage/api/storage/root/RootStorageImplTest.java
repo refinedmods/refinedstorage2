@@ -203,7 +203,7 @@ class RootStorageImplTest {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         sut.addListener(listener);
 
         // Act
@@ -217,11 +217,39 @@ class RootStorageImplTest {
     }
 
     @Test
+    void shouldPassInsertingActorToListener() {
+        // Arrange
+        sut.addSource(new StorageImpl());
+        final Actor interceptedActor = () -> "intercepted";
+        sut.addListener(new RootStorageListener() {
+            @Override
+            public long beforeInsert(final ResourceKey resource, final long amount, final Actor actor) {
+                return actor == interceptedActor ? amount : 0;
+            }
+
+            @Override
+            public void changed(final MutableResourceList.OperationResult change) {
+            }
+        });
+
+        // Act
+        final long insertedByInterceptedActor = sut.insert(A, 10, Action.EXECUTE, interceptedActor);
+        final long insertedByOtherActor = sut.insert(A, 5, Action.EXECUTE, Actor.EMPTY);
+
+        // Assert
+        assertThat(insertedByInterceptedActor).isEqualTo(10);
+        assertThat(insertedByOtherActor).isEqualTo(5);
+        assertThat(sut.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 5)
+        );
+    }
+
+    @Test
     void shouldInterceptInsertionCompletelyWithSingleListener() {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(10L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(10L);
         sut.addListener(listener);
 
         // Act
@@ -238,7 +266,7 @@ class RootStorageImplTest {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(invalidReservation);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(invalidReservation);
         sut.addListener(listener);
 
         // Act
@@ -256,11 +284,11 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         sut.addListener(listener1);
 
         final RootStorageListener listener2 = mock(RootStorageListener.class);
-        when(listener2.beforeInsert(A, 7)).thenReturn(5L);
+        when(listener2.beforeInsert(A, 7, Actor.EMPTY)).thenReturn(5L);
         sut.addListener(listener2);
 
         // Act
@@ -279,11 +307,11 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         sut.addListener(listener1);
 
         final RootStorageListener listener2 = mock(RootStorageListener.class);
-        when(listener2.beforeInsert(A, 7)).thenReturn(7L);
+        when(listener2.beforeInsert(A, 7, Actor.EMPTY)).thenReturn(7L);
         sut.addListener(listener2);
 
         final RootStorageListener listener3 = mock(RootStorageListener.class);
@@ -295,7 +323,7 @@ class RootStorageImplTest {
         // Assert
         assertThat(sut.getAll()).isEmpty();
         assertThat(inserted).isEqualTo(10);
-        verify(listener3, never()).beforeInsert(any(), anyLong());
+        verify(listener3, never()).beforeInsert(any(), anyLong(), any());
     }
 
     @ParameterizedTest
@@ -305,11 +333,11 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(7L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(7L);
         sut.addListener(listener1);
 
         final RootStorageListener listener2 = mock(RootStorageListener.class);
-        when(listener2.beforeInsert(A, 3)).thenReturn(invalidReservation);
+        when(listener2.beforeInsert(A, 3, Actor.EMPTY)).thenReturn(invalidReservation);
         sut.addListener(listener2);
 
         // Act
@@ -326,7 +354,7 @@ class RootStorageImplTest {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener.afterInsert(A, 7)).thenReturn(3L);
         sut.addListener(listener);
 
@@ -346,7 +374,7 @@ class RootStorageImplTest {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener.afterInsert(A, 7)).thenReturn(7L);
         sut.addListener(listener);
 
@@ -367,7 +395,7 @@ class RootStorageImplTest {
         // Arrange
         sut.addSource(new StorageImpl());
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener.afterInsert(A, 7)).thenReturn(invalidReservation);
         sut.addListener(listener);
 
@@ -386,7 +414,7 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener1.afterInsert(A, 7)).thenReturn(3L);
         sut.addListener(listener1);
 
@@ -412,7 +440,7 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener1.afterInsert(A, 7)).thenReturn(3L);
         sut.addListener(listener1);
 
@@ -443,7 +471,7 @@ class RootStorageImplTest {
         sut.addSource(new StorageImpl());
 
         final RootStorageListener listener1 = mock(RootStorageListener.class);
-        when(listener1.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener1.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         when(listener1.afterInsert(A, 7)).thenReturn(3L);
         sut.addListener(listener1);
 
@@ -473,7 +501,7 @@ class RootStorageImplTest {
             }
         });
         final RootStorageListener listener = mock(RootStorageListener.class);
-        when(listener.beforeInsert(A, 10)).thenReturn(3L);
+        when(listener.beforeInsert(A, 10, Actor.EMPTY)).thenReturn(3L);
         sut.addListener(listener);
 
         // Act
@@ -498,7 +526,7 @@ class RootStorageImplTest {
         // Assert
         assertThat(sut.getAll()).isEmpty();
         assertThat(inserted).isEqualTo(10);
-        verify(listener, never()).beforeInsert(any(), anyLong());
+        verify(listener, never()).beforeInsert(any(), anyLong(), any());
         verify(listener, never()).afterInsert(any(), anyLong());
     }
 

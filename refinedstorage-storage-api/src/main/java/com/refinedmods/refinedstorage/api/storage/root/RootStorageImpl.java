@@ -93,7 +93,7 @@ public class RootStorageImpl implements RootStorage {
         if (action == Action.EXECUTE) {
             for (final RootStorageListener listener : listeners) {
                 final long available = amount - totalIntercepted;
-                final long intercepted = listener.beforeInsert(resource, available);
+                final long intercepted = listener.beforeInsert(resource, available, actor);
                 if (intercepted > available || intercepted < 0) {
                     throw new IllegalStateException(
                         "Intercepted %d while %d was available".formatted(intercepted, available)

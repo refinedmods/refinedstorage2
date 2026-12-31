@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl;
 import com.refinedmods.refinedstorage.api.resource.list.ResourceList;
+import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 
 import java.util.LinkedHashMap;
@@ -34,7 +35,8 @@ abstract class AbstractTaskPattern {
     abstract PatternStepResult step(MutableResourceList internalStorage,
                                     RootStorage rootStorage,
                                     ExternalPatternSinkProvider sinkProvider,
-                                    TaskListener listener);
+                                    TaskListener listener,
+                                    Actor actor);
 
     abstract TaskSnapshot.PatternSnapshot createSnapshot();
 
@@ -95,10 +97,6 @@ abstract class AbstractTaskPattern {
     }
 
     long beforeInsert(final ResourceKey resource, final long amount) {
-        return 0;
-    }
-
-    long afterInsert(final ResourceKey resource, final long amount) {
         return 0;
     }
 }

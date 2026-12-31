@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.common.constructordestructor;
 
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,10 +21,12 @@ public class PlaceBlockConstructorStrategy extends AbstractItemConstructorStrate
     }
 
     @Override
-    protected boolean apply(final ItemStack itemStack, final Actor actor, final Player actingPlayer) {
-        if (!(itemStack.getItem() instanceof BlockItem)) {
-            return false;
-        }
+    protected boolean accepts(final ItemResource resource) {
+        return resource.item() instanceof BlockItem;
+    }
+
+    @Override
+    protected boolean construct(final ItemStack itemStack, final Actor actor, final Player actingPlayer) {
         return Platform.INSTANCE.placeBlock(level, pos, direction, actingPlayer, itemStack);
     }
 

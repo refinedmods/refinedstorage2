@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
+import com.refinedmods.refinedstorage.common.autocrafting.autocrafter.TaskPersistence;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.storage.AccessModeSettings;
@@ -89,6 +90,7 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         this.outputNode = new RelayOutputNetworkNode(
             Platform.INSTANCE.getConfig().getRelay().getOutputNetworkEnergyUsage()
         );
+        this.outputNode.setTaskContainerListener(this::setChanged);
         this.mainNetworkNode.setOutputNode(outputNode);
         this.filter = FilterWithFuzzyMode.createAndListenForUniqueFilters(
             ResourceContainerImpl.createForFilter(),
@@ -365,12 +367,14 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         if (id != null) {
             output.store(TAG_ID, UUIDUtil.CODEC, id.id());
         }
+        TaskPersistence.save(output, outputNode.getTasks());
     }
 
     @Override
     public void loadAdditional(final ValueInput input) {
         this.id = new ExternalPatternSinkId(input.read(TAG_ID, UUIDUtil.CODEC).orElseGet(UUID::randomUUID));
         this.mainNetworkNode.setId(id);
+        TaskPersistence.load(input, outputNode::addTask);
         super.loadAdditional(input);
     }
 
