@@ -20,6 +20,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
   reloaded.
 - The progress of autocrafting tasks is no longer sometimes lost when the world is reloaded.
+- An Autocrafter set to lock until all outputs are received no longer sometimes stays locked after the world is
+  reloaded.
 
 ## [3.6.2] - 2026-12-30
 

@@ -64,6 +64,8 @@ class ExternalTaskPattern extends AbstractTaskPattern {
         this.iterationsToSendToSink = externalPattern.iterationsToSendToSink();
         this.iterationsReceived = externalPattern.iterationsReceived();
         this.interceptedAnythingSinceLastStep = externalPattern.interceptedAnythingSinceLastStep();
+        this.interceptedAnIterationAtLeastOnceSinceLastStep =
+            externalPattern.interceptedAnIterationAtLeastOnceSinceLastStep();
         this.lastSinkResult = externalPattern.lastSinkResult();
         this.lastSinkDetails = externalPattern.lastSinkDetails();
         this.pendingSinkIds = externalPattern.pendingSinkIds();
@@ -326,6 +328,7 @@ class ExternalTaskPattern extends AbstractTaskPattern {
                 iterationsToSendToSink,
                 iterationsReceived,
                 interceptedAnythingSinceLastStep,
+                interceptedAnIterationAtLeastOnceSinceLastStep,
                 lastSinkResult,
                 lastSinkDetails,
                 pendingSinkIds

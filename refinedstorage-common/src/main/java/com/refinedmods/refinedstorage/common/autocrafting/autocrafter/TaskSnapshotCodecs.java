@@ -97,6 +97,8 @@ final class TaskSnapshotCodecs {
                 .forGetter(TaskSnapshot.ExternalPatternSnapshot::iterationsReceived),
             Codec.BOOL.fieldOf("interceptedAnythingSinceLastStep")
                 .forGetter(TaskSnapshot.ExternalPatternSnapshot::interceptedAnythingSinceLastStep),
+            Codec.BOOL.optionalFieldOf("interceptedAnIterationAtLeastOnceSinceLastStep", false)
+                .forGetter(ts -> ts.interceptedAnIterationAtLeastOnceSinceLastStep()),
             StringRepresentable.fromEnum(SerializableExternalPatternSinkResult::values)
                 .optionalFieldOf("lastSinkResult").xmap(
                     result -> result.map(SerializableExternalPatternSinkResult::toResult),
@@ -112,6 +114,7 @@ final class TaskSnapshotCodecs {
         ).apply(instance, (expectedOutputs, outputsToReturn, simulatedIterationInputs,
                            originalIterationsToSendToSink,
                            iterationsToSendToSink, iterationsReceived, interceptedAnythingSinceLastStep,
+                           interceptedAnIterationAtLeastOnceSinceLastStep,
                            lastSinkResult, lastSinkResultKey, pendingSinks) ->
             new TaskSnapshot.ExternalPatternSnapshot(
                 expectedOutputs,
@@ -121,6 +124,7 @@ final class TaskSnapshotCodecs {
                 iterationsToSendToSink,
                 iterationsReceived,
                 interceptedAnythingSinceLastStep,
+                interceptedAnIterationAtLeastOnceSinceLastStep,
                 lastSinkResult.orElse(null),
                 lastSinkResultKey.orElse(null),
                 new ArrayDeque<>(pendingSinks.stream().map(ExternalPatternSinkId::new).toList())
