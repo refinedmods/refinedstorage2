@@ -93,11 +93,11 @@ public class TaskContainer {
     }
 
     private void attach(final Task task, final StorageNetworkComponent storage) {
-        storage.addListener(storageListeners.get(task));
+        storageListeners.get(task).attachTo(storage);
     }
 
     private void detach(final Task task, final StorageNetworkComponent storage) {
-        storage.removeListener(storageListeners.get(task));
+        storageListeners.get(task).detachFrom(storage);
     }
 
     public void step(final Network network, final StepBehavior stepBehavior, final TaskListener listener) {
@@ -129,7 +129,7 @@ public class TaskContainer {
             completed = true;
         }
         if (completed) {
-            detach(task, storage);
+            storageListeners.get(task).detachFromAll();
             parents.forEach(parent -> parent.taskCompleted(task));
             notifyChanged();
         } else if (changed) {
@@ -154,9 +154,27 @@ public class TaskContainer {
 
     private class TaskStorageListener implements RootStorageListener {
         private final Task task;
+        private final Set<StorageNetworkComponent> attachedStorages = new HashSet<>();
 
         private TaskStorageListener(final Task task) {
             this.task = task;
+        }
+
+        private void attachTo(final StorageNetworkComponent storage) {
+            if (attachedStorages.add(storage)) {
+                storage.addListener(this);
+            }
+        }
+
+        private void detachFrom(final StorageNetworkComponent storage) {
+            if (attachedStorages.remove(storage)) {
+                storage.removeListener(this);
+            }
+        }
+
+        private void detachFromAll() {
+            attachedStorages.forEach(storage -> storage.removeListener(this));
+            attachedStorages.clear();
         }
 
         @Override
