@@ -111,6 +111,7 @@ public class AutocrafterBlockEntity extends AbstractBaseNetworkNodeContainerBloc
         this.mainNetworkNode.setSinkKeyProvider(this);
         this.mainNetworkNode.setSink(this);
         this.mainNetworkNode.setListener(this);
+        this.mainNetworkNode.setTaskContainerListener(this::setChanged);
         this.mainNetworkNode.onAddedIntoContainer(new AutocrafterParentContainer(this));
     }
 

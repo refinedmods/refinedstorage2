@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Nested;
@@ -616,6 +617,71 @@ class PatternProviderNetworkNodeTest {
         assertThat(sut.getTasks()).hasSize(1);
         assertThat(copyInternalStorage(sut.getTasks().getFirst())).isEmpty();
         assertThat(storage.getAll()).isEmpty();
+    }
+
+    @Test
+    void shouldNotifyTaskContainerListenerWhenTasksChange(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 1).output(B, 1).build());
+        // swallow resources
+        sut.setSink((resources, action) -> ExternalPatternSink.Result.ACCEPTED);
+
+        final AtomicInteger changes = new AtomicInteger();
+        sut.setTaskContainerListener(changes::incrementAndGet);
+
+        // Act & assert
+        assertThat(autocrafting.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
+        assertThat(changes).hasValue(1);
+
+        sut.doWork();
+        assertThat(changes).hasValue(2);
+
+        sut.doWork();
+        assertThat(changes).hasValue(3);
+
+        sut.doWork();
+        assertThat(changes).hasValue(3);
+
+        storage.insert(C, 1, Action.EXECUTE, Actor.EMPTY);
+        assertThat(changes).hasValue(3);
+
+        storage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
+        assertThat(changes).hasValue(4);
+
+        sut.doWork();
+        assertThat(sut.getTasks()).isEmpty();
+        assertThat(changes).hasValue(5);
+    }
+
+    @Test
+    void shouldNotifyTaskContainerListenerWhenTaskIsCancelled(
+        @InjectNetworkStorageComponent final StorageNetworkComponent storage,
+        @InjectNetworkAutocraftingComponent final AutocraftingNetworkComponent autocrafting
+    ) {
+        // Arrange
+        storage.addSource(new StorageImpl());
+        storage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
+
+        sut.setPattern(1, pattern(PatternType.EXTERNAL).ingredient(A, 1).output(B, 1).build());
+
+        final AtomicInteger changes = new AtomicInteger();
+        sut.setTaskContainerListener(changes::incrementAndGet);
+
+        final Optional<TaskId> taskId = autocrafting.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE);
+        assertThat(taskId).isPresent();
+        assertThat(changes).hasValue(1);
+
+        // Act
+        sut.cancelTask(taskId.get());
+
+        // Assert
+        assertThat(changes).hasValue(2);
     }
 
     @Test

@@ -12,6 +12,7 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.ParentContainer;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyNetworkComponent;
 import com.refinedmods.refinedstorage.api.network.energy.EnergyProvider;
+import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TaskContainerListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.AbstractNetworkNode;
 import com.refinedmods.refinedstorage.api.network.security.Permission;
 import com.refinedmods.refinedstorage.api.network.security.SecurityActor;
@@ -58,6 +59,10 @@ public class RelayOutputNetworkNode extends AbstractNetworkNode
     void setStorageDelegate(@Nullable final StorageNetworkComponent storageDelegate) {
         this.storage.setDelegate(storageDelegate);
         this.patternProvider.setStorageDelegate(storageDelegate);
+    }
+
+    public void setTaskContainerListener(@Nullable final TaskContainerListener listener) {
+        patternProvider.setTaskContainerListener(listener);
     }
 
     void setAutocraftingDelegate(@Nullable final AutocraftingNetworkComponent autocraftingDelegate) {
