@@ -59,6 +59,7 @@ public record TaskSnapshot(
         long iterationsToSendToSink,
         long iterationsReceived,
         boolean interceptedAnythingSinceLastStep,
+        boolean interceptedAnIterationAtLeastOnceSinceLastStep,
         @Nullable
         ExternalPatternSink.Result lastSinkResult,
         @Nullable

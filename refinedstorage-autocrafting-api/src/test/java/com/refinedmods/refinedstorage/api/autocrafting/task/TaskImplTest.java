@@ -16,9 +16,11 @@ import com.refinedmods.refinedstorage.api.storage.limited.LimitedStorageImpl;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.api.storage.root.RootStorageImpl;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
+import java.util.List;
 
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.junit.jupiter.api.Test;
@@ -1506,6 +1508,29 @@ class TaskImplTest {
                 .processing(IRON_ORE, 1, sinkKey(IRON_INGOT_PATTERN))
                 .noneFound(IRON_INGOT)
                 .build(0));
+    }
+
+    @Test
+    void shouldNotifyReceivedExternalIterationAfterRestoringFromSnapshotTakenBeforeNextStep() {
+        // Arrange
+        final RootStorage storage = storage(new ResourceAmount(IRON_ORE, 1));
+        final PatternRepository patterns = patterns(IRON_INGOT_PATTERN);
+        final ExternalPatternSinkProviderImpl sinkProvider = new ExternalPatternSinkProviderImpl();
+        sinkProvider.put(IRON_INGOT_PATTERN);
+        final Task task = getRunningTask(storage, patterns, sinkProvider, IRON_INGOT, 1);
+        task.step(storage, sinkProvider, StepBehavior.DEFAULT, TaskListener.EMPTY);
+        storage.insert(IRON_INGOT, 1, Action.EXECUTE, Actor.EMPTY);
+        storage.removeListener(task);
+
+        final List<Pattern> receivedIterations = new ArrayList<>();
+
+        // Act
+        final Task restoredTask = new TaskImpl(((TaskImpl) task).createSnapshot());
+        storage.addListener(restoredTask);
+        restoredTask.step(storage, sinkProvider, StepBehavior.DEFAULT, receivedIterations::add);
+
+        // Assert
+        assertThat(receivedIterations).containsExactly(IRON_INGOT_PATTERN);
     }
 
     @Test
