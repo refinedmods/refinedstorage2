@@ -90,6 +90,7 @@ However, the search is more powerful than that, supporting an entire query langu
 * Search by mod name with `@`
 * Search in tags with `#`
 * Search in tooltips with `$`
+* Search for enchanted items with `/enchanted`, and for damaged items with `/damaged`
 * `>`, `<`, `>=`, `<=` for amount comparisons
 
 === Saved filters

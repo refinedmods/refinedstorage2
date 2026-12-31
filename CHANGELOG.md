@@ -12,6 +12,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - You can now save a Grid search as a filter, with a name and an icon. Click the star next to the search box to save
   one, and hover over the star to pick, reorder or delete your saved filters. Your search is combined with the
   filter that's on.
+- You can now search the Grid for enchanted items with `/enchanted`, and for damaged items with `/damaged`.
 
 ### Fixed
 
