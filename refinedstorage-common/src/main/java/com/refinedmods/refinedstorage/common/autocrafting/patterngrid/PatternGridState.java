@@ -174,6 +174,7 @@ public class PatternGridState {
         listener.run();
     }
 
+    @Deprecated // switch to a codec in 27.1
     public void store(final ValueOutput output) {
         output.store(TAG_PATTERN_INPUT, ItemContainerContents.CODEC,
             ItemContainerContents.fromItems(patternInput.getItems()));
@@ -196,6 +197,7 @@ public class PatternGridState {
             ItemContainerContents.fromItems(craftingRecipe.getMatrix().getItems()));
     }
 
+    @Deprecated // switch to a codec in 27.1
     public void load(final ValueInput input) {
         input.read(TAG_PATTERN_INPUT, ItemContainerContents.CODEC)
             .ifPresent(contents -> contents.copyInto(patternInput.getItems()));
