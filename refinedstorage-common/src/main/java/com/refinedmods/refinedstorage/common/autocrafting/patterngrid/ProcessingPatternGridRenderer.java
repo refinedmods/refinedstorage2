@@ -36,7 +36,7 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
     private static final MutableComponent INPUTS = createTranslation("gui", "pattern_grid.processing.inputs");
     private static final MutableComponent OUTPUTS = createTranslation("gui", "pattern_grid.processing.outputs");
 
-    private final PatternGridContainerMenu menu;
+    private final AbstractPatternGridContainerMenu menu;
     private final int leftPos;
     private final int topPos;
     private final int x;
@@ -45,7 +45,7 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
     @Nullable
     private ScrollbarWidget scrollbar;
 
-    ProcessingPatternGridRenderer(final PatternGridContainerMenu menu,
+    ProcessingPatternGridRenderer(final AbstractPatternGridContainerMenu menu,
                                   final int leftPos,
                                   final int topPos,
                                   final int x,
@@ -144,7 +144,7 @@ class ProcessingPatternGridRenderer implements PatternGridRenderer {
         }
     }
 
-    private static boolean isScrollbarVisible(final PatternGridContainerMenu menu) {
+    private static boolean isScrollbarVisible(final AbstractPatternGridContainerMenu menu) {
         return menu.getPatternType() == PatternType.PROCESSING;
     }
 

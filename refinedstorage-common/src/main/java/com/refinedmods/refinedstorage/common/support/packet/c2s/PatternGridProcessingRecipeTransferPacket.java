@@ -1,7 +1,7 @@
 package com.refinedmods.refinedstorage.common.support.packet.c2s;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
 
@@ -33,7 +33,7 @@ public record PatternGridProcessingRecipeTransferPacket(List<List<ResourceAmount
         );
 
     public static void handle(final PatternGridProcessingRecipeTransferPacket packet, final PacketContext ctx) {
-        if (ctx.getPlayer().containerMenu instanceof PatternGridContainerMenu menu) {
+        if (ctx.getPlayer().containerMenu instanceof AbstractPatternGridContainerMenu menu) {
             menu.transferProcessingRecipe(packet.inputs, packet.outputs);
         }
     }

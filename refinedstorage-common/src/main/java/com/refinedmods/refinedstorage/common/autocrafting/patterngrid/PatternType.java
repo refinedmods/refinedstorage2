@@ -26,7 +26,7 @@ public enum PatternType implements StringRepresentable {
         return translatedName;
     }
 
-    PatternGridRenderer createRenderer(final PatternGridContainerMenu menu,
+    PatternGridRenderer createRenderer(final AbstractPatternGridContainerMenu menu,
                                        final int leftPos,
                                        final int topPos,
                                        final int x,
