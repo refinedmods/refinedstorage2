@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.7.0] - 2027-01-01
+
 ### Added
 
 - You can now save a Grid search as a filter, with a name and an icon. Click the star next to the search box to save
@@ -1629,7 +1631,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.2...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.2...v3.7.0
 [3.6.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.1...v3.6.2
 [3.6.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.5.0...v3.6.0
