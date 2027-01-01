@@ -31,8 +31,8 @@ import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createId
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
 import static java.util.Objects.requireNonNull;
 
-public class PatternGridScreen extends AbstractGridScreen<PatternGridContainerMenu>
-    implements PatternGridContainerMenu.PatternGridListener, PatternOutputRenderingScreen {
+public class PatternGridScreen extends AbstractGridScreen<AbstractPatternGridContainerMenu>
+    implements AbstractPatternGridContainerMenu.PatternGridListener, PatternOutputRenderingScreen {
     static final int INSET_PADDING = 4;
     static final int INSET_WIDTH = 138;
     static final int INSET_HEIGHT = 71;
@@ -68,7 +68,9 @@ public class PatternGridScreen extends AbstractGridScreen<PatternGridContainerMe
         processingMatrixInputTooltipCache = new HashMap<>();
     private final Map<PatternType, PatternGridRenderer> renderers = new EnumMap<>(PatternType.class);
 
-    public PatternGridScreen(final PatternGridContainerMenu menu, final Inventory inventory, final Component title) {
+    public PatternGridScreen(final AbstractPatternGridContainerMenu menu,
+                             final Inventory inventory,
+                             final Component title) {
         super(menu, inventory, title, 177, 193, 249);
         this.inventoryLabelY = 153;
         this.playerInventory = inventory;

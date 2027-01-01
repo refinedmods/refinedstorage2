@@ -4,7 +4,7 @@
 
 The {doctitle} extracts resources from a connected external inventory and inserts them into the storage network.
 
-> Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for importing.
+IMPORTANT: Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for importing.
 
 == Recipe
 

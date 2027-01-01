@@ -25,6 +25,7 @@ public class TaskImpl implements Task {
     private static final Logger LOGGER = LoggerFactory.getLogger(TaskImpl.class);
 
     private final TaskId id;
+    private final TaskActor taskActor;
     private final ResourceKey resource;
     private final long amount;
     private final Actor actor;
@@ -39,6 +40,7 @@ public class TaskImpl implements Task {
 
     public TaskImpl(final TaskSnapshot snapshot) {
         this.id = snapshot.id();
+        this.taskActor = new TaskActor(id);
         this.resource = snapshot.resource();
         this.amount = snapshot.amount();
         this.actor = snapshot.actor();
@@ -63,6 +65,7 @@ public class TaskImpl implements Task {
 
     TaskImpl(final TaskPlan plan, final MutableResourceList internalStorage, final Actor actor, final boolean notify) {
         this.id = TaskId.create();
+        this.taskActor = new TaskActor(id);
         this.internalStorage = internalStorage;
         this.resource = plan.resource();
         this.amount = plan.amount();
@@ -180,9 +183,7 @@ public class TaskImpl implements Task {
                 LinkedHashMap::new
             )),
             completedPatterns.stream()
-                .filter(InternalTaskPattern.class::isInstance)
-                .map(InternalTaskPattern.class::cast)
-                .map(InternalTaskPattern::createSnapshot)
+                .map(AbstractTaskPattern::createSnapshot)
                 .toList(),
             initialRequirements.copy(),
             internalStorage.copy(),
@@ -260,7 +261,8 @@ public class TaskImpl implements Task {
                 internalStorage,
                 rootStorage,
                 sinkProvider,
-                listener
+                listener,
+                taskActor
             );
             if (stepResult == PatternStepResult.COMPLETED) {
                 LOGGER.debug("{} completed", pattern.getKey());
@@ -279,7 +281,7 @@ public class TaskImpl implements Task {
         final Set<ResourceKey> internalResources = new HashSet<>(internalStorage.getAll());
         for (final ResourceKey internalResource : internalResources) {
             final long internalAmount = internalStorage.get(internalResource);
-            final long inserted = rootStorage.insert(internalResource, internalAmount, Action.EXECUTE, Actor.EMPTY);
+            final long inserted = rootStorage.insert(internalResource, internalAmount, Action.EXECUTE, taskActor);
             if (inserted > 0) {
                 returnedAny = true;
             }
@@ -298,8 +300,10 @@ public class TaskImpl implements Task {
     }
 
     @Override
-    public long beforeInsert(final ResourceKey insertedResource, final long insertedAmount) {
-        if (cancelled) {
+    public long beforeInsert(final ResourceKey insertedResource,
+                             final long insertedAmount,
+                             final Actor insertingActor) {
+        if (cancelled || insertingActor instanceof TaskActor) {
             return 0;
         }
         long intercepted = 0;
@@ -315,19 +319,6 @@ public class TaskImpl implements Task {
             internalStorage.add(insertedResource, intercepted);
         }
         return intercepted;
-    }
-
-    @Override
-    public long afterInsert(final ResourceKey insertedResource, final long insertedAmount) {
-        long reserved = 0;
-        for (final AbstractTaskPattern pattern : patterns.values()) {
-            final long available = insertedAmount - reserved;
-            reserved += pattern.afterInsert(insertedResource, available);
-            if (reserved == insertedAmount) {
-                return reserved;
-            }
-        }
-        return reserved;
     }
 
     @Override

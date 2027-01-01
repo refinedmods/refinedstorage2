@@ -7,6 +7,32 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.7.0] - 2027-01-01
+
+### Added
+
+- You can now save a Grid search as a filter, with a name and an icon. Click the star next to the search box to save
+  one, and hover over the star to pick, reorder or delete your saved filters. Your search is combined with the
+  filter that's on.
+- You can now search the Grid for enchanted items with `/enchanted`, and for damaged items with `/damaged`.
+
+### Fixed
+
+- Exporters, Interfaces and Constructors with an Autocrafting Upgrade now each start their own autocrafting task,
+  even if another task is already crafting the same resource.
+- The resources crafted for an Exporter, Interface or Constructor with an Autocrafting Upgrade now go straight to it,
+  instead of into the storage network where other devices could take them first.
+- A Constructor with an Autocrafting Upgrade no longer starts autocrafting for an item that it can't place or drop.
+- A Constructor with an Autocrafting Upgrade and a Stack Upgrade that drops items now crafts a whole stack at once,
+  instead of one item at a time.
+- A Constructor whose position is already taken by a block no longer stops its other filters from being used.
+- Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
+  reloaded.
+- The progress of autocrafting tasks is no longer sometimes lost when the world is reloaded.
+- An Autocrafter set to lock until all outputs are received no longer sometimes stays locked after the world is
+  reloaded.
+- The progress of an autocrafting task in the Autocrafting Monitor no longer goes back after the world is reloaded.
+
 ## [3.6.2] - 2026-12-30
 
 ### Fixed
@@ -1605,7 +1631,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Grid can now use smooth scrolling.
 - The Grid now has syntax highlighting for the search query.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.2...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage2/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.2...v3.7.0
 [3.6.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.1...v3.6.2
 [3.6.1]: https://github.com/refinedmods/refinedstorage2/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/refinedmods/refinedstorage2/compare/v3.5.0...v3.6.0

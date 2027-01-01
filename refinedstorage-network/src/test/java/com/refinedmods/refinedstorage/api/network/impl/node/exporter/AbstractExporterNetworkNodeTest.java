@@ -348,6 +348,6 @@ abstract class AbstractExporterNetworkNodeTest {
 
     protected static ExporterTransferStrategy createTransferStrategy(final InsertableStorage destination,
                                                                      final long transferQuota) {
-        return new ExporterTransferStrategyImpl(destination, _ -> transferQuota);
+        return new ExporterTransferStrategyImpl(destination, _ -> transferQuota, _ -> transferQuota);
     }
 }

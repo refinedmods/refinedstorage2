@@ -14,4 +14,4 @@ The size of any {doctitle} can be changed:
 When choosing the stretched size, the {doctitle} will take up all the vertical screen space.
 This can be limited through the `maxRowsStretch` config option.
 
-> The size applies to all {doctitle}s and is stored on the client for each player.
+NOTE: The size applies to all {doctitle}s and is stored on the client for each player.

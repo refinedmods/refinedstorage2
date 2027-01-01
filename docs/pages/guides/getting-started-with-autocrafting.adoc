@@ -8,6 +8,10 @@ While you can already craft manually using the xref:../viewing-resources/craftin
 Autocrafting requires a xref:../autocrafting/pattern-grid.adoc[] to create xref:../autocrafting/pattern.adoc[patterns].
 Each pattern defines how a specific resource is crafted.
 
+recipes::refinedstorage:pattern_grid[]
+
+recipes::refinedstorage:pattern[]
+
 === Pattern dependencies
 
 You must create a pattern for every intermediate item.
@@ -29,6 +33,8 @@ Enabling Fuzzy mode on a pattern allows alternative inputs (e.g. any type of woo
 == Autocrafters
 
 Once your patterns are ready, insert them into a xref:../autocrafting/autocrafter.adoc[] connected to the storage network.
+
+recipes::refinedstorage:autocrafter[]
 
 == Requesting a resource
 

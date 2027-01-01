@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.packet.c2s;
 
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -16,7 +16,7 @@ public record PatternGridClearPacket() implements CustomPacketPayload {
         StreamCodec.unit(INSTANCE);
 
     public static void handle(final PacketContext ctx) {
-        if (ctx.getPlayer().containerMenu instanceof PatternGridContainerMenu patternGridContainerMenu) {
+        if (ctx.getPlayer().containerMenu instanceof AbstractPatternGridContainerMenu patternGridContainerMenu) {
             patternGridContainerMenu.clear();
         }
     }

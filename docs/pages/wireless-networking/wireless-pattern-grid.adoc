@@ -1,0 +1,18 @@
+= Wireless Pattern Grid
+:icon: addons/wireless-pattern-grid.png
+
+The {doctitle} is a wireless version of the xref:../autocrafting/pattern-grid.adoc[].
+
+== Usage
+
+To use the {doctitle}:
+
+- Bind it to a storage network by using it on any storage network device.
+- Ensure at least one xref:wireless-transmitter.adoc[] is installed in the storage network for connectivity.
+- Charge the {doctitle}, as it consumes energy when opening the view, inserting, extracting or creating a pattern.
+
+== Keybinding
+
+An unbound keybinding is available to open the {doctitle}.
+
+NOTE: The {doctitle} is part of xref:../addons/quartz-arsenal.adoc[].

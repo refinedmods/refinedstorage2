@@ -8,7 +8,7 @@ It can only be obtained in creative mode.
 
 As its energy never runs out, a comparator next to it always gives a full signal of 15.
 
-> If Refined Storage is configured to not require energy, this item is not available.
+NOTE: If Refined Storage is configured to not require energy, this item is not available.
 
 include::../../partials/redstone-mode.adoc[]
 

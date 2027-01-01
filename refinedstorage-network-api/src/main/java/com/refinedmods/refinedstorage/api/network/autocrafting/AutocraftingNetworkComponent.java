@@ -6,11 +6,13 @@ import com.refinedmods.refinedstorage.api.autocrafting.preview.PreviewProvider;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusProvider;
 import com.refinedmods.refinedstorage.api.autocrafting.task.ExternalPatternSinkId;
 import com.refinedmods.refinedstorage.api.autocrafting.task.ExternalPatternSinkProvider;
+import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
 import com.refinedmods.refinedstorage.api.network.NetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.apiguardian.api.API;
@@ -37,11 +39,12 @@ public interface AutocraftingNetworkComponent
     @Nullable
     PatternProvider getProviderById(ExternalPatternSinkId id);
 
-    EnsureResult ensureTask(ResourceKey resource, long amount, Actor actor, CancellationToken cancellationToken);
+    @API(status = API.Status.STABLE, since = "3.7.0")
+    Optional<TaskId> startTaskForCraftableAmount(ResourceKey resource,
+                                                 long amount,
+                                                 Actor actor,
+                                                 CancellationToken cancellationToken);
 
-    enum EnsureResult {
-        MISSING_RESOURCES,
-        TASK_ALREADY_RUNNING,
-        TASK_CREATED
-    }
+    @API(status = API.Status.STABLE, since = "3.7.0")
+    boolean hasTask(TaskId taskId);
 }

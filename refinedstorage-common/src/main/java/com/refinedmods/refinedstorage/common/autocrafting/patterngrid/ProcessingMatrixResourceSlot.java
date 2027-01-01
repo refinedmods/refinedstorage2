@@ -53,7 +53,7 @@ class ProcessingMatrixResourceSlot extends ResourceSlot {
         super(resourceContainer, index, input ? INPUT_HELP : OUTPUT_HELP, x, y, ResourceSlotType.FILTER_WITH_AMOUNT);
         this.patternTypeSupplier = patternTypeSupplier;
         this.cachedAllowedAlternatives =
-            resourceContainer instanceof ProcessingMatrixInputResourceContainer inputResourceContainer
+            resourceContainer instanceof ProcessingInputContainer inputResourceContainer
                 ? inputResourceContainer.getAllowedTagIds(index)
                 : Collections.emptySet();
         this.input = input;
@@ -64,7 +64,7 @@ class ProcessingMatrixResourceSlot extends ResourceSlot {
     @Override
     public boolean broadcastChanges(final Player player) {
         final boolean resourceChanged = super.broadcastChanges(player);
-        if (resourceContainer instanceof ProcessingMatrixInputResourceContainer inputResourceContainer
+        if (resourceContainer instanceof ProcessingInputContainer inputResourceContainer
             && player instanceof ServerPlayer serverPlayer) {
             checkAllowedAlternativesChanged(inputResourceContainer, serverPlayer, resourceChanged);
         }
@@ -72,7 +72,7 @@ class ProcessingMatrixResourceSlot extends ResourceSlot {
     }
 
     private void checkAllowedAlternativesChanged(
-        final ProcessingMatrixInputResourceContainer container,
+        final ProcessingInputContainer container,
         final ServerPlayer serverPlayer,
         final boolean resourceChanged
     ) {

@@ -28,7 +28,7 @@ The {doctitle} can pause between insertions, based on the selected lock mode:
 
 If more than 9 xref:pattern.adoc#_processing_patterns[processing patterns] are needed for a single machine, you can chain {doctitle}s by placing them facing each other.
 
-> If you use a specific _lock mode_, you can only configure it at the head of the chain.
+NOTE: If you use a specific _lock mode_, you can only configure it at the head of the chain.
 
 == Priority
 

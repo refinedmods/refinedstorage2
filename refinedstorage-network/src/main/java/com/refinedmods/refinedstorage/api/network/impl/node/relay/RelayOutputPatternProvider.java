@@ -16,6 +16,7 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.ParentContainer;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternListener;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TaskContainer;
+import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TaskContainerListener;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
@@ -50,6 +51,10 @@ class RelayOutputPatternProvider implements PatternProvider, PatternListener, Ta
 
     RelayOutputPatternProvider(final RelayOutputNetworkNode outputNode) {
         this.outputNode = outputNode;
+    }
+
+    void setTaskContainerListener(@Nullable final TaskContainerListener listener) {
+        tasks.setChangeListener(listener);
     }
 
     List<Task> getTasks() {

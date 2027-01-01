@@ -1,6 +1,6 @@
 Items in the storage network can be stored on a {doctitle}, which must be placed in a xref:../pages/storage/disk-drive.adoc[].
 
-> A dropped {doctitle} never despawns.
+NOTE: A dropped {doctitle} never despawns.
 
 == Upgrading
 

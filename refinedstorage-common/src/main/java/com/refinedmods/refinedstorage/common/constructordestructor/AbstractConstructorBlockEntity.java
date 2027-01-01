@@ -7,6 +7,7 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategy;
 import com.refinedmods.refinedstorage.common.api.constructordestructor.ConstructorStrategyFactory;
 import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeDetailsProvider;
+import com.refinedmods.refinedstorage.common.autocrafting.OwnedAutocraftingTasksCodec;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
@@ -52,6 +53,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
     implements Clearable, NetworkNodeExtendedMenuProvider<ConstructorData>, PlatformNetworkNodeDetailsProvider {
     private static final String TAG_DROP_ITEMS = "di";
     private static final String TAG_UPGRADES = "upgr";
+    private static final String TAG_AUTOCRAFTING_TASKS = "autocraftingTasks";
     private static final Component DROP_ITEMS = createTranslation("misc", "configuration.constructor.drop_items");
 
     private final UpgradeContainer upgradeContainer;
@@ -67,6 +69,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
             state,
             new ConstructorNetworkNode(Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage())
         );
+        mainNetworkNode.setAutocraftingTasksListener(this::setChanged);
         this.upgradeContainer = new UpgradeContainer(UpgradeDestinations.CONSTRUCTOR, (_, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getConstructor().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
@@ -105,6 +108,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
         super.initialize(level, direction);
         mainNetworkNode.setPlayerProvider(() -> getFakePlayer(level));
         mainNetworkNode.setStrategy(createStrategy(level, direction));
+        mainNetworkNode.setAutocrafting(upgradeContainer.has(Items.INSTANCE.getAutocraftingUpgrade()));
     }
 
     private ConstructorStrategy createStrategy(final ServerLevel serverLevel, final Direction direction) {
@@ -120,11 +124,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
                 dropItems
             ).stream())
             .toList();
-        final ConstructorStrategy strategy = new CompositeConstructorStrategy(strategies);
-        if (upgradeContainer.has(Items.INSTANCE.getAutocraftingUpgrade())) {
-            return new AutocraftOnMissingResourcesConstructorStrategy(strategy);
-        }
-        return strategy;
+        return new CompositeConstructorStrategy(strategies);
     }
 
     @Override
@@ -132,11 +132,14 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
         super.saveAdditional(output);
         output.store(TAG_UPGRADES, ItemContainerContents.CODEC,
             ItemContainerContents.fromItems(upgradeContainer.getUpgrades()));
+        output.store(TAG_AUTOCRAFTING_TASKS, OwnedAutocraftingTasksCodec.CODEC, mainNetworkNode.getAutocraftingTasks());
     }
 
     @Override
     public void loadAdditional(final ValueInput input) {
         input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(upgradeContainer::load);
+        input.read(TAG_AUTOCRAFTING_TASKS, OwnedAutocraftingTasksCodec.CODEC)
+            .ifPresent(mainNetworkNode::setAutocraftingTasks);
         super.loadAdditional(input);
     }
 
@@ -230,7 +233,7 @@ public abstract class AbstractConstructorBlockEntity extends AbstractCableLikeBl
         );
     }
 
-    private ExportingIndicator toExportingIndicator(final ConstructorStrategy.@Nullable Result result) {
+    private ExportingIndicator toExportingIndicator(final ConstructorNetworkNode.@Nullable Result result) {
         return switch (result) {
             case RESOURCE_MISSING -> ExportingIndicator.RESOURCE_MISSING;
             case AUTOCRAFTING_STARTED -> ExportingIndicator.AUTOCRAFTING_WAS_STARTED;

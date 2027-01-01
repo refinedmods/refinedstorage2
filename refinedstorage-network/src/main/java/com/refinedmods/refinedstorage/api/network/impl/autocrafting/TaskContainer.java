@@ -13,14 +13,20 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.ParentContainer;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceKey;
+import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
+import com.refinedmods.refinedstorage.api.storage.Actor;
+import com.refinedmods.refinedstorage.api.storage.root.RootStorageListener;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,9 +37,16 @@ public class TaskContainer {
     private final List<Task> tasks = new CopyOnWriteArrayList<>();
     private final List<Task> tasksView = Collections.unmodifiableList(tasks);
     private final Set<ParentContainer> parents = new HashSet<>();
+    private final Map<Task, TaskStorageListener> storageListeners = new HashMap<>();
+    @Nullable
+    private TaskContainerListener changeListener;
 
     public TaskContainer(final PatternProvider patternProvider) {
         this.patternProvider = patternProvider;
+    }
+
+    public void setChangeListener(@Nullable final TaskContainerListener changeListener) {
+        this.changeListener = changeListener;
     }
 
     public List<Task> getAll() {
@@ -56,13 +69,16 @@ public class TaskContainer {
 
     public void add(final Task task, final List<StorageNetworkComponent> storages) {
         tasks.add(task);
+        storageListeners.put(task, new TaskStorageListener(task));
         storages.forEach(storage -> attach(task, storage));
+        notifyChanged();
     }
 
     public void cancel(final TaskId id) {
         for (final Task task : tasks) {
             if (task.getId().equals(id)) {
                 task.cancel();
+                notifyChanged();
                 return;
             }
         }
@@ -78,11 +94,11 @@ public class TaskContainer {
     }
 
     private void attach(final Task task, final StorageNetworkComponent storage) {
-        storage.addListener(task);
+        storageListeners.get(task).attachTo(storage);
     }
 
     private void detach(final Task task, final StorageNetworkComponent storage) {
-        storage.removeListener(task);
+        storageListeners.get(task).detachFrom(storage);
     }
 
     public void step(final Network network, final StepBehavior stepBehavior, final TaskListener listener) {
@@ -95,6 +111,7 @@ public class TaskContainer {
             }
         }
         tasks.removeAll(completedTasks);
+        completedTasks.forEach(storageListeners::remove);
     }
 
     private boolean step(final Task task,
@@ -113,10 +130,12 @@ public class TaskContainer {
             completed = true;
         }
         if (completed) {
-            detach(task, storage);
+            storageListeners.get(task).detachFromAll();
             parents.forEach(parent -> parent.taskCompleted(task));
+            notifyChanged();
         } else if (changed) {
             parents.forEach(parent -> parent.taskChanged(task));
+            notifyChanged();
         }
         return completed;
     }
@@ -126,5 +145,59 @@ public class TaskContainer {
             .filter(task -> task.getResource().equals(resource))
             .mapToLong(Task::getAmount)
             .sum();
+    }
+
+    private void notifyChanged() {
+        if (changeListener != null) {
+            changeListener.tasksChanged();
+        }
+    }
+
+    private class TaskStorageListener implements RootStorageListener {
+        private final Task task;
+        private final Set<StorageNetworkComponent> attachedStorages = new HashSet<>();
+
+        private TaskStorageListener(final Task task) {
+            this.task = task;
+        }
+
+        private void attachTo(final StorageNetworkComponent storage) {
+            if (attachedStorages.add(storage)) {
+                storage.addListener(this);
+            }
+        }
+
+        private void detachFrom(final StorageNetworkComponent storage) {
+            if (attachedStorages.remove(storage)) {
+                storage.removeListener(this);
+            }
+        }
+
+        private void detachFromAll() {
+            attachedStorages.forEach(storage -> storage.removeListener(this));
+            attachedStorages.clear();
+        }
+
+        @Override
+        public long beforeInsert(final ResourceKey resource, final long amount, final Actor actor) {
+            return notifyChangedIfReceived(task.beforeInsert(resource, amount, actor));
+        }
+
+        @Override
+        public long afterInsert(final ResourceKey resource, final long amount) {
+            return notifyChangedIfReceived(task.afterInsert(resource, amount));
+        }
+
+        @Override
+        public void changed(final MutableResourceList.OperationResult change) {
+            task.changed(change);
+        }
+
+        private long notifyChangedIfReceived(final long received) {
+            if (received > 0) {
+                notifyChanged();
+            }
+            return received;
+        }
     }
 }

@@ -1,6 +1,6 @@
 package com.refinedmods.refinedstorage.common.support.packet.c2s;
 
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.packet.PacketContext;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.resource.ResourceCodecs;
@@ -27,7 +27,7 @@ public record PatternGridStonecutterRecipeTransferPacket(ItemResource input,
         );
 
     public static void handle(final PatternGridStonecutterRecipeTransferPacket packet, final PacketContext ctx) {
-        if (ctx.getPlayer().containerMenu instanceof PatternGridContainerMenu menu) {
+        if (ctx.getPlayer().containerMenu instanceof AbstractPatternGridContainerMenu menu) {
             menu.transferStonecutterRecipe(packet.input, packet.selectedOutput);
         }
     }

@@ -15,14 +15,9 @@
     "icon": "bi bi-tag"
   },
   {
-    "title": "Design philosophy",
-    "ref": "design-philosophy.adoc",
-    "icon": "bi-info-circle"
-  },
-  {
     "title": "Need help?",
     "ref": "need-help.adoc",
-    "icon": "bi-person-raised-hand"
+    "icon": "bi-info-circle"
   },
   {
     "title": "Getting started",
@@ -62,6 +57,10 @@
       },
       {
         "ref": "guides/changing-colors-with-a-resource-pack.adoc"
+      },
+      {
+        "title": "Design philosophy",
+        "ref": "design-philosophy.adoc"
       }
     ]
   },
@@ -251,6 +250,12 @@
       },
       {
         "ref": "wireless-networking/creative-wireless-crafting-grid.adoc"
+      },
+      {
+        "ref": "wireless-networking/wireless-pattern-grid.adoc"
+      },
+      {
+        "ref": "wireless-networking/creative-wireless-pattern-grid.adoc"
       },
       {
         "ref": "wireless-networking/wireless-autocrafting-monitor.adoc"

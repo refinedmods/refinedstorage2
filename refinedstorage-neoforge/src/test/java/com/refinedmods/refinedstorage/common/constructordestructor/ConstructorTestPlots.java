@@ -19,7 +19,17 @@ final class ConstructorTestPlots {
     static void preparePlot(final GameTestHelper helper,
                             final Direction direction,
                             final TriConsumer<AbstractConstructorBlockEntity, BlockPos, GameTestSequence> consumer) {
+        preparePlot(helper, direction, false, consumer);
+    }
+
+    static void preparePlot(final GameTestHelper helper,
+                            final Direction direction,
+                            final boolean addAutocrafter,
+                            final TriConsumer<AbstractConstructorBlockEntity, BlockPos, GameTestSequence> consumer) {
         helper.setBlock(ZERO.above(), MOD_BLOCKS.getCreativeController().getDefault());
+        if (addAutocrafter) {
+            helper.setBlock(ZERO.above().above().west(), MOD_BLOCKS.getAutocrafter().getDefault());
+        }
         helper.setBlock(ZERO.above().above(), MOD_BLOCKS.getItemStorageBlock(ItemStorageVariant.ONE_K));
         helper.setBlock(
             ZERO.above().above().north(),

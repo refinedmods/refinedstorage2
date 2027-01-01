@@ -28,7 +28,7 @@ Refined Storage 2 has been rebuilt from the ground up with the following goals i
 
 === Summary
 
-> Prefer watching a video instead? Check out link:https://www.youtube.com/watch?v=CJtzy_wMTYk[ChosenArchitect's showcase of Refined Storage 2].
+TIP: Prefer watching a video instead? Check out link:https://www.youtube.com/watch?v=CJtzy_wMTYk[ChosenArchitect's showcase of Refined Storage 2].
 
 - Integrations have been moved to xref:../addons/index.adoc[addons].
 - There is a xref:../addons/mekanism.adoc[*Mekanism integration*] now adding support for chemical storage.
@@ -272,4 +272,4 @@ Special thanks to:
 - My supporters on link:https://patreon.com/raoulvdberge[Patreon] and link:https://ko-fi.com/raoulvdberge[Ko-Fi].
 - My partner Robin, for supporting me through every step of this journey.
 
-> Disclaimer: Refined Storage v2.0.0 is **beta** software. While sufficiently tested, bugs may occur.
+WARNING: Refined Storage v2.0.0 is **beta** software. While sufficiently tested, bugs may occur.

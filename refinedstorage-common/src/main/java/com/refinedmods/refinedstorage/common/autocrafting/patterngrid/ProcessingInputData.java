@@ -20,7 +20,7 @@ record ProcessingInputData(ResourceContainerData resourceContainerData, List<Set
         ProcessingInputData::new
     );
 
-    static ProcessingInputData of(final ProcessingMatrixInputResourceContainer resourceContainer) {
+    static ProcessingInputData of(final ProcessingInputContainer resourceContainer) {
         final List<Set<Identifier>> allowedTagIds = new ArrayList<>();
         for (int i = 0; i < resourceContainer.size(); ++i) {
             allowedTagIds.add(resourceContainer.getAllowedTagIds(i));

@@ -15,12 +15,12 @@ public class ActionButton extends Button {
     @Nullable
     private ActionIcon icon;
 
-    ActionButton(final int x,
-                 final int y,
-                 final int width,
-                 final int height,
-                 final Component message,
-                 final OnPress onPress) {
+    public ActionButton(final int x,
+                        final int y,
+                        final int width,
+                        final int height,
+                        final Component message,
+                        final OnPress onPress) {
         super(x, y, width, height, message, onPress, DEFAULT_NARRATION);
     }
 

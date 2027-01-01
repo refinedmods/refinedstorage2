@@ -90,7 +90,25 @@ However, the search is more powerful than that, supporting an entire query langu
 * Search by mod name with `@`
 * Search in tags with `#`
 * Search in tooltips with `$`
+* Search for enchanted items with `/enchanted`, and for damaged items with `/damaged`
 * `>`, `<`, `>=`, `<=` for amount comparisons
+
+=== Saved filters
+
+Click the star next to the search box to save your search as a filter.
+Give it a name and change the search if you like. To give it an icon, pick up an item from your inventory and click the icon slot with it. Right-click the slot with a fluid container to use the fluid as icon.
+
+The new filter is turned on right away, and the star turns yellow. While a filter is on, the {doctitle} only shows resources that match it, and anything you type in the search box searches within those.
+
+Hover over the star to see your saved filters. There you can:
+
+- click a filter to turn it on, and click it again to turn it off
+- drag a filter to change the order
+- remove a filter
+
+Clicking the yellow star also turns the filter off.
+
+Saved filters are shared by all your Grids, and the {doctitle} remembers which filter is on.
 
 === Search box autoselected
 
@@ -120,7 +138,7 @@ The resources in a {doctitle} can be sorted in a ascending or descending manner 
 - By ID
 - Last modified
 
-> The sorting type applies to all {doctitle}s and is stored on the client for each player.
+NOTE: The sorting type applies to all {doctitle}s and is stored on the client for each player.
 
 == Display
 
@@ -136,7 +154,7 @@ The {doctitle} can be configured to only show autocraftable resources or only sh
 
 It can also be configured to only show stored resources. This hides autocraftable resources that you have none of.
 
-> The view type applies to all {doctitle}s and is stored on the client for each player.
+NOTE: The view type applies to all {doctitle}s and is stored on the client for each player.
 
 === Resource type
 

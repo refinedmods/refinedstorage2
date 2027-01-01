@@ -25,5 +25,5 @@ jobs:
   notify-website:
     needs: build
     if: github.event_name == 'push'
-    uses: refinedmods/refinedarchitect/.github/workflows/notify-website.yml@v1.9.0
+    uses: refinedmods/refinedarchitect/.github/workflows/notify-website.yml@v2.0.0
     secrets: inherit

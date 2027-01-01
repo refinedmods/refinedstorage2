@@ -4,7 +4,7 @@
 
 The {doctitle} places resources from the storage network into the block space in front of it.
 
-> The {doctitle} requires an empty space in front of it to function.
+IMPORTANT: The {doctitle} requires an empty space in front of it to function.
 
 == Recipe
 
@@ -49,7 +49,7 @@ The {doctitle} can launch firework rockets into the air.
 
 The {doctitle} can drop items into the world instead of placing blocks.
 
-> With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
+TIP: With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
 
 == Applicable upgrades
 
@@ -59,6 +59,7 @@ The {doctitle} can drop items into the world instead of placing blocks.
 * Drops stacks instead of individual items when in drop mode.
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the configured resource is missing and a block can be placed.
+Each Constructor starts its own task, and uses the crafted resources straight away.
 
 include::../../partials/connections.adoc[]
 

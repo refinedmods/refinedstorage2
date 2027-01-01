@@ -99,6 +99,14 @@ When several resource packs change the same color, the pack highest in the list 
 |`#80555555`
 |The overlay on a pin while it is dragged
 
+|`grid_filter_active`
+|`#50FFD800`
+|The active saved filter in the list of saved filters in the Grid
+
+|`grid_filter_query`
+|`#FF6F6F6F`
+|The search query of a saved filter in the list of saved filters in the Grid
+
 |`pattern_grid_alternative_row_background`
 |`#FFC6C6C6`
 |Every other row in the alternatives screen of the Pattern Grid

@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.common.iface;
 
+import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
+import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceAutocraftingTask;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceNetworkNode;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.InterfaceTransferResult;
 import com.refinedmods.refinedstorage.api.network.impl.node.iface.externalstorage.InterfaceExternalStorageProvider;
@@ -13,6 +15,7 @@ import com.refinedmods.refinedstorage.common.api.networking.PlatformNetworkNodeD
 import com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainer;
 import com.refinedmods.refinedstorage.common.api.support.resource.ResourceContainerContents;
+import com.refinedmods.refinedstorage.common.autocrafting.OwnedAutocraftingTasksCodec;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.content.Items;
@@ -31,7 +34,10 @@ import com.refinedmods.refinedstorage.common.upgrade.UpgradeContainer;
 import com.refinedmods.refinedstorage.common.upgrade.UpgradeDestinations;
 
 import java.util.List;
+import java.util.Map;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -60,6 +66,12 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
     private static final String TAG_EXPORT_ITEMS = "ei";
     private static final int EXPORT_SLOTS = 9;
     private static final String TAG_UPGRADES = "upgr";
+    private static final String TAG_AUTOCRAFTING_TASKS = "autocraftingTasks";
+    private static final Codec<Map<TaskId, InterfaceAutocraftingTask>> AUTOCRAFTING_TASKS_CODEC =
+        OwnedAutocraftingTasksCodec.create(RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.INT.fieldOf("slot").forGetter(InterfaceAutocraftingTask::slot),
+            ResourceCodecs.NATIVE_CODEC.fieldOf("resource").forGetter(InterfaceAutocraftingTask::resource)
+        ).apply(instance, InterfaceAutocraftingTask::new)));
     private static final Component EXPORTING = createTranslation("misc", "configuration.interface.exporting");
     private static final Component EXPORTED = createTranslation("misc", "configuration.interface.exported");
 
@@ -80,13 +92,12 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
             )
         );
         this.mainNetworkNode.setTransferQuotaProvider(InterfaceBlockEntity::getTransferQuota);
+        this.mainNetworkNode.setAutocraftingTasksListener(this::setChanged);
         this.upgradeContainer = new UpgradeContainer(1, UpgradeDestinations.INTERFACE, (c, upgradeEnergyUsage) -> {
             final long baseEnergyUsage = Platform.INSTANCE.getConfig().getInterface().getEnergyUsage();
             mainNetworkNode.setEnergyUsage(baseEnergyUsage + upgradeEnergyUsage);
             final boolean autocrafting = c.has(Items.INSTANCE.getAutocraftingUpgrade());
-            mainNetworkNode.setOnMissingResources(autocrafting
-                ? new InterfaceNetworkNode.AutocraftOnMissingResources()
-                : InterfaceNetworkNode.OnMissingResources.EMPTY);
+            mainNetworkNode.setAutocrafting(autocrafting);
         }, this::setChanged);
         this.filter = FilterWithFuzzyMode.create(createFilterContainer(), () -> {
             setChanged();
@@ -160,6 +171,7 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
             ResourceContainerContents.of(exportedResources));
         output.store(TAG_UPGRADES, ItemContainerContents.CODEC,
             ItemContainerContents.fromItems(upgradeContainer.getItems()));
+        output.store(TAG_AUTOCRAFTING_TASKS, AUTOCRAFTING_TASKS_CODEC, mainNetworkNode.getAutocraftingTasks());
     }
 
     @Override
@@ -172,6 +184,8 @@ public class InterfaceBlockEntity extends AbstractBaseNetworkNodeContainerBlockE
     public void loadAdditional(final ValueInput input) {
         input.read(TAG_EXPORT_ITEMS, ResourceCodecs.CONTAINER_CONTENTS_CODEC).ifPresent(exportedResources::load);
         input.read(TAG_UPGRADES, ItemContainerContents.CODEC).ifPresent(upgradeContainer::load);
+        input.read(TAG_AUTOCRAFTING_TASKS, AUTOCRAFTING_TASKS_CODEC)
+            .ifPresent(mainNetworkNode::setAutocraftingTasks);
         super.loadAdditional(input);
     }
 

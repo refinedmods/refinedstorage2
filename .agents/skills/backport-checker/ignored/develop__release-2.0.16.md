@@ -128,3 +128,16 @@ missing again. Match on the commit hash.
 | `4cc48e3e1` | feat: show the configuration of a dismantled storage block in its tooltip | GH-866 | v3.0.x | Part of the configuration tooltip for dismantled devices (GH-866): mainly rendering changes, which do not merge cleanly. |
 | `7e501930b` | fix: only start dragging a grid resource after moving a few pixels | – | – | Part of grid pinning (GH-1203, GH-954), which is v3 only: dragging a resource is how it gets pinned, and v2 has no drag code in the grid. |
 | `c56bfc6cb` | refactor: deprecate storage transfer between item and block entity | – | – | Code cleanup: it only deprecates API methods as a note for the next port. |
+| `06523c150` | feat: add saved grid filters | GH-85 | none | Saved grid filters (GH-85) are not backported: they are a quality of life feature with too many rendering changes. |
+| `25262f80e` | feat: add grid searches for enchanted and damaged items | GH-85 | none | Only for 26.1.2: these searches are only useful together with saved grid filters (GH-85), which are not backported. |
+| `bcf3487ad` | feat: let autocrafting tasks return outputs into the network as a task actor | GH-1137 | v3.x | Part of letting the autocrafting upgrade manage its own tasks (GH-1137), which is not backported because it is very breaking for the API. |
+| `1ae0d6004` | feat: let the exporter manage its own autocrafting tasks | GH-1137 | v3.x | Part of letting the autocrafting upgrade manage its own tasks (GH-1137), which is not backported because it is very breaking for the API. |
+| `53e910756` | feat: let the interface manage its own autocrafting tasks | GH-1137 | v3.x | Part of letting the autocrafting upgrade manage its own tasks (GH-1137), which is not backported because it is very breaking for the API. |
+| `ddc71a468` | refactor: share autocrafting task ownership between exporter and interface | GH-1137 | v3.x | Part of letting the autocrafting upgrade manage its own tasks (GH-1137), which is not backported because it is very breaking for the API. |
+| `cb6e54eda` | feat: export config defaults for the documentation | – | – | Not needed on v2: the documentation is only built and published from develop. |
+| `0cb1b0926` | feat: export recipes for the documentation | – | – | Not needed on v2: the documentation is only built and published from develop. |
+| `162257e1e` | fix: home page and images on mobile | – | – | Not needed on v2: the documentation is only built and published from develop. |
+| `377f996a1` | fix: table of contents floating on mobile in local docs | – | – | Not needed on v2: the local docs only exist on develop. |
+| `24442f616` | revert: no crowdin after all | – | – | Not needed on v2: crowdin.yml was never removed there, so there is nothing to revert. |
+| `4f0a5e223` | fix: add translations for silicon and quartz enriched ingot tags | – | – | Already covered on v2 by `98ae51b4d`, which adds the silicon tag translation. The quartz enriched ingot tags do not exist on v2. |
+| `98ae51b4d` | fix: add translation for silicon tag | – | – | Already covered on develop by `4f0a5e223`, which adds the same silicon tag translation. |

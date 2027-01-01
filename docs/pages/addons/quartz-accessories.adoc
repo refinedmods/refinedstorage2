@@ -14,4 +14,4 @@ Currently, it adds:
 
 |===
 
-> Quartz Accessories hasn't been released yet.
+NOTE: Quartz Accessories hasn't been released yet.

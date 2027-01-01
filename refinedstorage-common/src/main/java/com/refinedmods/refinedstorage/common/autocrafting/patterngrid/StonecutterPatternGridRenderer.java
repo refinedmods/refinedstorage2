@@ -47,12 +47,15 @@ class StonecutterPatternGridRenderer implements PatternGridRenderer {
     @Nullable
     private ScrollbarWidget scrollbar;
 
-    private final PatternGridContainerMenu menu;
+    private final AbstractPatternGridContainerMenu menu;
     private final int leftPos;
     private final int x;
     private final int y;
 
-    StonecutterPatternGridRenderer(final PatternGridContainerMenu menu, final int leftPos, final int x, final int y) {
+    StonecutterPatternGridRenderer(final AbstractPatternGridContainerMenu menu,
+                                   final int leftPos,
+                                   final int x,
+                                   final int y) {
         this.menu = menu;
         this.leftPos = leftPos;
         this.x = x;
@@ -67,7 +70,7 @@ class StonecutterPatternGridRenderer implements PatternGridRenderer {
         widgets.accept(scrollbar);
     }
 
-    private static ScrollbarWidget createStonecutterScrollbar(final PatternGridContainerMenu menu,
+    private static ScrollbarWidget createStonecutterScrollbar(final AbstractPatternGridContainerMenu menu,
                                                               final int x,
                                                               final int y) {
         final ScrollbarWidget scrollbar = new ScrollbarWidget(
@@ -225,7 +228,7 @@ class StonecutterPatternGridRenderer implements PatternGridRenderer {
         }
     }
 
-    private static boolean isScrollbarVisible(final PatternGridContainerMenu menu) {
+    private static boolean isScrollbarVisible(final AbstractPatternGridContainerMenu menu) {
         return menu.getPatternType() == PatternType.STONECUTTER;
     }
 
