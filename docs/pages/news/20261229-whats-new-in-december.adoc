@@ -112,6 +112,8 @@ When you start an autocrafting task, its output is pinned automatically.
 If you already pinned that resource, the pin shows the crafting progress instead of adding a second one.
 Hover over it to see how far along the task is.
 
+image::../../assets/news/whats-new-in-december/grid-autocrafting-pin.png["Screenshot showing the tooltip of an autocrafting pin in the Grid, with the running time, progress and what is being crafted"]
+
 Once the task is done, the pin stays until you open the Grid again.
 Then autocrafting pins are removed, while the resources you pinned yourself stay pinned.
 
