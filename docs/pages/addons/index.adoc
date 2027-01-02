@@ -3,7 +3,6 @@
 == Official addons
 
 - xref:quartz-arsenal.adoc[]
-- xref:quartz-accessories.adoc[]
 - xref:mekanism.adoc[]
 
 == Integrations

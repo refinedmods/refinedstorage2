@@ -4,8 +4,6 @@
 
 The {doctitle} extracts resources from a connected external inventory and inserts them into the storage network.
 
-IMPORTANT: Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for importing.
-
 == Recipe
 
 recipes::refinedstorage:importer[]
@@ -34,6 +32,12 @@ Fuzzy mode, off by default, determines whether the filter considers additional a
 * Increases transfer amount per tick.
 - xref:../upgrades/regulator-upgrade.adoc[] (4)
 * Maintains a minimum amount of a resource in the connected inventory.
+
+== Placement
+
+Face the {doctitle} towards the external inventory.
+
+IMPORTANT: Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for importing.
 
 include::../../partials/connections.adoc[]
 

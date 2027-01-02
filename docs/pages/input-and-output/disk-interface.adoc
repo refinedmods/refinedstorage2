@@ -4,7 +4,7 @@
 
 The {doctitle} transfers resources between xref:../storage/index.adoc#_storage_disks[storage disks] and the storage network.
 
-NOTE: The {doctitle} was formerly known as "Disk Manipulator".
+It was formerly known as the Disk Manipulator.
 
 == Recipe
 

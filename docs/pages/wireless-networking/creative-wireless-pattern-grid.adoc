@@ -3,6 +3,8 @@
 
 The {doctitle} is a xref:wireless-pattern-grid.adoc[] that does not consume energy.
 
+== Obtaining
+
 It can only be obtained in creative mode.
 
 NOTE: The {doctitle} is part of xref:../addons/quartz-arsenal.adoc[].

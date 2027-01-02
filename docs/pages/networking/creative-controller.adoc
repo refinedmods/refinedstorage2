@@ -4,9 +4,11 @@
 
 The {doctitle} provides the storage network with an infinite amount of energy.
 
-It can only be obtained in creative mode.
-
 As its energy never runs out, a comparator next to it always gives a full signal of 15.
+
+== Obtaining
+
+It can only be obtained in creative mode.
 
 NOTE: If Refined Storage is configured to not require energy, this item is not available.
 

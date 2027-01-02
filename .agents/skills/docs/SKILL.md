@@ -36,6 +36,9 @@ The {doctitle} ...
   tag (`git describe --tags --abbrev=0`), see `CHANGELOG.md`.
 - Keep it non-technical and short: what it is for and what a player can do with it. Don't
   describe every setting, every integration with other blocks, or implementation details.
+- Don't put admonitions (`NOTE:`, `TIP:`, `IMPORTANT:`, ...) in the page's introduction, right under
+  the title. Put each one in the section it's about, and add a section for it if there is none (for
+  example, `== Obtaining` for "only in creative mode" notes on creative items).
 - Use the in-game names from `en_us.json` for blocks, items and options.
 - Only include partials for behavior the block really has (for example, no redstone mode
   section if the block has no redstone mode).

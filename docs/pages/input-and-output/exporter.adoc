@@ -4,8 +4,6 @@
 
 The {doctitle} extracts resources from the storage network and inserts them into a connected external inventory.
 
-IMPORTANT: Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for exporting.
-
 == Recipe
 
 recipes::refinedstorage:exporter[]
@@ -53,6 +51,12 @@ Exports a random resource from the filter.
 Each Exporter starts its own task, and the crafted resources go straight into the connected inventory.
 - xref:../upgrades/regulator-upgrade.adoc[] (4)
 * Maintains a maximum amount of a resource in the connected inventory.
+
+== Placement
+
+Face the {doctitle} towards the external inventory.
+
+IMPORTANT: Ensure that the {doctitle} is connected to the external inventory from the correct side, so it can access the desired slots for exporting.
 
 include::../../partials/connections.adoc[]
 

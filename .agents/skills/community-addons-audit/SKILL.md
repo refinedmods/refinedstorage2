@@ -37,8 +37,8 @@ bulk of the work, and the user wants to see your judgement, so name the mods in 
 bucket.
 
 - **Community addon** — a real RS addon, or a mod with genuine RS integration. In scope.
-- **Official** — anything matching `refined-storage-*-integration`, plus Quartz Arsenal,
-  Quartz Accessories and Mekanism. These have their own pages via `addons/index.adoc`;
+- **Official** — anything matching `refined-storage-*-integration`, plus Quartz Arsenal and
+  Mekanism. These have their own pages via `addons/index.adoc`;
   they never belong on the community page.
 - **Miscategorized** — no RS relationship. Out of scope; list the names.
 - **Borderline** — RS is optional, or reached only through a third mod. List these

@@ -1,7 +1,5 @@
 Fluids in the storage network can be stored on a {doctitle}, which must be placed in a xref:../pages/storage/disk-drive.adoc[].
 
-NOTE: A dropped {doctitle} never despawns.
-
 == Upgrading
 
 You can combine the {doctitle} with a higher tier xref:../pages/storage/index.adoc#_fluid_storage_parts[fluid storage part] to upgrade it.
@@ -14,3 +12,7 @@ Sneak and use an empty {doctitle} to retrieve its components:
 
 - The corresponding xref:../pages/storage/index.adoc#_fluid_storage_parts[fluid storage part]
 - xref:../pages/storage/storage-housing.adoc[]
+
+== Dropping
+
+NOTE: A dropped {doctitle} never despawns.

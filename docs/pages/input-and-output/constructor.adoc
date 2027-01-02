@@ -4,8 +4,6 @@
 
 The {doctitle} places resources from the storage network into the block space in front of it.
 
-IMPORTANT: The {doctitle} requires an empty space in front of it to function.
-
 == Recipe
 
 recipes::refinedstorage:constructor[]
@@ -60,6 +58,12 @@ TIP: With a xref:../upgrades/stack-upgrade.adoc[], it drops stacks at a time.
 - xref:../upgrades/autocrafting-upgrade.adoc[] (1)
 * Starts an autocrafting task if the configured resource is missing and a block can be placed.
 Each Constructor starts its own task, and uses the crafted resources straight away.
+
+== Placement
+
+Face the {doctitle} towards the space where resources should be placed.
+
+IMPORTANT: The {doctitle} requires an empty space in front of it to function.
 
 include::../../partials/connections.adoc[]
 
