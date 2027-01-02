@@ -5,15 +5,15 @@
 
 == December in numbers
 
-We started December with 42 open issues on GitHub, and closed 34: 18 enhancements and 16 bugs.
+We started December with 42 open issues on GitHub, and closed 37: 20 enhancements, 16 bugs and 1 performance issue.
 
-Only 8 issues remain, and none of them is a bug. *There are no open bugs left!*
+Only 5 issues remain, and none of them is a bug. *There are no open bugs left!*
 
 Never in the history of Refined Storage have there been so few open issues.
 
 == Releases
 
-We released Refined Storage 3.3.0 up to 3.6.1 for Minecraft 26.1.2, and Refined Storage 2.0.10 up to 2.0.15 for Minecraft 1.21.1.
+We released Refined Storage 3.3.0 up to 3.7.0 for Minecraft 26.1.2, and Refined Storage 2.0.10 up to 2.0.16 for Minecraft 1.21.1.
 
 Most changes are in both versions.
 Changes that are only in one of them are marked with _(26.1.2 only)_ or
@@ -82,6 +82,13 @@ image::../../assets/news/whats-new-in-december/covers.png["Screenshot showing ca
 
 === Grid
 
+- You can now save a Grid search as a filter, with a name and an icon. _(26.1.2 only)_
+Click the star next to the search box to save one, and hover over the star to pick, reorder or delete your saved filters.
+Your search is combined with the filter that's on.
+
+image::../../assets/news/whats-new-in-december/grid-saved-filters.png["Screenshot showing the saved filters of the Grid, each with a name, an icon and a search query"]
+
+- You can now search the Grid for enchanted items with `/enchanted`, and for damaged items with `/damaged`. _(26.1.2 only)_
 - A "Stored" view type in the Grid, which shows only what is in storage and hides autocraftable resources that you have none of.
 - The Grid now shows why it can't be used, such as the network being out of energy, the network not being reachable because its chunk isn't loaded, or being out of range of a Wireless Transmitter.
 
@@ -189,6 +196,15 @@ They are now shown in a darker red.
 - Autocrafting preview being slow or timing out after reloading the world in some cases.
 - Autocrafter crashing and getting removed when another mod, such as Logistics Networks, started a new autocrafting task on it as soon as a previous task finished.
 - The game crashing when opening the alternatives screen of the Pattern Grid. _(26.1.2 only)_
+- Exporters, Interfaces and Constructors with an Autocrafting Upgrade not starting their own autocrafting task when another task was already crafting the same resource. _(26.1.2 only)_
+- The resources crafted for an Exporter, Interface or Constructor with an Autocrafting Upgrade going into the storage network, where other devices could take them first, instead of straight to it. _(26.1.2 only)_
+- A Constructor with an Autocrafting Upgrade starting autocrafting for an item that it can't place or drop. _(26.1.2 only)_
+- A Constructor with an Autocrafting Upgrade and a Stack Upgrade that drops items crafting one item at a time instead of a whole stack. _(26.1.2 only)_
+- A Constructor whose position is already taken by a block stopping its other filters from being used. _(26.1.2 only)_
+- Autocrafting tasks that use patterns from another network through a Relay being lost when the world is reloaded.
+- The progress of autocrafting tasks sometimes being lost when the world is reloaded.
+- An Autocrafter set to lock until all outputs are received sometimes staying locked after the world is reloaded.
+- The progress of an autocrafting task in the Autocrafting Monitor going back after the world is reloaded.
 
 === Networks and energy
 
