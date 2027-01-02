@@ -340,6 +340,17 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Correct the torch model for detectors.
 
+## [2.0.16] - 2027-01-02
+
+### Fixed
+
+- Autocrafting tasks that use patterns from another network through a Relay are no longer lost when the world is
+  reloaded.
+- The progress of autocrafting tasks is no longer sometimes lost when the world is reloaded.
+- An Autocrafter set to lock until all outputs are received no longer sometimes stays locked after the world is
+  reloaded.
+- The progress of an autocrafting task in the Autocrafting Monitor no longer goes back after the world is reloaded.
+
 ## [2.0.15] - 2026-12-29
 
 ### Fixed
@@ -1658,6 +1669,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [3.0.0-beta.3]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.2...v3.0.0-beta.3
 [3.0.0-beta.2]: https://github.com/refinedmods/refinedstorage2/compare/v3.0.0-beta.1...v3.0.0-beta.2
 [3.0.0-beta.1]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.1...v3.0.0-beta.1
+[2.0.16]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.15...v2.0.16
 [2.0.15]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.14...v2.0.15
 [2.0.14]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.13...v2.0.14
 [2.0.13]: https://github.com/refinedmods/refinedstorage2/compare/v2.0.12...v2.0.13
