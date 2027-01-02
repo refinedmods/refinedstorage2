@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.api.storage.AccessMode;
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
+import com.refinedmods.refinedstorage.common.autocrafting.autocrafter.TaskPersistence;
 import com.refinedmods.refinedstorage.common.content.BlockEntities;
 import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.storage.AccessModeSettings;
@@ -68,6 +69,7 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
         this.outputNode = new RelayOutputNetworkNode(
             Platform.INSTANCE.getConfig().getRelay().getOutputNetworkEnergyUsage()
         );
+        this.outputNode.setTaskContainerListener(this::setChanged);
         this.mainNetworkNode.setOutputNode(outputNode);
         this.filter = FilterWithFuzzyMode.createAndListenForUniqueFilters(
             ResourceContainerImpl.createForFilter(),
@@ -239,6 +241,18 @@ public class RelayBlockEntity extends AbstractBaseNetworkNodeContainerBlockEntit
     @Override
     public AbstractContainerMenu createMenu(final int syncId, final Inventory inventory, final Player player) {
         return new RelayContainerMenu(syncId, player, this, filter.getFilterContainer());
+    }
+
+    @Override
+    public void saveAdditional(final CompoundTag tag, final HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
+        TaskPersistence.save(tag, outputNode.getTasks());
+    }
+
+    @Override
+    public void loadAdditional(final CompoundTag tag, final HolderLookup.Provider provider) {
+        TaskPersistence.load(tag, outputNode::addTask);
+        super.loadAdditional(tag, provider);
     }
 
     @Override

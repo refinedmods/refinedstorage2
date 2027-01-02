@@ -5,8 +5,11 @@ import com.refinedmods.refinedstorage.api.autocrafting.PatternType;
 import com.refinedmods.refinedstorage.api.autocrafting.calculation.CancellationToken;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatus;
 import com.refinedmods.refinedstorage.api.autocrafting.status.TaskStatusListener;
+import com.refinedmods.refinedstorage.api.autocrafting.task.ExternalPatternSinkProvider;
 import com.refinedmods.refinedstorage.api.autocrafting.task.StepBehavior;
+import com.refinedmods.refinedstorage.api.autocrafting.task.Task;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskId;
+import com.refinedmods.refinedstorage.api.autocrafting.task.TaskListener;
 import com.refinedmods.refinedstorage.api.autocrafting.task.TaskState;
 import com.refinedmods.refinedstorage.api.core.Action;
 import com.refinedmods.refinedstorage.api.network.Network;
@@ -16,9 +19,12 @@ import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.Patt
 import com.refinedmods.refinedstorage.api.network.impl.node.patternprovider.PatternProviderNetworkNode;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
+import com.refinedmods.refinedstorage.api.resource.ResourceKey;
 import com.refinedmods.refinedstorage.api.resource.filter.FilterMode;
+import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
 import com.refinedmods.refinedstorage.api.storage.Actor;
 import com.refinedmods.refinedstorage.api.storage.StorageImpl;
+import com.refinedmods.refinedstorage.api.storage.root.RootStorage;
 import com.refinedmods.refinedstorage.network.test.AddNetworkNode;
 import com.refinedmods.refinedstorage.network.test.InjectNetwork;
 import com.refinedmods.refinedstorage.network.test.InjectNetworkAutocraftingComponent;
@@ -26,7 +32,9 @@ import com.refinedmods.refinedstorage.network.test.InjectNetworkStorageComponent
 import com.refinedmods.refinedstorage.network.test.NetworkTest;
 import com.refinedmods.refinedstorage.network.test.SetupNetwork;
 
+import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -651,6 +659,75 @@ class RelayAutocraftingNetworkNodeTest {
         assertThat(output.getTasks()).isEmpty();
     }
 
+    @Test
+    void shouldNotifyTaskContainerListenerWhenTaskReceivesOutputDeliveredIntoMainNetworkStorage(
+        @InjectNetworkAutocraftingComponent(networkId = "input") final AutocraftingNetworkComponent inputAutocrafting,
+        @InjectNetworkAutocraftingComponent(networkId = "output") final AutocraftingNetworkComponent outputAutocrafting,
+        @InjectNetworkStorageComponent(networkId = "input") final StorageNetworkComponent inputStorage
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        inputStorage.addSource(new StorageImpl());
+
+        final PatternProviderNetworkNode patternProvider = new PatternProviderNetworkNode(0, 1);
+        patternProvider.setPattern(0, pattern(PatternType.EXTERNAL)
+            .ingredient(A, 1)
+            .output(B, 1)
+            .build());
+        final PatternProviderExternalPatternSinkImpl sink = new PatternProviderExternalPatternSinkImpl();
+        patternProvider.setSink(sink);
+        inputAutocrafting.onContainerAdded(() -> patternProvider);
+
+        inputStorage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
+
+        input.setComponentTypes(Set.of(RelayComponentType.AUTOCRAFTING, RelayComponentType.STORAGE));
+
+        final AtomicInteger changes = new AtomicInteger();
+        output.setTaskContainerListener(changes::incrementAndGet);
+
+        assertThat(outputAutocrafting.startTask(B, 1, Actor.EMPTY, false, CancellationToken.NONE)).isPresent();
+
+        output.doWork();
+        output.doWork();
+        assertThat(output.getTasks()).hasSize(1);
+        assertThat(sink.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 1)
+        );
+
+        final int changesBeforeDelivery = changes.get();
+
+        // Act
+        inputStorage.insert(B, 1, Action.EXECUTE, Actor.EMPTY);
+
+        // Assert
+        assertThat(changes).hasValue(changesBeforeDelivery + 1);
+    }
+
+    @Test
+    void shouldNoLongerInterceptInsertionsIntoMainNetworkStorageWhenTaskIsRemovedAfterFailing(
+        @InjectNetworkStorageComponent(networkId = "input") final StorageNetworkComponent inputStorage
+    ) {
+        // Arrange
+        input.setActive(true);
+        input.setOutputNode(output);
+        inputStorage.addSource(new StorageImpl());
+        input.setComponentTypes(Set.of(RelayComponentType.AUTOCRAFTING, RelayComponentType.STORAGE));
+
+        output.addTask(new InterceptingTaskThatFailsToStep());
+
+        output.doWork();
+        assertThat(output.getTasks()).isEmpty();
+
+        // Act
+        inputStorage.insert(A, 1, Action.EXECUTE, Actor.EMPTY);
+
+        // Assert
+        assertThat(inputStorage.getAll()).usingRecursiveFieldByFieldElementComparator().containsExactly(
+            new ResourceAmount(A, 1)
+        );
+    }
+
     @Nested
     @SetupNetwork(id = "output2")
     class NetworkChangeTest {
@@ -823,6 +900,66 @@ class RelayAutocraftingNetworkNodeTest {
             outputAutocrafting2.cancel(taskId.get());
             assertThat(output.getTasks()).hasSize(1)
                 .allMatch(t -> t.getState() == TaskState.RETURNING_INTERNAL_STORAGE);
+        }
+    }
+
+    private static final class InterceptingTaskThatFailsToStep implements Task {
+        private final TaskId id = TaskId.create();
+
+        @Override
+        public long beforeInsert(final ResourceKey resource, final long amount) {
+            return amount;
+        }
+
+        @Override
+        public void changed(final MutableResourceList.OperationResult change) {
+        }
+
+        @Override
+        public Actor getActor() {
+            return Actor.EMPTY;
+        }
+
+        @Override
+        public boolean shouldNotify() {
+            return false;
+        }
+
+        @Override
+        public ResourceKey getResource() {
+            return A;
+        }
+
+        @Override
+        public long getAmount() {
+            return 1;
+        }
+
+        @Override
+        public TaskId getId() {
+            return id;
+        }
+
+        @Override
+        public TaskState getState() {
+            return TaskState.RUNNING;
+        }
+
+        @Override
+        public boolean step(final RootStorage rootStorage,
+                            final ExternalPatternSinkProvider sinkProvider,
+                            final StepBehavior stepBehavior,
+                            final TaskListener listener) {
+            throw new IllegalStateException("Failed to step");
+        }
+
+        @Override
+        public void cancel() {
+        }
+
+        @Override
+        public TaskStatus getStatus() {
+            return new TaskStatus(new TaskStatus.TaskInfo(id, A, 1, 0), TaskState.RUNNING, 0, List.of());
         }
     }
 }

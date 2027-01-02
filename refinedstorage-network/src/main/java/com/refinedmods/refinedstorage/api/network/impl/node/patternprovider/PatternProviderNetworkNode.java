@@ -15,6 +15,7 @@ import com.refinedmods.refinedstorage.api.network.autocrafting.ParentContainer;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProvider;
 import com.refinedmods.refinedstorage.api.network.autocrafting.PatternProviderExternalPatternSink;
 import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TaskContainer;
+import com.refinedmods.refinedstorage.api.network.impl.autocrafting.TaskContainerListener;
 import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
 import com.refinedmods.refinedstorage.api.network.storage.StorageNetworkComponent;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
@@ -203,5 +204,9 @@ public class PatternProviderNetworkNode extends SimpleNetworkNode implements Pat
 
     public void setListener(final PatternProviderListener listener) {
         this.listener = listener;
+    }
+
+    public void setTaskContainerListener(@Nullable final TaskContainerListener taskContainerListener) {
+        tasks.setChangeListener(taskContainerListener);
     }
 }

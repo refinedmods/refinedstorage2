@@ -25,10 +25,6 @@ on:
         required: false
         type: boolean
         default: false
-      javadoc:
-        required: false
-        type: boolean
-        default: true
       gametests:
         required: false
         type: boolean
@@ -101,29 +97,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CREEPERHOST_MAVEN_USERNAME: ${{ secrets.CREEPERHOST_MAVEN_USERNAME }}
           CREEPERHOST_MAVEN_TOKEN: ${{ secrets.CREEPERHOST_MAVEN_TOKEN }}
-
-  publish-javadoc:
-    name: Publish Javadoc
-    runs-on: ubuntu-latest
-    needs: [ build, extract-version-number ]
-    if: ${{ inputs.javadoc == true }}
-    env:
-      RELEASE_VERSION: ${{ needs.extract-version-number.outputs.version }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Setup Java
-        uses: ./.github/actions/setup-java
-      - name: Build documentation
-        run: ./gradlew javadocAggregate
-      - name: Publish documentation
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          branch: gh-pages
-          folder: build/docs/javadoc
-          target-folder: ${{ github.event.repository.name }}
-          token: ${{ secrets.JAVADOC_PUSH_TOKEN }}
-          repository-name: refinedmods/javadoc
 
   deploy-github-releases:
     name: Deploy to GitHub Releases

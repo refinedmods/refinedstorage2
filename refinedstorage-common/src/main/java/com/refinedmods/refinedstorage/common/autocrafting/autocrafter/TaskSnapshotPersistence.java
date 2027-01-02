@@ -40,6 +40,8 @@ final class TaskSnapshotPersistence {
     private static final String ITERATIONS_RECEIVED = "iterationsReceived";
     private static final String ITERATIONS_TO_SEND_TO_SINK = "iterationsToSendToSink";
     private static final String INTERCEPTED_ANYTHING_SINCE_LAST_STEP = "interceptedAnythingSinceLastStep";
+    private static final String INTERCEPTED_AN_ITERATION_AT_LEAST_ONCE_SINCE_LAST_STEP =
+        "interceptedAnIterationAtLeastOnceSinceLastStep";
     private static final String LAST_SINK_RESULT = "lastSinkResult";
     private static final String LAST_SINK_RESULT_KEY_NAME = "lastSinkResultKeyName";
     private static final String LAST_SINK_RESULT_KEY_STACK = "lastSinkResultKeyStack";
@@ -167,6 +169,10 @@ final class TaskSnapshotPersistence {
         tag.putLong(ITERATIONS_TO_SEND_TO_SINK, externalPattern.iterationsToSendToSink());
         tag.putLong(ITERATIONS_RECEIVED, externalPattern.iterationsReceived());
         tag.putBoolean(INTERCEPTED_ANYTHING_SINCE_LAST_STEP, externalPattern.interceptedAnythingSinceLastStep());
+        tag.putBoolean(
+            INTERCEPTED_AN_ITERATION_AT_LEAST_ONCE_SINCE_LAST_STEP,
+            externalPattern.interceptedAnIterationAtLeastOnceSinceLastStep()
+        );
         if (externalPattern.lastSinkResult() != null) {
             tag.putString(LAST_SINK_RESULT, externalPattern.lastSinkResult().name());
         }
@@ -328,6 +334,8 @@ final class TaskSnapshotPersistence {
         final long iterationsToSendToSink = tag.getLong(ITERATIONS_TO_SEND_TO_SINK);
         final long iterationsReceived = tag.getLong(ITERATIONS_RECEIVED);
         final boolean interceptedAnythingSinceLastStep = tag.getBoolean(INTERCEPTED_ANYTHING_SINCE_LAST_STEP);
+        final boolean interceptedAnIterationAtLeastOnceSinceLastStep =
+            tag.getBoolean(INTERCEPTED_AN_ITERATION_AT_LEAST_ONCE_SINCE_LAST_STEP);
         final ExternalPatternSink.Result lastSinkResult = tag.contains(LAST_SINK_RESULT, Tag.TAG_STRING)
             ? ExternalPatternSink.Result.valueOf(tag.getString(LAST_SINK_RESULT))
             : null;
@@ -341,6 +349,7 @@ final class TaskSnapshotPersistence {
             iterationsToSendToSink,
             iterationsReceived,
             interceptedAnythingSinceLastStep,
+            interceptedAnIterationAtLeastOnceSinceLastStep,
             lastSinkResult,
             lastSinkResultKey
         );

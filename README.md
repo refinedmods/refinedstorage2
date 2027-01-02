@@ -29,7 +29,6 @@ this mod that allow the player to set up auto-crafting, allowing the crafting of
 - [Modrinth](https://modrinth.com/mod/refined-storage)
 - [Wiki](https://refinedmods.com/refined-storage)
 - [Crowdin](https://crowdin.com/project/refined-storage-2)
-- [Javadoc](https://refinedmods.com/javadoc/refinedstorage2)
 - [Discord](https://discordapp.com/invite/VYzsydb)
 
 ## Building
